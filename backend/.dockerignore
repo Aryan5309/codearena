@@ -1,0 +1,6 @@
+target/
+.mvn/wrapper/*.jar
+*.log
+.env
+.env.*
+!.env.example

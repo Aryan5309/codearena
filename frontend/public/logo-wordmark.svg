@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 140" fill="none" role="img" aria-label="CodeArena — Multi-Subject Coding Arena">
+  <!-- Isometric 3D C-shaped Architectural Block -->
+  <g transform="translate(14, 10)">
+    <polygon points="18,34 40,22 40,86 18,98" fill="#23327A" />
+    <polygon points="18,34 62,10 96,28 74,40 40,22" fill="#4663D9" />
+    <polygon points="74,40 96,28 96,46 74,58" fill="#2B3E94" />
+    <polygon points="40,22 74,40 74,58 40,40" fill="#1D2759" />
+
+    <polygon points="40,40 54,47 54,75 40,82" fill="#D9531E" />
+
+    <polygon points="40,82 54,75 74,85 60,92" fill="#F08048" />
+    <polygon points="40,82 60,92 60,104 40,94" fill="#C94716" />
+
+    <polygon points="60,92 96,73 108,79 72,98" fill="#3B55C4" />
+    <polygon points="60,92 72,98 72,110 60,104" fill="#23327A" />
+    <polygon points="72,98 108,79 108,91 72,110" fill="#1D2759" />
+
+    <g stroke="#D9531E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <polyline points="72,56 62,64 72,72" />
+      <line x1="83" y1="53" x2="77" y2="75" />
+      <polyline points="88,56 98,64 88,72" />
+    </g>
+  </g>
+
+  <!-- Wordmark: CodeArena -->
+  <text
+    x="146"
+    y="78"
+    font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
+    font-size="58"
+    font-weight="700"
+    letter-spacing="-1.2"
+  >
+    <tspan fill="#182036">Code</tspan><tspan fill="#D9531E">Arena</tspan>
+  </text>
+
+  <!-- Curved Burnt-Orange Underline under Arena -->
+  <path
+    d="M 294 89 Q 382 81 474 88"
+    stroke="#D9531E"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    fill="none"
+  />
+
+  <!-- Subtitle with flanking rules -->
+  <line x1="148" y1="108" x2="180" y2="108" stroke="#9CA3AF" stroke-width="1.2" />
+  <text
+    x="312"
+    y="112"
+    text-anchor="middle"
+    font-family="'Manrope', 'Inter', system-ui, sans-serif"
+    font-size="11.5"
+    font-weight="600"
+    letter-spacing="2.8"
+    fill="#52525B"
+  >
+    MULTI-SUBJECT CODING ARENA
+  </text>
+  <line x1="444" y1="108" x2="476" y2="108" stroke="#9CA3AF" stroke-width="1.2" />
+</svg>

@@ -1,0 +1,169 @@
+package com.codearena.controller;
+
+import com.codearena.config.RateLimitProperties;
+import com.codearena.dto.AuthResponse;
+import com.codearena.dto.UserProfileResponse;
+import com.codearena.entity.UserRole;
+import com.codearena.exception.DuplicateResourceException;
+import com.codearena.exception.GlobalExceptionHandler;
+import com.codearena.exception.InvalidCredentialsException;
+import com.codearena.repository.UserRepository;
+import com.codearena.security.JwtService;
+import com.codearena.security.RateLimitingService;
+import com.codearena.security.RestAccessDeniedHandler;
+import com.codearena.security.RestAuthenticationEntryPoint;
+import com.codearena.security.SecurityConfig;
+import com.codearena.service.AuthService;
+import java.time.Instant;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+@WebMvcTest(AuthController.class)
+@Import({
+		SecurityConfig.class,
+		JwtService.class,
+		RateLimitProperties.class,
+		RateLimitingService.class,
+		RestAuthenticationEntryPoint.class,
+		RestAccessDeniedHandler.class,
+		GlobalExceptionHandler.class
+})
+@TestPropertySource(properties = {
+		"app.jwt.secret=codearena-unit-test-secret-key-at-least-32-bytes",
+		"app.jwt.expiration-ms=86400000"
+})
+class AuthControllerTest {
+
+	@Autowired
+	private MockMvc mockMvc;
+
+	@MockitoBean
+	private AuthService authService;
+
+	@MockitoBean
+	private UserRepository userRepository;
+
+	@Test
+	void registerReturns201WithJwtAndNeverExposesPasswordHash() throws Exception {
+		UserProfileResponse user = new UserProfileResponse(
+				1L, "Rohan Sharma", "rohan_cs25", "rohan@college.edu", UserRole.STUDENT, 0, Instant.now()
+		);
+		when(authService.register(any())).thenReturn(new AuthResponse("jwt-token", "Bearer", 86400000L, user));
+
+		mockMvc.perform(post("/api/auth/register")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{
+								  "fullName": "Rohan Sharma",
+								  "username": "rohan_cs25",
+								  "email": "rohan@college.edu",
+								  "password": "Password123!"
+								}
+								"""))
+				.andExpect(status().isCreated())
+				.andExpect(jsonPath("$.accessToken").value("jwt-token"))
+				.andExpect(jsonPath("$.tokenType").value("Bearer"))
+				.andExpect(jsonPath("$.user.role").value("STUDENT"))
+				.andExpect(jsonPath("$.user.passwordHash").doesNotExist());
+	}
+
+	@Test
+	void registerReturns400OnInvalidInput() throws Exception {
+		mockMvc.perform(post("/api/auth/register")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{
+								  "fullName": "",
+								  "username": "x",
+								  "email": "bad-email",
+								  "password": "123"
+								}
+								"""))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.status").value(400))
+				.andExpect(jsonPath("$.error").value("Bad Request"));
+	}
+
+	@Test
+	void registerReturns409OnDuplicateAccount() throws Exception {
+		when(authService.register(any()))
+				.thenThrow(new DuplicateResourceException("An account with this email already exists."));
+
+		mockMvc.perform(post("/api/auth/register")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{
+								  "fullName": "Rohan Sharma",
+								  "username": "rohan_cs25",
+								  "email": "rohan@college.edu",
+								  "password": "Password123!"
+								}
+								"""))
+				.andExpect(status().isConflict())
+				.andExpect(jsonPath("$.status").value(409))
+				.andExpect(jsonPath("$.message").value("An account with this email already exists."));
+	}
+
+	@Test
+	void loginReturns401OnInvalidCredentials() throws Exception {
+		when(authService.login(any()))
+				.thenThrow(new InvalidCredentialsException("Invalid email or password."));
+
+		mockMvc.perform(post("/api/auth/login")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{
+								  "email": "rohan@college.edu",
+								  "password": "wrong-password"
+								}
+								"""))
+				.andExpect(status().isUnauthorized())
+				.andExpect(jsonPath("$.status").value(401))
+				.andExpect(jsonPath("$.message").value("Invalid email or password."));
+	}
+
+	@Test
+	void registerReturns409WithoutSqlDetailsOnDataIntegrityViolation() throws Exception {
+		when(authService.register(any()))
+				.thenThrow(new DataIntegrityViolationException("Duplicate entry for key 'users.uq_users_email'"));
+
+		mockMvc.perform(post("/api/auth/register")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{
+								  "fullName": "Rohan Sharma",
+								  "username": "rohan_cs25",
+								  "email": "rohan@college.edu",
+								  "password": "Password123!"
+								}
+								"""))
+				.andExpect(status().isConflict())
+				.andExpect(jsonPath("$.status").value(409))
+				.andExpect(jsonPath("$.error").value("Conflict"))
+				.andExpect(jsonPath("$.message").value("An account with this email or username already exists."));
+	}
+
+	@Test
+	void loginReturns400OnMalformedJsonBody() throws Exception {
+		mockMvc.perform(post("/api/auth/login")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("{ invalid json"))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.status").value(400))
+				.andExpect(jsonPath("$.error").value("Bad Request"))
+				.andExpect(jsonPath("$.message").value("Malformed or unreadable JSON request body."));
+	}
+}
