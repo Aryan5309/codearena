@@ -3,9 +3,16 @@ package com.codearena.controller;
 import com.codearena.dto.AuthResponse;
 import com.codearena.dto.LoginRequest;
 import com.codearena.dto.RegisterRequest;
+import com.codearena.exception.InvalidCredentialsException;
 import com.codearena.service.AuthService;
+import com.codearena.service.RefreshTokenService;
+import com.codearena.service.RefreshTokenService.RefreshRotationResult;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import java.util.Map;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,25 +20,72 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Exposes public student registration and login endpoints.
+ * Exposes public registration, login, refresh-session renewal, and logout endpoints.
  */
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
 	private final AuthService authService;
+	private final RefreshTokenService refreshTokenService;
 
-	public AuthController(AuthService authService) {
+	public AuthController(AuthService authService, RefreshTokenService refreshTokenService) {
 		this.authService = authService;
+		this.refreshTokenService = refreshTokenService;
 	}
 
 	@PostMapping("/register")
 	public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest request) {
-		return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(request));
+		AuthResponse response = authService.register(request);
+		ResponseCookie refreshCookie = refreshTokenService.issueRefreshCookieForEmail(
+				response.user().email(), false
+		);
+		return ResponseEntity.status(HttpStatus.CREATED)
+				.header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
+				.body(response);
 	}
 
 	@PostMapping("/login")
 	public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
-		return ResponseEntity.ok(authService.login(request));
+		AuthResponse response = authService.login(request);
+		ResponseCookie refreshCookie = refreshTokenService.issueRefreshCookieForEmail(
+				response.user().email(), Boolean.TRUE.equals(request.rememberMe())
+		);
+		return ResponseEntity.ok()
+				.header(HttpHeaders.SET_COOKIE, refreshCookie.toString())
+				.body(response);
+	}
+
+	@PostMapping("/refresh")
+	public ResponseEntity<?> refresh(HttpServletRequest request) {
+		refreshTokenService.verifyCsrfRequest(request);
+		String rawRefreshToken = refreshTokenService.extractRefreshTokenFromRequest(request);
+		try {
+			RefreshRotationResult rotation = refreshTokenService.rotateRefreshToken(rawRefreshToken);
+			AuthResponse response = authService.buildAuthResponse(rotation.user());
+			return ResponseEntity.ok()
+					.header(HttpHeaders.SET_COOKIE, rotation.cookie().toString())
+					.body(response);
+		} catch (InvalidCredentialsException ex) {
+			ResponseCookie clearedCookie = refreshTokenService.buildClearedRefreshCookie();
+			return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+					.header(HttpHeaders.SET_COOKIE, clearedCookie.toString())
+					.body(Map.of(
+							"status", HttpStatus.UNAUTHORIZED.value(),
+							"error", HttpStatus.UNAUTHORIZED.getReasonPhrase(),
+							"message", ex.getMessage()
+					));
+		}
+	}
+
+	@PostMapping("/logout")
+	public ResponseEntity<Map<String, String>> logout(HttpServletRequest request) {
+		refreshTokenService.verifyCsrfRequest(request);
+		String rawRefreshToken = refreshTokenService.extractRefreshTokenFromRequest(request);
+		refreshTokenService.revokeByRawToken(rawRefreshToken);
+		ResponseCookie clearedCookie = refreshTokenService.buildClearedRefreshCookie();
+		return ResponseEntity.ok()
+				.header(HttpHeaders.SET_COOKIE, clearedCookie.toString())
+				.body(Map.of("message", "Signed out successfully."));
 	}
 }

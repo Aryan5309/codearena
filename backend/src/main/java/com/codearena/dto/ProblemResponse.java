@@ -12,6 +12,20 @@ public record ProblemResponse(
 		Difficulty difficulty,
 		Integer xpReward,
 		String subjectSlug,
-		String subjectName
+		String subjectName,
+		Long topicId,
+		String topicSlug,
+		String topicName
 ) {
+	public ProblemResponse(
+			Long id,
+			String slug,
+			String title,
+			Difficulty difficulty,
+			Integer xpReward,
+			String subjectSlug,
+			String subjectName
+	) {
+		this(id, slug, title, difficulty, xpReward, subjectSlug, subjectName, null, null, null);
+	}
 }

@@ -8,14 +8,16 @@ import com.codearena.controller.SubmissionController;
 import com.codearena.dto.AuthResponse;
 import com.codearena.dto.RunCodeResponse;
 import com.codearena.dto.SubjectResponse;
-import com.codearena.dto.SubmissionResultResponse;
+import com.codearena.dto.SubmissionJobResponse;
 import com.codearena.dto.UserProfileResponse;
+import com.codearena.entity.SubmissionJobStatus;
 import com.codearena.entity.SubmissionVerdict;
 import com.codearena.entity.User;
 import com.codearena.entity.UserRole;
 import com.codearena.exception.GlobalExceptionHandler;
 import com.codearena.repository.UserRepository;
 import com.codearena.service.AuthService;
+import com.codearena.service.RefreshTokenService;
 import com.codearena.service.SubjectService;
 import com.codearena.service.SubmissionService;
 import java.time.Instant;
@@ -28,6 +30,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseCookie;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.util.ReflectionTestUtils;
@@ -92,6 +95,9 @@ class RateLimitIntegrationTest {
 	private AuthService authService;
 
 	@MockitoBean
+	private RefreshTokenService refreshTokenService;
+
+	@MockitoBean
 	private SubmissionService submissionService;
 
 	@MockitoBean
@@ -103,6 +109,10 @@ class RateLimitIntegrationTest {
 	@BeforeEach
 	void resetDefaultProxyTrust() {
 		rateLimitProperties.setTrustForwardedHeaders(false);
+		rateLimitProperties.setForwardedHeaderName("X-Forwarded-For");
+		rateLimitProperties.setTrustedProxies(List.of());
+		when(refreshTokenService.issueRefreshCookieForEmail(any(), any(Boolean.class)))
+				.thenReturn(ResponseCookie.from("codearena_refresh_token", "mock").httpOnly(true).path("/api/auth").build());
 	}
 
 	@Test
@@ -213,6 +223,8 @@ class RateLimitIntegrationTest {
 	@Test
 	void trustedForwardedHeaderResolvesClientIpWhenExplicitlyEnabled() throws Exception {
 		rateLimitProperties.setTrustForwardedHeaders(true);
+		rateLimitProperties.setForwardedHeaderName("X-Forwarded-For");
+		rateLimitProperties.setTrustedProxies(List.of("10.0.9.1"));
 		UserProfileResponse user = new UserProfileResponse(
 				3L, "Kabir", "kabir_1", "kabir@college.edu", UserRole.STUDENT, 0, Instant.now()
 		);
@@ -225,7 +237,8 @@ class RateLimitIntegrationTest {
 								req.setRemoteAddr(trustedProxyAddr);
 								return req;
 							})
-							.header("X-Forwarded-For", "198.51.100.77, 10.0.9.1")
+							// Leftmost spoofed IP changes every call; right-to-left resolves 198.51.100.77
+							.header("X-Forwarded-For", "203.0.113." + (i + 1) + ", 198.51.100.77, 10.0.9.1")
 							.contentType(MediaType.APPLICATION_JSON)
 							.content("""
 									{"email":"kabir@college.edu","password":"Password123!"}
@@ -233,13 +246,13 @@ class RateLimitIntegrationTest {
 					.andExpect(status().isOk());
 		}
 
-		// Same forwarded client IP triggers 429
+		// Same real client IP triggers 429 even with a brand new spoofed leftmost address
 		mockMvc.perform(post("/api/auth/login")
 						.with(req -> {
 							req.setRemoteAddr(trustedProxyAddr);
 							return req;
 						})
-						.header("X-Forwarded-For", "198.51.100.77, 10.0.9.1")
+						.header("X-Forwarded-For", "203.0.113.250, 198.51.100.77, 10.0.9.1")
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{"email":"kabir@college.edu","password":"Password123!"}
@@ -258,6 +271,33 @@ class RateLimitIntegrationTest {
 								{"email":"other@college.edu","password":"Password123!"}
 								"""))
 				.andExpect(status().isOk());
+
+		// Untrusted remote address cannot bypass limits by spoofing headers
+		String untrustedAddr = "192.0.2.50";
+		for (int i = 0; i < 2; i++) {
+			mockMvc.perform(post("/api/auth/login")
+							.with(req -> {
+								req.setRemoteAddr(untrustedAddr);
+								return req;
+							})
+							.header("X-Forwarded-For", "198.51.100." + (10 + i))
+							.contentType(MediaType.APPLICATION_JSON)
+							.content("""
+									{"email":"attacker@college.edu","password":"Password123!"}
+									"""))
+					.andExpect(status().isOk());
+		}
+		mockMvc.perform(post("/api/auth/login")
+						.with(req -> {
+							req.setRemoteAddr(untrustedAddr);
+							return req;
+						})
+						.header("X-Forwarded-For", "198.51.100.99")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{"email":"attacker@college.edu","password":"Password123!"}
+								"""))
+				.andExpect(status().isTooManyRequests());
 	}
 
 	@Test
@@ -271,9 +311,11 @@ class RateLimitIntegrationTest {
 		when(userRepository.findByEmailIgnoreCase("bob@college.edu")).thenReturn(Optional.of(bob));
 		when(submissionService.runCode(eq("two-sum"), any(), any()))
 				.thenReturn(new RunCodeResponse("two-sum", "java", SubmissionVerdict.ACCEPTED, 1, 1, 10, 512, null, List.of()));
-		when(submissionService.submitSolution(eq("two-sum"), any(), any()))
-				.thenReturn(new SubmissionResultResponse(
-						1L, "two-sum", "java", SubmissionVerdict.ACCEPTED, 3, 3, null, 12, 512, 10, true, null, null, Instant.now()
+		when(submissionService.enqueueSubmission(eq("two-sum"), any(), any(), any()))
+				.thenReturn(new SubmissionJobResponse(
+						1L, null, "two-sum", "java", SubmissionJobStatus.QUEUED, null,
+						null, null, null, null, null, 0, false, null, null, null,
+						1L, 0, 3, null, Instant.now(), null, null
 				));
 		when(subjectService.getActiveSubjects()).thenReturn(List.of(
 				new SubjectResponse(1L, "dsa", "DSA", "Core CS", "DSA", 1)
@@ -338,7 +380,7 @@ class RateLimitIntegrationTest {
 							.content("""
 									{"language":"java","sourceCode":"class Main {}"}
 									"""))
-					.andExpect(status().isOk());
+					.andExpect(status().isAccepted());
 		}
 
 		// 3rd SUBMIT by Alice returns 429

@@ -53,21 +53,28 @@ test('getVerdictDisplay maps all five backend SubmissionVerdict enums', () => {
   assert.equal(getVerdictDisplay('TIME_LIMIT_EXCEEDED').label, 'Time Limit Exceeded');
 });
 
-test('classifyWorkspaceApiError distinguishes 503, 401, 404, 400, and network failures', () => {
+test('classifyWorkspaceApiError translates technical errors into user-friendly messages', () => {
   const err503 = classifyWorkspaceApiError(
     {
       response: {
         status: 503,
-        data: { message: 'Code execution is currently unavailable in mock mode.' },
+        data: { message: 'Code execution is currently unavailable in mock mode (Judge0 execution is disabled).' },
       },
     },
     'Fallback',
   );
   assert.equal(err503.kind, 'service_unavailable');
   assert.equal(err503.status, 503);
+  assert.equal(err503.title, 'Code Runner Unavailable');
+  assert.doesNotMatch(err503.message, /mock mode|judge0|http/i);
+
+  const err429 = classifyWorkspaceApiError({ response: { status: 429, data: {} } }, 'Fallback');
+  assert.equal(err429.kind, 'rate_limited');
+  assert.equal(err429.title, 'Too Many Attempts');
 
   const err401 = classifyWorkspaceApiError({ response: { status: 401, data: {} } }, 'Fallback');
   assert.equal(err401.kind, 'unauthorized');
+  assert.equal(err401.title, 'Sign In Required');
 
   const err404 = classifyWorkspaceApiError(
     { response: { status: 404, data: { message: 'Problem not found: unknown' } } },
@@ -75,15 +82,49 @@ test('classifyWorkspaceApiError distinguishes 503, 401, 404, 400, and network fa
   );
   assert.equal(err404.kind, 'not_found');
 
-  const err400 = classifyWorkspaceApiError(
+  const err409 = classifyWorkspaceApiError(
+    {
+      response: {
+        status: 409,
+        data: {
+          message: 'Idempotency-Key was already used with a different problem, language, or source code.',
+        },
+      },
+    },
+    'Fallback',
+  );
+  assert.equal(err409.kind, 'conflict');
+  assert.equal(err409.status, 409);
+  assert.equal(err409.title, 'Submission Conflict');
+  assert.match(err409.message, /Idempotency-Key/i);
+
+  const err409Fallback = classifyWorkspaceApiError(
+    { response: { status: 409, data: {} } },
+    'Fallback',
+  );
+  assert.equal(err409Fallback.kind, 'conflict');
+  assert.equal(err409Fallback.status, 409);
+  assert.match(err409Fallback.message, /different problem, language, or source code/i);
+
+  const err400Blank = classifyWorkspaceApiError(
+    { response: { status: 400, data: { message: 'sourceCode: must not be blank' } } },
+    'Fallback',
+  );
+  assert.equal(err400Blank.kind, 'validation_error');
+  assert.match(err400Blank.message, /cannot be empty/i);
+  assert.doesNotMatch(err400Blank.message, /sourceCode:/);
+
+  const err400Size = classifyWorkspaceApiError(
     { response: { status: 400, data: { message: 'Source code exceeds maximum allowed size' } } },
     'Fallback',
   );
-  assert.equal(err400.kind, 'validation_error');
+  assert.equal(err400Size.kind, 'validation_error');
+  assert.match(err400Size.message, /too long/i);
 
   const errNet = classifyWorkspaceApiError({}, 'Fallback');
   assert.equal(errNet.kind, 'network_error');
   assert.equal(errNet.status, null);
+  assert.doesNotMatch(errNet.message, /backend|spring/i);
 
   const errTimeout = classifyWorkspaceApiError(
     { code: 'ECONNABORTED', message: 'timeout of 55000ms exceeded' },

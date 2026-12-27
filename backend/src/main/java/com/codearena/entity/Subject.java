@@ -37,8 +37,17 @@ public class Subject {
 	@Column(name = "is_active", nullable = false)
 	private Boolean active = true;
 
+	@Column(name = "is_coming_soon", nullable = false)
+	private Boolean comingSoon = false;
+
+	@Column(name = "is_published", nullable = false)
+	private Boolean published = true;
+
 	@Column(name = "created_at", nullable = false, insertable = false, updatable = false)
 	private Instant createdAt;
+
+	@Column(name = "updated_at")
+	private Instant updatedAt;
 
 	public Subject() {
 	}
@@ -95,7 +104,37 @@ public class Subject {
 		this.active = active;
 	}
 
+	public Boolean getComingSoon() {
+		return comingSoon;
+	}
+
+	public void setComingSoon(Boolean comingSoon) {
+		this.comingSoon = comingSoon;
+	}
+
+	public Boolean getPublished() {
+		return published;
+	}
+
+	public void setPublished(Boolean published) {
+		this.published = published;
+	}
+
 	public Instant getCreatedAt() {
 		return createdAt;
+	}
+
+	public Instant getUpdatedAt() {
+		return updatedAt;
+	}
+
+	public void setUpdatedAt(Instant updatedAt) {
+		this.updatedAt = updatedAt;
+	}
+
+	public boolean isAvailableToStudents() {
+		return Boolean.TRUE.equals(active)
+				&& Boolean.TRUE.equals(published)
+				&& !Boolean.TRUE.equals(comingSoon);
 	}
 }

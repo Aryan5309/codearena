@@ -8,6 +8,20 @@ public record LeaderboardEntryResponse(
 		String username,
 		String fullName,
 		int totalXp,
-		long solvedCount
+		long solvedCount,
+		long submissionCount,
+		double acceptanceRate,
+		String avatarUrl,
+		String specialization,
+		boolean demo
 ) {
+	public LeaderboardEntryResponse(
+			int rank,
+			String username,
+			String fullName,
+			int totalXp,
+			long solvedCount
+	) {
+		this(rank, username, fullName, totalXp, solvedCount, 0L, 0.0, null, null, false);
+	}
 }

@@ -2,6 +2,7 @@ package com.codearena.service.execution;
 
 import com.codearena.config.Judge0Properties;
 import com.codearena.entity.SubmissionVerdict;
+import com.codearena.exception.ExecutionTransientException;
 import com.codearena.exception.ExecutionUnavailableException;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -72,6 +73,11 @@ public class Judge0CodeExecutionEngine implements CodeExecutionEngine {
 
 	@Override
 	public ExecutionResult execute(ExecutionRequest request) {
+		return execute(request, null);
+	}
+
+	@Override
+	public ExecutionResult execute(ExecutionRequest request, Runnable beforeSubmissionPost) {
 		if (!properties.isEnabled()) {
 			throw new ExecutionUnavailableException(
 					"Code execution is currently unavailable (Judge0 execution is disabled)."
@@ -107,6 +113,10 @@ public class Judge0CodeExecutionEngine implements CodeExecutionEngine {
 		for (ExecutionTestCase testCase : request.testCases()) {
 			ensureWithinExecutionBudget(executionStartNanos, executionBudgetNanos);
 
+			if (beforeSubmissionPost != null) {
+				beforeSubmissionPost.run();
+			}
+
 			Judge0SubmissionResult judge0Result = submitAndPoll(
 					languageId,
 					request.sourceCode(),
@@ -125,9 +135,18 @@ public class Judge0CodeExecutionEngine implements CodeExecutionEngine {
 					decodeBase64(judge0Result.stdout()),
 					properties.getMaxOutputChars()
 			);
-			String decodedStderr = decodeBase64(judge0Result.stderr());
-			String decodedCompileOutput = decodeBase64(judge0Result.compileOutput());
-			String decodedMessage = decodeBase64(judge0Result.message());
+			String decodedStderr = capOutput(
+					decodeBase64(judge0Result.stderr()),
+					properties.getMaxOutputChars()
+			);
+			String decodedCompileOutput = capOutput(
+					decodeBase64(judge0Result.compileOutput()),
+					properties.getMaxOutputChars()
+			);
+			String decodedMessage = capOutput(
+					decodeBase64(judge0Result.message()),
+					properties.getMaxOutputChars()
+			);
 
 			Integer timeMs = parseTimeMs(judge0Result.time());
 			if (timeMs != null && timeMs > maxTimeMs) {
@@ -239,10 +258,10 @@ public class Judge0CodeExecutionEngine implements CodeExecutionEngine {
 			return languages;
 		} catch (RestClientResponseException ex) {
 			log.warn("Judge0 language discovery failed with HTTP status {}", ex.getStatusCode().value());
-			throw Judge0StatusMapper.mapHttpFailure(ex.getStatusCode().value());
+			throw Judge0StatusMapper.mapHttpFailure(ex.getStatusCode().value(), ex.getResponseHeaders());
 		} catch (ResourceAccessException ex) {
 			log.warn("Judge0 language discovery timed out or could not reach sandbox.");
-			throw new ExecutionUnavailableException("Code execution sandbox is unreachable or timed out.");
+			throw new ExecutionTransientException("Code execution sandbox is unreachable or timed out.");
 		} catch (HttpMessageConversionException ex) {
 			log.warn("Judge0 language discovery returned a malformed response.");
 			throw new ExecutionUnavailableException("Code execution sandbox returned an invalid or unreadable response.");
@@ -333,10 +352,10 @@ public class Judge0CodeExecutionEngine implements CodeExecutionEngine {
 					.body(Judge0SubmissionTokenResponse.class);
 		} catch (RestClientResponseException ex) {
 			log.warn("Judge0 submission failed with HTTP status {}", ex.getStatusCode().value());
-			throw Judge0StatusMapper.mapHttpFailure(ex.getStatusCode().value());
+			throw Judge0StatusMapper.mapHttpFailure(ex.getStatusCode().value(), ex.getResponseHeaders());
 		} catch (ResourceAccessException ex) {
 			log.warn("Judge0 submission timed out or could not reach sandbox.");
-			throw new ExecutionUnavailableException("Code execution sandbox is unreachable or timed out.");
+			throw new ExecutionTransientException("Code execution sandbox is unreachable or timed out.");
 		} catch (HttpMessageConversionException ex) {
 			log.warn("Judge0 submission returned a malformed response.");
 			throw new ExecutionUnavailableException("Code execution sandbox returned an invalid or unreadable response.");
@@ -375,7 +394,7 @@ public class Judge0CodeExecutionEngine implements CodeExecutionEngine {
 			}
 		}
 
-		throw new ExecutionUnavailableException(
+		throw new ExecutionTransientException(
 				"Code execution timed out while waiting for Judge0 queue completion."
 		);
 	}
@@ -388,10 +407,10 @@ public class Judge0CodeExecutionEngine implements CodeExecutionEngine {
 					.body(Judge0SubmissionResult.class);
 		} catch (RestClientResponseException ex) {
 			log.warn("Judge0 poll failed with HTTP status {}", ex.getStatusCode().value());
-			throw Judge0StatusMapper.mapHttpFailure(ex.getStatusCode().value());
+			throw Judge0StatusMapper.mapHttpFailure(ex.getStatusCode().value(), ex.getResponseHeaders());
 		} catch (ResourceAccessException ex) {
 			log.warn("Judge0 poll timed out or could not reach sandbox.");
-			throw new ExecutionUnavailableException("Code execution sandbox is unreachable or timed out.");
+			throw new ExecutionTransientException("Code execution sandbox is unreachable or timed out.");
 		} catch (HttpMessageConversionException ex) {
 			log.warn("Judge0 poll returned a malformed response.");
 			throw new ExecutionUnavailableException("Code execution sandbox returned an invalid or unreadable response.");

@@ -163,6 +163,27 @@ class ProblemServiceTest {
 		verifyNoInteractions(testCaseRepository);
 	}
 
+	@Test
+	void getPublishedProblemBySlugThrowsNotFoundWhenSubjectUnpublishedOrComingSoon() {
+		Subject unpublishedSubject = buildSubject(10L, "draft-sub", "Draft Subject", true);
+		unpublishedSubject.setPublished(false);
+		Problem underUnpublished = buildProblem(60L, unpublishedSubject, "draft-sub-prob", "Draft Sub Prob", Difficulty.EASY, 10, true);
+		when(problemRepository.findBySlugAndPublishedTrue("draft-sub-prob")).thenReturn(Optional.of(underUnpublished));
+
+		assertThatThrownBy(() -> problemService.getPublishedProblemBySlug("draft-sub-prob"))
+				.isInstanceOf(ResourceNotFoundException.class);
+
+		Subject comingSoonSubject = buildSubject(11L, "soon-sub", "Soon Subject", true);
+		comingSoonSubject.setComingSoon(true);
+		Problem underComingSoon = buildProblem(61L, comingSoonSubject, "soon-sub-prob", "Soon Sub Prob", Difficulty.EASY, 10, true);
+		when(problemRepository.findBySlugAndPublishedTrue("soon-sub-prob")).thenReturn(Optional.of(underComingSoon));
+
+		assertThatThrownBy(() -> problemService.getPublishedProblemBySlug("soon-sub-prob"))
+				.isInstanceOf(ResourceNotFoundException.class);
+
+		verifyNoInteractions(testCaseRepository);
+	}
+
 	private Subject buildSubject(Long id, String slug, String name, boolean active) {
 		Subject subject = new Subject();
 		ReflectionTestUtils.setField(subject, "id", id);

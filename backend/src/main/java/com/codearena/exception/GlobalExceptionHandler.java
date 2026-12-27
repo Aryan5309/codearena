@@ -3,6 +3,7 @@ package com.codearena.exception;
 import com.codearena.dto.ApiErrorResponse;
 import java.util.stream.Collectors;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -64,6 +65,28 @@ public class GlobalExceptionHandler {
 				.body(new ApiErrorResponse(
 						HttpStatus.UNAUTHORIZED.value(),
 						HttpStatus.UNAUTHORIZED.getReasonPhrase(),
+						ex.getMessage()
+				));
+	}
+
+	@ExceptionHandler(CsrfValidationException.class)
+	public ResponseEntity<ApiErrorResponse> handleCsrfFailure(CsrfValidationException ex) {
+		return ResponseEntity.status(HttpStatus.FORBIDDEN)
+				.body(new ApiErrorResponse(
+						HttpStatus.FORBIDDEN.value(),
+						HttpStatus.FORBIDDEN.getReasonPhrase(),
+						ex.getMessage()
+				));
+	}
+
+	@ExceptionHandler(ExecutionRateLimitedException.class)
+	public ResponseEntity<ApiErrorResponse> handleExecutionRateLimited(ExecutionRateLimitedException ex) {
+		long retryAfter = Math.max(1L, ex.getRetryAfterSeconds());
+		return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+				.header(HttpHeaders.RETRY_AFTER, String.valueOf(retryAfter))
+				.body(new ApiErrorResponse(
+						HttpStatus.TOO_MANY_REQUESTS.value(),
+						HttpStatus.TOO_MANY_REQUESTS.getReasonPhrase(),
 						ex.getMessage()
 				));
 	}

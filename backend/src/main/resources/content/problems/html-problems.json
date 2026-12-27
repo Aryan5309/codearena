@@ -1,0 +1,455 @@
+[
+  {
+    "slug": "html-semantic-page-landmarks",
+    "title": "Semantic Blog Article Landmarks",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nBuild a complete blog article document using semantic HTML5 landmarks instead of generic div wrappers.\n\nAcceptance Checklist:\n- Uses <header>, <nav>, <main>, <article>, <aside>, and <footer>\n- Single <h1> heading with logical <h2> subheadings\n- Includes <time datetime='...'> publication date",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses <header>, <nav>, <main>, <article>, <aside>, and <footer>; Single <h1> heading with logical <h2> subheadings; Includes <time datetime='...'> publication date",
+    "explanation": "Semantic landmarks expose page structure directly to screen readers, search crawlers, and keyboard navigation tools.",
+    "edgeCases": [
+      "Uses <header>, <nav>, <main>, <article>, <aside>, and <footer>",
+      "Single <h1> heading with logical <h2> subheadings",
+      "Includes <time datetime='...'> publication date"
+    ],
+    "xpReward": 10,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<!DOCTYPE html><html lang='en'><body><header><nav aria-label='Main'><a href='/'>Home</a></nav></header><main><article><h1>Title</h1><time datetime='2026-01-01'>Jan 1</time><section><h2>Intro</h2><p>Body</p></section></article><aside>Related</aside></main><footer>Copyright</footer></body></html>",
+    "starterTemplates": {
+      "html": "<!DOCTYPE html>\n<html lang='en'>\n<body>\n  <!-- Add semantic landmarks -->\n</body>\n</html>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses <header>, <nav>, <main>, <article>, <aside>, and <footer>; Single <h1> heading with logical <h2> subheadings",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses <header>, <nav>, <main>, <article>, <aside>, and <footer>; Single <h1> heading with logical <h2> subheadings; Includes <time datetime='...'> publication date",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-accessible-registration-form",
+    "title": "Accessible Registration Form With Validation",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nCreate a student registration form with native HTML5 validation and explicit accessible labels for name, email, password, and department.\n\nAcceptance Checklist:\n- Every input paired with <label for='id'>\n- Uses required, type='email', minlength='8'\n- Includes <fieldset> and <legend> for radio options",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Every input paired with <label for='id'>; Uses required, type='email', minlength='8'; Includes <fieldset> and <legend> for radio options",
+    "explanation": "Pairing <label for> with input IDs enlarges click targets and announces input purpose to assistive technologies.",
+    "edgeCases": [
+      "Every input paired with <label for='id'>",
+      "Uses required, type='email', minlength='8'",
+      "Includes <fieldset> and <legend> for radio options"
+    ],
+    "xpReward": 10,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<form><fieldset><legend>Account</legend><label for='n'>Name</label><input id='n' required><label for='e'>Email</label><input id='e' type='email' required><label for='p'>Password</label><input id='p' type='password' minlength='8' required></fieldset><button type='submit'>Register</button></form>",
+    "starterTemplates": {
+      "html": "<form>\n  <!-- Add accessible inputs and validation -->\n</form>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Every input paired with <label for='id'>; Uses required, type='email', minlength='8'",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Every input paired with <label for='id'>; Uses required, type='email', minlength='8'; Includes <fieldset> and <legend> for radio options",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-data-table-accessibility",
+    "title": "Accessible Semester Marks Table",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU"
+    ],
+    "statement": "Preparation: BEU Semester Practice\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nStructure a student marks report table containing a caption, thead, tbody, tfoot summary row, and proper scope attributes.\n\nAcceptance Checklist:\n- Uses <caption> describing the table\n- Uses <th scope='col'> and <th scope='row'>\n- Includes <tfoot> showing total/average",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses <caption> describing the table; Uses <th scope='col'> and <th scope='row'>; Includes <tfoot> showing total/average",
+    "explanation": "Using scope='col'/'row' helps screen readers associate every data cell with its row and column headers.",
+    "edgeCases": [
+      "Uses <caption> describing the table",
+      "Uses <th scope='col'> and <th scope='row'>",
+      "Includes <tfoot> showing total/average"
+    ],
+    "xpReward": 10,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<table><caption>Semester Marks</caption><thead><tr><th scope='col'>Subject</th><th scope='col'>Score</th></tr></thead><tbody><tr><th scope='row'>DBMS</th><td>92</td></tr></tbody><tfoot><tr><th scope='row'>Total</th><td>92</td></tr></tfoot></table>",
+    "starterTemplates": {
+      "html": "<table>\n  <!-- Add caption, thead, tbody, tfoot -->\n</table>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses <caption> describing the table; Uses <th scope='col'> and <th scope='row'>",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses <caption> describing the table; Uses <th scope='col'> and <th scope='row'>; Includes <tfoot> showing total/average",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-figure-responsive-picture",
+    "title": "Responsive Image Card With Picture & Figure",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nRender a responsive hero photo inside a <figure> with a <figcaption>, lazy loading, explicit dimensions to prevent layout shift, and alt text.\n\nAcceptance Checklist:\n- Uses <picture> with <source media='...'>\n- Provides descriptive alt attribute\n- Sets width, height, and loading='lazy'",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses <picture> with <source media='...'>; Provides descriptive alt attribute; Sets width, height, and loading='lazy'",
+    "explanation": "Explicit width/height prevent Cumulative Layout Shift (CLS) while <picture> serves appropriately sized assets per viewport.",
+    "edgeCases": [
+      "Uses <picture> with <source media='...'>",
+      "Provides descriptive alt attribute",
+      "Sets width, height, and loading='lazy'"
+    ],
+    "xpReward": 10,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<figure><picture><source media='(min-width:800px)' srcset='hero-lg.webp'><img src='hero-sm.webp' alt='University coding lab' width='800' height='450' loading='lazy'></picture><figcaption>CodeArena Lab</figcaption></figure>",
+    "starterTemplates": {
+      "html": "<figure>\n  <!-- Add picture, source, img, figcaption -->\n</figure>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses <picture> with <source media='...'>; Provides descriptive alt attribute",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses <picture> with <source media='...'>; Provides descriptive alt attribute; Sets width, height, and loading='lazy'",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-accessible-accordion-details",
+    "title": "Zero-JS Accordion Using Details & Summary",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nBuild a 3-item FAQ accordion strictly using native HTML <details> and <summary> elements with the first item expanded by default.\n\nAcceptance Checklist:\n- Three <details> elements each starting with <summary>\n- First item includes the open attribute\n- Keyboard toggle works natively without JS",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Three <details> elements each starting with <summary>; First item includes the open attribute; Keyboard toggle works natively without JS",
+    "explanation": "Native <details>/<summary> delivers accessible keyboard navigation and expand/collapse state with zero JavaScript.",
+    "edgeCases": [
+      "Three <details> elements each starting with <summary>",
+      "First item includes the open attribute",
+      "Keyboard toggle works natively without JS"
+    ],
+    "xpReward": 10,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<section aria-label='FAQ'><details open><summary>What is CodeArena?</summary><p>Coding practice platform.</p></details><details><summary>Is it free?</summary><p>Yes.</p></details><details><summary>Languages?</summary><p>C, C++, Java, Python, JS.</p></details></section>",
+    "starterTemplates": {
+      "html": "<section aria-label='FAQ'>\n  <!-- Add details/summary items -->\n</section>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Three <details> elements each starting with <summary>; First item includes the open attribute",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Three <details> elements each starting with <summary>; First item includes the open attribute; Keyboard toggle works natively without JS",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-breadcrumb-aria-nav",
+    "title": "ARIA Breadcrumb Navigation Component",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nCreate a breadcrumb bar representing Home / Subjects / DBMS / SQL Practice with proper ARIA landmark and current-page indicator.\n\nAcceptance Checklist:\n- Wrapped in <nav aria-label='Breadcrumb'>\n- Uses ordered list <ol>\n- Final item uses aria-current='page'",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Wrapped in <nav aria-label='Breadcrumb'>; Uses ordered list <ol>; Final item uses aria-current='page'",
+    "explanation": "An ordered list inside a labelled nav tells assistive technology both breadcrumb depth and the active page.",
+    "edgeCases": [
+      "Wrapped in <nav aria-label='Breadcrumb'>",
+      "Uses ordered list <ol>",
+      "Final item uses aria-current='page'"
+    ],
+    "xpReward": 20,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<nav aria-label='Breadcrumb'><ol><li><a href='/'>Home</a></li><li><a href='/subjects'>Subjects</a></li><li><a href='/subjects/dbms'>DBMS</a></li><li aria-current='page'>SQL Practice</li></ol></nav>",
+    "starterTemplates": {
+      "html": "<nav aria-label='Breadcrumb'>\n  <!-- Add ordered breadcrumb list -->\n</nav>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Wrapped in <nav aria-label='Breadcrumb'>; Uses ordered list <ol>",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Wrapped in <nav aria-label='Breadcrumb'>; Uses ordered list <ol>; Final item uses aria-current='page'",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-native-modal-dialog",
+    "title": "Accessible Native HTML Dialog Modal",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nAuthor a confirmation modal using the native <dialog> element with accessible labelling, a close form button, and descriptive action controls.\n\nAcceptance Checklist:\n- Uses <dialog aria-labelledby='modal-title'>\n- Form with method='dialog' closes cleanly\n- Includes Cancel and Confirm buttons",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses <dialog aria-labelledby='modal-title'>; Form with method='dialog' closes cleanly; Includes Cancel and Confirm buttons",
+    "explanation": "Native <dialog> handles Escape closing, top-layer stacking, and focus trapping when opened via showModal().",
+    "edgeCases": [
+      "Uses <dialog aria-labelledby='modal-title'>",
+      "Form with method='dialog' closes cleanly",
+      "Includes Cancel and Confirm buttons"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<dialog id='confirm-modal' aria-labelledby='modal-title'><h2 id='modal-title'>Submit Quiz?</h2><p>You cannot edit answers after submitting.</p><form method='dialog'><button value='cancel'>Cancel</button><button value='confirm'>Submit</button></form></dialog>",
+    "starterTemplates": {
+      "html": "<dialog id='confirm-modal'>\n  <!-- Add title, copy, and form controls -->\n</dialog>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses <dialog aria-labelledby='modal-title'>; Form with method='dialog' closes cleanly",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses <dialog aria-labelledby='modal-title'>; Form with method='dialog' closes cleanly; Includes Cancel and Confirm buttons",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-skip-link-focus",
+    "title": "Keyboard Skip-to-Content Accessibility Pattern",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nAdd a skip-navigation link as the first focusable element jumping straight to the <main id='main-content' tabindex='-1'> landmark.\n\nAcceptance Checklist:\n- First link targets #main-content\n- Main element has id='main-content' and tabindex='-1'\n- Accessible navbar links remain intact",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "First link targets #main-content; Main element has id='main-content' and tabindex='-1'; Accessible navbar links remain intact",
+    "explanation": "Skip links let keyboard and screen-reader users bypass repetitive headers in a single Tab press.",
+    "edgeCases": [
+      "First link targets #main-content",
+      "Main element has id='main-content' and tabindex='-1'",
+      "Accessible navbar links remain intact"
+    ],
+    "xpReward": 20,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<body><a href='#main-content' class='skip-link'>Skip to main content</a><header><nav><a href='/'>Home</a></nav></header><main id='main-content' tabindex='-1'><h1>Dashboard</h1></main></body>",
+    "starterTemplates": {
+      "html": "<body>\n  <!-- Add skip link and main target -->\n</body>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "First link targets #main-content; Main element has id='main-content' and tabindex='-1'",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "First link targets #main-content; Main element has id='main-content' and tabindex='-1'; Accessible navbar links remain intact",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-pattern-constraint-form",
+    "title": "Custom Validation Form With Live Error Regions",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "HARD",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nBuild a checkout/enrollment form enforcing HTML5 pattern validation (10-digit phone, roll number regex), autocomplete hints, and aria-describedby error text.\n\nAcceptance Checklist:\n- Uses pattern and title attributes\n- Sets autocomplete attributes (name, email, tel)\n- Links helper/error text via aria-describedby",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses pattern and title attributes; Sets autocomplete attributes (name, email, tel); Links helper/error text via aria-describedby",
+    "explanation": "Combining semantic autocomplete tokens, pattern regexes, and aria-describedby improves both UX and screen-reader error guidance.",
+    "edgeCases": [
+      "Uses pattern and title attributes",
+      "Sets autocomplete attributes (name, email, tel)",
+      "Links helper/error text via aria-describedby"
+    ],
+    "xpReward": 35,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<form><label for='phone'>Phone</label><input id='phone' type='tel' pattern='[0-9]{10}' autocomplete='tel' aria-describedby='phone-help' required><span id='phone-help' role='alert'>Enter 10 digits.</span><button type='submit'>Save</button></form>",
+    "starterTemplates": {
+      "html": "<form novalidate>\n  <!-- Add patterned inputs and aria-describedby -->\n</form>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses pattern and title attributes; Sets autocomplete attributes (name, email, tel)",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses pattern and title attributes; Sets autocomplete attributes (name, email, tel); Links helper/error text via aria-describedby",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "html-seo-meta-structured-doc",
+    "title": "Complete SEO & Open Graph Document Head",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nAssemble a production-ready HTML5 <head> including UTF-8 charset, responsive viewport, meta description, canonical link, Open Graph tags, and accessible title.\n\nAcceptance Checklist:\n- Charset UTF-8 and viewport meta present\n- Unique <title> and meta description\n- Open Graph og:title, og:description, og:type set",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Charset UTF-8 and viewport meta present; Unique <title> and meta description; Open Graph og:title, og:description, og:type set",
+    "explanation": "Clean metadata ensures crisp search snippets, mobile scaling, and rich link previews on social platforms.",
+    "edgeCases": [
+      "Charset UTF-8 and viewport meta present",
+      "Unique <title> and meta description",
+      "Open Graph og:title, og:description, og:type set"
+    ],
+    "xpReward": 20,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "html",
+    "referenceSolution": "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>CodeArena — Practice CS</title><meta name='description' content='Practice DSA, SQL, and CS fundamentals.'><link rel='canonical' href='https://codearena.example/'><meta property='og:title' content='CodeArena'><meta property='og:type' content='website'></head><body></body></html>",
+    "starterTemplates": {
+      "html": "<!DOCTYPE html>\n<html lang='en'>\n<head>\n  <!-- Add metadata tags -->\n</head>\n</html>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Charset UTF-8 and viewport meta present; Unique <title> and meta description",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Charset UTF-8 and viewport meta present; Unique <title> and meta description; Open Graph og:title, og:description, og:type set",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  }
+]

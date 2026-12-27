@@ -1,0 +1,918 @@
+[
+  {
+    "slug": "java-string-immutability-trace",
+    "title": "String Immutability & Pool Behavior",
+    "subjectSlug": "java",
+    "topicSlug": "data-types",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\n\nGiven two input strings s1 and s2, demonstrate Java String immutability: invoke concat() without reassigning, reassign with concat(), compare interned equality (==) vs .equals(), and print the exact 3-line report.",
+    "constraintsText": "1 <= len <= 50.",
+    "inputFormat": "Two lines: s1 and s2.",
+    "outputFormat": "Line 1: s1 unchanged after uncaptured concat. Line 2: concatenated string. Line 3: equals result (true/false).",
+    "sampleInput": "Java\n21",
+    "sampleOutput": "Java\nJava21\nfalse",
+    "explanation": "Strings are immutable in Java: concat() returns a new String object while leaving the original unchanged. Always compare String content using .equals().",
+    "edgeCases": [
+      "Identical strings",
+      "Different cases"
+    ],
+    "xpReward": 10,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String s1 = sc.nextLine();\n        String s2 = sc.nextLine();\n        s1.concat(s2);\n        System.out.println(s1);\n        System.out.println(s1.concat(s2));\n        System.out.println(s1.equals(s2));\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "Java\n21",
+        "expectedOutput": "Java\nJava21\nfalse",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "Code\nCode",
+        "expectedOutput": "Code\nCodeCode\ntrue",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "hello\nHello",
+        "expectedOutput": "hello\nhelloHello\nfalse",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "A\nB",
+        "expectedOutput": "A\nAB\nfalse",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-abstract-shape-hierarchy",
+    "title": "Abstract Class Payroll Hierarchy",
+    "subjectSlug": "java",
+    "topicSlug": "abstraction",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nDefine an abstract Employee class with abstract pay(). Implement FullTime(monthly) and Hourly(rate, hours) subclasses and print the total payroll rounded to 2 decimals.",
+    "constraintsText": "1 <= n <= 100.",
+    "inputFormat": "Line 1: n. Next n lines: FT monthly | HR rate hours.",
+    "outputFormat": "Total payroll to 2 decimals.",
+    "sampleInput": "3\nFT 50000\nHR 500 20\nFT 30000",
+    "sampleOutput": "90000.00",
+    "explanation": "Abstract classes share common fields and constructors while requiring concrete subclasses to implement abstract methods.",
+    "edgeCases": [
+      "Mixed employee types",
+      "Zero hours"
+    ],
+    "xpReward": 10,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nabstract class Employee {\n    abstract double pay();\n}\nclass FullTime extends Employee {\n    private final double monthly;\n    FullTime(double m) { this.monthly = m; }\n    double pay() { return monthly; }\n}\nclass Hourly extends Employee {\n    private final double rate; private final int hours;\n    Hourly(double r, int h) { this.rate = r; this.hours = h; }\n    double pay() { return rate * hours; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(); double total = 0;\n        for (int i = 0; i < n; i++) {\n            String t = sc.next();\n            Employee e = t.equals(\"FT\") ? new FullTime(sc.nextDouble()) : new Hourly(sc.nextDouble(), sc.nextInt());\n            total += e.pay();\n        }\n        System.out.printf(Locale.ROOT, \"%.2f%n\", total);\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nFT 50000\nHR 500 20\nFT 30000",
+        "expectedOutput": "90000.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nHR 250.5 0",
+        "expectedOutput": "0.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nHR 100 10\nHR 150.25 4",
+        "expectedOutput": "1601.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nFT 1234.56",
+        "expectedOutput": "1234.56",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-overloading-vs-overriding",
+    "title": "Method Overloading & Overriding Dispatch",
+    "subjectSlug": "java",
+    "topicSlug": "polymorphism",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nRead two integers and a double. Demonstrate compile-time overloading (add(int,int), add(double,double)) and runtime overriding (Parent ref pointing to Child).",
+    "constraintsText": "-10^6 <= a, b <= 10^6.",
+    "inputFormat": "Line 1: a b. Line 2: x y (doubles).",
+    "outputFormat": "Line 1: int sum. Line 2: double sum (2 dec). Line 3: CHILD.",
+    "sampleInput": "3 7\n1.25 2.5",
+    "sampleOutput": "10\n3.75\nCHILD",
+    "explanation": "Overloading binds at compile time based on parameter types; overriding binds at runtime based on the actual object instance.",
+    "edgeCases": [
+      "Negative numbers",
+      "Decimal rounding"
+    ],
+    "xpReward": 10,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nclass Parent { String who() { return \"PARENT\"; } }\nclass Child extends Parent { @Override String who() { return \"CHILD\"; } }\npublic class Main {\n    static int add(int a, int b) { return a + b; }\n    static double add(double a, double b) { return a + b; }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt(), b = sc.nextInt();\n        double x = sc.nextDouble(), y = sc.nextDouble();\n        Parent p = new Child();\n        System.out.println(add(a, b));\n        System.out.printf(Locale.ROOT, \"%.2f%n\", add(x, y));\n        System.out.println(p.who());\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 7\n1.25 2.5",
+        "expectedOutput": "10\n3.75\nCHILD",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "-5 5\n0.1 0.2",
+        "expectedOutput": "0\n0.30\nCHILD",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "100 200\n10.555 0.0",
+        "expectedOutput": "300\n10.56\nCHILD",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 0\n-1.5 -2.5",
+        "expectedOutput": "0\n-4.00\nCHILD",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-diamond-default-methods",
+    "title": "Diamond Problem via Interface Default Methods",
+    "subjectSlug": "java",
+    "topicSlug": "interfaces",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nImplement interfaces A and B that both declare a default greet() method. Class C resolves the diamond conflict explicitly using A.super.greet() / B.super.greet() based on input mode (A, B, or BOTH).",
+    "constraintsText": "Input is A, B, or BOTH.",
+    "inputFormat": "Single token mode.",
+    "outputFormat": "Greeting output from chosen super interface(s).",
+    "sampleInput": "A",
+    "sampleOutput": "Hello-A",
+    "explanation": "Java forbids multiple class inheritance but allows implementing multiple interfaces. If two interfaces supply conflicting default methods, the implementing class MUST override and disambiguate with InterfaceName.super.method().",
+    "edgeCases": [
+      "A mode",
+      "B mode",
+      "BOTH mode"
+    ],
+    "xpReward": 20,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\ninterface A { default String greet() { return \"Hello-A\"; } }\ninterface B { default String greet() { return \"Hello-B\"; } }\nclass C implements A, B {\n    private final String mode;\n    C(String mode) { this.mode = mode; }\n    @Override public String greet() {\n        if (mode.equals(\"A\")) return A.super.greet();\n        if (mode.equals(\"B\")) return B.super.greet();\n        return A.super.greet() + \"+\" + B.super.greet();\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.println(new C(sc.next().trim()).greet());\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "A",
+        "expectedOutput": "Hello-A",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "B",
+        "expectedOutput": "Hello-B",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "BOTH",
+        "expectedOutput": "Hello-A+Hello-B",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "A",
+        "expectedOutput": "Hello-A",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-interface-multiple-inheritance",
+    "title": "Multiple Inheritance of Behavior via Interfaces",
+    "subjectSlug": "java",
+    "topicSlug": "interfaces",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nCreate RunnableTask and Loggable interfaces implemented by a single Service class. Read a task name and execute both interface contracts in order.",
+    "constraintsText": "Single word task name.",
+    "inputFormat": "Task name.",
+    "outputFormat": "Line 1: RUN:<task>. Line 2: LOG:<task>.",
+    "sampleInput": "Backup",
+    "sampleOutput": "RUN:Backup\nLOG:Backup",
+    "explanation": "A class can implement arbitrarily many interfaces, cleanly separating capability contracts without state ambiguity.",
+    "edgeCases": [
+      "Mixed case",
+      "Short name"
+    ],
+    "xpReward": 10,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\ninterface RunnableTask { String runTask(String t); }\ninterface Loggable { String logTask(String t); }\nclass Service implements RunnableTask, Loggable {\n    public String runTask(String t) { return \"RUN:\" + t; }\n    public String logTask(String t) { return \"LOG:\" + t; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String t = sc.next();\n        Service s = new Service();\n        System.out.println(s.runTask(t));\n        System.out.println(s.logTask(t));\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "Backup",
+        "expectedOutput": "RUN:Backup\nLOG:Backup",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "Index",
+        "expectedOutput": "RUN:Index\nLOG:Index",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "Sync123",
+        "expectedOutput": "RUN:Sync123\nLOG:Sync123",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "A",
+        "expectedOutput": "RUN:A\nLOG:A",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-equals-hashcode-contract",
+    "title": "Correct equals() and hashCode() for HashSet",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nStore n (id, email) User objects in a HashSet where equality is strictly based on lowercase email (case-insensitive). Print the count of unique users and their sorted lowercase emails.",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n. Next n lines: id email.",
+    "outputFormat": "Line 1: unique count. Line 2: sorted unique lowercase emails.",
+    "sampleInput": "4\n1 A@Uni.EDU\n2 a@uni.edu\n3 b@uni.edu\n4 B@UNI.EDU",
+    "sampleOutput": "2\na@uni.edu b@uni.edu",
+    "explanation": "Whenever you override equals(), you MUST override hashCode() consistently using the same fields; otherwise HashSet/HashMap treat logically equal objects as distinct.",
+    "edgeCases": [
+      "Different ids same email",
+      "Mixed-case emails"
+    ],
+    "xpReward": 20,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nclass UserKey {\n    final int id; final String email;\n    UserKey(int id, String email) { this.id = id; this.email = email.toLowerCase(Locale.ROOT); }\n    @Override public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof UserKey other)) return false;\n        return Objects.equals(email, other.email);\n    }\n    @Override public int hashCode() { return Objects.hash(email); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        Set<UserKey> set = new HashSet<>();\n        for (int i = 0; i < n; i++) set.add(new UserKey(sc.nextInt(), sc.next()));\n        List<String> emails = new ArrayList<>();\n        for (UserKey u : set) emails.add(u.email);\n        Collections.sort(emails);\n        System.out.println(emails.size());\n        System.out.println(String.join(\" \", emails));\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n1 A@Uni.EDU\n2 a@uni.edu\n3 b@uni.edu\n4 B@UNI.EDU",
+        "expectedOutput": "2\na@uni.edu b@uni.edu",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n1 x@y.com\n2 z@y.com",
+        "expectedOutput": "2\nx@y.com z@y.com",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\n1 dup@a.com\n2 dup@a.com\n3 dup@a.com",
+        "expectedOutput": "1\ndup@a.com",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n9 Single@Test.io",
+        "expectedOutput": "1\nsingle@test.io",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-hashmap-bucket-collision",
+    "title": "Simulate HashMap Bucket Collisions",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nGiven bucket capacity cap (power of 2) and n integer keys, map each key using bucket = (key & (cap - 1)) and report the maximum bucket chain length and number of collisions (keys hitting an already-occupied bucket).",
+    "constraintsText": "1 <= cap <= 1024 (power of 2); 1 <= n <= 10000.",
+    "inputFormat": "Line 1: cap n. Line 2: n integers.",
+    "outputFormat": "max_chain collisions.",
+    "sampleInput": "4 6\n1 5 9 2 6 3",
+    "sampleOutput": "3 3",
+    "explanation": "HashMap distributes keys using bitwise masking against (capacity - 1) and tracks colliding entries per bucket chain (treeifying long chains in Java 8+).",
+    "edgeCases": [
+      "All keys collide",
+      "Zero collisions",
+      "Negative keys"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int cap = sc.nextInt(), n = sc.nextInt();\n        int[] buckets = new int[cap];\n        int collisions = 0, maxChain = 0;\n        for (int i = 0; i < n; i++) {\n            int k = sc.nextInt();\n            int idx = k & (cap - 1);\n            if (buckets[idx] > 0) collisions++;\n            buckets[idx]++;\n            maxChain = Math.max(maxChain, buckets[idx]);\n        }\n        System.out.println(maxChain + \" \" + collisions);\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 6\n1 5 9 2 6 3",
+        "expectedOutput": "3 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "8 4\n0 1 2 3",
+        "expectedOutput": "1 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 4\n-1 3 7 11",
+        "expectedOutput": "4 3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 5\n10 20 30 40 50",
+        "expectedOutput": "5 4",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-comparable-vs-comparator",
+    "title": "Comparable Natural vs Custom Comparator",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\n\nRead n (name, score) students. Print them sorted first by natural Comparable order (name ascending), then by custom Comparator order (score descending, name ascending).",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n. Next n lines: name score.",
+    "outputFormat": "Line 1: natural names. Line 2: score-ranked names.",
+    "sampleInput": "4\nZara 80\nAmit 90\nNeha 90\nLeo 70",
+    "sampleOutput": "Amit Leo Neha Zara\nAmit Neha Zara Leo",
+    "explanation": "Comparable defines a class's single natural ordering (compareTo), whereas Comparator defines external, task-specific orderings without modifying the class.",
+    "edgeCases": [
+      "Tied scores",
+      "Already sorted"
+    ],
+    "xpReward": 20,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nclass Student implements Comparable<Student> {\n    final String name; final int score;\n    Student(String n, int s) { this.name = n; this.score = s; }\n    @Override public int compareTo(Student o) { return this.name.compareTo(o.name); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        List<Student> list = new ArrayList<>();\n        for (int i = 0; i < n; i++) list.add(new Student(sc.next(), sc.nextInt()));\n        Collections.sort(list);\n        System.out.println(String.join(\" \", list.stream().map(s -> s.name).toList()));\n        list.sort(Comparator.comparingInt((Student s) -> s.score).reversed().thenComparing(s -> s.name));\n        System.out.println(String.join(\" \", list.stream().map(s -> s.name).toList()));\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nZara 80\nAmit 90\nNeha 90\nLeo 70",
+        "expectedOutput": "Amit Leo Neha Zara\nAmit Neha Zara Leo",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nSolo 100",
+        "expectedOutput": "Solo\nSolo",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nB 50\nA 50",
+        "expectedOutput": "A B\nA B",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nC 10\nB 20\nA 30",
+        "expectedOutput": "A B C\nA B C",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-iterator-safe-removal",
+    "title": "Safe Removal via Iterator vs ConcurrentMod",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nRead n integers and a threshold t. Remove all elements strictly less than t using Iterator.remove() (avoiding ConcurrentModificationException) and print the remaining list or EMPTY.",
+    "constraintsText": "1 <= n <= 10000.",
+    "inputFormat": "Line 1: n t. Line 2: n integers.",
+    "outputFormat": "Remaining elements or EMPTY.",
+    "sampleInput": "6 5\n2 8 4 5 1 9",
+    "sampleOutput": "8 5 9",
+    "explanation": "Modifying a collection structurally inside a for-each loop triggers fail-fast ConcurrentModificationException; Iterator.remove() updates expectedModCount safely.",
+    "edgeCases": [
+      "All removed",
+      "None removed",
+      "Negative threshold"
+    ],
+    "xpReward": 20,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), t = sc.nextInt();\n        List<Integer> list = new ArrayList<>();\n        for (int i = 0; i < n; i++) list.add(sc.nextInt());\n        Iterator<Integer> it = list.iterator();\n        while (it.hasNext()) {\n            if (it.next() < t) it.remove();\n        }\n        if (list.isEmpty()) System.out.println(\"EMPTY\");\n        else System.out.println(String.join(\" \", list.stream().map(String::valueOf).toList()));\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 5\n2 8 4 5 1 9",
+        "expectedOutput": "8 5 9",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 10\n1 2 3",
+        "expectedOutput": "EMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 0\n0 1 2",
+        "expectedOutput": "0 1 2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 -2\n-5 -2 0 3",
+        "expectedOutput": "-2 0 3",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-exception-propagation-chain",
+    "title": "Exception Propagation & Finally Execution",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\n\nProcess q division/parse commands (a b strings). Catch NumberFormatException as BAD_NUM, ArithmeticException as DIV_ZERO, always run finally incrementing processed count, and print total processed at the end.",
+    "constraintsText": "1 <= q <= 100.",
+    "inputFormat": "Line 1: q. Next q lines: a b.",
+    "outputFormat": "Result/error per line, then 'DONE <q>'.",
+    "sampleInput": "3\n10 2\n10 0\nabc 5",
+    "sampleOutput": "5\nDIV_ZERO\nBAD_NUM\nDONE 3",
+    "explanation": "A finally block executes regardless of whether the try block succeeded or threw an exception, ensuring deterministic resource cleanup.",
+    "edgeCases": [
+      "Division by zero",
+      "Non-integer token",
+      "Valid negative division"
+    ],
+    "xpReward": 20,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int q = sc.nextInt(), processed = 0;\n        for (int i = 0; i < q; i++) {\n            String a = sc.next(), b = sc.next();\n            try {\n                int x = Integer.parseInt(a), y = Integer.parseInt(b);\n                System.out.println(x / y);\n            } catch (NumberFormatException e) {\n                System.out.println(\"BAD_NUM\");\n            } catch (ArithmeticException e) {\n                System.out.println(\"DIV_ZERO\");\n            } finally {\n                processed++;\n            }\n        }\n        System.out.println(\"DONE \" + processed);\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n10 2\n10 0\nabc 5",
+        "expectedOutput": "5\nDIV_ZERO\nBAD_NUM\nDONE 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n-9 3\n7 2",
+        "expectedOutput": "-3\n3\nDONE 2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n1 x",
+        "expectedOutput": "BAD_NUM\nDONE 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n0 1",
+        "expectedOutput": "0\nDONE 1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-custom-checked-exception",
+    "title": "Custom Checked Exception Validation",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "statement": "Preparation: BEU Semester Practice\n\nValidate age inputs using a custom InvalidAgeException (valid range 18..65 inclusive). Print OK or INVALID for each candidate and the count of valid candidates.",
+    "constraintsText": "1 <= n <= 100.",
+    "inputFormat": "Line 1: n. Line 2: n integer ages.",
+    "outputFormat": "Status per age on line 1 (space-separated) and valid count on line 2.",
+    "sampleInput": "5\n17 18 40 65 66",
+    "sampleOutput": "INVALID OK OK OK INVALID\n3",
+    "explanation": "Checked exceptions extend Exception and force callers to explicitly declare or handle domain violations.",
+    "edgeCases": [
+      "Boundary 18 and 65",
+      "17 and 66",
+      "Negative age"
+    ],
+    "xpReward": 10,
+    "displayOrder": 11,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nclass InvalidAgeException extends Exception { InvalidAgeException(String m) { super(m); } }\npublic class Main {\n    static void check(int age) throws InvalidAgeException {\n        if (age < 18 || age > 65) throw new InvalidAgeException(\"bad\");\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt(), ok = 0;\n        List<String> out = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            try { check(sc.nextInt()); out.add(\"OK\"); ok++; }\n            catch (InvalidAgeException e) { out.add(\"INVALID\"); }\n        }\n        System.out.println(String.join(\" \", out));\n        System.out.println(ok);\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n17 18 40 65 66",
+        "expectedOutput": "INVALID OK OK OK INVALID\n3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n-5 20",
+        "expectedOutput": "INVALID OK\n1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n18",
+        "expectedOutput": "OK\n1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n66",
+        "expectedOutput": "INVALID\n0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-generics-bounded-sum",
+    "title": "Bounded Generics Pair Aggregator",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\n\nImplement a generic method sumAll(List<? extends Number>) that sums heterogeneous numeric inputs (INT and DOUBLE tokens) and prints the total rounded to 2 decimal places.",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n. Next n lines: INT v | DOUBLE v.",
+    "outputFormat": "Total formatted to 2 decimal places.",
+    "sampleInput": "4\nINT 10\nDOUBLE 2.5\nINT -3\nDOUBLE 0.75",
+    "sampleOutput": "10.25",
+    "explanation": "Upper-bounded wildcards (? extends Number) apply PECS ('Producer Extends') allowing safe reads from lists of any Number subtype.",
+    "edgeCases": [
+      "Negative values",
+      "Mixed ints and doubles"
+    ],
+    "xpReward": 20,
+    "displayOrder": 12,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    static double sumAll(List<? extends Number> nums) {\n        double sum = 0.0;\n        for (Number n : nums) sum += n.doubleValue();\n        return sum;\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        List<Number> vals = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            String t = sc.next();\n            vals.add(t.equals(\"INT\") ? sc.nextInt() : sc.nextDouble());\n        }\n        System.out.printf(Locale.ROOT, \"%.2f%n\", sumAll(vals));\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nINT 10\nDOUBLE 2.5\nINT -3\nDOUBLE 0.75",
+        "expectedOutput": "10.25",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nINT 42",
+        "expectedOutput": "42.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nDOUBLE -1.25\nDOUBLE 1.25",
+        "expectedOutput": "0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nINT 0\nDOUBLE 3.333",
+        "expectedOutput": "3.33",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-synchronized-counter-threads",
+    "title": "Thread-Safe Counter with Synchronized Threads",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nSpawn t Java threads each incrementing a shared synchronized counter k times. Wait for all threads with join() and print the exact deterministic final counter value (t * k).",
+    "constraintsText": "1 <= t <= 16; 1 <= k <= 50000.",
+    "inputFormat": "Two integers: t k.",
+    "outputFormat": "Single integer: final counter value.",
+    "sampleInput": "4 10000",
+    "sampleOutput": "40000",
+    "explanation": "Without synchronization, count++ suffers lost-update race conditions (read-modify-write). A synchronized monitor guarantees mutual exclusion and memory visibility.",
+    "edgeCases": [
+      "Single thread",
+      "High contention (8+ threads)"
+    ],
+    "xpReward": 35,
+    "displayOrder": 13,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nclass SafeCounter {\n    private long count = 0;\n    synchronized void inc() { count++; }\n    synchronized long get() { return count; }\n}\npublic class Main {\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        int t = sc.nextInt(), k = sc.nextInt();\n        SafeCounter c = new SafeCounter();\n        List<Thread> threads = new ArrayList<>();\n        for (int i = 0; i < t; i++) {\n            Thread th = new Thread(() -> { for (int j = 0; j < k; j++) c.inc(); });\n            threads.add(th); th.start();\n        }\n        for (Thread th : threads) th.join();\n        System.out.println(c.get());\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 10000",
+        "expectedOutput": "40000",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 500",
+        "expectedOutput": "500",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "8 25000",
+        "expectedOutput": "200000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 1",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-stream-grouping-dept",
+    "title": "Group & Rank Salaries with Java Streams",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven n (name, dept, salary) entries, use Java Streams Collectors.groupingBy to print each department alphabetically with its headcount and average salary (2 decimal places).",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n. Next n lines: name dept salary.",
+    "outputFormat": "One line per dept: dept count avg_salary.",
+    "sampleInput": "4\nA Eng 100\nB Eng 120\nC Art 80\nD Art 90",
+    "sampleOutput": "Art 2 85.00\nEng 2 110.00",
+    "explanation": "TreeMap supplier inside Collectors.groupingBy guarantees sorted keys while averagingDouble aggregates numeric fields in one declarative pipeline.",
+    "edgeCases": [
+      "Single employee dept",
+      "Tied averages"
+    ],
+    "xpReward": 35,
+    "displayOrder": 14,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nimport java.util.stream.*;\npublic class Main {\n    record Emp(String name, String dept, double sal) {}\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        List<Emp> emps = new ArrayList<>();\n        for (int i = 0; i < n; i++) emps.add(new Emp(sc.next(), sc.next(), sc.nextDouble()));\n        Map<String, List<Emp>> byDept = emps.stream().collect(\n                Collectors.groupingBy(Emp::dept, TreeMap::new, Collectors.toList()));\n        for (var entry : byDept.entrySet()) {\n            double avg = entry.getValue().stream().mapToDouble(Emp::sal).average().orElse(0);\n            System.out.printf(Locale.ROOT, \"%s %d %.2f%n\", entry.getKey(), entry.getValue().size(), avg);\n        }\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nA Eng 100\nB Eng 120\nC Art 80\nD Art 90",
+        "expectedOutput": "Art 2 85.00\nEng 2 110.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nSolo Ops 55.5",
+        "expectedOutput": "Ops 1 55.50",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nX Z 10\nY A 20\nZ M 30",
+        "expectedOutput": "A 1 20.00\nM 1 30.00\nZ 1 10.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nP Eng 100\nQ Eng 101",
+        "expectedOutput": "Eng 2 100.50",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "java-custom-lru-linkedhashmap",
+    "title": "Access-Order LinkedHashMap Cache",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nUse Java's LinkedHashMap(cap, 0.75f, true) overriding removeEldestEntry() to build an O(1) LRU cache handling PUT k v and GET k queries.",
+    "constraintsText": "1 <= cap <= 1000; 1 <= q <= 5000.",
+    "inputFormat": "Line 1: cap q. Next q lines: PUT k v | GET k.",
+    "outputFormat": "Output for every GET (-1 on miss).",
+    "sampleInput": "2 7\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nGET 3\nGET 1",
+    "sampleOutput": "10\n-1\n30\n10",
+    "explanation": "Setting accessOrder=true moves accessed keys to the tail automatically; overriding removeEldestEntry enforces fixed capacity.",
+    "edgeCases": [
+      "Key update",
+      "Cache miss",
+      "Capacity 1"
+    ],
+    "xpReward": 35,
+    "displayOrder": 15,
+    "published": true,
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int cap = sc.nextInt(), q = sc.nextInt();\n        LinkedHashMap<Integer, Integer> cache = new LinkedHashMap<>(cap, 0.75f, true) {\n            @Override protected boolean removeEldestEntry(Map.Entry<Integer, Integer> eldest) {\n                return size() > cap;\n            }\n        };\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"PUT\")) cache.put(sc.nextInt(), sc.nextInt());\n            else System.out.println(cache.getOrDefault(sc.nextInt(), -1));\n        }\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 7\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nGET 3\nGET 1",
+        "expectedOutput": "10\n-1\n30\n10",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 3\nPUT 5 50\nPUT 6 60\nGET 5",
+        "expectedOutput": "-1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 4\nPUT 1 1\nPUT 2 2\nGET 1\nGET 2",
+        "expectedOutput": "1\n2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 1\nGET 42",
+        "expectedOutput": "-1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  }
+]

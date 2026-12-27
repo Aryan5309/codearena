@@ -3,6 +3,7 @@ package com.codearena.repository;
 import com.codearena.entity.User;
 import com.codearena.entity.UserRole;
 import jakarta.persistence.LockModeType;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,6 +23,56 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	boolean existsByEmailIgnoreCase(String email);
 
 	boolean existsByUsernameIgnoreCase(String username);
+
+	long countByActiveTrue();
+
+	long countByRoleAndActiveTrue(UserRole role);
+
+	@Query("SELECT COALESCE(SUM(u.totalXp), 0) FROM User u")
+	long sumTotalXp();
+
+	List<User> findTop5ByOrderByCreatedAtDescIdDesc();
+
+	List<User> findByActiveTrue();
+
+	List<User> findByRoleAndActiveTrue(UserRole role);
+
+	@Query("""
+			SELECT DISTINCT s.user.id
+			FROM Submission s
+			JOIN s.problem p
+			JOIN p.subject sub
+			WHERE sub.slug = :subjectSlug AND s.user.active = true
+			""")
+	List<Long> findActiveUserIdsWithSubmissionsInSubject(@Param("subjectSlug") String subjectSlug);
+
+	@Query(
+			value = """
+					SELECT u FROM User u
+					WHERE (:search IS NULL
+						OR LOWER(u.fullName) LIKE LOWER(CONCAT('%', :search, '%'))
+						OR LOWER(u.username) LIKE LOWER(CONCAT('%', :search, '%'))
+						OR LOWER(u.email) LIKE LOWER(CONCAT('%', :search, '%')))
+					  AND (:active IS NULL OR u.active = :active)
+					  AND (:role IS NULL OR u.role = :role)
+					ORDER BY u.createdAt DESC, u.id DESC
+					""",
+			countQuery = """
+					SELECT COUNT(u) FROM User u
+					WHERE (:search IS NULL
+						OR LOWER(u.fullName) LIKE LOWER(CONCAT('%', :search, '%'))
+						OR LOWER(u.username) LIKE LOWER(CONCAT('%', :search, '%'))
+						OR LOWER(u.email) LIKE LOWER(CONCAT('%', :search, '%')))
+					  AND (:active IS NULL OR u.active = :active)
+					  AND (:role IS NULL OR u.role = :role)
+					"""
+	)
+	Page<User> searchAdminUsers(
+			@Param("search") String search,
+			@Param("active") Boolean active,
+			@Param("role") UserRole role,
+			Pageable pageable
+	);
 
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("SELECT u FROM User u WHERE u.id = :id AND u.active = true")

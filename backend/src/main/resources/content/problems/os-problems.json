@@ -1,0 +1,860 @@
+[
+  {
+    "slug": "os-fcfs-scheduling",
+    "title": "FCFS CPU Scheduling Metrics",
+    "subjectSlug": "os",
+    "topicSlug": "cpu-scheduling",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nSimulate First-Come First-Served (non-preemptive) scheduling for n processes (arrival, burst). Break arrival ties by process ID ascending. Print average turnaround time and average waiting time (2 decimals).",
+    "constraintsText": "1 <= n <= 100.",
+    "inputFormat": "Line 1: n. Next n lines: arrival burst.",
+    "outputFormat": "avg_tat avg_wt.",
+    "sampleInput": "3\n0 4\n1 3\n2 1",
+    "sampleOutput": "5.33 2.67",
+    "explanation": "Sort by (arrival, id). Start each process at max(current_time, arrival); TAT = finish - arrival, WT = TAT - burst.",
+    "edgeCases": [
+      "Idle CPU gap",
+      "Simultaneous arrivals"
+    ],
+    "xpReward": 10,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nprocs = sorted((d[1+2*i], i, d[2+2*i]) for i in range(n))\nt = tat = wt = 0\nfor arr, _, bt in procs:\n    t = max(t, arr) + bt\n    ta = t - arr; tat += ta; wt += ta - bt\nprint(f\"{tat/n:.2f} {wt/n:.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n0 4\n1 3\n2 1",
+        "expectedOutput": "5.33 2.67",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n0 2\n5 4\n6 2",
+        "expectedOutput": "3.67 1.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n3 7",
+        "expectedOutput": "7.00 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n0 3\n0 3\n0 3",
+        "expectedOutput": "6.00 3.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-sjf-nonpreemptive",
+    "title": "SJF Non-Preemptive Scheduling",
+    "subjectSlug": "os",
+    "topicSlug": "cpu-scheduling",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nSimulate non-preemptive Shortest Job First scheduling (pick arrived job with smallest burst, tie-break by arrival then index). Print average TAT and WT (2 decimals).",
+    "constraintsText": "1 <= n <= 100.",
+    "inputFormat": "Line 1: n. Next n lines: arrival burst.",
+    "outputFormat": "avg_tat avg_wt.",
+    "sampleInput": "4\n0 7\n2 4\n4 1\n5 4",
+    "sampleOutput": "8.00 4.00",
+    "explanation": "At each dispatch select the ready process minimizing burst time; advance time to next arrival if CPU is idle.",
+    "edgeCases": [
+      "CPU idle gap",
+      "Burst tie"
+    ],
+    "xpReward": 20,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nprocs = [(d[1+2*i], d[2+2*i], i) for i in range(n)]\ndone = [False]*n; t = tat = wt = cnt = 0\nwhile cnt < n:\n    ready = [p for p in procs if not done[p[2]] and p[0] <= t]\n    if not ready:\n        t = min(p[0] for p in procs if not done[p[2]]); continue\n    arr, bt, i = min(ready, key=lambda p: (p[1], p[0], p[2]))\n    done[i] = True; cnt += 1; t += bt\n    ta = t - arr; tat += ta; wt += ta - bt\nprint(f\"{tat/n:.2f} {wt/n:.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n0 7\n2 4\n4 1\n5 4",
+        "expectedOutput": "8.00 4.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n0 5\n0 2\n0 3",
+        "expectedOutput": "5.67 2.33",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n5 4\n0 2",
+        "expectedOutput": "3.00 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n0 10",
+        "expectedOutput": "10.00 0.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-srtf-preemptive",
+    "title": "SRTF Preemptive CPU Scheduling",
+    "subjectSlug": "os",
+    "topicSlug": "cpu-scheduling",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nSimulate Shortest Remaining Time First (preemptive SJF) tick by tick. Print average TAT and WT (2 decimals).",
+    "constraintsText": "1 <= n <= 50; sum(burst) <= 10000.",
+    "inputFormat": "Line 1: n. Next n lines: arrival burst.",
+    "outputFormat": "avg_tat avg_wt.",
+    "sampleInput": "4\n0 8\n1 4\n2 9\n3 5",
+    "sampleOutput": "13.00 6.50",
+    "explanation": "At each integer time unit execute the arrived process with minimum remaining time, preempting whenever a shorter job arrives.",
+    "edgeCases": [
+      "Immediate preemption",
+      "Idle gap"
+    ],
+    "xpReward": 35,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\narr = [d[1+2*i] for i in range(n)]\nbt = [d[2+2*i] for i in range(n)]\nrem = bt[:]; fin = [0]*n; t = 0; done = 0\nwhile done < n:\n    cand = [i for i in range(n) if rem[i] > 0 and arr[i] <= t]\n    if not cand:\n        t = min(arr[i] for i in range(n) if rem[i] > 0); continue\n    i = min(cand, key=lambda x: (rem[x], arr[x], x))\n    rem[i] -= 1; t += 1\n    if rem[i] == 0: fin[i] = t; done += 1\ntat = sum(fin[i] - arr[i] for i in range(n))\nwt = sum(fin[i] - arr[i] - bt[i] for i in range(n))\nprint(f\"{tat/n:.2f} {wt/n:.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n0 8\n1 4\n2 9\n3 5",
+        "expectedOutput": "13.00 6.50",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n0 6\n2 2\n4 1",
+        "expectedOutput": "4.00 1.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n0 4\n5 2",
+        "expectedOutput": "3.00 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n2 3",
+        "expectedOutput": "3.00 0.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-round-robin-scheduling",
+    "title": "Round Robin Scheduling (Time Quantum Q)",
+    "subjectSlug": "os",
+    "topicSlug": "cpu-scheduling",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nSimulate Round Robin CPU scheduling with time quantum Q. New arrivals at or before slice completion enter the ready queue before the preempted process is re-enqueued. Print avg TAT and avg WT (2 decimals).",
+    "constraintsText": "1 <= n <= 100; Q >= 1.",
+    "inputFormat": "Line 1: n Q. Next n lines: arrival burst.",
+    "outputFormat": "avg_tat avg_wt.",
+    "sampleInput": "3 2\n0 5\n1 3\n2 1",
+    "sampleOutput": "6.33 3.33",
+    "explanation": "Using a FIFO deque ensures fair time slicing across all ready processes.",
+    "edgeCases": [
+      "Quantum >= max burst",
+      "Delayed arrival"
+    ],
+    "xpReward": 20,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nn, Q = d[0], d[1]\narr = [d[2+2*i] for i in range(n)]\nbt = [d[3+2*i] for i in range(n)]\nrem = bt[:]; fin = [0]*n; inq = [False]*n\norder = sorted(range(n), key=lambda i: (arr[i], i))\nq = deque(); t = 0; done = 0; ptr = 0\nwhile done < n:\n    while ptr < n and arr[order[ptr]] <= t:\n        q.append(order[ptr]); inq[order[ptr]] = True; ptr += 1\n    if not q:\n        t = arr[order[ptr]]; continue\n    i = q.popleft()\n    slice_t = min(Q, rem[i]); rem[i] -= slice_t; t += slice_t\n    while ptr < n and arr[order[ptr]] <= t:\n        q.append(order[ptr]); inq[order[ptr]] = True; ptr += 1\n    if rem[i] > 0: q.append(i)\n    else: fin[i] = t; done += 1\ntat = sum(fin[i] - arr[i] for i in range(n))\nwt = sum(fin[i] - arr[i] - bt[i] for i in range(n))\nprint(f\"{tat/n:.2f} {wt/n:.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 2\n0 5\n1 3\n2 1",
+        "expectedOutput": "6.33 3.33",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 4\n0 4\n0 3\n0 2",
+        "expectedOutput": "6.67 3.67",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 1\n0 3\n5 2",
+        "expectedOutput": "2.50 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 5\n0 3",
+        "expectedOutput": "3.00 0.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-priority-scheduling",
+    "title": "Non-Preemptive Priority Scheduling",
+    "subjectSlug": "os",
+    "topicSlug": "cpu-scheduling",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nSimulate non-preemptive priority scheduling where **smaller priority number = higher priority**. Tie-break by arrival then index. Print avg TAT and avg WT (2 decimals).",
+    "constraintsText": "1 <= n <= 100.",
+    "inputFormat": "Line 1: n. Next n lines: arrival burst priority.",
+    "outputFormat": "avg_tat avg_wt.",
+    "sampleInput": "3\n0 4 2\n1 3 1\n2 2 3",
+    "sampleOutput": "5.67 2.67",
+    "explanation": "Pick the arrived job with minimal priority integer; beware starvation for low-priority jobs in real OS schedulers.",
+    "edgeCases": [
+      "Priority tie",
+      "Late high-priority job"
+    ],
+    "xpReward": 20,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nprocs = [(d[1+3*i], d[2+3*i], d[3+3*i], i) for i in range(n)]\ndone = [False]*n; t = tat = wt = cnt = 0\nwhile cnt < n:\n    ready = [p for p in procs if not done[p[3]] and p[0] <= t]\n    if not ready: t = min(p[0] for p in procs if not done[p[3]]); continue\n    arr, bt, pr, i = min(ready, key=lambda p: (p[2], p[0], p[3]))\n    done[i] = True; cnt += 1; t += bt\n    ta = t - arr; tat += ta; wt += ta - bt\nprint(f\"{tat/n:.2f} {wt/n:.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n0 4 2\n1 3 1\n2 2 3",
+        "expectedOutput": "5.67 2.67",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n0 5 3\n0 2 1\n0 3 2",
+        "expectedOutput": "5.67 2.33",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n4 3 1\n0 2 5",
+        "expectedOutput": "2.50 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n0 6 0",
+        "expectedOutput": "6.00 0.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-fifo-page-replacement",
+    "title": "FIFO Page Replacement Fault Count",
+    "subjectSlug": "os",
+    "topicSlug": "virtual-memory",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven F page frames and a page reference string of length n, simulate FIFO page replacement and print total page faults and page hits.",
+    "constraintsText": "1 <= F <= 100; 1 <= n <= 10^4.",
+    "inputFormat": "Line 1: F n. Line 2: n page IDs.",
+    "outputFormat": "faults hits.",
+    "sampleInput": "3 7\n7 0 1 2 0 3 0",
+    "sampleOutput": "6 1",
+    "explanation": "Evict the oldest loaded page using a circular FIFO queue whenever a fault occurs on a full frame table.",
+    "edgeCases": [
+      "All unique pages",
+      "All identical pages",
+      "F = 1"
+    ],
+    "xpReward": 10,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nF, pages = d[0], d[2:]\nq, s, faults, hits = deque(), set(), 0, 0\nfor p in pages:\n    if p in s: hits += 1\n    else:\n        faults += 1\n        if len(s) == F: s.remove(q.popleft())\n        q.append(p); s.add(p)\nprint(faults, hits)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 7\n7 0 1 2 0 3 0",
+        "expectedOutput": "6 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 4\n1 1 1 1",
+        "expectedOutput": "1 3",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 4\n1 2 1 2",
+        "expectedOutput": "4 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 5\n1 2 3 4 5",
+        "expectedOutput": "5 0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-lru-page-replacement",
+    "title": "LRU Page Replacement Fault Count",
+    "subjectSlug": "os",
+    "topicSlug": "virtual-memory",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nSimulate Least Recently Used (LRU) page replacement for F frames and print total page faults and page hits.",
+    "constraintsText": "1 <= F <= 100; 1 <= n <= 10^4.",
+    "inputFormat": "Line 1: F n. Line 2: n page IDs.",
+    "outputFormat": "faults hits.",
+    "sampleInput": "3 12\n7 0 1 2 0 3 0 4 2 3 0 3",
+    "sampleOutput": "9 3",
+    "explanation": "OrderedDict moves hits to the back and evicts the least-recently-used front entry on a full miss.",
+    "edgeCases": [
+      "Repeated hit prevents eviction",
+      "F = 1"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import OrderedDict\nd = list(map(int, sys.stdin.read().split()))\nF, pages = d[0], d[2:]\nod, faults, hits = OrderedDict(), 0, 0\nfor p in pages:\n    if p in od:\n        hits += 1; od.move_to_end(p)\n    else:\n        faults += 1\n        if len(od) == F: od.popitem(last=False)\n        od[p] = True\nprint(faults, hits)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 12\n7 0 1 2 0 3 0 4 2 3 0 3",
+        "expectedOutput": "9 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 5\n1 2 3 1 4",
+        "expectedOutput": "4 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 4\n1 2 1 3",
+        "expectedOutput": "3 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 3\n5 5 5",
+        "expectedOutput": "1 2",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-optimal-page-replacement",
+    "title": "Optimal (Belady) Page Replacement",
+    "subjectSlug": "os",
+    "topicSlug": "virtual-memory",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nSimulate Optimal page replacement (evict the page whose next use is farthest in the future, or never used again). Print page faults and hits.",
+    "constraintsText": "1 <= F <= 50; 1 <= n <= 1000.",
+    "inputFormat": "Line 1: F n. Line 2: n page IDs.",
+    "outputFormat": "faults hits.",
+    "sampleInput": "3 12\n7 0 1 2 0 3 0 4 2 3 0 3",
+    "sampleOutput": "7 5",
+    "explanation": "Optimal replacement establishes the theoretical lower bound on page faults for benchmarking FIFO and LRU.",
+    "edgeCases": [
+      "Pages never used again",
+      "Small frame count"
+    ],
+    "xpReward": 35,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nF, pages = d[0], d[2:]\nframes = []; faults = hits = 0\nfor i, p in enumerate(pages):\n    if p in frames: hits += 1\n    else:\n        faults += 1\n        if len(frames) < F: frames.append(p)\n        else:\n            farthest, victim = -1, 0\n            for idx, fp in enumerate(frames):\n                try: nxt = pages.index(fp, i + 1)\n                except ValueError: victim = idx; break\n                if nxt > farthest: farthest = nxt; victim = idx\n            frames[victim] = p\nprint(faults, hits)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 12\n7 0 1 2 0 3 0 4 2 3 0 3",
+        "expectedOutput": "7 5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 6\n1 2 3 4 1 2",
+        "expectedOutput": "4 2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 4\n1 2 3 4",
+        "expectedOutput": "4 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 4\n1 2 1 2",
+        "expectedOutput": "2 2",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-bankers-safety-algorithm",
+    "title": "Banker's Safety Sequence Algorithm",
+    "subjectSlug": "os",
+    "topicSlug": "deadlocks",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven n processes, m resource types, Allocation matrix, Max matrix, and Available vector, print SAFE followed by the lexicographically first safe sequence (P0..P{n-1}), or UNSAFE.",
+    "constraintsText": "1 <= n, m <= 20.",
+    "inputFormat": "Line 1: n m. Next n lines: Alloc. Next n lines: Max. Last line: Avail.",
+    "outputFormat": "SAFE P0 P2 ... or UNSAFE.",
+    "sampleInput": "3 2\n1 0\n0 1\n1 1\n2 1\n1 2\n2 2\n1 1",
+    "sampleOutput": "SAFE P0 P1 P2",
+    "explanation": "Repeatedly select the lowest-index unfinished process whose Need[i] <= Work, release its Allocation back to Work, until all finish or none can proceed.",
+    "edgeCases": [
+      "Immediate deadlock (UNSAFE)",
+      "Exact resource match"
+    ],
+    "xpReward": 35,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]; idx = 2\nalloc = [d[idx+i*m:idx+(i+1)*m] for i in range(n)]; idx += n*m\nmx = [d[idx+i*m:idx+(i+1)*m] for i in range(n)]; idx += n*m\nwork = d[idx:idx+m]\nneed = [[mx[i][j] - alloc[i][j] for j in range(m)] for i in range(n)]\ndone = [False]*n; seq = []\nwhile len(seq) < n:\n    found = False\n    for i in range(n):\n        if not done[i] and all(need[i][j] <= work[j] for j in range(m)):\n            for j in range(m): work[j] += alloc[i][j]\n            done[i] = True; seq.append(f\"P{i}\"); found = True; break\n    if not found: print(\"UNSAFE\"); sys.exit(0)\nprint(\"SAFE \" + \" \".join(seq))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 2\n1 0\n0 1\n1 1\n2 1\n1 2\n2 2\n1 1",
+        "expectedOutput": "SAFE P0 P1 P2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 1\n1\n1\n2\n2\n0",
+        "expectedOutput": "UNSAFE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 2\n1 0\n0 1\n1 1\n1 1\n0 1",
+        "expectedOutput": "SAFE P0 P1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 2\n0 0\n1 1\n1 1",
+        "expectedOutput": "SAFE P0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-deadlock-detection-rag",
+    "title": "Deadlock Cycle Detection (Wait-For Graph)",
+    "subjectSlug": "os",
+    "topicSlug": "deadlocks",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven a directed Wait-For Graph with n processes (0..n-1) and E edges (u waits for v), print DEADLOCK if a cycle exists, otherwise SAFE.",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n E. Next E lines: u v.",
+    "outputFormat": "DEADLOCK or SAFE.",
+    "sampleInput": "3 3\n0 1\n1 2\n2 0",
+    "sampleOutput": "DEADLOCK",
+    "explanation": "A cycle in a single-instance Wait-For Graph is necessary and sufficient for deadlock.",
+    "edgeCases": [
+      "Disconnected cycle",
+      "Acyclic chain"
+    ],
+    "xpReward": 20,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nn, E = d[0], d[1]\nadj = [[] for _ in range(n)]; indeg = [0]*n\nfor i in range(E):\n    u, v = d[2+2*i], d[3+2*i]\n    adj[u].append(v); indeg[v] += 1\nq = deque(i for i in range(n) if indeg[i] == 0); seen = 0\nwhile q:\n    u = q.popleft(); seen += 1\n    for v in adj[u]:\n        indeg[v] -= 1\n        if indeg[v] == 0: q.append(v)\nprint(\"SAFE\" if seen == n else \"DEADLOCK\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 3\n0 1\n1 2\n2 0",
+        "expectedOutput": "DEADLOCK",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 2\n0 1\n1 2",
+        "expectedOutput": "SAFE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 0",
+        "expectedOutput": "SAFE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 3\n1 2\n2 3\n3 1",
+        "expectedOutput": "DEADLOCK",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-memory-first-best-worst-fit",
+    "title": "Memory Allocation: First, Best & Worst Fit",
+    "subjectSlug": "os",
+    "topicSlug": "memory-management",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven b memory blocks and p process sizes, simulate FIRST, BEST, or WORST fit allocation (update remaining block size after each allocation). Print the 0-based block index per process (-1 if unallocated).",
+    "constraintsText": "1 <= b, p <= 100.",
+    "inputFormat": "Line 1: strategy b p. Line 2: b block sizes. Line 3: p process sizes.",
+    "outputFormat": "p space-separated block indices.",
+    "sampleInput": "BEST 5 4\n100 500 200 300 600\n212 417 112 426",
+    "sampleOutput": "3 1 2 4",
+    "explanation": "First Fit picks the earliest fitting block; Best Fit minimizes wasted fragment; Worst Fit leaves the largest remaining hole.",
+    "edgeCases": [
+      "Unallocated process (-1)",
+      "Block reused after partial allocation"
+    ],
+    "xpReward": 20,
+    "displayOrder": 11,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nstrat = toks[0]; b, p = int(toks[1]), int(toks[2])\nblocks = list(map(int, toks[3:3+b]))\nprocs = list(map(int, toks[3+b:3+b+p]))\nout = []\nfor sz in procs:\n    cands = [i for i in range(b) if blocks[i] >= sz]\n    if not cands: out.append(\"-1\"); continue\n    if strat == \"FIRST\": chosen = cands[0]\n    elif strat == \"BEST\": chosen = min(cands, key=lambda i: (blocks[i], i))\n    else: chosen = max(cands, key=lambda i: (blocks[i], -i))\n    blocks[chosen] -= sz; out.append(str(chosen))\nprint(\" \".join(out))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "BEST 5 4\n100 500 200 300 600\n212 417 112 426",
+        "expectedOutput": "3 1 2 4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "FIRST 3 3\n100 200 300\n50 180 400",
+        "expectedOutput": "0 1 -1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "WORST 3 2\n100 500 200\n150 200",
+        "expectedOutput": "1 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "BEST 2 2\n100 100\n100 100",
+        "expectedOutput": "0 1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-disk-sstf-seek-time",
+    "title": "Disk Scheduling Total Seek Distance (SSTF)",
+    "subjectSlug": "os",
+    "topicSlug": "disk-scheduling",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven initial disk head position h and n cylinder requests, compute the total head movement using Shortest Seek Time First (tie-break by smaller cylinder number).",
+    "constraintsText": "1 <= n <= 500.",
+    "inputFormat": "Line 1: h n. Line 2: n cylinder numbers.",
+    "outputFormat": "Total seek distance integer.",
+    "sampleInput": "53 8\n98 183 37 122 14 124 65 67",
+    "sampleOutput": "236",
+    "explanation": "Always serve the pending request minimizing |cylinder - head|.",
+    "edgeCases": [
+      "Request already at head (0)",
+      "Tie equidistant requests"
+    ],
+    "xpReward": 10,
+    "displayOrder": 12,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nh, req = d[0], d[2:]\ntot = 0\nwhile req:\n    best = min(req, key=lambda c: (abs(c - h), c))\n    tot += abs(best - h); h = best; req.remove(best)\nprint(tot)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "53 8\n98 183 37 122 14 124 65 67",
+        "expectedOutput": "236",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "50 1\n50",
+        "expectedOutput": "0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "10 2\n5 15",
+        "expectedOutput": "15",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 3\n10 5 20",
+        "expectedOutput": "20",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-producer-consumer-buffer",
+    "title": "Bounded Buffer Producer-Consumer Trace",
+    "subjectSlug": "os",
+    "topicSlug": "synchronization",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nSimulate a bounded buffer of capacity cap under PROD x and CONS commands. Track blocked producer/consumer attempts (BLOCK_FULL, BLOCK_EMPTY) and print final buffer count and total blocked counts.",
+    "constraintsText": "1 <= cap <= 100; 1 <= q <= 500.",
+    "inputFormat": "Line 1: cap q. Next q lines: PROD x | CONS.",
+    "outputFormat": "'size block_full block_empty'.",
+    "sampleInput": "2 6\nPROD 1\nPROD 2\nPROD 3\nCONS\nCONS\nCONS",
+    "sampleOutput": "0 1 1",
+    "explanation": "Bounded-buffer semaphores enforce mutual exclusion and prevent overflow when full or underflow when empty.",
+    "edgeCases": [
+      "Overflow blocks",
+      "Underflow blocks"
+    ],
+    "xpReward": 10,
+    "displayOrder": 13,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = sys.stdin.read().strip().splitlines()\ncap, q = map(int, lines[0].split())\nsz = bf = be = 0\nfor line in lines[1:]:\n    if line.startswith(\"PROD\"):\n        if sz == cap: bf += 1\n        else: sz += 1\n    else:\n        if sz == 0: be += 1\n        else: sz -= 1\nprint(sz, bf, be)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 6\nPROD 1\nPROD 2\nPROD 3\nCONS\nCONS\nCONS",
+        "expectedOutput": "0 1 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 2\nCONS\nPROD 9",
+        "expectedOutput": "1 0 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 3\nPROD 1\nPROD 2\nCONS",
+        "expectedOutput": "1 0 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 4\nPROD 1\nCONS\nCONS\nPROD 2",
+        "expectedOutput": "1 0 1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "os-emat-tlb-calculator",
+    "title": "Effective Memory Access Time With TLB",
+    "subjectSlug": "os",
+    "topicSlug": "virtual-memory",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven TLB hit ratio h (0..1), TLB lookup time t, and RAM access time m (single-level page table), compute EMAT = h*(t + m) + (1 - h)*(t + 2*m) to 2 decimals.",
+    "constraintsText": "0 <= h <= 1; t, m >= 0.",
+    "inputFormat": "Three numbers: h t m.",
+    "outputFormat": "EMAT rounded to 2 decimal places.",
+    "sampleInput": "0.8 10 100",
+    "sampleOutput": "130.00",
+    "explanation": "On a TLB hit only 1 RAM access is needed for the data; on a miss 1 access fetches the page table entry and 1 fetches the data.",
+    "edgeCases": [
+      "h = 1.0",
+      "h = 0.0"
+    ],
+    "xpReward": 10,
+    "displayOrder": 14,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nh, t, m = map(float, sys.stdin.read().split())\nemat = h * (t + m) + (1.0 - h) * (t + 2.0 * m)\nprint(f\"{emat:.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "0.8 10 100",
+        "expectedOutput": "130.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1.0 5 50",
+        "expectedOutput": "55.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0.0 10 100",
+        "expectedOutput": "210.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0.95 1 100",
+        "expectedOutput": "106.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  }
+]

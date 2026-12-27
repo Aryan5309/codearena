@@ -10,22 +10,22 @@ const FAQ_ITEMS = [
   {
     question: 'Why are HTML, CSS, DBMS, OS, and Computer Networks marked Coming Soon?',
     answer:
-      'Our current execution sandbox evaluates console stdin/stdout programs (C, C++, Java, Python, JavaScript). HTML/CSS require DOM rendering checks and DBMS requires isolated SQL query evaluation, so we intentionally avoid routing them through a console judge.',
+      'Current coding problems focus on console-based programming in C, C++, Java, Python, and JavaScript. Interactive challenges for HTML/CSS, SQL/DBMS, OS, and Computer Networks require specialized checkers and are planned for upcoming updates.',
   },
   {
     question: 'What is the difference between Run Code and Submit Solution?',
     answer:
-      'Run Code tests your program against visible sample test cases only and never writes to your submission history or awards XP. Submit Solution checks all sample and hidden test cases, saves the submission verdict, and awards XP if it is your first Accepted solution for that problem.',
+      'Run Code tests your program against the visible sample cases only and never affects your submission history or XP. Submit Solution checks your code against all sample and hidden test cases, saves your attempt, and awards XP on your first Accepted solution.',
   },
   {
     question: 'How much XP do I earn per problem?',
     answer:
-      'Easy problems award 10 XP, Medium problems award 20 XP, and Hard problems award 30 XP. Re-submitting an already solved problem updates your history cleanly but awards 0 additional XP.',
+      'Easy problems award 10 XP, Medium problems award 20 XP, and Hard problems award 30 XP. Re-submitting a problem you already solved updates your history without awarding duplicate XP.',
   },
   {
-    question: 'Why might code execution show "Sandbox Unavailable (HTTP 503)"?',
+    question: 'Why might code execution show "Code Runner Unavailable"?',
     answer:
-      'Public code execution is disabled by default (JUDGE0_ENABLED=false) until live execution activation is enabled by the maintainer, or when the external execution sandbox temporarily rate-limits or times out. Failed sandbox calls never penalize your XP or record false submissions.',
+      'Live code checking may be temporarily turned off or busy due to high traffic. Failed checks never penalize your XP or save false attempts—please wait a few minutes and try again.',
   },
   {
     question: 'Can I reset my password if I forget it?',
@@ -37,30 +37,30 @@ const FAQ_ITEMS = [
 export default function FaqPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <div className="space-y-3 border-b border-[#D9D5CB] pb-6">
+      <div className="space-y-3 border-b border-[#E6E0D6] pb-6">
         <Link
           to="/"
-          className="inline-flex min-h-[38px] items-center gap-2 border border-[#D9D5CB] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#20283D] hover:border-[#4059C7] hover:text-[#4059C7]"
+          className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#E6E0D6] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D95D24] hover:text-[#D95D24]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to CodeArena</span>
         </Link>
 
-        <p className="pt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D8785B]">
+        <p className="pt-2 eyebrow-label text-[#D95D24]">
           Student Guide
         </p>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#20283D] sm:text-4xl">
+        <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#18181B] sm:text-4xl">
           Help &amp; Frequently Asked Questions
         </h1>
       </div>
 
-      <div className="divide-y divide-[#D9D5CB] border border-[#D9D5CB] bg-white">
+      <div className="divide-y divide-[#E6E0D6] overflow-hidden rounded-xl border border-[#E6E0D6] bg-white">
         {FAQ_ITEMS.map((item) => (
           <section key={item.question} className="p-6">
-            <h2 className="font-serif text-lg font-semibold text-[#20283D]">
+            <h2 className="font-display text-lg font-semibold tracking-[-0.02em] text-[#18181B]">
               {item.question}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#20283D]/80">
+            <p className="mt-2 font-sans text-[14.5px] leading-[1.7] text-[#44403C]">
               {item.answer}
             </p>
           </section>

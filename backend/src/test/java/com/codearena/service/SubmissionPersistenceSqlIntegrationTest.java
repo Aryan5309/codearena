@@ -79,6 +79,9 @@ class SubmissionPersistenceSqlIntegrationTest {
 	private UserProblemSolveRepository solveRepository;
 
 	@Autowired
+	private jakarta.persistence.EntityManager entityManager;
+
+	@Autowired
 	private TransactionTemplate transactionTemplate;
 
 	private User student;
@@ -91,7 +94,12 @@ class SubmissionPersistenceSqlIntegrationTest {
 		transactionTemplate.executeWithoutResult(status -> {
 			solveRepository.deleteAllInBatch();
 			submissionRepository.deleteAllInBatch();
+			entityManager.createNativeQuery("DELETE FROM mcq_attempt_answers").executeUpdate();
+			entityManager.createNativeQuery("DELETE FROM mcq_attempts").executeUpdate();
+			entityManager.createNativeQuery("DELETE FROM user_mcq_solves").executeUpdate();
+			entityManager.createNativeQuery("DELETE FROM mcq_questions").executeUpdate();
 			problemRepository.deleteAllInBatch();
+			entityManager.createNativeQuery("DELETE FROM topics").executeUpdate();
 			subjectRepository.deleteAllInBatch();
 			userRepository.deleteAllInBatch();
 

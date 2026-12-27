@@ -1,6 +1,11 @@
 package com.codearena.config;
 
+import com.codearena.security.ClientIpResolver;
 import jakarta.annotation.PostConstruct;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
@@ -12,24 +17,51 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "app.rate-limit")
 public class RateLimitProperties {
 
+	private static final Set<String> ALLOWED_FORWARDED_HEADERS = Set.of(
+			"x-forwarded-for",
+			"x-envoy-external-address",
+			"x-real-ip"
+	);
+
 	private boolean enabled = true;
 	private boolean trustForwardedHeaders = false;
+	private String forwardedHeaderName = "X-Forwarded-For";
+	private List<String> trustedProxies = new ArrayList<>();
 	private int maxTrackedBuckets = 10_000;
 
 	private EndpointLimit login = new EndpointLimit(10, 10, 60);
 	private EndpointLimit register = new EndpointLimit(5, 5, 300);
 	private EndpointLimit run = new EndpointLimit(15, 15, 60);
 	private EndpointLimit submit = new EndpointLimit(6, 6, 60);
+	private EndpointLimit sqlRun = new EndpointLimit(10, 10, 60);
+	private EndpointLimit sqlSubmit = new EndpointLimit(5, 5, 60);
 
 	@PostConstruct
 	public void validate() {
 		if (maxTrackedBuckets < 100) {
 			throw new IllegalStateException("app.rate-limit.max-tracked-buckets must be at least 100.");
 		}
+		if (forwardedHeaderName == null
+				|| !ALLOWED_FORWARDED_HEADERS.contains(forwardedHeaderName.trim().toLowerCase(Locale.ROOT))) {
+			throw new IllegalStateException(
+					"app.rate-limit.forwarded-header-name must be one of X-Envoy-External-Address, X-Forwarded-For, or X-Real-IP."
+			);
+		}
+		if (trustedProxies != null) {
+			for (String proxy : trustedProxies) {
+				if (proxy != null && !proxy.isBlank() && !ClientIpResolver.isValidIpOrCidr(proxy)) {
+					throw new IllegalStateException(
+							"Invalid IP or CIDR entry in app.rate-limit.trusted-proxies: " + proxy.trim()
+					);
+				}
+			}
+		}
 		validateEndpoint("login", login);
 		validateEndpoint("register", register);
 		validateEndpoint("run", run);
 		validateEndpoint("submit", submit);
+		validateEndpoint("sql-run", sqlRun);
+		validateEndpoint("sql-submit", sqlSubmit);
 	}
 
 	private void validateEndpoint(String name, EndpointLimit limit) {
@@ -57,6 +89,22 @@ public class RateLimitProperties {
 
 	public void setTrustForwardedHeaders(boolean trustForwardedHeaders) {
 		this.trustForwardedHeaders = trustForwardedHeaders;
+	}
+
+	public String getForwardedHeaderName() {
+		return forwardedHeaderName;
+	}
+
+	public void setForwardedHeaderName(String forwardedHeaderName) {
+		this.forwardedHeaderName = forwardedHeaderName;
+	}
+
+	public List<String> getTrustedProxies() {
+		return trustedProxies;
+	}
+
+	public void setTrustedProxies(List<String> trustedProxies) {
+		this.trustedProxies = trustedProxies != null ? new ArrayList<>(trustedProxies) : new ArrayList<>();
 	}
 
 	public int getMaxTrackedBuckets() {
@@ -97,6 +145,22 @@ public class RateLimitProperties {
 
 	public void setSubmit(EndpointLimit submit) {
 		this.submit = submit;
+	}
+
+	public EndpointLimit getSqlRun() {
+		return sqlRun;
+	}
+
+	public void setSqlRun(EndpointLimit sqlRun) {
+		this.sqlRun = sqlRun;
+	}
+
+	public EndpointLimit getSqlSubmit() {
+		return sqlSubmit;
+	}
+
+	public void setSqlSubmit(EndpointLimit sqlSubmit) {
+		this.sqlSubmit = sqlSubmit;
 	}
 
 	public static class EndpointLimit {

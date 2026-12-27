@@ -11,8 +11,21 @@ public record SubjectResponse(
 		String category,
 		String description,
 		Integer displayOrder,
-		long publishedProblemCount
+		long publishedProblemCount,
+		boolean comingSoon
 ) {
+	public SubjectResponse(
+			Long id,
+			String slug,
+			String name,
+			String category,
+			String description,
+			Integer displayOrder,
+			long publishedProblemCount
+	) {
+		this(id, slug, name, category, description, displayOrder, publishedProblemCount, false);
+	}
+
 	public SubjectResponse(
 			Long id,
 			String slug,
@@ -21,6 +34,6 @@ public record SubjectResponse(
 			String description,
 			Integer displayOrder
 	) {
-		this(id, slug, name, category, description, displayOrder, 0L);
+		this(id, slug, name, category, description, displayOrder, 0L, false);
 	}
 }

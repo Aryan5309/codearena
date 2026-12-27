@@ -1,0 +1,1113 @@
+[
+  {
+    "slug": "dsa-two-pointers-container-water",
+    "title": "Container With Most Water",
+    "subjectSlug": "dsa",
+    "topicSlug": "arrays",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven n non-negative heights, find two vertical lines forming a container holding the maximum water using two pointers in O(n) time.",
+    "constraintsText": "2 <= n <= 10^5; 0 <= h[i] <= 10^4.",
+    "inputFormat": "Line 1: n. Line 2: n heights.",
+    "outputFormat": "Maximum water area.",
+    "sampleInput": "9\n1 8 6 2 5 4 8 3 7",
+    "sampleOutput": "49",
+    "explanation": "Always move the pointer pointing to the shorter line inward, since moving the taller line cannot increase the limiting height.",
+    "edgeCases": [
+      "Zero heights",
+      "Two lines only",
+      "Uniform heights"
+    ],
+    "xpReward": 20,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, h = d[0], d[1:]\nl, r, best = 0, n - 1, 0\nwhile l < r:\n    best = max(best, (r - l) * min(h[l], h[r]))\n    if h[l] < h[r]: l += 1\n    else: r -= 1\nprint(best)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "9\n1 8 6 2 5 4 8 3 7",
+        "expectedOutput": "49",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n1 1",
+        "expectedOutput": "1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\n0 0 0 0",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n5 5 5 5 5",
+        "expectedOutput": "20",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-sliding-window-longest-unique",
+    "title": "Longest Substring Without Repeating Chars",
+    "subjectSlug": "dsa",
+    "topicSlug": "strings",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nFind the length of the longest substring without duplicate characters using a sliding window and hash map.",
+    "constraintsText": "1 <= len(s) <= 10^5.",
+    "inputFormat": "Single line string s.",
+    "outputFormat": "Maximum unique substring length.",
+    "sampleInput": "abcabcbb",
+    "sampleOutput": "3",
+    "explanation": "Move the left boundary past the previous occurrence whenever a repeated character lies inside the current window.",
+    "edgeCases": [
+      "All same chars",
+      "All unique chars",
+      "Single char"
+    ],
+    "xpReward": 20,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ns = sys.stdin.readline().rstrip('\\r\\n')\nlast, l, best = {}, 0, 0\nfor r, ch in enumerate(s):\n    if ch in last and last[ch] >= l:\n        l = last[ch] + 1\n    last[ch] = r\n    best = max(best, r - l + 1)\nprint(best)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "abcabcbb",
+        "expectedOutput": "3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "bbbbb",
+        "expectedOutput": "1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "pwwkew",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "abcdef",
+        "expectedOutput": "6",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-prefix-sum-subarray-k",
+    "title": "Count Subarrays With Sum Equal to K",
+    "subjectSlug": "dsa",
+    "topicSlug": "hashing",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nGiven n integers (including negatives) and k, count contiguous subarrays summing strictly to k using prefix sums + hash map in O(n) time.",
+    "constraintsText": "1 <= n <= 10^5; -10^4 <= a[i] <= 10^4.",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "Count of subarrays.",
+    "sampleInput": "3 2\n1 1 1",
+    "sampleOutput": "2",
+    "explanation": "Store frequency of seen prefix sums (seeded with {0: 1}); add freq[pref - k] at each index.",
+    "edgeCases": [
+      "Negative numbers",
+      "k = 0",
+      "All zeros"
+    ],
+    "xpReward": 20,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, k, a = d[0], d[1], d[2:]\nfreq, pref, ans = {0: 1}, 0, 0\nfor x in a:\n    pref += x\n    ans += freq.get(pref - k, 0)\n    freq[pref] = freq.get(pref, 0) + 1\nprint(ans)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 2\n1 1 1",
+        "expectedOutput": "2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 0\n0 0 0",
+        "expectedOutput": "6",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5 3\n1 -1 2 1 2",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 5\n5",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-binary-search-koko-speed",
+    "title": "Minimum Eating Speed (Binary Search on Answer)",
+    "subjectSlug": "dsa",
+    "topicSlug": "searching",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven n banana piles and h hours, find the minimum integer eating speed k so all piles are finished in <= h hours (each hour eats up to k from one pile).",
+    "constraintsText": "1 <= n <= h <= 10^4.",
+    "inputFormat": "Line 1: n h. Line 2: n pile sizes.",
+    "outputFormat": "Minimum integer speed k.",
+    "sampleInput": "4 8\n3 6 7 11",
+    "sampleOutput": "4",
+    "explanation": "The feasibility predicate hours(k) <= h is monotonic, enabling binary search on k in [1, max(piles)].",
+    "edgeCases": [
+      "h == n",
+      "Single huge pile"
+    ],
+    "xpReward": 20,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, math\nd = list(map(int, sys.stdin.read().split()))\nn, h, piles = d[0], d[1], d[2:]\nlo, hi = 1, max(piles)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    hrs = sum((p + mid - 1) // mid for p in piles)\n    if hrs <= h: hi = mid\n    else: lo = mid + 1\nprint(lo)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 8\n3 6 7 11",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 5\n30 11 23 4 20",
+        "expectedOutput": "30",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 4\n10",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 6\n1 1 1",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-sliding-window-max",
+    "title": "Sliding Window Maximum",
+    "subjectSlug": "dsa",
+    "topicSlug": "queues",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nGiven an array of n integers and window size k, print the maximum inside every contiguous window of length k using a monotonic deque in O(n).",
+    "constraintsText": "1 <= k <= n <= 10^5.",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "n-k+1 space-separated maxima.",
+    "sampleInput": "8 3\n1 3 -1 -3 5 3 6 7",
+    "sampleOutput": "3 3 5 5 6 7",
+    "explanation": "Maintain candidate indices in decreasing value order inside a deque; evict out-of-window indices from front and smaller values from back.",
+    "edgeCases": [
+      "k == 1",
+      "k == n",
+      "Strictly decreasing array"
+    ],
+    "xpReward": 35,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nn, k, a = d[0], d[1], d[2:]\ndq, out = deque(), []\nfor i, x in enumerate(a):\n    while dq and dq[0] <= i - k: dq.popleft()\n    while dq and a[dq[-1]] <= x: dq.pop()\n    dq.append(i)\n    if i >= k - 1: out.append(str(a[dq[0]]))\nprint(\" \".join(out))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "8 3\n1 3 -1 -3 5 3 6 7",
+        "expectedOutput": "3 3 5 5 6 7",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 1\n5 -1 3 2",
+        "expectedOutput": "5 -1 3 2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 3\n9 2 7",
+        "expectedOutput": "9",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 2\n5 4 3 2 1",
+        "expectedOutput": "5 4 3 2",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-monotonic-stack-histogram",
+    "title": "Largest Rectangle in Histogram",
+    "subjectSlug": "dsa",
+    "topicSlug": "stacks",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nGiven n bar heights of unit width, compute the area of the largest rectangle in the histogram in O(n) time using a monotonic stack.",
+    "constraintsText": "1 <= n <= 10^5.",
+    "inputFormat": "Line 1: n. Line 2: n heights.",
+    "outputFormat": "Maximum rectangular area.",
+    "sampleInput": "6\n2 1 5 6 2 3",
+    "sampleOutput": "10",
+    "explanation": "Append sentinel height 0 to flush remaining bars; when height drops, compute width bounded by the new stack top.",
+    "edgeCases": [
+      "Single bar",
+      "All zeros",
+      "Strictly increasing"
+    ],
+    "xpReward": 35,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nh = d[1:] + [0]\nst, best = [], 0\nfor i, x in enumerate(h):\n    while st and h[st[-1]] > x:\n        ht = h[st.pop()]\n        w = i if not st else i - st[-1] - 1\n        best = max(best, ht * w)\n    st.append(i)\nprint(best)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\n2 1 5 6 2 3",
+        "expectedOutput": "10",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\n7",
+        "expectedOutput": "7",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\n0 0 0 0",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n1 2 3 4 5",
+        "expectedOutput": "9",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-merge-intervals",
+    "title": "Merge Overlapping Intervals",
+    "subjectSlug": "dsa",
+    "topicSlug": "sorting",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven n closed intervals [l, r], merge all overlapping intervals and print the resulting sorted non-overlapping intervals.",
+    "constraintsText": "1 <= n <= 10^5.",
+    "inputFormat": "Line 1: n. Next n lines: l r.",
+    "outputFormat": "Merged intervals, one per line.",
+    "sampleInput": "4\n1 3\n2 6\n8 10\n15 18",
+    "sampleOutput": "1 6\n8 10\n15 18",
+    "explanation": "Sort by start time ascending; extend the last merged interval whenever next.start <= last.end.",
+    "edgeCases": [
+      "Touching boundaries [1,4] & [4,5]",
+      "Contained interval",
+      "Disjoint intervals"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nivs = sorted((d[1+2*i], d[2+2*i]) for i in range(n))\nmerged = []\nfor l, r in ivs:\n    if not merged or l > merged[-1][1]: merged.append([l, r])\n    else: merged[-1][1] = max(merged[-1][1], r)\nfor l, r in merged: print(l, r)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n1 3\n2 6\n8 10\n15 18",
+        "expectedOutput": "1 6\n8 10\n15 18",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n1 4\n4 5",
+        "expectedOutput": "1 5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n1 10\n2 5",
+        "expectedOutput": "1 10",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n5 7",
+        "expectedOutput": "5 7",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-linked-list-k-group-reverse",
+    "title": "Reverse Nodes in K-Group Order",
+    "subjectSlug": "dsa",
+    "topicSlug": "linked-lists",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven a linked list represented as n integers and group size k, reverse every contiguous group of k nodes. Leave trailing nodes (< k) unchanged.",
+    "constraintsText": "1 <= k <= n <= 10^5.",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "Transformed list.",
+    "sampleInput": "5 2\n1 2 3 4 5",
+    "sampleOutput": "2 1 4 3 5",
+    "explanation": "Process slices of size k; only reverse when a full group of k nodes remains.",
+    "edgeCases": [
+      "k == 1",
+      "k > remainder",
+      "n divisible by k"
+    ],
+    "xpReward": 20,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, k, a = d[0], d[1], d[2:]\nfor i in range(0, n, k):\n    if i + k <= n: a[i:i+k] = a[i:i+k][::-1]\nprint(\" \".join(map(str, a)))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 2\n1 2 3 4 5",
+        "expectedOutput": "2 1 4 3 5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 3\n1 2 3 4 5",
+        "expectedOutput": "3 2 1 4 5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 1\n1 2 3 4",
+        "expectedOutput": "1 2 3 4",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6 3\n1 2 3 4 5 6",
+        "expectedOutput": "3 2 1 6 5 4",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-bst-insert-traversals",
+    "title": "BST Inorder & Preorder Traversals",
+    "subjectSlug": "dsa",
+    "topicSlug": "trees",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nInsert n distinct integers into a Binary Search Tree in input order. Print its inorder traversal on line 1 and preorder traversal on line 2.",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n. Line 2: n distinct integers.",
+    "outputFormat": "Line 1: inorder. Line 2: preorder.",
+    "sampleInput": "5\n50 30 70 20 40",
+    "sampleOutput": "20 30 40 50 70\n50 30 20 40 70",
+    "explanation": "Inorder traversal of a BST always yields sorted order; preorder uniquely captures root-before-children insertion shape.",
+    "edgeCases": [
+      "Single node",
+      "Skewed ascending input",
+      "Negative keys"
+    ],
+    "xpReward": 10,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nsys.setrecursionlimit(10000)\nd = list(map(int, sys.stdin.read().split()))\nvals = d[1:]\nclass N:\n    def __init__(self, v): self.v, self.l, self.r = v, None, None\ndef ins(root, v):\n    if not root: return N(v)\n    if v < root.v: root.l = ins(root.l, v)\n    else: root.r = ins(root.r, v)\n    return root\nr = None\nfor v in vals: r = ins(r, v)\nino, pre = [], []\ndef walk(node):\n    if not node: return\n    pre.append(str(node.v))\n    walk(node.l)\n    ino.append(str(node.v))\n    walk(node.r)\nwalk(r)\nprint(\" \".join(ino))\nprint(\" \".join(pre))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n50 30 70 20 40",
+        "expectedOutput": "20 30 40 50 70\n50 30 20 40 70",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\n10",
+        "expectedOutput": "10\n10",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\n1 2 3 4",
+        "expectedOutput": "1 2 3 4\n1 2 3 4",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n0 -5 5",
+        "expectedOutput": "-5 0 5\n0 -5 5",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-tree-height-diameter",
+    "title": "Binary Tree Height and Diameter (Edges)",
+    "subjectSlug": "dsa",
+    "topicSlug": "trees",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven a level-order binary tree array using -1 for null nodes, compute its height (in edges, empty=-1, single node=0) and diameter (longest path in edges).",
+    "constraintsText": "1 <= len <= 1000.",
+    "inputFormat": "Line 1: m. Line 2: m integers (-1 = null).",
+    "outputFormat": "height diameter.",
+    "sampleInput": "7\n1 2 3 4 5 -1 -1",
+    "sampleOutput": "2 3",
+    "explanation": "For each node, height = 1 + max(hl, hr), and candidate diameter through the node is (hl + hr + 2).",
+    "edgeCases": [
+      "Single node",
+      "Skewed chain",
+      "Balanced tree"
+    ],
+    "xpReward": 20,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nm, arr = d[0], d[1:]\nbest = 0\ndef dfs(i):\n    global best\n    if i >= m or arr[i] == -1: return -1\n    hl = dfs(2 * i + 1)\n    hr = dfs(2 * i + 2)\n    best = max(best, hl + hr + 2)\n    return 1 + max(hl, hr)\nh = dfs(0)\nprint(h, best)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\n1 2 3 4 5 -1 -1",
+        "expectedOutput": "2 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\n10",
+        "expectedOutput": "0 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\n1 2 -1 3 -1",
+        "expectedOutput": "2 2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n1 2 3",
+        "expectedOutput": "1 2",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-heap-top-k-frequent",
+    "title": "Top K Frequent Elements Using Heap",
+    "subjectSlug": "dsa",
+    "topicSlug": "hashing",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven n integers and k, print the k most frequent elements ordered by frequency descending, breaking ties by value ascending.",
+    "constraintsText": "1 <= k <= distinct <= n <= 10^5.",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "k space-separated values.",
+    "sampleInput": "6 2\n1 1 1 2 2 3",
+    "sampleOutput": "1 2",
+    "explanation": "Count frequencies with a hash map and select top k using a heap ordered by (-freq, value).",
+    "edgeCases": [
+      "Frequency ties",
+      "Negative numbers",
+      "All identical"
+    ],
+    "xpReward": 20,
+    "displayOrder": 11,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, heapq\nfrom collections import Counter\nd = list(map(int, sys.stdin.read().split()))\nn, k, a = d[0], d[1], d[2:]\ncnt = Counter(a)\ntop = heapq.nsmallest(k, cnt.items(), key=lambda kv: (-kv[1], kv[0]))\nprint(\" \".join(str(x) for x, _ in top))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 2\n1 1 1 2 2 3",
+        "expectedOutput": "1 2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 2\n4 3 4 3",
+        "expectedOutput": "3 4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5 1\n-1 -1 2 2 2",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 3\n10 20 30",
+        "expectedOutput": "10 20 30",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-graph-bfs-shortest-unweighted",
+    "title": "BFS Shortest Path in Unweighted Graph",
+    "subjectSlug": "dsa",
+    "topicSlug": "queues",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven an undirected unweighted graph with V vertices (0..V-1), E edges, and source s, print the shortest distance from s to every vertex (-1 if unreachable).",
+    "constraintsText": "1 <= V <= 10^4; 0 <= E <= 10^5.",
+    "inputFormat": "Line 1: V E s. Next E lines: u v.",
+    "outputFormat": "V space-separated distances.",
+    "sampleInput": "5 4 0\n0 1\n1 2\n0 3\n3 4",
+    "sampleOutput": "0 1 2 1 2",
+    "explanation": "Breadth-first search explores vertices in increasing distance layers, guaranteeing shortest paths in unweighted graphs.",
+    "edgeCases": [
+      "Disconnected vertices",
+      "Self-loops",
+      "Zero edges"
+    ],
+    "xpReward": 20,
+    "displayOrder": 12,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nV, E, s = d[0], d[1], d[2]\nadj = [[] for _ in range(V)]\nidx = 3\nfor _ in range(E):\n    u, v = d[idx], d[idx+1]; idx += 2\n    adj[u].append(v); adj[v].append(u)\ndist = [-1] * V; dist[s] = 0\nq = deque([s])\nwhile q:\n    u = q.popleft()\n    for w in adj[u]:\n        if dist[w] == -1:\n            dist[w] = dist[u] + 1\n            q.append(w)\nprint(\" \".join(map(str, dist)))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 4 0\n0 1\n1 2\n0 3\n3 4",
+        "expectedOutput": "0 1 2 1 2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 1 0\n0 1",
+        "expectedOutput": "0 1 -1 -1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 0 2",
+        "expectedOutput": "-1 -1 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 4 0\n0 0\n0 1\n1 2\n2 3",
+        "expectedOutput": "0 1 2 3",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-graph-dfs-components",
+    "title": "Count Connected Components via DFS",
+    "subjectSlug": "dsa",
+    "topicSlug": "recursion",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven an undirected graph with V vertices (0..V-1) and E edges, count the number of connected components.",
+    "constraintsText": "1 <= V <= 10^4; 0 <= E <= 10^5.",
+    "inputFormat": "Line 1: V E. Next E lines: u v.",
+    "outputFormat": "Integer count of components.",
+    "sampleInput": "5 3\n0 1\n1 2\n3 4",
+    "sampleOutput": "2",
+    "explanation": "Launch a DFS/BFS from every unvisited vertex; each launch discovers exactly one connected component.",
+    "edgeCases": [
+      "All isolated vertices",
+      "Single complete component"
+    ],
+    "xpReward": 10,
+    "displayOrder": 13,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nsys.setrecursionlimit(20000)\nd = list(map(int, sys.stdin.read().split()))\nV, E = d[0], d[1]\nadj = [[] for _ in range(V)]\nidx = 2\nfor _ in range(E):\n    u, v = d[idx], d[idx+1]; idx += 2\n    adj[u].append(v); adj[v].append(u)\nvis = [False] * V; comps = 0\nfor i in range(V):\n    if not vis[i]:\n        comps += 1; st = [i]; vis[i] = True\n        while st:\n            u = st.pop()\n            for w in adj[u]:\n                if not vis[w]: vis[w] = True; st.append(w)\nprint(comps)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 3\n0 1\n1 2\n3 4",
+        "expectedOutput": "2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 0",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 3\n0 1\n1 2\n0 2",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 0",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-dijkstra-shortest-path",
+    "title": "Dijkstra Single-Source Shortest Paths",
+    "subjectSlug": "dsa",
+    "topicSlug": "queues",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven a directed graph with non-negative edge weights (V vertices, E edges, source s), compute shortest distances from s to all vertices (-1 if unreachable) using a min-heap.",
+    "constraintsText": "1 <= V <= 10^4; w >= 0.",
+    "inputFormat": "Line 1: V E s. Next E lines: u v w.",
+    "outputFormat": "V space-separated distances.",
+    "sampleInput": "4 5 0\n0 1 4\n0 2 1\n2 1 2\n1 3 1\n2 3 5",
+    "sampleOutput": "0 3 1 4",
+    "explanation": "Greedy relaxation with a min-heap extracts the closest unsettled vertex in O((V + E) log V) time.",
+    "edgeCases": [
+      "Unreachable node",
+      "Multiple parallel edges",
+      "Zero-weight edge"
+    ],
+    "xpReward": 35,
+    "displayOrder": 14,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nV, E, s = d[0], d[1], d[2]\nadj = [[] for _ in range(V)]\nidx = 3\nfor _ in range(E):\n    u, v, w = d[idx], d[idx+1], d[idx+2]; idx += 3\n    adj[u].append((v, w))\nINF = 10**18\ndist = [INF] * V; dist[s] = 0\npq = [(0, s)]\nwhile pq:\n    du, u = heapq.heappop(pq)\n    if du != dist[u]: continue\n    for v, w in adj[u]:\n        if du + w < dist[v]:\n            dist[v] = du + w\n            heapq.heappush(pq, (dist[v], v))\nprint(\" \".join(str(-1 if x == INF else x) for x in dist))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 5 0\n0 1 4\n0 2 1\n2 1 2\n1 3 1\n2 3 5",
+        "expectedOutput": "0 3 1 4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 1 0\n0 1 7",
+        "expectedOutput": "0 7 -1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 2 0\n0 1 0\n1 2 5",
+        "expectedOutput": "0 0 5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 0 0",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-greedy-activity-selection",
+    "title": "Greedy Activity Selection Maximum Count",
+    "subjectSlug": "dsa",
+    "topicSlug": "sorting",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven n activities with [start, finish) times, select the maximum number of mutually non-overlapping activities.",
+    "constraintsText": "1 <= n <= 10^5.",
+    "inputFormat": "Line 1: n. Next n lines: start finish.",
+    "outputFormat": "Maximum count.",
+    "sampleInput": "6\n1 2\n3 4\n0 6\n5 7\n8 9\n5 9",
+    "sampleOutput": "4",
+    "explanation": "Sorting by earliest finish time leaves maximum remaining timeline for subsequent activities (optimal greedy choice).",
+    "edgeCases": [
+      "Back-to-back finish == start",
+      "All overlapping"
+    ],
+    "xpReward": 10,
+    "displayOrder": 15,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nacts = sorted(((d[2*i+2], d[2*i+1]) for i in range(n)))\ncnt, end = 0, -10**18\nfor f, s in acts:\n    if s >= end: cnt += 1; end = f\nprint(cnt)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\n1 2\n3 4\n0 6\n5 7\n8 9\n5 9",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n1 5\n2 6\n3 7",
+        "expectedOutput": "1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n0 3\n3 5",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n2 4",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-backtracking-n-queens-count",
+    "title": "N-Queens Distinct Solutions Count",
+    "subjectSlug": "dsa",
+    "topicSlug": "recursion",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\n\nCount the number of distinct valid placements of n queens on an n x n chessboard so no two queens share a row, column, or diagonal.",
+    "constraintsText": "1 <= n <= 10.",
+    "inputFormat": "Single integer n.",
+    "outputFormat": "Count of valid solutions.",
+    "sampleInput": "4",
+    "sampleOutput": "2",
+    "explanation": "Backtrack row by row using boolean/set tracking for occupied columns, (row-col) diagonals, and (row+col) anti-diagonals.",
+    "edgeCases": [
+      "n = 1 (1)",
+      "n = 2, 3 (0)",
+      "n = 4 (2)"
+    ],
+    "xpReward": 35,
+    "displayOrder": 16,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nn = int(sys.stdin.read().strip())\ncols, d1, d2 = set(), set(), set()\ndef bt(r):\n    if r == n: return 1\n    tot = 0\n    for c in range(n):\n        if c in cols or (r - c) in d1 or (r + c) in d2: continue\n        cols.add(c); d1.add(r - c); d2.add(r + c)\n        tot += bt(r + 1)\n        cols.remove(c); d1.remove(r - c); d2.remove(r + c)\n    return tot\nprint(bt(0))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4",
+        "expectedOutput": "2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1",
+        "expectedOutput": "1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "8",
+        "expectedOutput": "92",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-dp-01-knapsack",
+    "title": "0/1 Knapsack Maximum Value",
+    "subjectSlug": "dsa",
+    "topicSlug": "arrays",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven n items with weights and values and knapsack capacity W, maximize total value without exceeding W (each item taken at most once).",
+    "constraintsText": "1 <= n <= 500; 0 <= W <= 5000.",
+    "inputFormat": "Line 1: n W. Line 2: weights. Line 3: values.",
+    "outputFormat": "Maximum achievable value.",
+    "sampleInput": "3 50\n10 20 30\n60 100 120",
+    "sampleOutput": "220",
+    "explanation": "1D DP iterating capacity backward from W down to w[i] guarantees each item is used at most once in O(n*W) time and O(W) space.",
+    "edgeCases": [
+      "Capacity 0",
+      "All items too heavy"
+    ],
+    "xpReward": 35,
+    "displayOrder": 17,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, W = d[0], d[1]\nwt, val = d[2:2+n], d[2+n:2+2*n]\ndp = [0] * (W + 1)\nfor w, v in zip(wt, val):\n    for c in range(W, w - 1, -1):\n        if dp[c - w] + v > dp[c]: dp[c] = dp[c - w] + v\nprint(dp[W])\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 50\n10 20 30\n60 100 120",
+        "expectedOutput": "220",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 0\n1 2 3\n10 20 30",
+        "expectedOutput": "0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 5\n10 20\n100 200",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 7\n1 3 4 5\n1 4 5 7",
+        "expectedOutput": "9",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dsa-dp-lcs-length",
+    "title": "Longest Common Subsequence Length",
+    "subjectSlug": "dsa",
+    "topicSlug": "strings",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nCompute the length of the Longest Common Subsequence (LCS) between two strings a and b using bottom-up DP tabulation.",
+    "constraintsText": "1 <= len(a), len(b) <= 1000.",
+    "inputFormat": "Two lines: string a and string b.",
+    "outputFormat": "Integer LCS length.",
+    "sampleInput": "abcde\nace",
+    "sampleOutput": "3",
+    "explanation": "dp[i][j] = 1 + dp[i-1][j-1] if characters match, else max(dp[i-1][j], dp[i][j-1]).",
+    "edgeCases": [
+      "No common chars",
+      "Identical strings",
+      "Single char match"
+    ],
+    "xpReward": 35,
+    "displayOrder": 18,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\na = sys.stdin.readline().rstrip('\\r\\n')\nb = sys.stdin.readline().rstrip('\\r\\n')\nn, m = len(a), len(b)\nprev = [0] * (m + 1)\nfor i in range(1, n + 1):\n    cur = [0] * (m + 1)\n    for j in range(1, m + 1):\n        if a[i-1] == b[j-1]: cur[j] = prev[j-1] + 1\n        else: cur[j] = max(prev[j], cur[j-1])\n    prev = cur\nprint(prev[m])\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "abcde\nace",
+        "expectedOutput": "3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "abc\ndef",
+        "expectedOutput": "0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "AGGTAB\nGXTXAYB",
+        "expectedOutput": "4",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "x\nx",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+# Blueprint only — DO NOT run on the Windows developer laptop.
+# Deploy exclusively on an isolated remote Linux server after Stage 19.2D approval.
+
+services:
+  mysql-sandbox:
+    image: mysql:8.0.40
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_sandbox_root_password
+      # NO platform TiDB credentials or JWT/OnlineCompiler secrets permitted here.
+    volumes:
+      - ./mysql/my.cnf:/etc/mysql/conf.d/sandbox.cnf:ro
+    tmpfs:
+      - /var/lib/mysql:rw,noexec,nosuid,size=256m
+      - /tmp:rw,noexec,nosuid,size=64m
+      - /var/run/mysqld:rw,noexec,nosuid,size=16m
+    networks:
+      - sandbox-internal
+    # Intentionally NO published host ports (never expose 3306 publicly or to browser).
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    cpus: "1.0"
+    mem_limit: 512m
+    pids_limit: 200
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 25s
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    secrets:
+      - mysql_sandbox_root_password
+
+  sql-runner:
+    build:
+      context: ../sql-runner
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PORT: "8081"
+      SQL_RUNNER_DML_ENABLED: "false"
+      SQL_RUNNER_MAX_CONCURRENCY: "2"
+      SQL_RUNNER_MAX_EXECUTION_MS: "2000"
+      SQL_RUNNER_WATCHDOG_TIMEOUT_MS: "3000"
+      SQL_RUNNER_MAX_ROWS: "500"
+      SQL_RUNNER_MAX_OUTPUT_BYTES: "262144"
+      SQL_RUNNER_REAPER_INTERVAL_MS: "60000"
+      SQL_RUNNER_REAPER_MAX_AGE_MS: "60000"
+      # Future Stage 19.2D MySQL sandbox connection (unused by Stage 19.2B fail-closed executor):
+      SQL_SANDBOX_HOST: mysql-sandbox
+      SQL_SANDBOX_PORT: "3306"
+      SQL_SANDBOX_ADMIN_USER: root
+      SQL_SANDBOX_ADMIN_PASSWORD_FILE: /run/secrets/mysql_sandbox_root_password
+      SQL_RUNNER_INTERNAL_TOKEN_FILE: /run/secrets/sql_runner_internal_token
+    depends_on:
+      mysql-sandbox:
+        condition: service_healthy
+    networks:
+      - sandbox-internal
+      - backend-to-runner
+    # Intentionally NO public port binding. Bind only via private TLS proxy / WireGuard on remote host.
+    cpus: "0.75"
+    mem_limit: 384m
+    pids_limit: 128
+    healthcheck:
+      # Authenticates against /internal/sql/health using the mounted Docker secret without weakening auth.
+      test:
+        [
+          "CMD-SHELL",
+          "TOKEN=$$(cat /run/secrets/sql_runner_internal_token) && wget -qO- --header=\"X-Sql-Runner-Token: $$TOKEN\" http://127.0.0.1:8081/internal/sql/health | grep -q maxConcurrency",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 25s
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    secrets:
+      - mysql_sandbox_root_password
+      - sql_runner_internal_token
+
+networks:
+  sandbox-internal:
+    driver: bridge
+    internal: true   # Blocks ALL internet egress and external database routing.
+  backend-to-runner:
+    driver: bridge
+    internal: true   # Attach ONLY the private TLS proxy / WireGuard ingress endpoint here.
+
+secrets:
+  mysql_sandbox_root_password:
+    file: ./secrets/mysql_sandbox_root_password.txt
+  sql_runner_internal_token:
+    file: ./secrets/sql_runner_internal_token.txt

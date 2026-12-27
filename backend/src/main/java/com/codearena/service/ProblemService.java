@@ -11,6 +11,7 @@ import com.codearena.exception.ResourceNotFoundException;
 import com.codearena.repository.ProblemRepository;
 import com.codearena.repository.SubjectRepository;
 import com.codearena.repository.TestCaseRepository;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import org.springframework.stereotype.Service;
@@ -38,10 +39,39 @@ public class ProblemService {
 
 	@Transactional(readOnly = true)
 	public List<ProblemResponse> getPublishedProblemsBySubject(String subjectSlug, String difficultyParam) {
+		return getPublishedProblemsBySubject(subjectSlug, difficultyParam, null);
+	}
+
+	@Transactional(readOnly = true)
+	public List<ProblemResponse> getPublishedProblemsBySubject(
+			String subjectSlug,
+			String difficultyParam,
+			String topicSlugParam
+	) {
+		return getPublishedProblemsBySubject(subjectSlug, difficultyParam, topicSlugParam, null);
+	}
+
+	@Transactional(readOnly = true)
+	public List<ProblemResponse> getPublishedProblemsBySubject(
+			String subjectSlug,
+			String difficultyParam,
+			String topicSlugParam,
+			String prepParam
+	) {
 		Subject subject = subjectRepository.findBySlugAndActiveTrue(subjectSlug)
 				.orElseThrow(() -> new ResourceNotFoundException("Subject not found: " + subjectSlug));
 
+		if (!Boolean.TRUE.equals(subject.getActive()) || !Boolean.TRUE.equals(subject.getPublished())) {
+			throw new ResourceNotFoundException("Subject not found: " + subjectSlug);
+		}
 		Difficulty difficulty = parseDifficulty(difficultyParam);
+		String normalizedTopicSlug = (topicSlugParam != null && !topicSlugParam.isBlank())
+				? topicSlugParam.trim().toLowerCase(Locale.ROOT)
+				: null;
+		String prepMarker = resolvePrepMarker(prepParam);
+		if (Boolean.TRUE.equals(subject.getComingSoon())) {
+			return List.of();
+		}
 
 		List<Problem> problems = (difficulty == null)
 				? problemRepository.findBySubjectSlugAndPublishedTrueOrderByIdAsc(subject.getSlug())
@@ -51,8 +81,26 @@ public class ProblemService {
 				);
 
 		return problems.stream()
+				.filter(this::isTopicVisibleToStudents)
+				.filter(p -> normalizedTopicSlug == null
+						|| (p.getTopic() != null && p.getTopic().getSlug().equalsIgnoreCase(normalizedTopicSlug)))
+				.filter(p -> prepMarker == null
+						|| (p.getStatement() != null && p.getStatement().contains(prepMarker)))
+				.sorted(Comparator.comparingInt(p -> p.getDisplayOrder() != null ? p.getDisplayOrder() : 0))
 				.map(problem -> toResponse(problem, subject))
 				.toList();
+	}
+
+	private String resolvePrepMarker(String prepParam) {
+		if (prepParam == null || prepParam.isBlank() || prepParam.equalsIgnoreCase("ALL")) {
+			return null;
+		}
+		return switch (prepParam.trim().toUpperCase(Locale.ROOT)) {
+			case "BEU" -> "BEU Semester Practice";
+			case "GATE" -> "GATE Concept Practice";
+			case "INTERVIEW" -> "Interview Frequently Tested Concept";
+			default -> throw new IllegalArgumentException("Invalid prep category '" + prepParam + "'. Must be BEU, GATE, or INTERVIEW.");
+		};
 	}
 
 	@Transactional(readOnly = true)
@@ -61,7 +109,7 @@ public class ProblemService {
 				.orElseThrow(() -> new ResourceNotFoundException("Problem not found: " + slug));
 
 		Subject subject = problem.getSubject();
-		if (subject == null || !Boolean.TRUE.equals(subject.getActive())) {
+		if (subject == null || !subject.isAvailableToStudents() || !isTopicVisibleToStudents(problem)) {
 			throw new ResourceNotFoundException("Problem not found: " + slug);
 		}
 
@@ -73,6 +121,10 @@ public class ProblemService {
 				.toList();
 
 		return toDetailResponse(problem, subject, sampleTestCases);
+	}
+
+	private boolean isTopicVisibleToStudents(Problem problem) {
+		return problem.getTopic() == null || Boolean.TRUE.equals(problem.getTopic().getPublished());
 	}
 
 	private Difficulty parseDifficulty(String difficultyParam) {
@@ -90,6 +142,7 @@ public class ProblemService {
 	}
 
 	private ProblemResponse toResponse(Problem problem, Subject subject) {
+		var topic = problem.getTopic();
 		return new ProblemResponse(
 				problem.getId(),
 				problem.getSlug(),
@@ -97,7 +150,10 @@ public class ProblemService {
 				problem.getDifficulty(),
 				problem.getXpReward(),
 				subject.getSlug(),
-				subject.getName()
+				subject.getName(),
+				topic != null ? topic.getId() : null,
+				topic != null ? topic.getSlug() : null,
+				topic != null ? topic.getName() : null
 		);
 	}
 
@@ -129,7 +185,8 @@ public class ProblemService {
 				problem.getOutputFormat(),
 				problem.getSampleInput(),
 				problem.getSampleOutput(),
-				sampleTestCases
+				sampleTestCases,
+				problem.getExplanation()
 		);
 	}
 }

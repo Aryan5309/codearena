@@ -86,7 +86,7 @@ public class AuthService {
 		return toProfileResponse(user);
 	}
 
-	private AuthResponse buildAuthResponse(User user) {
+	public AuthResponse buildAuthResponse(User user) {
 		String token = jwtService.generateToken(user);
 		return new AuthResponse(
 				token,

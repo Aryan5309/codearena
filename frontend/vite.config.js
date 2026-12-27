@@ -1,10 +1,24 @@
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
+import { validateApiBaseUrl } from './src/utils/apiConfig.js'
+
+function requireProdApiUrlPlugin() {
+  return {
+    name: 'require-prod-api-base-url',
+    configResolved(config) {
+      if (config.command !== 'build' || config.mode !== 'production') {
+        return
+      }
+      const env = loadEnv(config.mode, config.root, 'VITE_')
+      validateApiBaseUrl(env.VITE_API_BASE_URL ?? process.env.VITE_API_BASE_URL)
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), requireProdApiUrlPlugin()],
   build: {
     rolldownOptions: {
       output: {

@@ -28,6 +28,7 @@ import com.codearena.service.AuthService;
 import com.codearena.service.LeaderboardService;
 import com.codearena.service.ProblemService;
 import com.codearena.service.ProfileStatsService;
+import com.codearena.service.RefreshTokenService;
 import com.codearena.service.SubjectService;
 import com.codearena.service.SubmissionService;
 import io.jsonwebtoken.Jwts;
@@ -111,6 +112,9 @@ class SecurityFilterIntegrationTest {
 	private AuthService authService;
 
 	@MockitoBean
+	private RefreshTokenService refreshTokenService;
+
+	@MockitoBean
 	private SubmissionService submissionService;
 
 	@MockitoBean
@@ -138,10 +142,6 @@ class SecurityFilterIntegrationTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.status").value("UP"));
 
-		mockMvc.perform(get("/api/db-test"))
-				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.database_name").value("codearena_db"));
-
 		mockMvc.perform(get("/api/subjects"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$[0].slug").value("dsa"));
@@ -163,6 +163,39 @@ class SecurityFilterIntegrationTest {
 		mockMvc.perform(get("/api/leaderboard"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.items[0].username").value("rohan_cs25"));
+	}
+
+	@Test
+	void dbTestEndpointRequiresAdminRole() throws Exception {
+		when(jdbcTemplate.queryForMap("SELECT DATABASE() AS database_name, VERSION() AS server_version"))
+				.thenReturn(Map.of("database_name", "codearena_db", "server_version", "8.0.11-TiDB"));
+
+		// Unauthenticated -> 401
+		mockMvc.perform(get("/api/db-test"))
+				.andExpect(status().isUnauthorized());
+
+		// Authenticated STUDENT -> 403
+		User student = new User();
+		ReflectionTestUtils.setField(student, "id", 10L);
+		student.setEmail("student@college.edu");
+		student.setRole(UserRole.STUDENT);
+		student.setActive(true);
+		when(userRepository.findByEmailIgnoreCase("student@college.edu")).thenReturn(Optional.of(student));
+		mockMvc.perform(get("/api/db-test")
+						.header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtService.generateToken(student)))
+				.andExpect(status().isForbidden());
+
+		// Authenticated ADMIN -> 200
+		User admin = new User();
+		ReflectionTestUtils.setField(admin, "id", 1L);
+		admin.setEmail("admin@college.edu");
+		admin.setRole(UserRole.ADMIN);
+		admin.setActive(true);
+		when(userRepository.findByEmailIgnoreCase("admin@college.edu")).thenReturn(Optional.of(admin));
+		mockMvc.perform(get("/api/db-test")
+						.header(HttpHeaders.AUTHORIZATION, "Bearer " + jwtService.generateToken(admin)))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.database_name").value("codearena_db"));
 	}
 
 	@Test

@@ -21,6 +21,9 @@ public interface UserProblemSolveRepository extends JpaRepository<UserProblemSol
 
 	long countByUserId(Long userId);
 
+	@Query("SELECT COALESCE(SUM(s.xpAwarded), 0) FROM UserProblemSolve s WHERE s.user.id = :userId")
+	int sumXpAwardedByUserId(@Param("userId") Long userId);
+
 	@Query("""
 			SELECT p.difficulty, COUNT(s)
 			FROM UserProblemSolve s

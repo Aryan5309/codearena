@@ -28,8 +28,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
 	private static final Pattern RUN_PATH_PATTERN = Pattern.compile("^/api/problems/[^/]+/run$");
 	private static final Pattern SUBMIT_PATH_PATTERN = Pattern.compile("^/api/problems/[^/]+/submit$");
-	private static final Pattern SAFE_IP_PATTERN = Pattern.compile("^[0-9a-fA-F.:]+$");
-	private static final int MAX_IP_LENGTH = 45;
+	private static final Pattern SQL_RUN_PATH_PATTERN = Pattern.compile("^/api/sql/challenges/[^/]+/run$");
+	private static final Pattern SQL_SUBMIT_PATH_PATTERN = Pattern.compile("^/api/sql/challenges/[^/]+/submit$");
 
 	private final RateLimitingService rateLimitingService;
 	private final RateLimitProperties properties;
@@ -93,11 +93,20 @@ public class RateLimitFilter extends OncePerRequestFilter {
 		if (SUBMIT_PATH_PATTERN.matcher(path).matches()) {
 			return RateLimitPolicy.EXECUTION_SUBMIT;
 		}
+		if (SQL_RUN_PATH_PATTERN.matcher(path).matches()) {
+			return RateLimitPolicy.SQL_RUN;
+		}
+		if (SQL_SUBMIT_PATH_PATTERN.matcher(path).matches()) {
+			return RateLimitPolicy.SQL_SUBMIT;
+		}
 		return null;
 	}
 
 	private String resolveClientKey(RateLimitPolicy policy, HttpServletRequest request) {
-		if (policy == RateLimitPolicy.EXECUTION_RUN || policy == RateLimitPolicy.EXECUTION_SUBMIT) {
+		if (policy == RateLimitPolicy.EXECUTION_RUN
+				|| policy == RateLimitPolicy.EXECUTION_SUBMIT
+				|| policy == RateLimitPolicy.SQL_RUN
+				|| policy == RateLimitPolicy.SQL_SUBMIT) {
 			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 			if (authentication == null
 					|| !authentication.isAuthenticated()
@@ -112,18 +121,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 	}
 
 	private String resolveClientIp(HttpServletRequest request) {
-		if (properties.isTrustForwardedHeaders()) {
-			String forwardedFor = request.getHeader("X-Forwarded-For");
-			if (forwardedFor != null && !forwardedFor.isBlank()) {
-				String candidate = forwardedFor.split(",")[0].trim();
-				if (candidate.length() <= MAX_IP_LENGTH && SAFE_IP_PATTERN.matcher(candidate).matches()) {
-					return candidate;
-				}
-			}
-		}
-
-		String remoteAddr = request.getRemoteAddr();
-		return (remoteAddr == null || remoteAddr.isBlank()) ? "unknown" : remoteAddr;
+		return ClientIpResolver.resolveClientIp(request, properties);
 	}
 
 	private String resolveApplicationPath(HttpServletRequest request) {

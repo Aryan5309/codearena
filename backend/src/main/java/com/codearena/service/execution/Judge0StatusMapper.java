@@ -1,8 +1,15 @@
 package com.codearena.service.execution;
 
 import com.codearena.entity.SubmissionVerdict;
+import com.codearena.exception.ExecutionRateLimitedException;
+import com.codearena.exception.ExecutionTransientException;
 import com.codearena.exception.ExecutionUnavailableException;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.List;
+import org.springframework.http.HttpHeaders;
 
 /**
  * Maps Judge0 CE status codes and sandbox infrastructure errors to CodeArena verdicts
@@ -34,7 +41,7 @@ public final class Judge0StatusMapper {
 			throw new ExecutionUnavailableException("Code execution sandbox returned an empty status.");
 		}
 		if (statusId == STATUS_IN_QUEUE || statusId == STATUS_PROCESSING) {
-			throw new ExecutionUnavailableException("Code execution timed out while waiting for sandbox completion.");
+			throw new ExecutionTransientException("Code execution timed out while waiting for sandbox completion.");
 		}
 		if (statusId == STATUS_ACCEPTED) {
 			return SubmissionVerdict.ACCEPTED;
@@ -63,6 +70,10 @@ public final class Judge0StatusMapper {
 	 * mapped to HTTP 503 without leaking provider credentials or internal error bodies.
 	 */
 	public static ExecutionUnavailableException mapHttpFailure(int httpStatusCode) {
+		return mapHttpFailure(httpStatusCode, null);
+	}
+
+	public static ExecutionUnavailableException mapHttpFailure(int httpStatusCode, HttpHeaders responseHeaders) {
 		if (httpStatusCode == 400 || httpStatusCode == 422) {
 			return new ExecutionUnavailableException(
 					"Code execution request was rejected by the sandbox provider."
@@ -79,13 +90,48 @@ public final class Judge0StatusMapper {
 			);
 		}
 		if (httpStatusCode == 429) {
-			return new ExecutionUnavailableException(
-					"Code execution sandbox is temporarily rate-limited. Please try again shortly."
+			long retryAfterSeconds = parseRetryAfterSeconds(responseHeaders);
+			return new ExecutionRateLimitedException(
+					"Code execution sandbox is temporarily rate-limited. Please try again shortly.",
+					retryAfterSeconds
+			);
+		}
+		if (httpStatusCode >= 500) {
+			return new ExecutionTransientException(
+					"Code execution sandbox is temporarily unavailable. Please try again later."
 			);
 		}
 		return new ExecutionUnavailableException(
 				"Code execution sandbox is temporarily unavailable. Please try again later."
 		);
+	}
+
+	/**
+	 * Safely parses standard HTTP Retry-After header (delta-seconds or RFC-1123 HTTP-date),
+	 * clamped to [0, 120] seconds to prevent unbounded stalls.
+	 */
+	public static long parseRetryAfterSeconds(HttpHeaders headers) {
+		if (headers == null) {
+			return 0L;
+		}
+		String raw = headers.getFirst(HttpHeaders.RETRY_AFTER);
+		if (raw == null || raw.isBlank()) {
+			return 0L;
+		}
+		String trimmed = raw.trim();
+		try {
+			long seconds = Long.parseLong(trimmed);
+			return Math.max(0L, Math.min(120L, seconds));
+		} catch (NumberFormatException ignored) {
+			// Fall through to HTTP-date parsing
+		}
+		try {
+			Instant target = DateTimeFormatter.RFC_1123_DATE_TIME.parse(trimmed, Instant::from);
+			long seconds = Duration.between(Instant.now(), target).toSeconds();
+			return Math.max(0L, Math.min(120L, seconds));
+		} catch (DateTimeParseException ignored) {
+			return 0L;
+		}
 	}
 
 	/**

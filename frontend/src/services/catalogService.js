@@ -22,18 +22,26 @@ export async function fetchSubjects() {
 }
 
 /**
- * Fetches published problems for a subject slug with optional difficulty filter:
- * GET /api/subjects/{slug}/problems(?difficulty=EASY|MEDIUM|HARD)
+ * Fetches published problems for a subject slug with optional difficulty, topicSlug, and prep filters:
+ * GET /api/subjects/{slug}/problems(?difficulty=EASY|MEDIUM|HARD&topicSlug=...&prep=BEU|GATE|INTERVIEW)
  */
-export async function fetchSubjectProblems(slug, difficulty = 'ALL') {
+export async function fetchSubjectProblems(slug, difficulty = 'ALL', topicSlug = '', prep = 'ALL') {
   const normalizedDifficulty = normalizeDifficultyFilter(difficulty);
-  const params =
-    normalizedDifficulty !== 'ALL' ? { difficulty: normalizedDifficulty } : undefined;
+  const params = {};
+  if (normalizedDifficulty !== 'ALL') {
+    params.difficulty = normalizedDifficulty;
+  }
+  if (topicSlug && String(topicSlug).trim()) {
+    params.topicSlug = String(topicSlug).trim();
+  }
+  if (prep && String(prep).trim() && String(prep).trim().toUpperCase() !== 'ALL') {
+    params.prep = String(prep).trim().toUpperCase();
+  }
 
   try {
     const response = await apiClient.get(
       `/api/subjects/${encodeURIComponent(slug)}/problems`,
-      { params },
+      { params: Object.keys(params).length > 0 ? params : undefined },
     );
     return Array.isArray(response.data) ? response.data : [];
   } catch (error) {

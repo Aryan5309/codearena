@@ -1,5 +1,6 @@
 package com.codearena.repository;
 
+import com.codearena.dto.AdminSubmissionSummaryResponse;
 import com.codearena.dto.UserSubmissionItemResponse;
 import com.codearena.entity.Submission;
 import com.codearena.entity.SubmissionVerdict;
@@ -22,6 +23,93 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
 	long countByUserId(Long userId);
 
 	long countByUserIdAndVerdict(Long userId, SubmissionVerdict verdict);
+
+	long countByVerdict(SubmissionVerdict verdict);
+
+	@Query("""
+			SELECT sub FROM Submission sub
+			JOIN FETCH sub.user u
+			JOIN FETCH sub.problem p
+			JOIN FETCH p.subject s
+			ORDER BY sub.createdAt DESC, sub.id DESC
+			""")
+	List<Submission> findRecentWithDetails(Pageable pageable);
+
+	@Query("""
+			SELECT sub.user.id, COUNT(sub)
+			FROM Submission sub
+			WHERE sub.user.id IN :userIds
+			GROUP BY sub.user.id
+			""")
+	List<Object[]> countByUserIds(@Param("userIds") List<Long> userIds);
+
+	@Query("""
+			SELECT sub.user.id, COUNT(sub),
+			       SUM(CASE WHEN sub.verdict = com.codearena.entity.SubmissionVerdict.ACCEPTED THEN 1 ELSE 0 END)
+			FROM Submission sub
+			WHERE sub.user.id IN :userIds
+			GROUP BY sub.user.id
+			""")
+	List<Object[]> countSubmissionStatsByUserIds(@Param("userIds") List<Long> userIds);
+
+	@Query("""
+			SELECT p.id, p.title, p.slug, s.name, p.difficulty, COUNT(sub),
+			       SUM(CASE WHEN sub.verdict = com.codearena.entity.SubmissionVerdict.ACCEPTED THEN 1 ELSE 0 END)
+			FROM Submission sub
+			JOIN sub.problem p
+			JOIN p.subject s
+			GROUP BY p.id, p.title, p.slug, s.name, p.difficulty
+			ORDER BY COUNT(sub) DESC
+			""")
+	List<Object[]> findMostAttemptedProblems(Pageable pageable);
+
+	@Query("""
+			SELECT s.id, s.name, s.slug, COUNT(sub)
+			FROM Submission sub
+			JOIN sub.problem p
+			JOIN p.subject s
+			GROUP BY s.id, s.name, s.slug
+			ORDER BY COUNT(sub) DESC
+			""")
+	List<Object[]> findMostPopularSubjects(Pageable pageable);
+
+	@Query(
+			value = """
+					SELECT new com.codearena.dto.AdminSubmissionSummaryResponse(
+						sub.id, u.id, u.username, u.fullName,
+						p.id, p.slug, p.title,
+						s.id, s.name,
+						sub.language, sub.verdict, sub.executionTimeMs, sub.memoryUsedKb,
+						sub.xpAwarded, sub.createdAt
+					)
+					FROM Submission sub
+					JOIN sub.user u
+					JOIN sub.problem p
+					JOIN p.subject s
+					WHERE (:username IS NULL OR LOWER(u.username) LIKE LOWER(CONCAT('%', :username, '%')))
+					  AND (:subjectId IS NULL OR s.id = :subjectId)
+					  AND (:problemId IS NULL OR p.id = :problemId)
+					  AND (:language IS NULL OR LOWER(sub.language) = LOWER(:language))
+					  AND (:verdict IS NULL OR sub.verdict = :verdict)
+					ORDER BY sub.createdAt DESC, sub.id DESC
+					""",
+			countQuery = """
+					SELECT COUNT(sub) FROM Submission sub
+					WHERE (:username IS NULL OR LOWER(sub.user.username) LIKE LOWER(CONCAT('%', :username, '%')))
+					  AND (:subjectId IS NULL OR sub.problem.subject.id = :subjectId)
+					  AND (:problemId IS NULL OR sub.problem.id = :problemId)
+					  AND (:language IS NULL OR LOWER(sub.language) = LOWER(:language))
+					  AND (:verdict IS NULL OR sub.verdict = :verdict)
+					"""
+	)
+	Page<AdminSubmissionSummaryResponse> searchAdminSubmissions(
+			@Param("username") String username,
+			@Param("subjectId") Long subjectId,
+			@Param("problemId") Long problemId,
+			@Param("language") String language,
+			@Param("verdict") SubmissionVerdict verdict,
+			Pageable pageable
+	);
 
 	@Query(
 			value = """

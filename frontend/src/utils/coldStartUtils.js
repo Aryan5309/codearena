@@ -39,5 +39,5 @@ export function getColdStartRetryDelayMs(attemptIndex) {
 }
 
 export function formatColdStartNotice(attempt, maxAttempts = MAX_COLD_START_RETRIES) {
-  return `Cloud backend is waking up from idle sleep (up to ~45s). Retrying automatically (${attempt}/${maxAttempts})...`;
+  return `CodeArena is waking up from idle sleep (up to ~45s). Retrying automatically (${attempt}/${maxAttempts})...`;
 }

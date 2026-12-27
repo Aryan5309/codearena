@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { API_BASE_URL, BACKEND_WAKING_EVENT, fetchBackendHealth } from '../services/api';
-import { formatColdStartNotice } from '../utils/coldStartUtils';
+import { API_BASE_URL, fetchBackendHealth } from '../services/api';
 
 export default function BackendStatusPanel() {
   const [state, setState] = useState({
-    status: 'loading', // 'loading' | 'waking' | 'success' | 'error'
+    status: 'loading', // 'loading' | 'success' | 'error'
     data: null,
     errorMessage: '',
-    wakeAttempt: 0,
-    maxAttempts: 3,
     lastChecked: null,
   });
 
@@ -18,8 +15,6 @@ export default function BackendStatusPanel() {
       status: 'success',
       data,
       errorMessage: '',
-      wakeAttempt: 0,
-      maxAttempts: 3,
       lastChecked: new Date().toLocaleTimeString(),
     });
   };
@@ -34,26 +29,12 @@ export default function BackendStatusPanel() {
       status: 'error',
       data: null,
       errorMessage: detail,
-      wakeAttempt: 0,
-      maxAttempts: 3,
       lastChecked: new Date().toLocaleTimeString(),
     });
   };
 
   useEffect(() => {
     let active = true;
-
-    const handleWaking = (event) => {
-      if (!active || !event?.detail?.waking) return;
-      setState((prev) => ({
-        ...prev,
-        status: 'waking',
-        wakeAttempt: event.detail.attempt || 1,
-        maxAttempts: event.detail.maxAttempts || 3,
-      }));
-    };
-
-    window.addEventListener(BACKEND_WAKING_EVENT, handleWaking);
 
     fetchBackendHealth()
       .then((data) => {
@@ -65,7 +46,6 @@ export default function BackendStatusPanel() {
 
     return () => {
       active = false;
-      window.removeEventListener(BACKEND_WAKING_EVENT, handleWaking);
     };
   }, []);
 
@@ -74,7 +54,6 @@ export default function BackendStatusPanel() {
       ...prev,
       status: 'loading',
       errorMessage: '',
-      wakeAttempt: 0,
     }));
 
     try {
@@ -89,12 +68,11 @@ export default function BackendStatusPanel() {
 
   const indicator = {
     loading: { dot: 'bg-amber-500', label: 'Checking API...' },
-    waking: { dot: 'bg-amber-500 animate-pulse', label: 'Server Waking Up' },
     success: { dot: 'bg-emerald-600', label: 'Backend Connected' },
     error: { dot: 'bg-rose-600', label: 'Backend Offline' },
   }[state.status];
 
-  const isBusy = state.status === 'loading' || state.status === 'waking';
+  const isBusy = state.status === 'loading';
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-[#E6E0D6] bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -104,11 +82,6 @@ export default function BackendStatusPanel() {
           <span>{indicator.label}</span>
         </span>
         <code className="font-mono text-[11px] text-[#52525B]">GET {endpointUrl}</code>
-        {state.status === 'waking' && (
-          <span className="text-amber-800">
-            · {formatColdStartNotice(state.wakeAttempt, state.maxAttempts)}
-          </span>
-        )}
         {state.status === 'success' && state.data?.message && (
           <span className="text-[#52525B]">· {state.data.message}</span>
         )}

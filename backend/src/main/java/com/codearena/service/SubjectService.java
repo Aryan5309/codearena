@@ -32,6 +32,7 @@ public class SubjectService {
 
 		return subjectRepository.findByActiveTrueOrderByDisplayOrderAscNameAsc()
 				.stream()
+				.filter(subject -> !Boolean.FALSE.equals(subject.getPublished()))
 				.map(subject -> toResponse(subject, publishedCountsBySubjectId.getOrDefault(subject.getId(), 0L)))
 				.toList();
 	}
@@ -44,7 +45,8 @@ public class SubjectService {
 				subject.getCategory(),
 				subject.getDescription(),
 				subject.getDisplayOrder(),
-				publishedProblemCount
+				publishedProblemCount,
+				Boolean.TRUE.equals(subject.getComingSoon())
 		);
 	}
 

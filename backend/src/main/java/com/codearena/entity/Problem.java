@@ -28,6 +28,10 @@ public class Problem {
 	@JoinColumn(name = "subject_id", nullable = false)
 	private Subject subject;
 
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "topic_id")
+	private Topic topic;
+
 	@Column(name = "slug", nullable = false, unique = true, length = 120)
 	private String slug;
 
@@ -56,14 +60,23 @@ public class Problem {
 	@Column(name = "sample_output", columnDefinition = "TEXT")
 	private String sampleOutput;
 
+	@Column(name = "explanation", columnDefinition = "TEXT")
+	private String explanation;
+
 	@Column(name = "xp_reward", nullable = false)
 	private Integer xpReward = 10;
+
+	@Column(name = "display_order", nullable = false)
+	private Integer displayOrder = 0;
 
 	@Column(name = "is_published", nullable = false)
 	private Boolean published = false;
 
 	@Column(name = "created_at", nullable = false, insertable = false, updatable = false)
 	private Instant createdAt;
+
+	@Column(name = "updated_at")
+	private Instant updatedAt;
 
 	public Problem() {
 	}
@@ -78,6 +91,14 @@ public class Problem {
 
 	public void setSubject(Subject subject) {
 		this.subject = subject;
+	}
+
+	public Topic getTopic() {
+		return topic;
+	}
+
+	public void setTopic(Topic topic) {
+		this.topic = topic;
 	}
 
 	public String getSlug() {
@@ -152,12 +173,28 @@ public class Problem {
 		this.sampleOutput = sampleOutput;
 	}
 
+	public String getExplanation() {
+		return explanation;
+	}
+
+	public void setExplanation(String explanation) {
+		this.explanation = explanation;
+	}
+
 	public Integer getXpReward() {
 		return xpReward;
 	}
 
 	public void setXpReward(Integer xpReward) {
 		this.xpReward = xpReward;
+	}
+
+	public Integer getDisplayOrder() {
+		return displayOrder;
+	}
+
+	public void setDisplayOrder(Integer displayOrder) {
+		this.displayOrder = displayOrder;
 	}
 
 	public Boolean getPublished() {
@@ -170,5 +207,13 @@ public class Problem {
 
 	public Instant getCreatedAt() {
 		return createdAt;
+	}
+
+	public Instant getUpdatedAt() {
+		return updatedAt;
+	}
+
+	public void setUpdatedAt(Instant updatedAt) {
+		this.updatedAt = updatedAt;
 	}
 }

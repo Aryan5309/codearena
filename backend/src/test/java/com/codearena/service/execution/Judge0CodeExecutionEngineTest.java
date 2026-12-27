@@ -311,6 +311,143 @@ class Judge0CodeExecutionEngineTest {
 	}
 
 	@Test
+	void executesAllFiveLanguagesAgainstOnlineCompilerEndpointFormatWithXAuthToken() {
+		String onlineCompilerUrl = "https://api.onlinecompiler.io/api/judge0";
+		String dummyTestToken = "dummy-mock-token-not-real";
+		Judge0Properties ocProps = new Judge0Properties();
+		ocProps.setEnabled(true);
+		ocProps.setBaseUrl(onlineCompilerUrl);
+		ocProps.setApiKeyHeader("X-Auth-Token");
+		ocProps.setApiKey(dummyTestToken);
+		ocProps.setMaxPollAttempts(3);
+		ocProps.setPollIntervalMs(0);
+
+		RestClient.Builder builder = RestClient.builder()
+				.baseUrl(onlineCompilerUrl)
+				.defaultHeader("X-Auth-Token", dummyTestToken);
+		MockRestServiceServer ocServer = MockRestServiceServer.bindTo(builder).build();
+		Judge0CodeExecutionEngine ocEngine = new Judge0CodeExecutionEngine(builder.build(), ocProps, millis -> {
+		});
+
+		ocServer.expect(once(), requestTo(onlineCompilerUrl + "/languages"))
+				.andExpect(method(HttpMethod.GET))
+				.andExpect(header("X-Auth-Token", dummyTestToken))
+				.andRespond(withSuccess(LANGUAGES_JSON, MediaType.APPLICATION_JSON));
+
+		record LangSample(ExecutionLanguage language, int expectedId, String sourceCode) {
+		}
+		List<LangSample> samples = List.of(
+				new LangSample(ExecutionLanguage.C, 50, "#include <stdio.h>\nint main(){printf(\"13\");return 0;}"),
+				new LangSample(ExecutionLanguage.CPP, 54, "#include <iostream>\nint main(){std::cout<<13;return 0;}"),
+				new LangSample(ExecutionLanguage.JAVA, 91, "class Main{public static void main(String[]a){System.out.print(13);}}"),
+				new LangSample(ExecutionLanguage.PYTHON, 71, "print(13)"),
+				new LangSample(ExecutionLanguage.JAVASCRIPT, 93, "console.log(13)")
+		);
+
+		for (LangSample sample : samples) {
+			String token = "tok-" + sample.language().getKey();
+			ocServer.expect(once(), requestTo(onlineCompilerUrl + "/submissions?base64_encoded=true&wait=false"))
+					.andExpect(method(HttpMethod.POST))
+					.andExpect(header("X-Auth-Token", dummyTestToken))
+					.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+					.andExpect(jsonPath("$.language_id").value(sample.expectedId()))
+					.andExpect(jsonPath("$.source_code").value(Judge0CodeExecutionEngine.encodeBase64(sample.sourceCode())))
+					.andExpect(jsonPath("$.cpu_time_limit").value(2))
+					.andExpect(jsonPath("$.wall_time_limit").value(5))
+					.andExpect(jsonPath("$.memory_limit").value(256000))
+					.andExpect(jsonPath("$.max_file_size").value(1024))
+					.andRespond(withSuccess("{\"token\":\"" + token + "\"}", MediaType.APPLICATION_JSON));
+
+			ocServer.expect(once(), requestTo(onlineCompilerUrl + "/submissions/" + token + "?base64_encoded=true"))
+					.andExpect(method(HttpMethod.GET))
+					.andExpect(header("X-Auth-Token", dummyTestToken))
+					.andRespond(withSuccess("""
+							{"token":"%s","status":{"id":3,"description":"Accepted"},"stdout":"%s","time":"0.015","memory":3072}
+							""".formatted(token, Judge0CodeExecutionEngine.encodeBase64("13")), MediaType.APPLICATION_JSON));
+		}
+
+		// Register upstream error expectation before invoking actual requests
+		ocServer.expect(once(), requestTo(onlineCompilerUrl + "/submissions?base64_encoded=true&wait=false"))
+				.andRespond(withStatus(HttpStatus.BAD_GATEWAY).body("secret-upstream-detail " + dummyTestToken));
+
+		for (LangSample sample : samples) {
+			ExecutionResult result = ocEngine.execute(new ExecutionRequest(
+					sample.language(),
+					sample.sourceCode(),
+					List.of(new ExecutionTestCase(1L, 1, true, "4 9", "13")),
+					2, 5, 256000
+			));
+			assertThat(result.overallVerdict()).isEqualTo(SubmissionVerdict.ACCEPTED);
+			assertThat(result.testCaseResults().get(0).actualOutput()).isEqualTo("13");
+		}
+
+		// Verify missing ONLINECOMPILER_API_KEY fails closed on onlinecompiler.io without HTTP calls
+		ocProps.setApiKey("");
+		assertThatThrownBy(() -> ocEngine.execute(singleJavaRequest()))
+				.isInstanceOf(ExecutionUnavailableException.class)
+				.hasMessageContaining("API key is not configured");
+
+		// Verify upstream auth/rate-limit/5xx error messages never leak API keys or raw bodies
+		ocProps.setApiKey(dummyTestToken);
+		assertThatThrownBy(() -> ocEngine.execute(singleJavaRequest()))
+				.isInstanceOf(ExecutionUnavailableException.class)
+				.satisfies(ex -> {
+					assertThat(ex.getMessage()).doesNotContain(dummyTestToken);
+					assertThat(ex.getMessage()).doesNotContain("secret-upstream-detail");
+				});
+
+		ocServer.verify();
+	}
+
+	@Test
+	void rpmPermitHookRunsExactlyOncePerSubmissionPostAndSkipsUnusedOnCompileError() {
+		mockServer.expect(once(), requestTo(BASE_URL + "/languages"))
+				.andRespond(withSuccess(LANGUAGES_JSON, MediaType.APPLICATION_JSON));
+
+		// 3-case ACCEPTED submission -> 3 POST /submissions, 6 GET polls -> hook MUST fire exactly 3 times!
+		for (int i = 1; i <= 3; i++) {
+			String tok = "tok-rpm-" + i;
+			mockServer.expect(once(), requestTo(BASE_URL + "/submissions?base64_encoded=true&wait=false"))
+					.andRespond(withSuccess("{\"token\":\"" + tok + "\"}", MediaType.APPLICATION_JSON));
+			mockServer.expect(once(), requestTo(BASE_URL + "/submissions/" + tok + "?base64_encoded=true"))
+					.andRespond(withSuccess("{\"status\":{\"id\":2,\"description\":\"Processing\"}}", MediaType.APPLICATION_JSON));
+			mockServer.expect(once(), requestTo(BASE_URL + "/submissions/" + tok + "?base64_encoded=true"))
+					.andRespond(withSuccess("{\"status\":{\"id\":3,\"description\":\"Accepted\"},\"stdout\":\""
+							+ Judge0CodeExecutionEngine.encodeBase64("ok") + "\",\"time\":\"0.010\"}", MediaType.APPLICATION_JSON));
+		}
+
+		// 3-case COMPILATION_ERROR submission -> short-circuits after case 1 -> hook MUST fire exactly 1 time!
+		mockServer.expect(once(), requestTo(BASE_URL + "/submissions?base64_encoded=true&wait=false"))
+				.andRespond(withSuccess("{\"token\":\"tok-ce-rpm\"}", MediaType.APPLICATION_JSON));
+		mockServer.expect(once(), requestTo(BASE_URL + "/submissions/tok-ce-rpm?base64_encoded=true"))
+				.andRespond(withSuccess("{\"status\":{\"id\":6,\"description\":\"Compilation Error\"},\"compile_output\":\""
+						+ Judge0CodeExecutionEngine.encodeBase64("error") + "\"}", MediaType.APPLICATION_JSON));
+
+		ExecutionRequest threeCases = new ExecutionRequest(
+				ExecutionLanguage.JAVA,
+				"class Main {}",
+				List.of(
+						new ExecutionTestCase(1L, 1, true, "1", "ok"),
+						new ExecutionTestCase(2L, 2, false, "2", "ok"),
+						new ExecutionTestCase(3L, 3, false, "3", "ok")
+				),
+				2, 5, 256000
+		);
+
+		java.util.concurrent.atomic.AtomicInteger acceptedPermits = new java.util.concurrent.atomic.AtomicInteger();
+		ExecutionResult accepted = engine.execute(threeCases, acceptedPermits::incrementAndGet);
+		assertThat(accepted.overallVerdict()).isEqualTo(SubmissionVerdict.ACCEPTED);
+		assertThat(acceptedPermits.get()).isEqualTo(3);
+
+		java.util.concurrent.atomic.AtomicInteger cePermits = new java.util.concurrent.atomic.AtomicInteger();
+		ExecutionResult ce = engine.execute(threeCases, cePermits::incrementAndGet);
+		assertThat(ce.overallVerdict()).isEqualTo(SubmissionVerdict.COMPILATION_ERROR);
+		assertThat(cePermits.get()).isEqualTo(1);
+
+		mockServer.verify();
+	}
+
+	@Test
 	void springContextSelectsMockByDefaultAndJudge0WhenEnabled() {
 		ApplicationContextRunner contextRunner = new ApplicationContextRunner()
 				.withConfiguration(AutoConfigurations.of(RestClientAutoConfiguration.class))

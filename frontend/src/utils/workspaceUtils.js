@@ -157,8 +157,44 @@ export function selectActiveExecutionOutcome({
   return null;
 }
 
+const TECHNICAL_JARGON_PATTERN =
+  /judge0|mock mode|base_url|api key|onlinecompiler|restclient|spring|sandbox|stack ?trace|exception|http \d{3}/i;
+
+function sanitizeUserErrorMessage(rawMessage, fallbackMessage) {
+  if (!rawMessage || typeof rawMessage !== 'string') {
+    return fallbackMessage;
+  }
+  const trimmed = rawMessage.trim();
+  if (!trimmed || TECHNICAL_JARGON_PATTERN.test(trimmed)) {
+    return fallbackMessage;
+  }
+  return trimmed;
+}
+
+function formatValidationErrorMessage(rawMessage) {
+  if (!rawMessage || typeof rawMessage !== 'string') {
+    return 'Please make sure you selected a language and wrote valid code before running.';
+  }
+  const lower = rawMessage.toLowerCase();
+  if (lower.includes('must not be blank') || lower.includes('cannot be empty') || lower.includes('empty')) {
+    return 'Your code editor cannot be empty. Write your solution before running.';
+  }
+  if (lower.includes('maximum allowed size') || lower.includes('too large') || lower.includes('length')) {
+    return 'Your code is too long. Please shorten it and try again.';
+  }
+  if (lower.includes('language:') || lower.includes('unsupported language')) {
+    return 'The selected programming language is not supported right now. Please choose another language.';
+  }
+  // Strip Spring field prefix like "sourceCode: ..." if present
+  const cleaned = rawMessage.replace(/^[a-zA-Z0-9_]+:\s*/, '').trim();
+  return sanitizeUserErrorMessage(
+    cleaned,
+    'Please check your selected language and code, then try again.',
+  );
+}
+
 /**
- * Classifies an API/network failure for Problem Workspace actions.
+ * Classifies an API/network failure into clear, user-friendly messages for Problem Workspace actions.
  */
 export function classifyWorkspaceApiError(error, fallbackMessage) {
   const status = error?.response?.status ?? null;
@@ -168,18 +204,36 @@ export function classifyWorkspaceApiError(error, fallbackMessage) {
     return {
       kind: 'service_unavailable',
       status: 503,
-      title: 'Execution Sandbox Unavailable',
+      title: 'Code Runner Unavailable',
       message:
-        serverMessage ||
-        'Code execution is temporarily unavailable. Real sandbox execution is not enabled right now.',
+        'Live code checking is temporarily turned off or busy right now. Please try again in a few minutes.',
+    };
+  }
+  if (status === 429) {
+    return {
+      kind: 'rate_limited',
+      status: 429,
+      title: 'Too Many Attempts',
+      message: 'You are running code too quickly. Please wait a few seconds and try again.',
     };
   }
   if (status === 401) {
     return {
       kind: 'unauthorized',
       status: 401,
-      title: 'Authentication Required',
-      message: 'Please sign in to run code, submit solutions, or view submission history.',
+      title: 'Sign In Required',
+      message: 'Please sign in to run your code, submit solutions, or view your past attempts.',
+    };
+  }
+  if (status === 409) {
+    return {
+      kind: 'conflict',
+      status: 409,
+      title: 'Submission Conflict',
+      message: sanitizeUserErrorMessage(
+        serverMessage,
+        'This submission key was already used with a different problem, language, or source code. Please try submitting again.',
+      ),
     };
   }
   if (status === 404) {
@@ -187,15 +241,15 @@ export function classifyWorkspaceApiError(error, fallbackMessage) {
       kind: 'not_found',
       status: 404,
       title: 'Problem Not Found',
-      message: serverMessage || 'This problem could not be found or is not published.',
+      message: 'This problem is unavailable or no longer listed. Please choose another problem from the catalogue.',
     };
   }
   if (status === 400) {
     return {
       kind: 'validation_error',
       status: 400,
-      title: 'Invalid Submission Request',
-      message: serverMessage || 'Please check your language and source code before submitting.',
+      title: 'Please Check Your Code',
+      message: formatValidationErrorMessage(serverMessage),
     };
   }
   if (!error?.response) {
@@ -206,22 +260,25 @@ export function classifyWorkspaceApiError(error, fallbackMessage) {
       return {
         kind: 'timeout',
         status: null,
-        title: 'Execution Request Timed Out',
+        title: 'Code Took Too Long',
         message:
-          'Waiting for a verdict took too long. Do not re-submit immediately — check the Submissions tab in a few seconds before retrying.',
+          'Your code took too long to finish checking. Make sure there are no infinite loops, or check the Submissions tab in a few seconds.',
       };
     }
     return {
       kind: 'network_error',
       status: null,
-      title: 'Network Error',
-      message: 'Unable to reach the CodeArena server. Ensure the backend is running and try again.',
+      title: 'Connection Issue',
+      message: 'Could not connect to CodeArena right now. Please check your internet connection and try again.',
     };
   }
   return {
     kind: 'server_error',
     status,
-    title: 'Request Failed',
-    message: serverMessage || fallbackMessage,
+    title: 'Could Not Run Code',
+    message: sanitizeUserErrorMessage(
+      serverMessage,
+      fallbackMessage || 'Something went wrong while checking your code. Please try again in a moment.',
+    ),
   };
 }

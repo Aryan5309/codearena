@@ -78,11 +78,11 @@ test('extractCatalogErrorMessage handles 404, 400, network offline, and generic 
   );
   assert.equal(
     extractCatalogErrorMessage({ response: { status: 400, data: {} } }, 'Fallback'),
-    'Invalid filter parameter provided.',
+    'Please check your filter selection and try again.',
   );
   assert.match(
     extractCatalogErrorMessage({}, 'Fallback'),
-    /Unable to reach the CodeArena backend/,
+    /Could not connect to CodeArena/,
   );
 });
 

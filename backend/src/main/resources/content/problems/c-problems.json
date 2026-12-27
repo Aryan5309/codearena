@@ -1,0 +1,868 @@
+[
+  {
+    "slug": "c-pointer-swap-and-sum",
+    "title": "Swap Two Integers Using Pointers",
+    "subjectSlug": "c",
+    "topicSlug": "pointers",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nRead two integers a and b, swap them using a function that accepts integer pointers, and print the swapped values followed by their sum.",
+    "constraintsText": "-10^9 <= a, b <= 10^9.",
+    "inputFormat": "Two space-separated integers a and b.",
+    "outputFormat": "Three space-separated integers: new_a new_b sum.",
+    "sampleInput": "10 25",
+    "sampleOutput": "25 10 35",
+    "explanation": "Passing pointers allows a C function to mutate caller variables directly via dereferencing (*x, *y). Use long long for the sum to prevent 32-bit overflow.",
+    "edgeCases": [
+      "Negative values",
+      "Equal values",
+      "32-bit integer sum overflow"
+    ],
+    "xpReward": 10,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nvoid swap(long long *a, long long *b) { long long t = *a; *a = *b; *b = t; }\nint main(void) {\n    long long a, b;\n    if (scanf(\"%lld %lld\", &a, &b) != 2) return 0;\n    swap(&a, &b);\n    printf(\"%lld %lld %lld\\n\", a, b, a + b);\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "10 25",
+        "expectedOutput": "25 10 35",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "-7 12",
+        "expectedOutput": "12 -7 5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2000000000 2000000000",
+        "expectedOutput": "2000000000 2000000000 4000000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 0",
+        "expectedOutput": "0 0 0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-pointer-array-stats",
+    "title": "Array Min, Max and Sum via Pointer Arithmetic",
+    "subjectSlug": "c",
+    "topicSlug": "pointers",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "statement": "Preparation: BEU Semester Practice\n\nUsing pointer arithmetic (no bracket indexing arr[i]), compute the minimum, maximum, and sum of n integers.",
+    "constraintsText": "1 <= n <= 10^5; -10^9 <= arr[i] <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated integers.",
+    "outputFormat": "min max sum.",
+    "sampleInput": "5\n4 -2 9 1 3",
+    "sampleOutput": "-2 9 15",
+    "explanation": "Incrementing a pointer p advances by sizeof(*p) bytes. Tracking sum in long long avoids overflow.",
+    "edgeCases": [
+      "Single element",
+      "All negative",
+      "Large sum"
+    ],
+    "xpReward": 10,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n; if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    long long *arr = (long long*)malloc((size_t)n * sizeof(long long));\n    for (int i = 0; i < n; i++) scanf(\"%lld\", arr + i);\n    long long mn = *arr, mx = *arr, sum = 0;\n    for (long long *p = arr; p < arr + n; p++) {\n        if (*p < mn) mn = *p;\n        if (*p > mx) mx = *p;\n        sum += *p;\n    }\n    printf(\"%lld %lld %lld\\n\", mn, mx, sum);\n    free(arr);\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n4 -2 9 1 3",
+        "expectedOutput": "-2 9 15",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\n42",
+        "expectedOutput": "42 42 42",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\n-10 -3 -7 -1",
+        "expectedOutput": "-10 -1 -21",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n1000000000 1000000000 1000000000",
+        "expectedOutput": "1000000000 1000000000 3000000000",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-string-word-counter",
+    "title": "Manual C String Length and Word Count",
+    "subjectSlug": "c",
+    "topicSlug": "strings",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "statement": "Preparation: BEU Semester Practice\n\nWithout using strlen(), read a line of text and print its character length (excluding newline) and the number of space-separated words.",
+    "constraintsText": "0 <= length <= 1000.",
+    "inputFormat": "A single line of ASCII characters.",
+    "outputFormat": "Two space-separated integers: length word_count.",
+    "sampleInput": "Hello C World",
+    "sampleOutput": "13 3",
+    "explanation": "Walk the null-terminated char array until '\\0' and transition an in_word flag on whitespace boundaries.",
+    "edgeCases": [
+      "Multiple consecutive spaces",
+      "Leading/trailing spaces",
+      "Single word"
+    ],
+    "xpReward": 10,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    char s[1024];\n    if (!fgets(s, sizeof(s), stdin)) { printf(\"0 0\\n\"); return 0; }\n    int len = 0, words = 0, in_word = 0;\n    while (s[len] != '\\0' && s[len] != '\\n' && s[len] != '\\r') {\n        if (s[len] != ' ' && s[len] != '\\t') {\n            if (!in_word) { words++; in_word = 1; }\n        } else { in_word = 0; }\n        len++;\n    }\n    printf(\"%d %d\\n\", len, words);\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "Hello C World",
+        "expectedOutput": "13 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "  multiple   spaces  here ",
+        "expectedOutput": "26 3",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "SingleToken",
+        "expectedOutput": "11 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "   ",
+        "expectedOutput": "3 0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-recursive-gcd-lcm",
+    "title": "Recursive GCD and Overflow-Safe LCM",
+    "subjectSlug": "c",
+    "topicSlug": "recursion",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nRead two positive integers a and b. Compute GCD(a, b) recursively using Euclid's algorithm and print GCD followed by LCM.",
+    "constraintsText": "1 <= a, b <= 10^9.",
+    "inputFormat": "Two positive integers a and b.",
+    "outputFormat": "gcd lcm.",
+    "sampleInput": "12 18",
+    "sampleOutput": "6 36",
+    "explanation": "gcd(a, b) = gcd(b, a % b) with base case b == 0. Divide before multiplying: (a / g) * b avoids intermediate overflow.",
+    "edgeCases": [
+      "Equal numbers",
+      "Coprime numbers",
+      "Large values"
+    ],
+    "xpReward": 10,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nlong long gcd(long long a, long long b) { return b == 0 ? a : gcd(b, a % b); }\nint main(void) {\n    long long a, b; if (scanf(\"%lld %lld\", &a, &b) != 2) return 0;\n    long long g = gcd(a, b);\n    long long l = (a / g) * b;\n    printf(\"%lld %lld\\n\", g, l);\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "12 18",
+        "expectedOutput": "6 36",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "7 13",
+        "expectedOutput": "1 91",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1000000 250000",
+        "expectedOutput": "250000 1000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "9 9",
+        "expectedOutput": "9 9",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-struct-student-topper",
+    "title": "Student Records Topper Using Struct",
+    "subjectSlug": "c",
+    "topicSlug": "structures",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "statement": "Preparation: BEU Semester Practice\n\nRead n student records (roll, single-word name, marks) into an array of structs and print the student with the highest marks (break ties by smallest roll).",
+    "constraintsText": "1 <= n <= 1000; 0 <= marks <= 100.",
+    "inputFormat": "Line 1: n. Next n lines: roll name marks.",
+    "outputFormat": "roll name marks of the topper.",
+    "sampleInput": "3\n101 Asha 88\n102 Dev 94\n103 Kabir 91",
+    "sampleOutput": "102 Dev 94",
+    "explanation": "C structs group heterogeneous fields contiguously. Scan once tracking the best index using strict greater-than or equal-with-smaller-roll.",
+    "edgeCases": [
+      "Tie in marks",
+      "Single student",
+      "Zero marks"
+    ],
+    "xpReward": 10,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nstruct Student { int roll; char name[64]; int marks; };\nint main(void) {\n    int n; if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    struct Student best, cur;\n    scanf(\"%d %63s %d\", &best.roll, best.name, &best.marks);\n    for (int i = 1; i < n; i++) {\n        scanf(\"%d %63s %d\", &cur.roll, cur.name, &cur.marks);\n        if (cur.marks > best.marks || (cur.marks == best.marks && cur.roll < best.roll)) best = cur;\n    }\n    printf(\"%d %s %d\\n\", best.roll, best.name, best.marks);\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n101 Asha 88\n102 Dev 94\n103 Kabir 91",
+        "expectedOutput": "102 Dev 94",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n205 Neha 90\n102 Amit 90\n301 Zara 85",
+        "expectedOutput": "102 Amit 90",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n1 Solo 0",
+        "expectedOutput": "1 Solo 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\n5 Mia 100\n2 Leo 100",
+        "expectedOutput": "2 Leo 100",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-union-size-and-tag",
+    "title": "Tagged Union Memory Interpreter",
+    "subjectSlug": "c",
+    "topicSlug": "unions",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nSimulate a tagged union holding either an int (I), double (D), or char (C). Print the stored value formatted cleanly (doubles to 2 decimals) and whether the active tag matches the query type.",
+    "constraintsText": "1 <= q <= 100.",
+    "inputFormat": "Line 1: q. Next q lines: tag value check_tag.",
+    "outputFormat": "For each line: formatted_value MATCH or MISMATCH.",
+    "sampleInput": "3\nI 42 I\nD 3.14159 I\nC Z C",
+    "sampleOutput": "42 MATCH\n3.14 MISMATCH\nZ MATCH",
+    "explanation": "A union overlays all members at the same memory offset, so a discriminator tag is essential to know which member is currently valid.",
+    "edgeCases": [
+      "Mixed types",
+      "Negative numbers",
+      "Mismatched tags"
+    ],
+    "xpReward": 20,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nunion Data { int i; double d; char c; };\nstruct Tagged { char tag; union Data val; };\nint main(void) {\n    int q; if (scanf(\"%d\", &q) != 1) return 0;\n    while (q--) {\n        struct Tagged t; char check;\n        scanf(\" %c\", &t.tag);\n        if (t.tag == 'I') { scanf(\"%d %c\", &t.val.i, &check); printf(\"%d %s\\n\", t.val.i, check == t.tag ? \"MATCH\" : \"MISMATCH\"); }\n        else if (t.tag == 'D') { scanf(\"%lf %c\", &t.val.d, &check); printf(\"%.2f %s\\n\", t.val.d, check == t.tag ? \"MATCH\" : \"MISMATCH\"); }\n        else { scanf(\" %c %c\", &t.val.c, &check); printf(\"%c %s\\n\", t.val.c, check == t.tag ? \"MATCH\" : \"MISMATCH\"); }\n    }\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nI 42 I\nD 3.14159 I\nC Z C",
+        "expectedOutput": "42 MATCH\n3.14 MISMATCH\nZ MATCH",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nI -9 D\nD 0.0 D",
+        "expectedOutput": "-9 MISMATCH\n0.00 MATCH",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\nC A A",
+        "expectedOutput": "A MISMATCH",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nD 12.5 D\nI 100 C",
+        "expectedOutput": "12.50 MATCH\n100 MISMATCH",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-dma-dynamic-matrix-transpose",
+    "title": "Dynamic Matrix Transpose with calloc",
+    "subjectSlug": "c",
+    "topicSlug": "dynamic-memory",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nDynamically allocate an r x c matrix using malloc/calloc, compute its transpose (c x r), print the transpose, and free all heap memory.",
+    "constraintsText": "1 <= r, c <= 200; -10^6 <= val <= 10^6.",
+    "inputFormat": "Line 1: r c. Next r lines: c integers each.",
+    "outputFormat": "c lines of r space-separated integers.",
+    "sampleInput": "2 3\n1 2 3\n4 5 6",
+    "sampleOutput": "1 4\n2 5\n3 6",
+    "explanation": "Flattening a 2D matrix into a 1D heap block improves cache locality and makes cleanup a single free() call.",
+    "edgeCases": [
+      "Rectangular matrix",
+      "1x1 matrix",
+      "Row vector to column vector"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int r, c; if (scanf(\"%d %d\", &r, &c) != 2) return 0;\n    int *mat = (int*)calloc((size_t)(r * c), sizeof(int));\n    for (int i = 0; i < r * c; i++) scanf(\"%d\", &mat[i]);\n    for (int j = 0; j < c; j++) {\n        for (int i = 0; i < r; i++) {\n            if (i) putchar(' ');\n            printf(\"%d\", mat[i * c + j]);\n        }\n        putchar('\\n');\n    }\n    free(mat);\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 3\n1 2 3\n4 5 6",
+        "expectedOutput": "1 4\n2 5\n3 6",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 1\n99",
+        "expectedOutput": "99",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 4\n10 20 30 40",
+        "expectedOutput": "10\n20\n30\n40",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 2\n-1 0\n2 3\n4 -5",
+        "expectedOutput": "-1 2 4\n0 3 -5",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-rotate-array-inplace",
+    "title": "Left Rotate Array by K Positions",
+    "subjectSlug": "c",
+    "topicSlug": "arrays",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nRotate an array of n integers left by k positions in O(n) time and O(1) extra space using the three-reversal algorithm.",
+    "constraintsText": "1 <= n <= 10^5; 0 <= k <= 10^9.",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "Rotated array on one line.",
+    "sampleInput": "5 2\n1 2 3 4 5",
+    "sampleOutput": "3 4 5 1 2",
+    "explanation": "Reverse [0, k-1], reverse [k, n-1], then reverse [0, n-1] after reducing k = k % n.",
+    "edgeCases": [
+      "k >= n",
+      "k == 0",
+      "n == 1"
+    ],
+    "xpReward": 10,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\nvoid rev(int *a, int l, int r) { while (l < r) { int t = a[l]; a[l++] = a[r]; a[r--] = t; } }\nint main(void) {\n    int n; long long k; if (scanf(\"%d %lld\", &n, &k) != 2 || n <= 0) return 0;\n    int *a = (int*)malloc((size_t)n * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    k %= n;\n    if (k > 0) { rev(a, 0, (int)k - 1); rev(a, (int)k, n - 1); rev(a, 0, n - 1); }\n    for (int i = 0; i < n; i++) { if (i) putchar(' '); printf(\"%d\", a[i]); }\n    putchar('\\n'); free(a); return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 2\n1 2 3 4 5",
+        "expectedOutput": "3 4 5 1 2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 4\n9 8 7 6",
+        "expectedOutput": "9 8 7 6",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 7\n10 20 30",
+        "expectedOutput": "20 30 10",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 100\n5",
+        "expectedOutput": "5",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-linked-list-reverse",
+    "title": "Reverse Singly Linked List in C",
+    "subjectSlug": "c",
+    "topicSlug": "linked-lists",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nBuild a singly linked list from n integers using malloc, reverse the links iteratively in O(1) auxiliary space, print the reversed list, and free every node.",
+    "constraintsText": "1 <= n <= 10^4.",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "Reversed list values separated by spaces.",
+    "sampleInput": "5\n1 2 3 4 5",
+    "sampleOutput": "5 4 3 2 1",
+    "explanation": "Maintain prev, curr, and next pointers while redirecting curr->next = prev in a single pass.",
+    "edgeCases": [
+      "Single node",
+      "Two nodes",
+      "Duplicate values"
+    ],
+    "xpReward": 20,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\nstruct Node { int val; struct Node *next; };\nint main(void) {\n    int n; if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    struct Node *head = NULL, *tail = NULL;\n    for (int i = 0; i < n; i++) {\n        struct Node *node = (struct Node*)malloc(sizeof(struct Node));\n        scanf(\"%d\", &node->val); node->next = NULL;\n        if (!head) head = tail = node; else { tail->next = node; tail = node; }\n    }\n    struct Node *prev = NULL, *cur = head;\n    while (cur) { struct Node *nx = cur->next; cur->next = prev; prev = cur; cur = nx; }\n    for (struct Node *p = prev; p; ) {\n        printf(\"%d%s\", p->val, p->next ? \" \" : \"\\n\");\n        struct Node *tmp = p->next; free(p); p = tmp;\n    }\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n1 2 3 4 5",
+        "expectedOutput": "5 4 3 2 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\n7",
+        "expectedOutput": "7",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n10 20",
+        "expectedOutput": "20 10",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\n3 3 -1 0",
+        "expectedOutput": "0 -1 3 3",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-stack-postfix-eval",
+    "title": "Evaluate Postfix Expression Using Stack",
+    "subjectSlug": "c",
+    "topicSlug": "stacks",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nEvaluate a space-separated postfix (RPN) expression containing integers and binary operators +, -, *, / (truncating toward zero).",
+    "constraintsText": "1 <= tokens <= 1000.",
+    "inputFormat": "Line 1: number of tokens m. Line 2: m space-separated tokens.",
+    "outputFormat": "Single integer result.",
+    "sampleInput": "5\n2 3 + 4 *",
+    "sampleOutput": "20",
+    "explanation": "Push operands onto a stack; on an operator pop b then a, compute (a op b), and push back.",
+    "edgeCases": [
+      "Negative operands",
+      "Division order (a / b)",
+      "Single number"
+    ],
+    "xpReward": 20,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(void) {\n    int m; if (scanf(\"%d\", &m) != 1) return 0;\n    long long st[1024]; int top = -1;\n    char tok[32];\n    for (int i = 0; i < m; i++) {\n        scanf(\"%31s\", tok);\n        if (strlen(tok) == 1 && (tok[0] == '+' || tok[0] == '-' || tok[0] == '*' || tok[0] == '/')) {\n            long long b = st[top--], a = st[top--];\n            if (tok[0] == '+') st[++top] = a + b;\n            else if (tok[0] == '-') st[++top] = a - b;\n            else if (tok[0] == '*') st[++top] = a * b;\n            else st[++top] = a / b;\n        } else { st[++top] = atoll(tok); }\n    }\n    printf(\"%lld\\n\", st[top]);\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n2 3 + 4 *",
+        "expectedOutput": "20",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\n10 2 / 3 -",
+        "expectedOutput": "2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\n-5 3 +",
+        "expectedOutput": "-2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n42",
+        "expectedOutput": "42",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-circular-queue-sim",
+    "title": "Circular Queue Operations Simulator",
+    "subjectSlug": "c",
+    "topicSlug": "queues",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nSimulate a fixed-capacity circular queue supporting ENQ x, DEQ, and FRONT commands. Print FULL on overflow, EMPTY on underflow/empty FRONT, or the dequeued/front integer.",
+    "constraintsText": "1 <= cap <= 100; 1 <= q <= 500.",
+    "inputFormat": "Line 1: cap q. Next q lines: commands.",
+    "outputFormat": "Output line for each DEQ, FRONT, or failed ENQ.",
+    "sampleInput": "2 7\nENQ 10\nENQ 20\nENQ 30\nDEQ\nENQ 30\nFRONT\nDEQ",
+    "sampleOutput": "FULL\n10\n20\n20",
+    "explanation": "Circular wrap-around uses (idx + 1) % cap and tracks current size to distinguish full from empty cleanly.",
+    "edgeCases": [
+      "Wrap-around after dequeue",
+      "Overflow",
+      "Underflow"
+    ],
+    "xpReward": 20,
+    "displayOrder": 11,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <string.h>\nint main(void) {\n    int cap, q; if (scanf(\"%d %d\", &cap, &q) != 2) return 0;\n    int buf[105], head = 0, tail = 0, sz = 0;\n    char cmd[16];\n    while (q--) {\n        scanf(\"%15s\", cmd);\n        if (strcmp(cmd, \"ENQ\") == 0) {\n            int x; scanf(\"%d\", &x);\n            if (sz == cap) printf(\"FULL\\n\");\n            else { buf[tail] = x; tail = (tail + 1) % cap; sz++; }\n        } else if (strcmp(cmd, \"DEQ\") == 0) {\n            if (sz == 0) printf(\"EMPTY\\n\");\n            else { printf(\"%d\\n\", buf[head]); head = (head + 1) % cap; sz--; }\n        } else if (strcmp(cmd, \"FRONT\") == 0) {\n            if (sz == 0) printf(\"EMPTY\\n\"); else printf(\"%d\\n\", buf[head]);\n        }\n    }\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 7\nENQ 10\nENQ 20\nENQ 30\nDEQ\nENQ 30\nFRONT\nDEQ",
+        "expectedOutput": "FULL\n10\n20\n20",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 3\nDEQ\nFRONT\nENQ 5",
+        "expectedOutput": "EMPTY\nEMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 4\nENQ 1\nDEQ\nENQ 2\nDEQ",
+        "expectedOutput": "1\n2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 5\nENQ -1\nENQ 0\nFRONT\nDEQ\nDEQ",
+        "expectedOutput": "-1\n-1\n0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-tower-of-hanoi-count",
+    "title": "Tower of Hanoi Move Sequence",
+    "subjectSlug": "c",
+    "topicSlug": "recursion",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven n disks on peg A, print the total number of moves and the optimal move sequence to transfer all disks to peg C using auxiliary peg B.",
+    "constraintsText": "1 <= n <= 5.",
+    "inputFormat": "Single integer n.",
+    "outputFormat": "Line 1: total moves (2^n - 1). Following lines: 'from -> to'.",
+    "sampleInput": "2",
+    "sampleOutput": "3\nA -> B\nA -> C\nB -> C",
+    "explanation": "Recursively move n-1 disks A->B, move disk n A->C, then move n-1 disks B->C.",
+    "edgeCases": [
+      "n = 1",
+      "n = 3"
+    ],
+    "xpReward": 20,
+    "displayOrder": 12,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nvoid hanoi(int n, char a, char b, char c) {\n    if (n == 0) return;\n    hanoi(n - 1, a, c, b);\n    printf(\"%c -> %c\\n\", a, c);\n    hanoi(n - 1, b, a, c);\n}\nint main(void) {\n    int n; if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    printf(\"%d\\n\", (1 << n) - 1);\n    hanoi(n, 'A', 'B', 'C');\n    return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2",
+        "expectedOutput": "3\nA -> B\nA -> C\nB -> C",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3",
+        "expectedOutput": "7\nA -> C\nA -> B\nC -> B\nA -> C\nB -> A\nB -> C\nA -> C",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1",
+        "expectedOutput": "1\nA -> C",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4",
+        "expectedOutput": "15\nA -> B\nA -> C\nB -> C\nA -> B\nC -> A\nC -> B\nA -> B\nA -> C\nB -> C\nB -> A\nC -> A\nB -> C\nA -> B\nA -> C\nB -> C",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-merge-sort-inversions",
+    "title": "Merge Sort with Inversion Count",
+    "subjectSlug": "c",
+    "topicSlug": "sorting",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: GATE Concept Practice · Interview Frequently Tested Concept\n\nSort an array of n integers using Merge Sort and print the total number of inversions (pairs i < j with a[i] > a[j]) on line 1, followed by the sorted array on line 2.",
+    "constraintsText": "1 <= n <= 10^5; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "Line 1: inversion count. Line 2: sorted array.",
+    "sampleInput": "5\n2 4 1 3 5",
+    "sampleOutput": "3\n1 2 3 4 5",
+    "explanation": "Whenever right[j] < left[i] during merge, all remaining elements from left[i..mid] form inversions with right[j]. Use long long for counts up to n*(n-1)/2.",
+    "edgeCases": [
+      "Already sorted (0 inversions)",
+      "Reverse sorted",
+      "Duplicates (not inversions)"
+    ],
+    "xpReward": 35,
+    "displayOrder": 13,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\nlong long merge_count(int *a, int *tmp, int l, int r) {\n    if (l >= r) return 0;\n    int m = l + (r - l) / 2;\n    long long inv = merge_count(a, tmp, l, m) + merge_count(a, tmp, m + 1, r);\n    int i = l, j = m + 1, k = l;\n    while (i <= m && j <= r) {\n        if (a[i] <= a[j]) tmp[k++] = a[i++];\n        else { tmp[k++] = a[j++]; inv += (m - i + 1); }\n    }\n    while (i <= m) tmp[k++] = a[i++];\n    while (j <= r) tmp[k++] = a[j++];\n    for (int x = l; x <= r; x++) a[x] = tmp[x];\n    return inv;\n}\nint main(void) {\n    int n; if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    int *a = malloc((size_t)n * sizeof(int)), *tmp = malloc((size_t)n * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    long long inv = merge_count(a, tmp, 0, n - 1);\n    printf(\"%lld\\n\", inv);\n    for (int i = 0; i < n; i++) { if (i) putchar(' '); printf(\"%d\", a[i]); }\n    putchar('\\n'); free(a); free(tmp); return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n2 4 1 3 5",
+        "expectedOutput": "3\n1 2 3 4 5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n1 2 3 4",
+        "expectedOutput": "0\n1 2 3 4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\n5 4 3 2 1",
+        "expectedOutput": "10\n1 2 3 4 5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\n2 2 1 1",
+        "expectedOutput": "4\n1 1 2 2",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "c-binary-search-rotated",
+    "title": "Search in Rotated Sorted Array",
+    "subjectSlug": "c",
+    "topicSlug": "searching",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nGiven a rotated sorted array of n distinct integers and a target, print the 0-based index of target or -1 if absent, in O(log n) time.",
+    "constraintsText": "1 <= n <= 10^5.",
+    "inputFormat": "Line 1: n target. Line 2: n distinct integers.",
+    "outputFormat": "Index or -1.",
+    "sampleInput": "7 0\n4 5 6 7 0 1 2",
+    "sampleOutput": "4",
+    "explanation": "At each step at least one half [l..m] or [m..r] is strictly sorted; check whether target lies inside that sorted half.",
+    "edgeCases": [
+      "Target at pivot",
+      "Not rotated",
+      "Missing target",
+      "Single element"
+    ],
+    "xpReward": 35,
+    "displayOrder": 14,
+    "published": true,
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int n, target; if (scanf(\"%d %d\", &n, &target) != 2) return 0;\n    int *a = malloc((size_t)n * sizeof(int));\n    for (int i = 0; i < n; i++) scanf(\"%d\", &a[i]);\n    int l = 0, r = n - 1, ans = -1;\n    while (l <= r) {\n        int m = l + (r - l) / 2;\n        if (a[m] == target) { ans = m; break; }\n        if (a[l] <= a[m]) {\n            if (target >= a[l] && target < a[m]) r = m - 1; else l = m + 1;\n        } else {\n            if (target > a[m] && target <= a[r]) l = m + 1; else r = m - 1;\n        }\n    }\n    printf(\"%d\\n\", ans); free(a); return 0;\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7 0\n4 5 6 7 0 1 2",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "7 3\n4 5 6 7 0 1 2",
+        "expectedOutput": "-1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 5\n5",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 1\n2 3 4 5 1",
+        "expectedOutput": "4",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  }
+]

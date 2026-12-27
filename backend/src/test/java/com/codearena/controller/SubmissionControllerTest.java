@@ -3,10 +3,12 @@ package com.codearena.controller;
 import com.codearena.config.Judge0Properties;
 import com.codearena.dto.RunCodeResponse;
 import com.codearena.dto.SubmissionHistoryResponse;
+import com.codearena.dto.SubmissionJobResponse;
 import com.codearena.dto.SubmissionResultResponse;
 import com.codearena.entity.Difficulty;
 import com.codearena.entity.Problem;
 import com.codearena.entity.Subject;
+import com.codearena.entity.SubmissionJobStatus;
 import com.codearena.entity.SubmissionVerdict;
 import com.codearena.entity.TestCase;
 import com.codearena.entity.User;
@@ -152,14 +154,14 @@ class SubmissionControllerTest {
 				.andExpect(status().isServiceUnavailable())
 				.andExpect(jsonPath("$.status").value(503));
 
+		// Async submit endpoint enqueues durably with 202 Accepted (mocked service returns null here)
 		mockMvc.perform(post("/api/problems/two-sum/submit")
 						.principal(new UsernamePasswordAuthenticationToken("rohan@college.edu", null))
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{"language":"python","sourceCode":"print(1)"}
 								"""))
-				.andExpect(status().isServiceUnavailable())
-				.andExpect(jsonPath("$.status").value(503));
+				.andExpect(status().isAccepted());
 	}
 
 	@Test
@@ -176,11 +178,12 @@ class SubmissionControllerTest {
 
 	@Test
 	void submitSolutionRejectsUnsupportedLanguageWith400() throws Exception {
-		when(submissionService.submitSolution(eq("two-sum"), any(), eq("rohan@college.edu")))
+		when(submissionService.enqueueSubmission(eq("two-sum"), any(), eq("rohan@college.edu"), any()))
 				.thenThrow(new IllegalArgumentException("Unsupported language 'ruby'."));
 
 		mockMvc.perform(post("/api/problems/two-sum/submit")
 						.principal(new UsernamePasswordAuthenticationToken("rohan@college.edu", null))
+						.header("Idempotency-Key", "req-unsupported-lang")
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{"language":"ruby","sourceCode":"puts 1"}
@@ -191,29 +194,51 @@ class SubmissionControllerTest {
 	}
 
 	@Test
-	void submitSolutionReturnsSummaryWithoutHiddenTestFields() throws Exception {
-		when(submissionService.submitSolution(eq("two-sum"), any(), eq("rohan@college.edu")))
-				.thenReturn(new SubmissionResultResponse(
-						12L, "two-sum", "java", SubmissionVerdict.WRONG_ANSWER,
-						1, 3, 2, 18, 1024, 0, false, null, null, Instant.now()
+	void submitSolutionReturns202AcceptedQueuedJobWithoutHiddenTestFields() throws Exception {
+		when(submissionService.enqueueSubmission(eq("two-sum"), any(), eq("rohan@college.edu"), eq("idem-123")))
+				.thenReturn(new SubmissionJobResponse(
+						7L, null, "two-sum", "java", SubmissionJobStatus.QUEUED, null,
+						null, null, null, null, null, 0, false, null, null, null,
+						1L, 0, 3, null, Instant.now(), null, null
 				));
 
 		mockMvc.perform(post("/api/problems/two-sum/submit")
 						.principal(new UsernamePasswordAuthenticationToken("rohan@college.edu", null))
+						.header("Idempotency-Key", "idem-123")
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{"language":"java","sourceCode":"class Main {}"}
 								"""))
-				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.submissionId").value(12))
-				.andExpect(jsonPath("$.verdict").value("WRONG_ANSWER"))
-				.andExpect(jsonPath("$.passedCount").value(1))
-				.andExpect(jsonPath("$.totalCount").value(3))
-				.andExpect(jsonPath("$.failedTestCaseOrder").value(2))
+				.andExpect(status().isAccepted())
+				.andExpect(jsonPath("$.jobId").value(7))
+				.andExpect(jsonPath("$.status").value("QUEUED"))
+				.andExpect(jsonPath("$.queuePosition").value(1))
 				.andExpect(jsonPath("$.xpAwarded").value(0))
 				.andExpect(jsonPath("$.inputData").doesNotExist())
 				.andExpect(jsonPath("$.expectedOutput").doesNotExist())
 				.andExpect(jsonPath("$.actualOutput").doesNotExist());
+	}
+
+	@Test
+	void getSubmissionJobReturnsOwnedJobStatus() throws Exception {
+		when(submissionService.getSubmissionJob("two-sum", 7L, "rohan@college.edu"))
+				.thenReturn(new SubmissionJobResponse(
+						7L, 12L, "two-sum", "java", SubmissionJobStatus.COMPLETED, SubmissionVerdict.WRONG_ANSWER,
+						1, 3, 2, 18, 1024, 0, false, null, null, null,
+						null, 1, 3, null, Instant.now(), Instant.now(), Instant.now()
+				));
+
+		mockMvc.perform(get("/api/problems/two-sum/submissions/jobs/7")
+						.principal(new UsernamePasswordAuthenticationToken("rohan@college.edu", null)))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.submissionId").value(12))
+				.andExpect(jsonPath("$.status").value("COMPLETED"))
+				.andExpect(jsonPath("$.verdict").value("WRONG_ANSWER"))
+				.andExpect(jsonPath("$.passedCount").value(1))
+				.andExpect(jsonPath("$.totalCount").value(3))
+				.andExpect(jsonPath("$.failedTestCaseOrder").value(2))
+				.andExpect(jsonPath("$.inputData").doesNotExist())
+				.andExpect(jsonPath("$.expectedOutput").doesNotExist());
 	}
 
 	@Test

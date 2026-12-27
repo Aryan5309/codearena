@@ -1,0 +1,455 @@
+[
+  {
+    "slug": "css-flexbox-navbar",
+    "title": "Responsive Flexbox Navigation Bar",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nStyle a horizontal navigation bar with brand logo on the left, links centered/right, vertical centering, and mobile wrapping using Flexbox.\n\nAcceptance Checklist:\n- Uses display: flex and align-items: center\n- Uses justify-content: space-between\n- Uses gap and flex-wrap: wrap for narrow viewports",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses display: flex and align-items: center; Uses justify-content: space-between; Uses gap and flex-wrap: wrap for narrow viewports",
+    "explanation": "Flexbox handles single-axis alignment effortlessly and gap prevents awkward margin hacks between wrapped links.",
+    "edgeCases": [
+      "Uses display: flex and align-items: center",
+      "Uses justify-content: space-between",
+      "Uses gap and flex-wrap: wrap for narrow viewports"
+    ],
+    "xpReward": 10,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ".nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 0.75rem 1.5rem; }",
+    "starterTemplates": {
+      "css": ".nav {\n  /* Implement Flexbox navbar */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses display: flex and align-items: center; Uses justify-content: space-between",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses display: flex and align-items: center; Uses justify-content: space-between; Uses gap and flex-wrap: wrap for narrow viewports",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-perfect-center-card",
+    "title": "Center Modal Card Horizontally & Vertically",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nCenter a fixed-max-width login card both vertically and horizontally inside a full-viewport container using CSS Grid or Flexbox.\n\nAcceptance Checklist:\n- Container uses min-height: 100vh\n- Uses display: grid; place-items: center (or flex)\n- Card stays fluid with width: min(100%, 420px)",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Container uses min-height: 100vh; Uses display: grid; place-items: center (or flex); Card stays fluid with width: min(100%, 420px)",
+    "explanation": "Grid place-items: center is concise and reliable; width: min() prevents horizontal overflow on small phones.",
+    "edgeCases": [
+      "Container uses min-height: 100vh",
+      "Uses display: grid; place-items: center (or flex)",
+      "Card stays fluid with width: min(100%, 420px)"
+    ],
+    "xpReward": 10,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ".viewport { min-height: 100vh; display: grid; place-items: center; padding: 1rem; } .card { width: min(100%, 420px); }",
+    "starterTemplates": {
+      "css": ".viewport {\n  /* Center child card */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Container uses min-height: 100vh; Uses display: grid; place-items: center (or flex)",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Container uses min-height: 100vh; Uses display: grid; place-items: center (or flex); Card stays fluid with width: min(100%, 420px)",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-responsive-grid-cards",
+    "title": "Auto-Fit Responsive Problem Card Grid",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nBuild a responsive card grid that automatically adapts column counts from 1 on mobile to 3–4 on desktop without media queries.\n\nAcceptance Checklist:\n- Uses display: grid\n- Uses repeat(auto-fit, minmax(260px, 1fr))\n- Defines consistent gap spacing",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses display: grid; Uses repeat(auto-fit, minmax(260px, 1fr)); Defines consistent gap spacing",
+    "explanation": "auto-fit paired with minmax() packs as many cards as fit cleanly while collapsing to a single column on mobile.",
+    "edgeCases": [
+      "Uses display: grid",
+      "Uses repeat(auto-fit, minmax(260px, 1fr))",
+      "Defines consistent gap spacing"
+    ],
+    "xpReward": 10,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ".grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }",
+    "starterTemplates": {
+      "css": ".grid {\n  /* Implement fluid responsive grid */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses display: grid; Uses repeat(auto-fit, minmax(260px, 1fr))",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses display: grid; Uses repeat(auto-fit, minmax(260px, 1fr)); Defines consistent gap spacing",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-sticky-header-zindex",
+    "title": "Sticky Table Header With Safe Z-Index",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nMake a data table header stay visible while scrolling inside a container using position: sticky and a solid opaque background.\n\nAcceptance Checklist:\n- Uses position: sticky; top: 0\n- Applies opaque background-color\n- Sets explicit z-index above table body rows",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses position: sticky; top: 0; Applies opaque background-color; Sets explicit z-index above table body rows",
+    "explanation": "Sticky positioning requires an overflow scroll ancestor and a non-transparent background so scrolled rows do not bleed behind text.",
+    "edgeCases": [
+      "Uses position: sticky; top: 0",
+      "Applies opaque background-color",
+      "Sets explicit z-index above table body rows"
+    ],
+    "xpReward": 10,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ".table-wrap { max-height: 360px; overflow: auto; } thead th { position: sticky; top: 0; background: #faf7f2; z-index: 2; }",
+    "starterTemplates": {
+      "css": "thead th {\n  /* Implement sticky header */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses position: sticky; top: 0; Applies opaque background-color",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses position: sticky; top: 0; Applies opaque background-color; Sets explicit z-index above table body rows",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-holy-grail-grid-areas",
+    "title": "Holy Grail Layout With Named Grid Areas",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nImplement the classic Holy Grail layout (header, sidebar, main content, aside, footer) using CSS grid-template-areas collapsing to a single column on mobile.\n\nAcceptance Checklist:\n- Uses grid-template-areas on desktop\n- Uses @media (max-width: 768px) single-column stack\n- Main expands flexibly (1fr)",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses grid-template-areas on desktop; Uses @media (max-width: 768px) single-column stack; Main expands flexibly (1fr)",
+    "explanation": "Named grid areas make complex two-dimensional page structures readable and easy to reorder responsively.",
+    "edgeCases": [
+      "Uses grid-template-areas on desktop",
+      "Uses @media (max-width: 768px) single-column stack",
+      "Main expands flexibly (1fr)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ".layout { display: grid; min-height: 100vh; grid-template-columns: 220px 1fr 220px; grid-template-rows: auto 1fr auto; grid-template-areas: 'h h h' 'l m r' 'f f f'; } @media (max-width: 768px) { .layout { grid-template-columns: 1fr; grid-template-areas: 'h' 'm' 'l' 'r' 'f'; } }",
+    "starterTemplates": {
+      "css": ".layout {\n  /* Define grid-template-areas */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses grid-template-areas on desktop; Uses @media (max-width: 768px) single-column stack",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses grid-template-areas on desktop; Uses @media (max-width: 768px) single-column stack; Main expands flexibly (1fr)",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-design-token-theming",
+    "title": "Themeable Card Using CSS Custom Properties",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nDefine semantic CSS custom properties (--surface, --text, --accent, --border) on :root with a [data-theme='dark'] override and style a card using var().\n\nAcceptance Checklist:\n- Defines tokens in :root\n- Overrides tokens in [data-theme='dark']\n- Component consumes only var(--...) tokens",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Defines tokens in :root; Overrides tokens in [data-theme='dark']; Component consumes only var(--...) tokens",
+    "explanation": "CSS custom properties cascade dynamically, enabling instant runtime theming without duplicating component selectors.",
+    "edgeCases": [
+      "Defines tokens in :root",
+      "Overrides tokens in [data-theme='dark']",
+      "Component consumes only var(--...) tokens"
+    ],
+    "xpReward": 20,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ":root { --surface: #fff; --text: #18181b; --accent: #d95d24; --border: #e6e0d6; } [data-theme='dark'] { --surface: #18181b; --text: #fafaf9; --border: #27272a; } .card { background: var(--surface); color: var(--text); border: 1px solid var(--border); }",
+    "starterTemplates": {
+      "css": ":root {\n  /* Define theme variables */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Defines tokens in :root; Overrides tokens in [data-theme='dark']",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Defines tokens in :root; Overrides tokens in [data-theme='dark']; Component consumes only var(--...) tokens",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-fluid-typography-clamp",
+    "title": "Fluid Responsive Typography With clamp()",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nScale a hero heading smoothly between 1.75rem on mobile and 3.5rem on wide desktops using CSS clamp(), paired with accessible line-height and measure.\n\nAcceptance Checklist:\n- Uses clamp(1.75rem, ..., 3.5rem)\n- Sets readable line-height (<= 1.2 for display)\n- Constrains paragraph width with max-width: 65ch",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses clamp(1.75rem, ..., 3.5rem); Sets readable line-height (<= 1.2 for display); Constrains paragraph width with max-width: 65ch",
+    "explanation": "clamp() eliminates abrupt breakpoint font jumps while ch units preserve comfortable reading line lengths.",
+    "edgeCases": [
+      "Uses clamp(1.75rem, ..., 3.5rem)",
+      "Sets readable line-height (<= 1.2 for display)",
+      "Constrains paragraph width with max-width: 65ch"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ".hero-title { font-size: clamp(1.75rem, 4vw + 1rem, 3.5rem); line-height: 1.1; } .hero-copy { max-width: 65ch; line-height: 1.6; }",
+    "starterTemplates": {
+      "css": ".hero-title {\n  /* Apply fluid clamp typography */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses clamp(1.75rem, ..., 3.5rem); Sets readable line-height (<= 1.2 for display)",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses clamp(1.75rem, ..., 3.5rem); Sets readable line-height (<= 1.2 for display); Constrains paragraph width with max-width: 65ch",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-equal-height-pricing-cards",
+    "title": "Equal-Height Cards With Pinned Bottom CTA",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nEnsure a row of cards with differing description lengths always share identical height with action buttons pinned flush to the bottom.\n\nAcceptance Checklist:\n- Grid/flex parent stretches items\n- Card uses display: flex; flex-direction: column\n- CTA button uses margin-top: auto",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Grid/flex parent stretches items; Card uses display: flex; flex-direction: column; CTA button uses margin-top: auto",
+    "explanation": "margin-top: auto inside a column flex container absorbs remaining vertical space, aligning every footer button horizontally.",
+    "edgeCases": [
+      "Grid/flex parent stretches items",
+      "Card uses display: flex; flex-direction: column",
+      "CTA button uses margin-top: auto"
+    ],
+    "xpReward": 20,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; } .card { display: flex; flex-direction: column; } .card .cta { margin-top: auto; }",
+    "starterTemplates": {
+      "css": ".cards {\n  /* Equal height row + pinned CTA */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Grid/flex parent stretches items; Card uses display: flex; flex-direction: column",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Grid/flex parent stretches items; Card uses display: flex; flex-direction: column; CTA button uses margin-top: auto",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-accessible-focus-reduced-motion",
+    "title": "Keyboard Focus Rings & Reduced Motion",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nStyle accessible keyboard-only focus indicators using :focus-visible and disable non-essential transitions inside prefers-reduced-motion: reduce.\n\nAcceptance Checklist:\n- Uses :focus-visible with high-contrast outline\n- Uses outline-offset for clarity\n- Wraps animations in @media (prefers-reduced-motion: reduce)",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses :focus-visible with high-contrast outline; Uses outline-offset for clarity; Wraps animations in @media (prefers-reduced-motion: reduce)",
+    "explanation": ":focus-visible preserves clean mouse interactions while keeping crisp keyboard navigation indicators for accessibility.",
+    "edgeCases": [
+      "Uses :focus-visible with high-contrast outline",
+      "Uses outline-offset for clarity",
+      "Wraps animations in @media (prefers-reduced-motion: reduce)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": "button:focus-visible { outline: 3px solid #d95d24; outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }",
+    "starterTemplates": {
+      "css": "button:focus-visible {\n  /* High-contrast focus ring */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses :focus-visible with high-contrast outline; Uses outline-offset for clarity",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses :focus-visible with high-contrast outline; Uses outline-offset for clarity; Wraps animations in @media (prefers-reduced-motion: reduce)",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "slug": "css-aspect-ratio-overlay-badge",
+    "title": "Aspect-Ratio Media Card With Positioned Badge",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "difficulty": "HARD",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nCreate a responsive 16:9 media card with object-fit: cover, a positioned top-right difficulty badge, and a bottom gradient scrim ensuring readable overlay text.\n\nAcceptance Checklist:\n- Uses aspect-ratio: 16 / 9 and overflow: hidden\n- Uses object-fit: cover on img\n- Positions badge with position: absolute inside position: relative card",
+    "constraintsText": "Semantic standards-compliant markup; zero inline event handlers; accessible labels and contrast.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Visual layout & semantic DOM matching the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses aspect-ratio: 16 / 9 and overflow: hidden; Uses object-fit: cover on img; Positions badge with position: absolute inside position: relative card",
+    "explanation": "aspect-ratio reserves exact geometry prior to image load while a gradient scrim maintains WCAG text contrast over arbitrary imagery.",
+    "edgeCases": [
+      "Uses aspect-ratio: 16 / 9 and overflow: hidden",
+      "Uses object-fit: cover on img",
+      "Positions badge with position: absolute inside position: relative card"
+    ],
+    "xpReward": 35,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "css",
+    "referenceSolution": ".media-card { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.75rem; } .media-card img { width: 100%; height: 100%; object-fit: cover; } .badge { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 2; } .scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7), transparent); }",
+    "starterTemplates": {
+      "css": ".media-card {\n  /* 16:9 media card + overlay badge */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses aspect-ratio: 16 / 9 and overflow: hidden; Uses object-fit: cover on img",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses aspect-ratio: 16 / 9 and overflow: hidden; Uses object-fit: cover on img; Positions badge with position: absolute inside position: relative card",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  }
+]

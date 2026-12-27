@@ -15,6 +15,7 @@ import com.codearena.entity.User;
 import com.codearena.entity.UserProblemSolve;
 import com.codearena.entity.UserRole;
 import com.codearena.exception.ExecutionUnavailableException;
+import com.codearena.exception.ResourceNotFoundException;
 import com.codearena.repository.ProblemRepository;
 import com.codearena.repository.SubmissionRepository;
 import com.codearena.repository.TestCaseRepository;
@@ -286,6 +287,83 @@ class SubmissionServiceTest {
 		assertThat(history.get(0).problemSlug()).isEqualTo("two-sum");
 		assertThat(history.get(0).xpAwarded()).isZero();
 		verify(submissionRepository).findByUserIdAndProblemIdOrderByCreatedAtDesc(42L, 100L);
+	}
+
+	@Test
+	void runCodeAllowsPublishedProblemUnderActivePublishedAvailableSubject() {
+		CodeExecutionEngine stubEngine = MockCodeExecutionEngine.withHandler(judge0Properties, req ->
+				new ExecutionResult(
+						SubmissionVerdict.ACCEPTED,
+						8,
+						256,
+						null,
+						null,
+						List.of(new TestCaseExecutionResult(
+								1L, 1, true, SubmissionVerdict.ACCEPTED, "OUT", null, 8, 256
+						))
+				)
+		);
+		SubmissionService service = createSubmissionService(stubEngine);
+		User user = buildUser(10L, "student@college.edu");
+		Problem problem = buildProblem(100L, "two-sum", 10);
+		problem.getSubject().setActive(true);
+		problem.getSubject().setPublished(true);
+		problem.getSubject().setComingSoon(false);
+
+		when(userRepository.findByEmailIgnoreCase("student@college.edu")).thenReturn(Optional.of(user));
+		when(problemRepository.findBySlugAndPublishedTrue("two-sum")).thenReturn(Optional.of(problem));
+		when(testCaseRepository.findByProblemIdAndSampleTrueOrderByOrderIndexAsc(100L))
+				.thenReturn(List.of(buildTestCase(1L, 1, true, "IN", "OUT")));
+
+		RunCodeResponse response = service.runCode(
+				"two-sum",
+				new CodeExecutionRequest("python", "print('OUT')"),
+				"student@college.edu"
+		);
+		assertThat(response.overallVerdict()).isEqualTo(SubmissionVerdict.ACCEPTED);
+	}
+
+	@Test
+	void runAndSubmitRejectInactiveUnpublishedComingSoonSubjectsAndUnpublishedProblems() {
+		SubmissionService service = createSubmissionService(new MockCodeExecutionEngine(judge0Properties));
+		User user = buildUser(10L, "student@college.edu");
+		when(userRepository.findByEmailIgnoreCase("student@college.edu")).thenReturn(Optional.of(user));
+
+		// 1. Unpublished problem (repository returns empty for findBySlugAndPublishedTrue)
+		when(problemRepository.findBySlugAndPublishedTrue("draft-prob")).thenReturn(Optional.empty());
+		assertThatThrownBy(() -> service.runCode("draft-prob", new CodeExecutionRequest("java", "class Main {}"), "student@college.edu"))
+				.isInstanceOf(ResourceNotFoundException.class);
+		assertThatThrownBy(() -> service.submitSolution("draft-prob", new CodeExecutionRequest("java", "class Main {}"), "student@college.edu"))
+				.isInstanceOf(ResourceNotFoundException.class);
+
+		// 2. Inactive subject
+		Problem inactiveSubjectProblem = buildProblem(101L, "inactive-sub-prob", 10);
+		inactiveSubjectProblem.getSubject().setActive(false);
+		when(problemRepository.findBySlugAndPublishedTrue("inactive-sub-prob")).thenReturn(Optional.of(inactiveSubjectProblem));
+		assertThatThrownBy(() -> service.runCode("inactive-sub-prob", new CodeExecutionRequest("java", "class Main {}"), "student@college.edu"))
+				.isInstanceOf(ResourceNotFoundException.class);
+		assertThatThrownBy(() -> service.submitSolution("inactive-sub-prob", new CodeExecutionRequest("java", "class Main {}"), "student@college.edu"))
+				.isInstanceOf(ResourceNotFoundException.class);
+
+		// 3. Unpublished subject
+		Problem unpublishedSubjectProblem = buildProblem(102L, "unpub-sub-prob", 10);
+		unpublishedSubjectProblem.getSubject().setPublished(false);
+		when(problemRepository.findBySlugAndPublishedTrue("unpub-sub-prob")).thenReturn(Optional.of(unpublishedSubjectProblem));
+		assertThatThrownBy(() -> service.runCode("unpub-sub-prob", new CodeExecutionRequest("java", "class Main {}"), "student@college.edu"))
+				.isInstanceOf(ResourceNotFoundException.class);
+		assertThatThrownBy(() -> service.submitSolution("unpub-sub-prob", new CodeExecutionRequest("java", "class Main {}"), "student@college.edu"))
+				.isInstanceOf(ResourceNotFoundException.class);
+
+		// 4. Coming Soon subject
+		Problem comingSoonSubjectProblem = buildProblem(103L, "soon-sub-prob", 10);
+		comingSoonSubjectProblem.getSubject().setComingSoon(true);
+		when(problemRepository.findBySlugAndPublishedTrue("soon-sub-prob")).thenReturn(Optional.of(comingSoonSubjectProblem));
+		assertThatThrownBy(() -> service.runCode("soon-sub-prob", new CodeExecutionRequest("java", "class Main {}"), "student@college.edu"))
+				.isInstanceOf(ResourceNotFoundException.class);
+		assertThatThrownBy(() -> service.submitSolution("soon-sub-prob", new CodeExecutionRequest("java", "class Main {}"), "student@college.edu"))
+				.isInstanceOf(ResourceNotFoundException.class);
+
+		verifyNoInteractions(testCaseRepository, submissionRepository, userProblemSolveRepository);
 	}
 
 	private SubmissionService createSubmissionService(CodeExecutionEngine engine) {

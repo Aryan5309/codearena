@@ -14,6 +14,7 @@ import com.codearena.security.RestAccessDeniedHandler;
 import com.codearena.security.RestAuthenticationEntryPoint;
 import com.codearena.security.SecurityConfig;
 import com.codearena.service.AuthService;
+import com.codearena.service.RefreshTokenService;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,7 @@ import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
+import org.springframework.http.ResponseCookie;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -54,6 +56,9 @@ class AuthControllerTest {
 	private AuthService authService;
 
 	@MockitoBean
+	private RefreshTokenService refreshTokenService;
+
+	@MockitoBean
 	private UserRepository userRepository;
 
 	@Test
@@ -61,7 +66,9 @@ class AuthControllerTest {
 		UserProfileResponse user = new UserProfileResponse(
 				1L, "Rohan Sharma", "rohan_cs25", "rohan@college.edu", UserRole.STUDENT, 0, Instant.now()
 		);
-		when(authService.register(any())).thenReturn(new AuthResponse("jwt-token", "Bearer", 86400000L, user));
+		when(authService.register(any())).thenReturn(new AuthResponse("jwt-token", "Bearer", 900000L, user));
+		when(refreshTokenService.issueRefreshCookieForEmail("rohan@college.edu", false))
+				.thenReturn(ResponseCookie.from("codearena_refresh_token", "raw-refresh").httpOnly(true).path("/api/auth").build());
 
 		mockMvc.perform(post("/api/auth/register")
 						.contentType(MediaType.APPLICATION_JSON)

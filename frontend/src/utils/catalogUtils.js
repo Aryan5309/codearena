@@ -71,10 +71,10 @@ export function extractCatalogErrorMessage(error, fallbackMessage) {
     return serverMessage || 'The requested subject could not be found.';
   }
   if (status === 400) {
-    return serverMessage || 'Invalid filter parameter provided.';
+    return serverMessage || 'Please check your filter selection and try again.';
   }
   if (!error?.response) {
-    return 'Unable to reach the CodeArena backend. Ensure the Spring Boot server is running.';
+    return 'Could not connect to CodeArena right now. Please check your internet connection and try again.';
   }
   return serverMessage || fallbackMessage;
 }
@@ -103,8 +103,9 @@ export function getSubjectSupportMeta(subject) {
       ? Math.max(0, subject.publishedProblemCount)
       : 0;
   const slug = String(subject?.slug || '').toLowerCase();
+  const isMarkedComingSoon = Boolean(subject?.comingSoon);
 
-  if (count > 0) {
+  if (count > 0 && !isMarkedComingSoon) {
     return {
       isReady: true,
       problemCount: count,
@@ -120,7 +121,7 @@ export function getSubjectSupportMeta(subject) {
       problemCount: 0,
       statusLabel: 'Coming Soon',
       trackKind: 'specialized',
-      note: 'Requires dedicated domain evaluation beyond console stdin/stdout judging.',
+      note: 'Interactive practice challenges for this subject are currently in development.',
     };
   }
 

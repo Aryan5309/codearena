@@ -1,5 +1,6 @@
 # Compiled Java & Maven artifacts
 backend/target/
+sql-runner/target/
 backend/.mvn/wrapper/maven-wrapper.jar
 
 # Node & Vite build artifacts
@@ -33,6 +34,9 @@ playwright/.cache/
 *credentials*.json
 *service-account*.json
 .secrets
+sql-sandbox/secrets/*
+!sql-sandbox/secrets/*.example
+!sql-sandbox/secrets/.gitignore
 
 # IDE & Editor files
 .idea/

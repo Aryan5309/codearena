@@ -1,0 +1,1305 @@
+{
+  "packId": "dbms-sql-stage19-4",
+  "version": "1.0.0",
+  "subjectSlug": "dbms",
+  "totalChallenges": 30,
+  "note": "Stage 19.4 DBMS SQL content pack. Additive JSON artifact; does not modify V1-V13 or enable SQL/DML execution.",
+  "difficultyBreakdown": {
+    "EASY": 7,
+    "MEDIUM": 12,
+    "HARD": 11
+  },
+  "challenges": [
+    {
+      "displayOrder": 1,
+      "category": "Basic SELECT, WHERE, ORDER BY, LIMIT",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-high-gpa-students",
+      "title": "High-GPA Computer Science Students",
+      "difficulty": "EASY",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 15,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Retrieve the `student_id`, `name`, and `gpa` of all students in the `'CS'` department whose `gpa` is at least `3.50`.\n\nReturn rows ordered by `gpa` descending, then `student_id` ascending.",
+      "schemaSql": "CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    gpa DECIMAL(3,2) NULL,\n    email VARCHAR(120) NULL,\n    admission_year INT NOT NULL\n);\n\nCREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(120) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    credits INT NOT NULL\n);\n\nCREATE TABLE enrollments (\n    enrollment_id INT PRIMARY KEY,\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    semester VARCHAR(20) NOT NULL,\n    score DECIMAL(5,2) NULL,\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"students\", \"description\": \"Enrolled university students across academic departments.\", \"columns\": [{\"name\": \"student_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"gpa\", \"type\": \"DECIMAL(3,2)\", \"nullable\": true}, {\"name\": \"email\", \"type\": \"VARCHAR(120)\", \"nullable\": true}, {\"name\": \"admission_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Aarav Mehta\", \"CS\", 3.85, \"aarav@uni.edu\", 2023], [2, \"Diya Nair\", \"CS\", 3.4, null, 2023], [3, \"Kabir Rao\", \"ECE\", 3.6, \"kabir@uni.edu\", 2022], [4, \"Meera Joshi\", \"CS\", 3.92, \"meera@uni.edu\", 2024], [5, \"Rohan Verma\", \"ME\", null, null, 2024], [6, \"Sana Khan\", \"ECE\", 3.6, \"sana@uni.edu\", 2023], [7, \"Vikram Das\", \"CS\", 3.1, \"vikram@uni.edu\", 2022]]}]}",
+      "starterQuery": "SELECT student_id, name, gpa\nFROM students\n-- Filter CS students with GPA >= 3.50\n;",
+      "referenceQuery": "SELECT student_id, name, gpa\nFROM students\nWHERE department = 'CS' AND gpa >= 3.50\nORDER BY gpa DESC, student_id ASC;",
+      "explanation": "Combining department and GPA conditions with AND filters out non-CS rows and NULL GPAs automatically (since NULL >= 3.50 evaluates to UNKNOWN). Multi-column ORDER BY ensures deterministic ordering on ties.",
+      "hints": [
+        "Use AND in the WHERE clause to enforce both conditions.",
+        "NULL GPA values are excluded automatically by >= comparisons."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO students VALUES\n    (1, 'Aarav Mehta', 'CS', 3.85, 'aarav@uni.edu', 2023),\n    (2, 'Diya Nair', 'CS', 3.4, NULL, 2023),\n    (3, 'Kabir Rao', 'ECE', 3.6, 'kabir@uni.edu', 2022),\n    (4, 'Meera Joshi', 'CS', 3.92, 'meera@uni.edu', 2024),\n    (5, 'Rohan Verma', 'ME', NULL, NULL, 2024),\n    (6, 'Sana Khan', 'ECE', 3.6, 'sana@uni.edu', 2023),\n    (7, 'Vikram Das', 'CS', 3.1, 'vikram@uni.edu', 2022);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"gpa\"], \"rows\": [[4, \"Meera Joshi\", 3.92], [1, \"Aarav Mehta\", 3.85]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO students VALUES\n    (10, 'Ananya Iyer', 'CS', 3.9, 'ananya@uni.edu', 2024),\n    (11, 'Dev Kapoor', 'CS', 3.55, 'dev@uni.edu', 2023),\n    (12, 'Elena Roy', 'CS', 3.5, NULL, 2022),\n    (13, 'Farhan Ali', 'ECE', 3.75, 'farhan@uni.edu', 2023),\n    (14, 'Gauri Sen', 'ME', 3.2, 'gauri@uni.edu', 2022),\n    (15, 'Harsh Patel', 'ECE', NULL, NULL, 2024);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"gpa\"], \"rows\": [[10, \"Ananya Iyer\", 3.9], [11, \"Dev Kapoor\", 3.55], [12, \"Elena Roy\", 3.5]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 2,
+      "category": "Basic SELECT, WHERE, ORDER BY, LIMIT",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-distinct-customer-cities",
+      "title": "Distinct Customer Cities",
+      "difficulty": "EASY",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 15,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "List every unique `city` where at least one customer lives.\n\nSort the cities alphabetically in ascending order (`city ASC`).",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"customers\", \"description\": \"Registered storefront customers.\", \"columns\": [{\"name\": \"customer_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"city\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"signup_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Asha Rao\", \"Bengaluru\", 2022], [2, \"Bharat Singh\", \"Mumbai\", 2023], [3, \"Chitra Das\", \"Bengaluru\", 2023], [4, \"Deepak Jain\", \"Delhi\", 2024], [5, \"Esha Verma\", \"Pune\", 2024]]}]}",
+      "starterQuery": "SELECT city\nFROM customers\n-- Return unique cities sorted alphabetically\n;",
+      "referenceQuery": "SELECT DISTINCT city\nFROM customers\nORDER BY city ASC;",
+      "explanation": "SELECT DISTINCT removes duplicate city values so each city appears only once. ORDER BY city ASC sorts the deduplicated result alphabetically.",
+      "hints": [
+        "Add the DISTINCT keyword immediately after SELECT."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO customers VALUES\n    (1, 'Asha Rao', 'Bengaluru', 2022),\n    (2, 'Bharat Singh', 'Mumbai', 2023),\n    (3, 'Chitra Das', 'Bengaluru', 2023),\n    (4, 'Deepak Jain', 'Delhi', 2024),\n    (5, 'Esha Verma', 'Pune', 2024);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"city\"], \"rows\": [[\"Bengaluru\"], [\"Delhi\"], [\"Mumbai\"], [\"Pune\"]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO customers VALUES\n    (11, 'Gopal Rao', 'Hyderabad', 2022),\n    (12, 'Hina Shah', 'Mumbai', 2023),\n    (13, 'Ishan Sen', 'Hyderabad', 2024),\n    (14, 'Jiya Patel', 'Kolkata', 2024);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"city\"], \"rows\": [[\"Hyderabad\"], [\"Kolkata\"], [\"Mumbai\"]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 3,
+      "category": "Basic SELECT, WHERE, ORDER BY, LIMIT",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-students-missing-email",
+      "title": "Students Missing Email Contact",
+      "difficulty": "EASY",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 15,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Find all students whose `email` is missing (`NULL`) **or** whose `gpa` is missing (`NULL`).\n\nReturn `student_id`, `name`, and `department`, ordered by `student_id` ascending.",
+      "schemaSql": "CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    gpa DECIMAL(3,2) NULL,\n    email VARCHAR(120) NULL,\n    admission_year INT NOT NULL\n);\n\nCREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(120) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    credits INT NOT NULL\n);\n\nCREATE TABLE enrollments (\n    enrollment_id INT PRIMARY KEY,\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    semester VARCHAR(20) NOT NULL,\n    score DECIMAL(5,2) NULL,\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"students\", \"description\": \"Enrolled university students across academic departments.\", \"columns\": [{\"name\": \"student_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"gpa\", \"type\": \"DECIMAL(3,2)\", \"nullable\": true}, {\"name\": \"email\", \"type\": \"VARCHAR(120)\", \"nullable\": true}, {\"name\": \"admission_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Aarav Mehta\", \"CS\", 3.85, \"aarav@uni.edu\", 2023], [2, \"Diya Nair\", \"CS\", 3.4, null, 2023], [3, \"Kabir Rao\", \"ECE\", 3.6, \"kabir@uni.edu\", 2022], [4, \"Meera Joshi\", \"CS\", 3.92, \"meera@uni.edu\", 2024], [5, \"Rohan Verma\", \"ME\", null, null, 2024], [6, \"Sana Khan\", \"ECE\", 3.6, \"sana@uni.edu\", 2023], [7, \"Vikram Das\", \"CS\", 3.1, \"vikram@uni.edu\", 2022]]}]}",
+      "starterQuery": "SELECT student_id, name, department\nFROM students\n-- Match rows where email or gpa is NULL\n;",
+      "referenceQuery": "SELECT student_id, name, department\nFROM students\nWHERE email IS NULL OR gpa IS NULL\nORDER BY student_id ASC;",
+      "explanation": "In SQL three-valued logic, `email = NULL` always yields UNKNOWN. You must use `IS NULL` to test for missing values.",
+      "hints": [
+        "Never use = NULL in SQL; use IS NULL instead."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO students VALUES\n    (1, 'Aarav Mehta', 'CS', 3.85, 'aarav@uni.edu', 2023),\n    (2, 'Diya Nair', 'CS', 3.4, NULL, 2023),\n    (3, 'Kabir Rao', 'ECE', 3.6, 'kabir@uni.edu', 2022),\n    (4, 'Meera Joshi', 'CS', 3.92, 'meera@uni.edu', 2024),\n    (5, 'Rohan Verma', 'ME', NULL, NULL, 2024),\n    (6, 'Sana Khan', 'ECE', 3.6, 'sana@uni.edu', 2023),\n    (7, 'Vikram Das', 'CS', 3.1, 'vikram@uni.edu', 2022);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"department\"], \"rows\": [[2, \"Diya Nair\", \"CS\"], [5, \"Rohan Verma\", \"ME\"]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO students VALUES\n    (10, 'Ananya Iyer', 'CS', 3.9, 'ananya@uni.edu', 2024),\n    (11, 'Dev Kapoor', 'CS', 3.55, 'dev@uni.edu', 2023),\n    (12, 'Elena Roy', 'CS', 3.5, NULL, 2022),\n    (13, 'Farhan Ali', 'ECE', 3.75, 'farhan@uni.edu', 2023),\n    (14, 'Gauri Sen', 'ME', 3.2, 'gauri@uni.edu', 2022),\n    (15, 'Harsh Patel', 'ECE', NULL, NULL, 2024);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"department\"], \"rows\": [[12, \"Elena Roy\", \"CS\"], [15, \"Harsh Patel\", \"ECE\"]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 4,
+      "category": "Basic SELECT, WHERE, ORDER BY, LIMIT",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-top-expensive-products",
+      "title": "Top 3 Most Expensive Products",
+      "difficulty": "EASY",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 15,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Return the 3 most expensive products from the `products` table.\n\nInclude `product_name`, `category`, and `unit_price`. Order by `unit_price` descending, then `product_name` ascending, and limit to `3` rows.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}]}",
+      "starterQuery": "SELECT product_name, category, unit_price\nFROM products\n-- Order by price descending and return top 3\n;",
+      "referenceQuery": "SELECT product_name, category, unit_price\nFROM products\nORDER BY unit_price DESC, product_name ASC\nLIMIT 3;",
+      "explanation": "ORDER BY unit_price DESC places the highest-priced items first, and LIMIT 3 caps the result set to the top three rows.",
+      "hints": [
+        "Always specify ORDER BY before LIMIT so the top 3 rows are deterministic."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"product_name\", \"category\", \"unit_price\"], \"rows\": [[\"Monitor Arm\", \"Electronics\", 140.0], [\"Mechanical Keyboard\", \"Electronics\", 120.0], [\"Algorithms Guide\", \"Books\", 65.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"product_name\", \"category\", \"unit_price\"], \"rows\": [[\"4K Display\", \"Electronics\", 300.0], [\"Webcam HD\", \"Electronics\", 90.0], [\"DBMS Notes\", \"Books\", 45.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 5,
+      "category": "Basic SELECT, WHERE, ORDER BY, LIMIT",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-filtered-salary-band",
+      "title": "Filtered Mid-Level Salary Band",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Find employees who satisfy **all** of the following:\n1. Assigned to a department (`dept_id` is not `NULL`).\n2. Belong to department `10` or `20`.\n3. Earn between `90000` and `150000` inclusive.\n\nReturn `emp_id`, `name`, `dept_id`, and `salary`, ordered by `salary` descending then `name` ascending, returning at most `4` rows.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT emp_id, name, dept_id, salary\nFROM employees\n-- Apply dept_id, salary band, ordering, and LIMIT\n;",
+      "referenceQuery": "SELECT emp_id, name, dept_id, salary\nFROM employees\nWHERE dept_id IS NOT NULL\n  AND dept_id IN (10, 20)\n  AND salary BETWEEN 90000 AND 150000\nORDER BY salary DESC, name ASC\nLIMIT 4;",
+      "explanation": "Combining IS NOT NULL, IN, and inclusive BETWEEN precisely filters the target employee cohort. Multi-key sorting with name ASC breaks salary ties deterministically.",
+      "hints": [
+        "BETWEEN is inclusive of both boundary values (90000 and 150000)."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"emp_id\", \"name\", \"dept_id\", \"salary\"], \"rows\": [[2, \"Arjun Rao\", 10, 120000.0], [3, \"Neha Gupta\", 10, 120000.0], [5, \"Kavya Menon\", 20, 102000.0], [4, \"Siddharth Jain\", 20, 95000.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"emp_id\", \"name\", \"dept_id\", \"salary\"], \"rows\": [[102, \"Nikhil Das\", 10, 150000.0], [105, \"Sneha Roy\", 20, 135000.0], [104, \"Rishi Malhotra\", 20, 130000.0], [103, \"Pooja Bhatt\", 10, 110000.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 6,
+      "category": "Aggregate functions, GROUP BY, HAVING",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-department-student-counts",
+      "title": "Student Count per Department",
+      "difficulty": "EASY",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 15,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "For each `department`, count:\n- `total_students`: all student rows in that department (`COUNT(*)`)\n- `students_with_gpa`: students with a non-NULL `gpa` (`COUNT(gpa)`)\n\nOrder the results by `department` ascending.",
+      "schemaSql": "CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    gpa DECIMAL(3,2) NULL,\n    email VARCHAR(120) NULL,\n    admission_year INT NOT NULL\n);\n\nCREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(120) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    credits INT NOT NULL\n);\n\nCREATE TABLE enrollments (\n    enrollment_id INT PRIMARY KEY,\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    semester VARCHAR(20) NOT NULL,\n    score DECIMAL(5,2) NULL,\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"students\", \"description\": \"Enrolled university students across academic departments.\", \"columns\": [{\"name\": \"student_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"gpa\", \"type\": \"DECIMAL(3,2)\", \"nullable\": true}, {\"name\": \"email\", \"type\": \"VARCHAR(120)\", \"nullable\": true}, {\"name\": \"admission_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Aarav Mehta\", \"CS\", 3.85, \"aarav@uni.edu\", 2023], [2, \"Diya Nair\", \"CS\", 3.4, null, 2023], [3, \"Kabir Rao\", \"ECE\", 3.6, \"kabir@uni.edu\", 2022], [4, \"Meera Joshi\", \"CS\", 3.92, \"meera@uni.edu\", 2024], [5, \"Rohan Verma\", \"ME\", null, null, 2024], [6, \"Sana Khan\", \"ECE\", 3.6, \"sana@uni.edu\", 2023], [7, \"Vikram Das\", \"CS\", 3.1, \"vikram@uni.edu\", 2022]]}]}",
+      "starterQuery": "SELECT department,\n       COUNT(*) AS total_students,\n       -- Count non-NULL GPAs\nFROM students\nGROUP BY department\nORDER BY department ASC;",
+      "referenceQuery": "SELECT department,\n       COUNT(*) AS total_students,\n       COUNT(gpa) AS students_with_gpa\nFROM students\nGROUP BY department\nORDER BY department ASC;",
+      "explanation": "`COUNT(*)` counts every row in a group, whereas `COUNT(column)` skips rows where that column is NULL. This distinction is vital when optional attributes are present.",
+      "hints": [
+        "Use COUNT(gpa) rather than COUNT(*) to ignore NULL GPAs."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO students VALUES\n    (1, 'Aarav Mehta', 'CS', 3.85, 'aarav@uni.edu', 2023),\n    (2, 'Diya Nair', 'CS', 3.4, NULL, 2023),\n    (3, 'Kabir Rao', 'ECE', 3.6, 'kabir@uni.edu', 2022),\n    (4, 'Meera Joshi', 'CS', 3.92, 'meera@uni.edu', 2024),\n    (5, 'Rohan Verma', 'ME', NULL, NULL, 2024),\n    (6, 'Sana Khan', 'ECE', 3.6, 'sana@uni.edu', 2023),\n    (7, 'Vikram Das', 'CS', 3.1, 'vikram@uni.edu', 2022);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"department\", \"total_students\", \"students_with_gpa\"], \"rows\": [[\"CS\", 4, 4], [\"ECE\", 2, 2], [\"ME\", 1, 0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO students VALUES\n    (10, 'Ananya Iyer', 'CS', 3.9, 'ananya@uni.edu', 2024),\n    (11, 'Dev Kapoor', 'CS', 3.55, 'dev@uni.edu', 2023),\n    (12, 'Elena Roy', 'CS', 3.5, NULL, 2022),\n    (13, 'Farhan Ali', 'ECE', 3.75, 'farhan@uni.edu', 2023),\n    (14, 'Gauri Sen', 'ME', 3.2, 'gauri@uni.edu', 2022),\n    (15, 'Harsh Patel', 'ECE', NULL, NULL, 2024);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"department\", \"total_students\", \"students_with_gpa\"], \"rows\": [[\"CS\", 3, 3], [\"ECE\", 2, 1], [\"ME\", 1, 1]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 7,
+      "category": "Aggregate functions, GROUP BY, HAVING",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-product-price-summary",
+      "title": "Product Price Summary by Category",
+      "difficulty": "EASY",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 15,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "For each product `category`, compute:\n- `min_price`\n- `max_price`\n- `avg_price` rounded to 2 decimal places (`ROUND(AVG(unit_price), 2)`)\n\nOrder results by `category` ascending.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}]}",
+      "starterQuery": "SELECT category,\n       MIN(unit_price) AS min_price,\n       MAX(unit_price) AS max_price,\n       -- Compute rounded average price\nFROM products\nGROUP BY category\nORDER BY category ASC;",
+      "referenceQuery": "SELECT category,\n       MIN(unit_price) AS min_price,\n       MAX(unit_price) AS max_price,\n       ROUND(AVG(unit_price), 2) AS avg_price\nFROM products\nGROUP BY category\nORDER BY category ASC;",
+      "explanation": "GROUP BY collapses rows sharing the same category so MIN, MAX, and AVG summarize prices within each category. ROUND(..., 2) ensures deterministic numeric precision.",
+      "hints": [
+        "Use ROUND(AVG(unit_price), 2) AS avg_price."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"category\", \"min_price\", \"max_price\", \"avg_price\"], \"rows\": [[\"Books\", 35.0, 65.0, 50.0], [\"Electronics\", 40.0, 140.0, 100.0], [\"Office\", 50.0, 50.0, 50.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"category\", \"min_price\", \"max_price\", \"avg_price\"], \"rows\": [[\"Books\", 45.0, 45.0, 45.0], [\"Electronics\", 30.0, 300.0, 140.0], [\"Office\", 25.0, 25.0, 25.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 8,
+      "category": "Aggregate functions, GROUP BY, HAVING",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-popular-course-semesters",
+      "title": "Popular Courses with High Enrollment",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Find every `course_id` that has **at least 2** graded enrollments (`score IS NOT NULL`).\n\nReturn `course_id`, `graded_count`, and `avg_score` rounded to 2 decimal places. Order by `graded_count` descending, then `course_id` ascending.",
+      "schemaSql": "CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    gpa DECIMAL(3,2) NULL,\n    email VARCHAR(120) NULL,\n    admission_year INT NOT NULL\n);\n\nCREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(120) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    credits INT NOT NULL\n);\n\nCREATE TABLE enrollments (\n    enrollment_id INT PRIMARY KEY,\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    semester VARCHAR(20) NOT NULL,\n    score DECIMAL(5,2) NULL,\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"students\", \"description\": \"Enrolled university students across academic departments.\", \"columns\": [{\"name\": \"student_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"gpa\", \"type\": \"DECIMAL(3,2)\", \"nullable\": true}, {\"name\": \"email\", \"type\": \"VARCHAR(120)\", \"nullable\": true}, {\"name\": \"admission_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Aarav Mehta\", \"CS\", 3.85, \"aarav@uni.edu\", 2023], [2, \"Diya Nair\", \"CS\", 3.4, null, 2023], [3, \"Kabir Rao\", \"ECE\", 3.6, \"kabir@uni.edu\", 2022], [4, \"Meera Joshi\", \"CS\", 3.92, \"meera@uni.edu\", 2024], [5, \"Rohan Verma\", \"ME\", null, null, 2024], [6, \"Sana Khan\", \"ECE\", 3.6, \"sana@uni.edu\", 2023], [7, \"Vikram Das\", \"CS\", 3.1, \"vikram@uni.edu\", 2022]]}, {\"name\": \"courses\", \"description\": \"Course catalog offered by each department.\", \"columns\": [{\"name\": \"course_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"title\", \"type\": \"VARCHAR(120)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"credits\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Database Systems\", \"CS\", 4], [102, \"Operating Systems\", \"CS\", 4], [103, \"Digital Circuits\", \"ECE\", 3], [104, \"Thermodynamics\", \"ME\", 3]]}, {\"name\": \"enrollments\", \"description\": \"Student course enrollments per semester with optional final score.\", \"columns\": [{\"name\": \"enrollment_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"student_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"course_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"semester\", \"type\": \"VARCHAR(20)\", \"nullable\": false}, {\"name\": \"score\", \"type\": \"DECIMAL(5,2)\", \"nullable\": true}], \"sampleRows\": [[1, 1, 101, \"Fall 2024\", 92.0], [2, 1, 102, \"Fall 2024\", 88.0], [3, 2, 101, \"Fall 2024\", 78.0], [4, 3, 101, \"Fall 2024\", 85.0], [5, 3, 103, \"Fall 2024\", 91.0], [6, 4, 101, \"Fall 2024\", 96.0], [7, 4, 102, \"Spring 2025\", null], [8, 6, 103, \"Fall 2024\", 82.0], [9, 7, 102, \"Fall 2024\", 69.0]]}]}",
+      "starterQuery": "SELECT course_id,\n       COUNT(score) AS graded_count,\n       ROUND(AVG(score), 2) AS avg_score\nFROM enrollments\n-- Filter NULL scores and groups with fewer than 2 graded rows\nGROUP BY course_id;",
+      "referenceQuery": "SELECT course_id,\n       COUNT(score) AS graded_count,\n       ROUND(AVG(score), 2) AS avg_score\nFROM enrollments\nWHERE score IS NOT NULL\nGROUP BY course_id\nHAVING COUNT(score) >= 2\nORDER BY graded_count DESC, course_id ASC;",
+      "explanation": "WHERE filters individual rows before grouping (excluding ungraded NULL scores), while HAVING filters groups after aggregation so only courses with 2+ graded rows remain.",
+      "hints": [
+        "Put row-level NULL filtering in WHERE and group-count filtering in HAVING."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO students VALUES\n    (1, 'Aarav Mehta', 'CS', 3.85, 'aarav@uni.edu', 2023),\n    (2, 'Diya Nair', 'CS', 3.4, NULL, 2023),\n    (3, 'Kabir Rao', 'ECE', 3.6, 'kabir@uni.edu', 2022),\n    (4, 'Meera Joshi', 'CS', 3.92, 'meera@uni.edu', 2024),\n    (5, 'Rohan Verma', 'ME', NULL, NULL, 2024),\n    (6, 'Sana Khan', 'ECE', 3.6, 'sana@uni.edu', 2023),\n    (7, 'Vikram Das', 'CS', 3.1, 'vikram@uni.edu', 2022);\n\nINSERT INTO courses VALUES\n    (101, 'Database Systems', 'CS', 4),\n    (102, 'Operating Systems', 'CS', 4),\n    (103, 'Digital Circuits', 'ECE', 3),\n    (104, 'Thermodynamics', 'ME', 3);\n\nINSERT INTO enrollments VALUES\n    (1, 1, 101, 'Fall 2024', 92.0),\n    (2, 1, 102, 'Fall 2024', 88.0),\n    (3, 2, 101, 'Fall 2024', 78.0),\n    (4, 3, 101, 'Fall 2024', 85.0),\n    (5, 3, 103, 'Fall 2024', 91.0),\n    (6, 4, 101, 'Fall 2024', 96.0),\n    (7, 4, 102, 'Spring 2025', NULL),\n    (8, 6, 103, 'Fall 2024', 82.0),\n    (9, 7, 102, 'Fall 2024', 69.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"course_id\", \"graded_count\", \"avg_score\"], \"rows\": [[101, 4, 87.75], [102, 2, 78.5], [103, 2, 86.5]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO students VALUES\n    (10, 'Ananya Iyer', 'CS', 3.9, 'ananya@uni.edu', 2024),\n    (11, 'Dev Kapoor', 'CS', 3.55, 'dev@uni.edu', 2023),\n    (12, 'Elena Roy', 'CS', 3.5, NULL, 2022),\n    (13, 'Farhan Ali', 'ECE', 3.75, 'farhan@uni.edu', 2023),\n    (14, 'Gauri Sen', 'ME', 3.2, 'gauri@uni.edu', 2022),\n    (15, 'Harsh Patel', 'ECE', NULL, NULL, 2024);\n\nINSERT INTO courses VALUES\n    (201, 'Algorithms', 'CS', 4),\n    (202, 'Computer Networks', 'CS', 3),\n    (203, 'Signals and Systems', 'ECE', 4),\n    (204, 'Fluid Mechanics', 'ME', 3);\n\nINSERT INTO enrollments VALUES\n    (20, 10, 201, 'Fall 2024', 95.0),\n    (21, 10, 202, 'Fall 2024', 90.0),\n    (22, 11, 201, 'Fall 2024', 84.0),\n    (23, 12, 201, 'Fall 2024', NULL),\n    (24, 13, 201, 'Fall 2024', 88.0),\n    (25, 13, 203, 'Fall 2024', 79.0),\n    (26, 14, 204, 'Fall 2024', 74.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"course_id\", \"graded_count\", \"avg_score\"], \"rows\": [[201, 3, 89.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 9,
+      "category": "Aggregate functions, GROUP BY, HAVING",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-high-average-salary-depts",
+      "title": "Departments Above Average Payroll",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Consider only employees assigned to a department (`dept_id IS NOT NULL`). Find each `dept_id` whose average salary is **strictly greater than `95000`**.\n\nReturn `dept_id`, `headcount`, and `avg_salary` rounded to 2 decimal places, ordered by `avg_salary` descending.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT dept_id,\n       COUNT(*) AS headcount,\n       ROUND(AVG(salary), 2) AS avg_salary\nFROM employees\n-- Exclude NULL dept_id and keep avg_salary > 95000\nGROUP BY dept_id;",
+      "referenceQuery": "SELECT dept_id,\n       COUNT(*) AS headcount,\n       ROUND(AVG(salary), 2) AS avg_salary\nFROM employees\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id\nHAVING AVG(salary) > 95000\nORDER BY avg_salary DESC;",
+      "explanation": "Filtering `dept_id IS NOT NULL` in WHERE prevents unassigned contractors from forming a NULL group. HAVING AVG(salary) > 95000 keeps only departments exceeding the threshold.",
+      "hints": [
+        "Use HAVING AVG(salary) > 95000 (do not reference the SELECT alias in HAVING for strict SQL compatibility)."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_id\", \"headcount\", \"avg_salary\"], \"rows\": [[10, 3, 140000.0], [20, 2, 98500.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_id\", \"headcount\", \"avg_salary\"], \"rows\": [[10, 3, 153333.33], [20, 2, 132500.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 10,
+      "category": "Aggregate functions, GROUP BY, HAVING",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-completed-order-revenue",
+      "title": "Order Revenue and Total Units",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "For each `order_id` in `order_items`, calculate:\n- `total_units`: total quantity across all line items (`SUM(quantity)`)\n- `distinct_products`: unique product count (`COUNT(DISTINCT product_id)`)\n- `order_revenue`: `ROUND(SUM(quantity * unit_price), 2)`\n\nKeep only orders with `order_revenue >= 130.00`. Order by `order_revenue` descending, then `order_id` ascending.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"customers\", \"description\": \"Registered storefront customers.\", \"columns\": [{\"name\": \"customer_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"city\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"signup_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Asha Rao\", \"Bengaluru\", 2022], [2, \"Bharat Singh\", \"Mumbai\", 2023], [3, \"Chitra Das\", \"Bengaluru\", 2023], [4, \"Deepak Jain\", \"Delhi\", 2024], [5, \"Esha Verma\", \"Pune\", 2024]]}, {\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}, {\"name\": \"orders\", \"description\": \"Customer orders with date and lifecycle status.\", \"columns\": [{\"name\": \"order_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"customer_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"order_date\", \"type\": \"DATE\", \"nullable\": false}, {\"name\": \"status\", \"type\": \"VARCHAR(20)\", \"nullable\": false}], \"sampleRows\": [[1001, 1, \"2025-01-10\", \"COMPLETED\"], [1002, 1, \"2025-01-20\", \"COMPLETED\"], [1003, 2, \"2025-01-15\", \"COMPLETED\"], [1004, 3, \"2025-01-18\", \"CANCELLED\"], [1005, 4, \"2025-01-22\", \"COMPLETED\"], [1006, 2, \"2025-01-25\", \"CANCELLED\"]]}, {\"name\": \"order_items\", \"description\": \"Line items belonging to each order.\", \"columns\": [{\"name\": \"item_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"order_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"product_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"quantity\", \"type\": \"INT\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}], \"sampleRows\": [[1, 1001, 101, 1, 120.0], [2, 1001, 104, 2, 35.0], [3, 1002, 103, 1, 140.0], [4, 1003, 102, 3, 40.0], [5, 1004, 105, 1, 65.0], [6, 1005, 105, 2, 65.0]]}]}",
+      "starterQuery": "SELECT order_id,\n       SUM(quantity) AS total_units,\n       COUNT(DISTINCT product_id) AS distinct_products,\n       ROUND(SUM(quantity * unit_price), 2) AS order_revenue\nFROM order_items\nGROUP BY order_id\n-- Filter orders with revenue >= 130.00\n;",
+      "referenceQuery": "SELECT order_id,\n       SUM(quantity) AS total_units,\n       COUNT(DISTINCT product_id) AS distinct_products,\n       ROUND(SUM(quantity * unit_price), 2) AS order_revenue\nFROM order_items\nGROUP BY order_id\nHAVING SUM(quantity * unit_price) >= 130.00\nORDER BY order_revenue DESC, order_id ASC;",
+      "explanation": "Aggregating `quantity * unit_price` directly computes accurate line-level revenue before grouping. COUNT(DISTINCT product_id) prevents double-counting repeated products.",
+      "hints": [
+        "Multiply quantity * unit_price inside SUM(...) before comparing in HAVING."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO customers VALUES\n    (1, 'Asha Rao', 'Bengaluru', 2022),\n    (2, 'Bharat Singh', 'Mumbai', 2023),\n    (3, 'Chitra Das', 'Bengaluru', 2023),\n    (4, 'Deepak Jain', 'Delhi', 2024),\n    (5, 'Esha Verma', 'Pune', 2024);\n\nINSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);\n\nINSERT INTO orders VALUES\n    (1001, 1, '2025-01-10', 'COMPLETED'),\n    (1002, 1, '2025-01-20', 'COMPLETED'),\n    (1003, 2, '2025-01-15', 'COMPLETED'),\n    (1004, 3, '2025-01-18', 'CANCELLED'),\n    (1005, 4, '2025-01-22', 'COMPLETED'),\n    (1006, 2, '2025-01-25', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (1, 1001, 101, 1, 120.0),\n    (2, 1001, 104, 2, 35.0),\n    (3, 1002, 103, 1, 140.0),\n    (4, 1003, 102, 3, 40.0),\n    (5, 1004, 105, 1, 65.0),\n    (6, 1005, 105, 2, 65.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"order_id\", \"total_units\", \"distinct_products\", \"order_revenue\"], \"rows\": [[1001, 3, 2, 190.0], [1002, 1, 1, 140.0], [1005, 2, 1, 130.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO customers VALUES\n    (11, 'Gopal Rao', 'Hyderabad', 2022),\n    (12, 'Hina Shah', 'Mumbai', 2023),\n    (13, 'Ishan Sen', 'Hyderabad', 2024),\n    (14, 'Jiya Patel', 'Kolkata', 2024);\n\nINSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);\n\nINSERT INTO orders VALUES\n    (2001, 11, '2025-02-01', 'COMPLETED'),\n    (2002, 11, '2025-02-10', 'COMPLETED'),\n    (2003, 12, '2025-02-05', 'CANCELLED'),\n    (2004, 13, '2025-02-12', 'COMPLETED'),\n    (2005, 14, '2025-02-14', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (11, 2001, 201, 2, 90.0),\n    (12, 2002, 204, 1, 45.0),\n    (13, 2004, 203, 1, 300.0),\n    (14, 2004, 202, 2, 30.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"order_id\", \"total_units\", \"distinct_products\", \"order_revenue\"], \"rows\": [[2004, 3, 2, 360.0], [2001, 2, 1, 180.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 11,
+      "category": "JOINs",
+      "subjectSlug": "dbms",
+      "topicSlug": "joins",
+      "slug": "sql-employees-with-departments",
+      "title": "Employees and Their Departments",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "List every employee alongside their department name, **including** employees not assigned to any department.\n\nDisplay `'Unassigned'` when `dept_name` is `NULL`. Return `emp_id`, `name`, and `dept_name`, ordered by `emp_id` ascending.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT e.emp_id, e.name, d.dept_name\nFROM employees e\n-- Keep all employees even without a department\n;",
+      "referenceQuery": "SELECT e.emp_id,\n       e.name,\n       COALESCE(d.dept_name, 'Unassigned') AS dept_name\nFROM employees e\nLEFT JOIN departments d ON e.dept_id = d.dept_id\nORDER BY e.emp_id ASC;",
+      "explanation": "A LEFT JOIN preserves every row from `employees`, filling department columns with NULL when no matching `dept_id` exists. COALESCE converts NULL to `'Unassigned'`.",
+      "hints": [
+        "Use LEFT JOIN from employees to departments and wrap d.dept_name in COALESCE."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"emp_id\", \"name\", \"dept_name\"], \"rows\": [[1, \"Priya Sharma\", \"Engineering\"], [2, \"Arjun Rao\", \"Engineering\"], [3, \"Neha Gupta\", \"Engineering\"], [4, \"Siddharth Jain\", \"Analytics\"], [5, \"Kavya Menon\", \"Analytics\"], [6, \"Rahul Bose\", \"Operations\"], [7, \"Tanya Kapoor\", \"Operations\"], [8, \"Omkar Kulkarni\", \"Unassigned\"]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"emp_id\", \"name\", \"dept_name\"], \"rows\": [[101, \"Maya Verma\", \"Engineering\"], [102, \"Nikhil Das\", \"Engineering\"], [103, \"Pooja Bhatt\", \"Engineering\"], [104, \"Rishi Malhotra\", \"Product\"], [105, \"Sneha Roy\", \"Product\"], [106, \"Varun Nair\", \"HR\"], [107, \"Zoya Khan\", \"Unassigned\"]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 12,
+      "category": "JOINs",
+      "subjectSlug": "dbms",
+      "topicSlug": "joins",
+      "slug": "sql-student-course-enrollments",
+      "title": "Student Course Enrollments Report",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Produce a report of all graded enrollments (`e.score IS NOT NULL`) combining student and course details.\n\nReturn `student_name`, `course_title`, `semester`, and `score`, ordered by `score` descending, then `student_name` ascending, then `course_title` ascending.",
+      "schemaSql": "CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    gpa DECIMAL(3,2) NULL,\n    email VARCHAR(120) NULL,\n    admission_year INT NOT NULL\n);\n\nCREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(120) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    credits INT NOT NULL\n);\n\nCREATE TABLE enrollments (\n    enrollment_id INT PRIMARY KEY,\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    semester VARCHAR(20) NOT NULL,\n    score DECIMAL(5,2) NULL,\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"students\", \"description\": \"Enrolled university students across academic departments.\", \"columns\": [{\"name\": \"student_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"gpa\", \"type\": \"DECIMAL(3,2)\", \"nullable\": true}, {\"name\": \"email\", \"type\": \"VARCHAR(120)\", \"nullable\": true}, {\"name\": \"admission_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Aarav Mehta\", \"CS\", 3.85, \"aarav@uni.edu\", 2023], [2, \"Diya Nair\", \"CS\", 3.4, null, 2023], [3, \"Kabir Rao\", \"ECE\", 3.6, \"kabir@uni.edu\", 2022], [4, \"Meera Joshi\", \"CS\", 3.92, \"meera@uni.edu\", 2024], [5, \"Rohan Verma\", \"ME\", null, null, 2024], [6, \"Sana Khan\", \"ECE\", 3.6, \"sana@uni.edu\", 2023], [7, \"Vikram Das\", \"CS\", 3.1, \"vikram@uni.edu\", 2022]]}, {\"name\": \"courses\", \"description\": \"Course catalog offered by each department.\", \"columns\": [{\"name\": \"course_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"title\", \"type\": \"VARCHAR(120)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"credits\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Database Systems\", \"CS\", 4], [102, \"Operating Systems\", \"CS\", 4], [103, \"Digital Circuits\", \"ECE\", 3], [104, \"Thermodynamics\", \"ME\", 3]]}, {\"name\": \"enrollments\", \"description\": \"Student course enrollments per semester with optional final score.\", \"columns\": [{\"name\": \"enrollment_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"student_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"course_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"semester\", \"type\": \"VARCHAR(20)\", \"nullable\": false}, {\"name\": \"score\", \"type\": \"DECIMAL(5,2)\", \"nullable\": true}], \"sampleRows\": [[1, 1, 101, \"Fall 2024\", 92.0], [2, 1, 102, \"Fall 2024\", 88.0], [3, 2, 101, \"Fall 2024\", 78.0], [4, 3, 101, \"Fall 2024\", 85.0], [5, 3, 103, \"Fall 2024\", 91.0], [6, 4, 101, \"Fall 2024\", 96.0], [7, 4, 102, \"Spring 2025\", null], [8, 6, 103, \"Fall 2024\", 82.0], [9, 7, 102, \"Fall 2024\", 69.0]]}]}",
+      "starterQuery": "SELECT s.name AS student_name,\n       c.title AS course_title,\n       e.semester,\n       e.score\nFROM enrollments e\n-- Join students and courses\n;",
+      "referenceQuery": "SELECT s.name AS student_name,\n       c.title AS course_title,\n       e.semester,\n       e.score\nFROM enrollments e\nINNER JOIN students s ON e.student_id = s.student_id\nINNER JOIN courses c ON e.course_id = c.course_id\nWHERE e.score IS NOT NULL\nORDER BY e.score DESC, s.name ASC, c.title ASC;",
+      "explanation": "The junction table `enrollments` resolves the many-to-many relationship between `students` and `courses` via two INNER JOINs. Adding WHERE e.score IS NOT NULL removes in-progress enrollments.",
+      "hints": [
+        "Join enrollments to both students and courses on their respective IDs."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO students VALUES\n    (1, 'Aarav Mehta', 'CS', 3.85, 'aarav@uni.edu', 2023),\n    (2, 'Diya Nair', 'CS', 3.4, NULL, 2023),\n    (3, 'Kabir Rao', 'ECE', 3.6, 'kabir@uni.edu', 2022),\n    (4, 'Meera Joshi', 'CS', 3.92, 'meera@uni.edu', 2024),\n    (5, 'Rohan Verma', 'ME', NULL, NULL, 2024),\n    (6, 'Sana Khan', 'ECE', 3.6, 'sana@uni.edu', 2023),\n    (7, 'Vikram Das', 'CS', 3.1, 'vikram@uni.edu', 2022);\n\nINSERT INTO courses VALUES\n    (101, 'Database Systems', 'CS', 4),\n    (102, 'Operating Systems', 'CS', 4),\n    (103, 'Digital Circuits', 'ECE', 3),\n    (104, 'Thermodynamics', 'ME', 3);\n\nINSERT INTO enrollments VALUES\n    (1, 1, 101, 'Fall 2024', 92.0),\n    (2, 1, 102, 'Fall 2024', 88.0),\n    (3, 2, 101, 'Fall 2024', 78.0),\n    (4, 3, 101, 'Fall 2024', 85.0),\n    (5, 3, 103, 'Fall 2024', 91.0),\n    (6, 4, 101, 'Fall 2024', 96.0),\n    (7, 4, 102, 'Spring 2025', NULL),\n    (8, 6, 103, 'Fall 2024', 82.0),\n    (9, 7, 102, 'Fall 2024', 69.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_name\", \"course_title\", \"semester\", \"score\"], \"rows\": [[\"Meera Joshi\", \"Database Systems\", \"Fall 2024\", 96.0], [\"Aarav Mehta\", \"Database Systems\", \"Fall 2024\", 92.0], [\"Kabir Rao\", \"Digital Circuits\", \"Fall 2024\", 91.0], [\"Aarav Mehta\", \"Operating Systems\", \"Fall 2024\", 88.0], [\"Kabir Rao\", \"Database Systems\", \"Fall 2024\", 85.0], [\"Sana Khan\", \"Digital Circuits\", \"Fall 2024\", 82.0], [\"Diya Nair\", \"Database Systems\", \"Fall 2024\", 78.0], [\"Vikram Das\", \"Operating Systems\", \"Fall 2024\", 69.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO students VALUES\n    (10, 'Ananya Iyer', 'CS', 3.9, 'ananya@uni.edu', 2024),\n    (11, 'Dev Kapoor', 'CS', 3.55, 'dev@uni.edu', 2023),\n    (12, 'Elena Roy', 'CS', 3.5, NULL, 2022),\n    (13, 'Farhan Ali', 'ECE', 3.75, 'farhan@uni.edu', 2023),\n    (14, 'Gauri Sen', 'ME', 3.2, 'gauri@uni.edu', 2022),\n    (15, 'Harsh Patel', 'ECE', NULL, NULL, 2024);\n\nINSERT INTO courses VALUES\n    (201, 'Algorithms', 'CS', 4),\n    (202, 'Computer Networks', 'CS', 3),\n    (203, 'Signals and Systems', 'ECE', 4),\n    (204, 'Fluid Mechanics', 'ME', 3);\n\nINSERT INTO enrollments VALUES\n    (20, 10, 201, 'Fall 2024', 95.0),\n    (21, 10, 202, 'Fall 2024', 90.0),\n    (22, 11, 201, 'Fall 2024', 84.0),\n    (23, 12, 201, 'Fall 2024', NULL),\n    (24, 13, 201, 'Fall 2024', 88.0),\n    (25, 13, 203, 'Fall 2024', 79.0),\n    (26, 14, 204, 'Fall 2024', 74.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_name\", \"course_title\", \"semester\", \"score\"], \"rows\": [[\"Ananya Iyer\", \"Algorithms\", \"Fall 2024\", 95.0], [\"Ananya Iyer\", \"Computer Networks\", \"Fall 2024\", 90.0], [\"Farhan Ali\", \"Algorithms\", \"Fall 2024\", 88.0], [\"Dev Kapoor\", \"Algorithms\", \"Fall 2024\", 84.0], [\"Farhan Ali\", \"Signals and Systems\", \"Fall 2024\", 79.0], [\"Gauri Sen\", \"Fluid Mechanics\", \"Fall 2024\", 74.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 13,
+      "category": "JOINs",
+      "subjectSlug": "dbms",
+      "topicSlug": "joins",
+      "slug": "sql-customers-without-orders",
+      "title": "Customers With No Completed Orders",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Find all customers who have **never** placed a `'COMPLETED'` order (customers with only `'CANCELLED'` orders or zero orders at all must be included).\n\nReturn `customer_id`, `name`, and `city`, ordered by `customer_id` ascending.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"customers\", \"description\": \"Registered storefront customers.\", \"columns\": [{\"name\": \"customer_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"city\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"signup_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Asha Rao\", \"Bengaluru\", 2022], [2, \"Bharat Singh\", \"Mumbai\", 2023], [3, \"Chitra Das\", \"Bengaluru\", 2023], [4, \"Deepak Jain\", \"Delhi\", 2024], [5, \"Esha Verma\", \"Pune\", 2024]]}, {\"name\": \"orders\", \"description\": \"Customer orders with date and lifecycle status.\", \"columns\": [{\"name\": \"order_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"customer_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"order_date\", \"type\": \"DATE\", \"nullable\": false}, {\"name\": \"status\", \"type\": \"VARCHAR(20)\", \"nullable\": false}], \"sampleRows\": [[1001, 1, \"2025-01-10\", \"COMPLETED\"], [1002, 1, \"2025-01-20\", \"COMPLETED\"], [1003, 2, \"2025-01-15\", \"COMPLETED\"], [1004, 3, \"2025-01-18\", \"CANCELLED\"], [1005, 4, \"2025-01-22\", \"COMPLETED\"], [1006, 2, \"2025-01-25\", \"CANCELLED\"]]}]}",
+      "starterQuery": "SELECT c.customer_id, c.name, c.city\nFROM customers c\n-- LEFT JOIN only COMPLETED orders and filter unmatched rows\n;",
+      "referenceQuery": "SELECT c.customer_id, c.name, c.city\nFROM customers c\nLEFT JOIN orders o\n  ON c.customer_id = o.customer_id AND o.status = 'COMPLETED'\nWHERE o.order_id IS NULL\nORDER BY c.customer_id ASC;",
+      "explanation": "Putting `o.status = 'COMPLETED'` inside the ON clause (not WHERE) keeps customers whose only orders were cancelled so they appear with NULL order columns, which `WHERE o.order_id IS NULL` then selects.",
+      "hints": [
+        "Filter o.status = 'COMPLETED' inside the LEFT JOIN ON condition, not in WHERE."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO customers VALUES\n    (1, 'Asha Rao', 'Bengaluru', 2022),\n    (2, 'Bharat Singh', 'Mumbai', 2023),\n    (3, 'Chitra Das', 'Bengaluru', 2023),\n    (4, 'Deepak Jain', 'Delhi', 2024),\n    (5, 'Esha Verma', 'Pune', 2024);\n\nINSERT INTO orders VALUES\n    (1001, 1, '2025-01-10', 'COMPLETED'),\n    (1002, 1, '2025-01-20', 'COMPLETED'),\n    (1003, 2, '2025-01-15', 'COMPLETED'),\n    (1004, 3, '2025-01-18', 'CANCELLED'),\n    (1005, 4, '2025-01-22', 'COMPLETED'),\n    (1006, 2, '2025-01-25', 'CANCELLED');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"customer_id\", \"name\", \"city\"], \"rows\": [[3, \"Chitra Das\", \"Bengaluru\"], [5, \"Esha Verma\", \"Pune\"]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO customers VALUES\n    (11, 'Gopal Rao', 'Hyderabad', 2022),\n    (12, 'Hina Shah', 'Mumbai', 2023),\n    (13, 'Ishan Sen', 'Hyderabad', 2024),\n    (14, 'Jiya Patel', 'Kolkata', 2024);\n\nINSERT INTO orders VALUES\n    (2001, 11, '2025-02-01', 'COMPLETED'),\n    (2002, 11, '2025-02-10', 'COMPLETED'),\n    (2003, 12, '2025-02-05', 'CANCELLED'),\n    (2004, 13, '2025-02-12', 'COMPLETED'),\n    (2005, 14, '2025-02-14', 'CANCELLED');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"customer_id\", \"name\", \"city\"], \"rows\": [[12, \"Hina Shah\", \"Mumbai\"], [14, \"Jiya Patel\", \"Kolkata\"]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 14,
+      "category": "JOINs",
+      "subjectSlug": "dbms",
+      "topicSlug": "joins",
+      "slug": "sql-employee-manager-pairs",
+      "title": "Employees Earning More Than Manager",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Find every employee whose `salary` is **strictly greater** than their direct manager's `salary`.\n\nReturn `employee_name`, `employee_salary`, `manager_name`, and `manager_salary`, ordered by `employee_name` ascending.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT e.name AS employee_name,\n       e.salary AS employee_salary,\n       m.name AS manager_name,\n       m.salary AS manager_salary\nFROM employees e\n-- Self-join employees on manager_id\n;",
+      "referenceQuery": "SELECT e.name AS employee_name,\n       e.salary AS employee_salary,\n       m.name AS manager_name,\n       m.salary AS manager_salary\nFROM employees e\nINNER JOIN employees m ON e.manager_id = m.emp_id\nWHERE e.salary > m.salary\nORDER BY e.name ASC;",
+      "explanation": "A self-join pairs each employee row `e` with its manager row `m` from the same `employees` table. Employees with `manager_id IS NULL` drop out naturally under INNER JOIN.",
+      "hints": [
+        "Alias the employees table twice (e for employee, m for manager)."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"employee_name\", \"employee_salary\", \"manager_name\", \"manager_salary\"], \"rows\": [[\"Kavya Menon\", 102000.0, \"Siddharth Jain\", 95000.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"employee_name\", \"employee_salary\", \"manager_name\", \"manager_salary\"], \"rows\": [[\"Sneha Roy\", 135000.0, \"Rishi Malhotra\", 130000.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 15,
+      "category": "JOINs",
+      "subjectSlug": "dbms",
+      "topicSlug": "joins",
+      "slug": "sql-category-revenue-breakdown",
+      "title": "Category Revenue Including Unsold",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Calculate total revenue from `'COMPLETED'` orders for **every product category**, including categories with zero completed sales (show `0.00`).\n\nReturn `category` and `total_revenue` rounded to 2 decimal places, ordered by `total_revenue` descending then `category` ascending.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"customers\", \"description\": \"Registered storefront customers.\", \"columns\": [{\"name\": \"customer_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"city\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"signup_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Asha Rao\", \"Bengaluru\", 2022], [2, \"Bharat Singh\", \"Mumbai\", 2023], [3, \"Chitra Das\", \"Bengaluru\", 2023], [4, \"Deepak Jain\", \"Delhi\", 2024], [5, \"Esha Verma\", \"Pune\", 2024]]}, {\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}, {\"name\": \"orders\", \"description\": \"Customer orders with date and lifecycle status.\", \"columns\": [{\"name\": \"order_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"customer_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"order_date\", \"type\": \"DATE\", \"nullable\": false}, {\"name\": \"status\", \"type\": \"VARCHAR(20)\", \"nullable\": false}], \"sampleRows\": [[1001, 1, \"2025-01-10\", \"COMPLETED\"], [1002, 1, \"2025-01-20\", \"COMPLETED\"], [1003, 2, \"2025-01-15\", \"COMPLETED\"], [1004, 3, \"2025-01-18\", \"CANCELLED\"], [1005, 4, \"2025-01-22\", \"COMPLETED\"], [1006, 2, \"2025-01-25\", \"CANCELLED\"]]}, {\"name\": \"order_items\", \"description\": \"Line items belonging to each order.\", \"columns\": [{\"name\": \"item_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"order_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"product_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"quantity\", \"type\": \"INT\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}], \"sampleRows\": [[1, 1001, 101, 1, 120.0], [2, 1001, 104, 2, 35.0], [3, 1002, 103, 1, 140.0], [4, 1003, 102, 3, 40.0], [5, 1004, 105, 1, 65.0], [6, 1005, 105, 2, 65.0]]}]}",
+      "starterQuery": "SELECT p.category,\n       COALESCE(ROUND(SUM(oi.quantity * oi.unit_price), 2), 0.00) AS total_revenue\nFROM products p\n-- Chain LEFT JOINs carefully so cancelled/unsold categories are kept\nGROUP BY p.category;",
+      "referenceQuery": "SELECT p.category,\n       COALESCE(ROUND(SUM(CASE WHEN o.status = 'COMPLETED' THEN oi.quantity * oi.unit_price ELSE 0 END), 2), 0.00) AS total_revenue\nFROM products p\nLEFT JOIN order_items oi ON p.product_id = oi.product_id\nLEFT JOIN orders o ON oi.order_id = o.order_id\nGROUP BY p.category\nORDER BY total_revenue DESC, p.category ASC;",
+      "explanation": "Using LEFT JOINs from `products` keeps unsold categories like `'Office'`, while conditional aggregation inside SUM counts only line items belonging to `'COMPLETED'` orders without accidentally filtering out categories that only had cancelled orders.",
+      "hints": [
+        "Use CASE WHEN o.status = 'COMPLETED' THEN ... ELSE 0 END inside SUM so unsold and cancelled-only categories stay at 0.00."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO customers VALUES\n    (1, 'Asha Rao', 'Bengaluru', 2022),\n    (2, 'Bharat Singh', 'Mumbai', 2023),\n    (3, 'Chitra Das', 'Bengaluru', 2023),\n    (4, 'Deepak Jain', 'Delhi', 2024),\n    (5, 'Esha Verma', 'Pune', 2024);\n\nINSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);\n\nINSERT INTO orders VALUES\n    (1001, 1, '2025-01-10', 'COMPLETED'),\n    (1002, 1, '2025-01-20', 'COMPLETED'),\n    (1003, 2, '2025-01-15', 'COMPLETED'),\n    (1004, 3, '2025-01-18', 'CANCELLED'),\n    (1005, 4, '2025-01-22', 'COMPLETED'),\n    (1006, 2, '2025-01-25', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (1, 1001, 101, 1, 120.0),\n    (2, 1001, 104, 2, 35.0),\n    (3, 1002, 103, 1, 140.0),\n    (4, 1003, 102, 3, 40.0),\n    (5, 1004, 105, 1, 65.0),\n    (6, 1005, 105, 2, 65.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"category\", \"total_revenue\"], \"rows\": [[\"Electronics\", 380.0], [\"Books\", 200.0], [\"Office\", 0.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO customers VALUES\n    (11, 'Gopal Rao', 'Hyderabad', 2022),\n    (12, 'Hina Shah', 'Mumbai', 2023),\n    (13, 'Ishan Sen', 'Hyderabad', 2024),\n    (14, 'Jiya Patel', 'Kolkata', 2024);\n\nINSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);\n\nINSERT INTO orders VALUES\n    (2001, 11, '2025-02-01', 'COMPLETED'),\n    (2002, 11, '2025-02-10', 'COMPLETED'),\n    (2003, 12, '2025-02-05', 'CANCELLED'),\n    (2004, 13, '2025-02-12', 'COMPLETED'),\n    (2005, 14, '2025-02-14', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (11, 2001, 201, 2, 90.0),\n    (12, 2002, 204, 1, 45.0),\n    (13, 2004, 203, 1, 300.0),\n    (14, 2004, 202, 2, 30.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"category\", \"total_revenue\"], \"rows\": [[\"Electronics\", 540.0], [\"Books\", 45.0], [\"Office\", 0.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 16,
+      "category": "Subqueries",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-above-company-average-salary",
+      "title": "Employees Above Company Average Salary",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Find all employees whose `salary` is **strictly greater** than the overall average salary of all rows in `employees`.\n\nReturn `emp_id`, `name`, and `salary`, ordered by `salary` descending then `emp_id` ascending.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT emp_id, name, salary\nFROM employees\nWHERE salary > (\n    -- Compute company-wide average salary\n)\nORDER BY salary DESC, emp_id ASC;",
+      "referenceQuery": "SELECT emp_id, name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees)\nORDER BY salary DESC, emp_id ASC;",
+      "explanation": "A scalar subquery returns a single value (the global average salary) which the outer WHERE clause compares against each employee's salary row.",
+      "hints": [
+        "SQL does not allow WHERE salary > AVG(salary) directly; wrap AVG(salary) in a subquery."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"emp_id\", \"name\", \"salary\"], \"rows\": [[1, \"Priya Sharma\", 180000.0], [2, \"Arjun Rao\", 120000.0], [3, \"Neha Gupta\", 120000.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"emp_id\", \"name\", \"salary\"], \"rows\": [[101, \"Maya Verma\", 200000.0], [102, \"Nikhil Das\", 150000.0], [105, \"Sneha Roy\", 135000.0], [104, \"Rishi Malhotra\", 130000.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 17,
+      "category": "Subqueries",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-customers-with-orders-in",
+      "title": "Customers Who Ordered Electronics",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Return `customer_id` and `name` for every customer who has at least one `'COMPLETED'` order containing a product in the `'Electronics'` category.\n\nUse no duplicates and order by `customer_id` ascending.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"customers\", \"description\": \"Registered storefront customers.\", \"columns\": [{\"name\": \"customer_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"city\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"signup_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Asha Rao\", \"Bengaluru\", 2022], [2, \"Bharat Singh\", \"Mumbai\", 2023], [3, \"Chitra Das\", \"Bengaluru\", 2023], [4, \"Deepak Jain\", \"Delhi\", 2024], [5, \"Esha Verma\", \"Pune\", 2024]]}, {\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}, {\"name\": \"orders\", \"description\": \"Customer orders with date and lifecycle status.\", \"columns\": [{\"name\": \"order_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"customer_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"order_date\", \"type\": \"DATE\", \"nullable\": false}, {\"name\": \"status\", \"type\": \"VARCHAR(20)\", \"nullable\": false}], \"sampleRows\": [[1001, 1, \"2025-01-10\", \"COMPLETED\"], [1002, 1, \"2025-01-20\", \"COMPLETED\"], [1003, 2, \"2025-01-15\", \"COMPLETED\"], [1004, 3, \"2025-01-18\", \"CANCELLED\"], [1005, 4, \"2025-01-22\", \"COMPLETED\"], [1006, 2, \"2025-01-25\", \"CANCELLED\"]]}, {\"name\": \"order_items\", \"description\": \"Line items belonging to each order.\", \"columns\": [{\"name\": \"item_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"order_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"product_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"quantity\", \"type\": \"INT\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}], \"sampleRows\": [[1, 1001, 101, 1, 120.0], [2, 1001, 104, 2, 35.0], [3, 1002, 103, 1, 140.0], [4, 1003, 102, 3, 40.0], [5, 1004, 105, 1, 65.0], [6, 1005, 105, 2, 65.0]]}]}",
+      "starterQuery": "SELECT customer_id, name\nFROM customers\nWHERE customer_id IN (\n    -- Select customer IDs with completed Electronics orders\n)\nORDER BY customer_id ASC;",
+      "referenceQuery": "SELECT customer_id, name\nFROM customers\nWHERE customer_id IN (\n    SELECT o.customer_id\n    FROM orders o\n    INNER JOIN order_items oi ON o.order_id = oi.order_id\n    INNER JOIN products p ON oi.product_id = p.product_id\n    WHERE o.status = 'COMPLETED' AND p.category = 'Electronics'\n)\nORDER BY customer_id ASC;",
+      "explanation": "An IN subquery cleanly deduplicates matching customer IDs so a customer with multiple Electronics orders still appears only once in the outer query.",
+      "hints": [
+        "Using IN against a subquery naturally avoids duplicate customer rows."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO customers VALUES\n    (1, 'Asha Rao', 'Bengaluru', 2022),\n    (2, 'Bharat Singh', 'Mumbai', 2023),\n    (3, 'Chitra Das', 'Bengaluru', 2023),\n    (4, 'Deepak Jain', 'Delhi', 2024),\n    (5, 'Esha Verma', 'Pune', 2024);\n\nINSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);\n\nINSERT INTO orders VALUES\n    (1001, 1, '2025-01-10', 'COMPLETED'),\n    (1002, 1, '2025-01-20', 'COMPLETED'),\n    (1003, 2, '2025-01-15', 'COMPLETED'),\n    (1004, 3, '2025-01-18', 'CANCELLED'),\n    (1005, 4, '2025-01-22', 'COMPLETED'),\n    (1006, 2, '2025-01-25', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (1, 1001, 101, 1, 120.0),\n    (2, 1001, 104, 2, 35.0),\n    (3, 1002, 103, 1, 140.0),\n    (4, 1003, 102, 3, 40.0),\n    (5, 1004, 105, 1, 65.0),\n    (6, 1005, 105, 2, 65.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"customer_id\", \"name\"], \"rows\": [[1, \"Asha Rao\"], [2, \"Bharat Singh\"]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO customers VALUES\n    (11, 'Gopal Rao', 'Hyderabad', 2022),\n    (12, 'Hina Shah', 'Mumbai', 2023),\n    (13, 'Ishan Sen', 'Hyderabad', 2024),\n    (14, 'Jiya Patel', 'Kolkata', 2024);\n\nINSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);\n\nINSERT INTO orders VALUES\n    (2001, 11, '2025-02-01', 'COMPLETED'),\n    (2002, 11, '2025-02-10', 'COMPLETED'),\n    (2003, 12, '2025-02-05', 'CANCELLED'),\n    (2004, 13, '2025-02-12', 'COMPLETED'),\n    (2005, 14, '2025-02-14', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (11, 2001, 201, 2, 90.0),\n    (12, 2002, 204, 1, 45.0),\n    (13, 2004, 203, 1, 300.0),\n    (14, 2004, 202, 2, 30.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"customer_id\", \"name\"], \"rows\": [[11, \"Gopal Rao\"], [13, \"Ishan Sen\"]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 18,
+      "category": "Subqueries",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-departments-with-senior-earners",
+      "title": "Departments With High-Earning Staff",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Using `EXISTS`, list all departments that have **at least one** employee earning `100000` or more.\n\nReturn `dept_id` and `dept_name`, ordered by `dept_id` ascending.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT d.dept_id, d.dept_name\nFROM departments d\nWHERE EXISTS (\n    -- Check for at least one employee with salary >= 100000 in d.dept_id\n)\nORDER BY d.dept_id ASC;",
+      "referenceQuery": "SELECT d.dept_id, d.dept_name\nFROM departments d\nWHERE EXISTS (\n    SELECT 1\n    FROM employees e\n    WHERE e.dept_id = d.dept_id AND e.salary >= 100000\n)\nORDER BY d.dept_id ASC;",
+      "explanation": "EXISTS stops scanning as soon as one matching row is found (semi-join semantics), preventing duplicate department rows and handling empty departments gracefully.",
+      "hints": [
+        "Correlate the inner query using e.dept_id = d.dept_id inside WHERE EXISTS."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_id\", \"dept_name\"], \"rows\": [[10, \"Engineering\"], [20, \"Analytics\"]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_id\", \"dept_name\"], \"rows\": [[10, \"Engineering\"], [20, \"Product\"]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 19,
+      "category": "Subqueries",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-highest-paid-per-department",
+      "title": "Highest-Paid Employee in Each Department",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "For each department that has employees, find the employee(s) earning the **maximum salary** in that department (preserve ties if any).\n\nReturn `dept_name`, `emp_name`, and `salary`, ordered by `dept_name` ascending, then `emp_name` ascending.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT d.dept_name, e.name AS emp_name, e.salary\nFROM employees e\nINNER JOIN departments d ON e.dept_id = d.dept_id\nWHERE e.salary = (\n    -- Correlated MAX(salary) for the same dept_id\n)\nORDER BY d.dept_name ASC, e.name ASC;",
+      "referenceQuery": "SELECT d.dept_name, e.name AS emp_name, e.salary\nFROM employees e\nINNER JOIN departments d ON e.dept_id = d.dept_id\nWHERE e.salary = (\n    SELECT MAX(e2.salary)\n    FROM employees e2\n    WHERE e2.dept_id = e.dept_id\n)\nORDER BY d.dept_name ASC, e.name ASC;",
+      "explanation": "The correlated subquery evaluates the highest salary specifically within `e.dept_id`. Comparing with `=` automatically retains every employee tied for first place.",
+      "hints": [
+        "Alias the inner employees table as e2 and correlate e2.dept_id = e.dept_id."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_name\", \"emp_name\", \"salary\"], \"rows\": [[\"Analytics\", \"Kavya Menon\", 102000.0], [\"Engineering\", \"Priya Sharma\", 180000.0], [\"Operations\", \"Rahul Bose\", 85000.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_name\", \"emp_name\", \"salary\"], \"rows\": [[\"Engineering\", \"Maya Verma\", 200000.0], [\"HR\", \"Varun Nair\", 90000.0], [\"Product\", \"Sneha Roy\", 135000.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 20,
+      "category": "Subqueries",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-products-above-category-avg",
+      "title": "Products Priced Above Category Average",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Find every product whose `unit_price` is **strictly higher** than the average `unit_price` of its own `category`.\n\nReturn `product_id`, `product_name`, `category`, and `unit_price`, ordered by `category` ascending then `unit_price` descending.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}]}",
+      "starterQuery": "SELECT p.product_id, p.product_name, p.category, p.unit_price\nFROM products p\nWHERE p.unit_price > (\n    -- Average price within the same category\n)\nORDER BY p.category ASC, p.unit_price DESC;",
+      "referenceQuery": "SELECT p.product_id, p.product_name, p.category, p.unit_price\nFROM products p\nWHERE p.unit_price > (\n    SELECT AVG(p2.unit_price)\n    FROM products p2\n    WHERE p2.category = p.category\n)\nORDER BY p.category ASC, p.unit_price DESC;",
+      "explanation": "A correlated aggregate subquery computes the peer-group average per category dynamically. Single-product categories (like Office) never exceed their own average and are excluded.",
+      "hints": [
+        "Compare p.unit_price against a correlated SELECT AVG(p2.unit_price) filtered by p2.category = p.category."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"product_id\", \"product_name\", \"category\", \"unit_price\"], \"rows\": [[105, \"Algorithms Guide\", \"Books\", 65.0], [103, \"Monitor Arm\", \"Electronics\", 140.0], [101, \"Mechanical Keyboard\", \"Electronics\", 120.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"product_id\", \"product_name\", \"category\", \"unit_price\"], \"rows\": [[203, \"4K Display\", \"Electronics\", 300.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 21,
+      "category": "CTEs",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-cte-high-scoring-students",
+      "title": "Honor Roll Students via CTE",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Using a Common Table Expression (`WITH`), compute each student's average graded score (`score IS NOT NULL`) rounded to 2 decimal places.\n\nReturn `student_id`, `name`, and `avg_score` for students whose `avg_score >= 85.00`, ordered by `avg_score` descending then `student_id` ascending.",
+      "schemaSql": "CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    gpa DECIMAL(3,2) NULL,\n    email VARCHAR(120) NULL,\n    admission_year INT NOT NULL\n);\n\nCREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(120) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    credits INT NOT NULL\n);\n\nCREATE TABLE enrollments (\n    enrollment_id INT PRIMARY KEY,\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    semester VARCHAR(20) NOT NULL,\n    score DECIMAL(5,2) NULL,\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"students\", \"description\": \"Enrolled university students across academic departments.\", \"columns\": [{\"name\": \"student_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"gpa\", \"type\": \"DECIMAL(3,2)\", \"nullable\": true}, {\"name\": \"email\", \"type\": \"VARCHAR(120)\", \"nullable\": true}, {\"name\": \"admission_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Aarav Mehta\", \"CS\", 3.85, \"aarav@uni.edu\", 2023], [2, \"Diya Nair\", \"CS\", 3.4, null, 2023], [3, \"Kabir Rao\", \"ECE\", 3.6, \"kabir@uni.edu\", 2022], [4, \"Meera Joshi\", \"CS\", 3.92, \"meera@uni.edu\", 2024], [5, \"Rohan Verma\", \"ME\", null, null, 2024], [6, \"Sana Khan\", \"ECE\", 3.6, \"sana@uni.edu\", 2023], [7, \"Vikram Das\", \"CS\", 3.1, \"vikram@uni.edu\", 2022]]}, {\"name\": \"courses\", \"description\": \"Course catalog offered by each department.\", \"columns\": [{\"name\": \"course_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"title\", \"type\": \"VARCHAR(120)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"credits\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Database Systems\", \"CS\", 4], [102, \"Operating Systems\", \"CS\", 4], [103, \"Digital Circuits\", \"ECE\", 3], [104, \"Thermodynamics\", \"ME\", 3]]}, {\"name\": \"enrollments\", \"description\": \"Student course enrollments per semester with optional final score.\", \"columns\": [{\"name\": \"enrollment_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"student_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"course_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"semester\", \"type\": \"VARCHAR(20)\", \"nullable\": false}, {\"name\": \"score\", \"type\": \"DECIMAL(5,2)\", \"nullable\": true}], \"sampleRows\": [[1, 1, 101, \"Fall 2024\", 92.0], [2, 1, 102, \"Fall 2024\", 88.0], [3, 2, 101, \"Fall 2024\", 78.0], [4, 3, 101, \"Fall 2024\", 85.0], [5, 3, 103, \"Fall 2024\", 91.0], [6, 4, 101, \"Fall 2024\", 96.0], [7, 4, 102, \"Spring 2025\", null], [8, 6, 103, \"Fall 2024\", 82.0], [9, 7, 102, \"Fall 2024\", 69.0]]}]}",
+      "starterQuery": "WITH student_avgs AS (\n    -- Compute AVG(score) per student_id\n)\nSELECT s.student_id, s.name, sa.avg_score\nFROM student_avgs sa\nINNER JOIN students s ON sa.student_id = s.student_id\nWHERE sa.avg_score >= 85.00\nORDER BY sa.avg_score DESC, s.student_id ASC;",
+      "referenceQuery": "WITH student_avgs AS (\n    SELECT student_id,\n           ROUND(AVG(score), 2) AS avg_score\n    FROM enrollments\n    WHERE score IS NOT NULL\n    GROUP BY student_id\n)\nSELECT s.student_id, s.name, sa.avg_score\nFROM student_avgs sa\nINNER JOIN students s ON sa.student_id = s.student_id\nWHERE sa.avg_score >= 85.00\nORDER BY sa.avg_score DESC, s.student_id ASC;",
+      "explanation": "A CTE breaks the query into a readable two-stage pipeline: first compute per-student averages excluding NULL scores, then join student names and filter honor-roll students.",
+      "hints": [
+        "Filter score IS NOT NULL inside the CTE before calling AVG(score)."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO students VALUES\n    (1, 'Aarav Mehta', 'CS', 3.85, 'aarav@uni.edu', 2023),\n    (2, 'Diya Nair', 'CS', 3.4, NULL, 2023),\n    (3, 'Kabir Rao', 'ECE', 3.6, 'kabir@uni.edu', 2022),\n    (4, 'Meera Joshi', 'CS', 3.92, 'meera@uni.edu', 2024),\n    (5, 'Rohan Verma', 'ME', NULL, NULL, 2024),\n    (6, 'Sana Khan', 'ECE', 3.6, 'sana@uni.edu', 2023),\n    (7, 'Vikram Das', 'CS', 3.1, 'vikram@uni.edu', 2022);\n\nINSERT INTO courses VALUES\n    (101, 'Database Systems', 'CS', 4),\n    (102, 'Operating Systems', 'CS', 4),\n    (103, 'Digital Circuits', 'ECE', 3),\n    (104, 'Thermodynamics', 'ME', 3);\n\nINSERT INTO enrollments VALUES\n    (1, 1, 101, 'Fall 2024', 92.0),\n    (2, 1, 102, 'Fall 2024', 88.0),\n    (3, 2, 101, 'Fall 2024', 78.0),\n    (4, 3, 101, 'Fall 2024', 85.0),\n    (5, 3, 103, 'Fall 2024', 91.0),\n    (6, 4, 101, 'Fall 2024', 96.0),\n    (7, 4, 102, 'Spring 2025', NULL),\n    (8, 6, 103, 'Fall 2024', 82.0),\n    (9, 7, 102, 'Fall 2024', 69.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"avg_score\"], \"rows\": [[4, \"Meera Joshi\", 96.0], [1, \"Aarav Mehta\", 90.0], [3, \"Kabir Rao\", 88.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO students VALUES\n    (10, 'Ananya Iyer', 'CS', 3.9, 'ananya@uni.edu', 2024),\n    (11, 'Dev Kapoor', 'CS', 3.55, 'dev@uni.edu', 2023),\n    (12, 'Elena Roy', 'CS', 3.5, NULL, 2022),\n    (13, 'Farhan Ali', 'ECE', 3.75, 'farhan@uni.edu', 2023),\n    (14, 'Gauri Sen', 'ME', 3.2, 'gauri@uni.edu', 2022),\n    (15, 'Harsh Patel', 'ECE', NULL, NULL, 2024);\n\nINSERT INTO courses VALUES\n    (201, 'Algorithms', 'CS', 4),\n    (202, 'Computer Networks', 'CS', 3),\n    (203, 'Signals and Systems', 'ECE', 4),\n    (204, 'Fluid Mechanics', 'ME', 3);\n\nINSERT INTO enrollments VALUES\n    (20, 10, 201, 'Fall 2024', 95.0),\n    (21, 10, 202, 'Fall 2024', 90.0),\n    (22, 11, 201, 'Fall 2024', 84.0),\n    (23, 12, 201, 'Fall 2024', NULL),\n    (24, 13, 201, 'Fall 2024', 88.0),\n    (25, 13, 203, 'Fall 2024', 79.0),\n    (26, 14, 204, 'Fall 2024', 74.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"avg_score\"], \"rows\": [[10, \"Ananya Iyer\", 92.5]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 22,
+      "category": "CTEs",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-cte-customer-lifetime-spend",
+      "title": "Top Spenders Using Multiple CTEs",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Using **multiple chained CTEs**:\n1. `completed_orders`: select `order_id` and `customer_id` where `status = 'COMPLETED'`.\n2. `customer_spend`: compute `total_spend = ROUND(SUM(oi.quantity * oi.unit_price), 2)` per customer across completed orders.\n\nReturn `customer_id`, `name`, and `total_spend` for customers who spent **at least `130.00`**, ordered by `total_spend` descending then `customer_id` ascending.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"customers\", \"description\": \"Registered storefront customers.\", \"columns\": [{\"name\": \"customer_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"city\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"signup_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Asha Rao\", \"Bengaluru\", 2022], [2, \"Bharat Singh\", \"Mumbai\", 2023], [3, \"Chitra Das\", \"Bengaluru\", 2023], [4, \"Deepak Jain\", \"Delhi\", 2024], [5, \"Esha Verma\", \"Pune\", 2024]]}, {\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}, {\"name\": \"orders\", \"description\": \"Customer orders with date and lifecycle status.\", \"columns\": [{\"name\": \"order_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"customer_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"order_date\", \"type\": \"DATE\", \"nullable\": false}, {\"name\": \"status\", \"type\": \"VARCHAR(20)\", \"nullable\": false}], \"sampleRows\": [[1001, 1, \"2025-01-10\", \"COMPLETED\"], [1002, 1, \"2025-01-20\", \"COMPLETED\"], [1003, 2, \"2025-01-15\", \"COMPLETED\"], [1004, 3, \"2025-01-18\", \"CANCELLED\"], [1005, 4, \"2025-01-22\", \"COMPLETED\"], [1006, 2, \"2025-01-25\", \"CANCELLED\"]]}, {\"name\": \"order_items\", \"description\": \"Line items belonging to each order.\", \"columns\": [{\"name\": \"item_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"order_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"product_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"quantity\", \"type\": \"INT\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}], \"sampleRows\": [[1, 1001, 101, 1, 120.0], [2, 1001, 104, 2, 35.0], [3, 1002, 103, 1, 140.0], [4, 1003, 102, 3, 40.0], [5, 1004, 105, 1, 65.0], [6, 1005, 105, 2, 65.0]]}]}",
+      "starterQuery": "WITH completed_orders AS (\n    -- Filter completed orders\n),\ncustomer_spend AS (\n    -- Aggregate line-item spend per customer\n)\nSELECT c.customer_id, c.name, cs.total_spend\nFROM customer_spend cs\nINNER JOIN customers c ON cs.customer_id = c.customer_id\nWHERE cs.total_spend >= 130.00\nORDER BY cs.total_spend DESC, c.customer_id ASC;",
+      "referenceQuery": "WITH completed_orders AS (\n    SELECT order_id, customer_id\n    FROM orders\n    WHERE status = 'COMPLETED'\n),\ncustomer_spend AS (\n    SELECT co.customer_id,\n           ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_spend\n    FROM completed_orders co\n    INNER JOIN order_items oi ON co.order_id = oi.order_id\n    GROUP BY co.customer_id\n)\nSELECT c.customer_id, c.name, cs.total_spend\nFROM customer_spend cs\nINNER JOIN customers c ON cs.customer_id = c.customer_id\nWHERE cs.total_spend >= 130.00\nORDER BY cs.total_spend DESC, c.customer_id ASC;",
+      "explanation": "Chaining CTEs lets the second CTE reference the first cleanly without deeply nested derived tables, keeping business logic (completed orders vs spending totals) explicit.",
+      "hints": [
+        "Separate CTE definitions with a comma, and use WITH only once at the start."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO customers VALUES\n    (1, 'Asha Rao', 'Bengaluru', 2022),\n    (2, 'Bharat Singh', 'Mumbai', 2023),\n    (3, 'Chitra Das', 'Bengaluru', 2023),\n    (4, 'Deepak Jain', 'Delhi', 2024),\n    (5, 'Esha Verma', 'Pune', 2024);\n\nINSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);\n\nINSERT INTO orders VALUES\n    (1001, 1, '2025-01-10', 'COMPLETED'),\n    (1002, 1, '2025-01-20', 'COMPLETED'),\n    (1003, 2, '2025-01-15', 'COMPLETED'),\n    (1004, 3, '2025-01-18', 'CANCELLED'),\n    (1005, 4, '2025-01-22', 'COMPLETED'),\n    (1006, 2, '2025-01-25', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (1, 1001, 101, 1, 120.0),\n    (2, 1001, 104, 2, 35.0),\n    (3, 1002, 103, 1, 140.0),\n    (4, 1003, 102, 3, 40.0),\n    (5, 1004, 105, 1, 65.0),\n    (6, 1005, 105, 2, 65.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"customer_id\", \"name\", \"total_spend\"], \"rows\": [[1, \"Asha Rao\", 330.0], [4, \"Deepak Jain\", 130.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO customers VALUES\n    (11, 'Gopal Rao', 'Hyderabad', 2022),\n    (12, 'Hina Shah', 'Mumbai', 2023),\n    (13, 'Ishan Sen', 'Hyderabad', 2024),\n    (14, 'Jiya Patel', 'Kolkata', 2024);\n\nINSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);\n\nINSERT INTO orders VALUES\n    (2001, 11, '2025-02-01', 'COMPLETED'),\n    (2002, 11, '2025-02-10', 'COMPLETED'),\n    (2003, 12, '2025-02-05', 'CANCELLED'),\n    (2004, 13, '2025-02-12', 'COMPLETED'),\n    (2005, 14, '2025-02-14', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (11, 2001, 201, 2, 90.0),\n    (12, 2002, 204, 1, 45.0),\n    (13, 2004, 203, 1, 300.0),\n    (14, 2004, 202, 2, 30.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"customer_id\", \"name\", \"total_spend\"], \"rows\": [[13, \"Ishan Sen\", 360.0], [11, \"Gopal Rao\", 225.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 23,
+      "category": "CTEs",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-cte-dept-above-org-avg",
+      "title": "Departments Outperforming Org Average",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Using two CTEs:\n1. `dept_stats`: for each non-NULL `dept_id`, compute `ROUND(AVG(salary), 2)` as `dept_avg`.\n2. `org_avg`: compute the overall average salary across employees assigned to a department (`dept_id IS NOT NULL`), rounded to 2 decimals as `overall_avg`.\n\nReturn `dept_name`, `dept_avg`, and `overall_avg` for departments where `dept_avg > overall_avg`, ordered by `dept_avg` descending.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "WITH dept_stats AS (\n    -- Department averages\n),\norg_avg AS (\n    -- Assigned-employee overall average\n)\nSELECT d.dept_name, ds.dept_avg, oa.overall_avg\nFROM dept_stats ds\nCROSS JOIN org_avg oa\nINNER JOIN departments d ON ds.dept_id = d.dept_id\nWHERE ds.dept_avg > oa.overall_avg\nORDER BY ds.dept_avg DESC;",
+      "referenceQuery": "WITH dept_stats AS (\n    SELECT dept_id,\n           ROUND(AVG(salary), 2) AS dept_avg\n    FROM employees\n    WHERE dept_id IS NOT NULL\n    GROUP BY dept_id\n),\norg_avg AS (\n    SELECT ROUND(AVG(salary), 2) AS overall_avg\n    FROM employees\n    WHERE dept_id IS NOT NULL\n)\nSELECT d.dept_name, ds.dept_avg, oa.overall_avg\nFROM dept_stats ds\nCROSS JOIN org_avg oa\nINNER JOIN departments d ON ds.dept_id = d.dept_id\nWHERE ds.dept_avg > oa.overall_avg\nORDER BY ds.dept_avg DESC;",
+      "explanation": "CROSS JOINing a single-row CTE (`org_avg`) attaches the global benchmark to every department row, letting you both filter by it and display it in the output.",
+      "hints": [
+        "Both CTEs should filter WHERE dept_id IS NOT NULL so unassigned advisors do not skew the comparison."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_name\", \"dept_avg\", \"overall_avg\"], \"rows\": [[\"Engineering\", 140000.0, 109571.43]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_name\", \"dept_avg\", \"overall_avg\"], \"rows\": [[\"Engineering\", 153333.33, 135833.33]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 24,
+      "category": "Window functions",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-window-row-number-per-dept",
+      "title": "Top Earner Sequence per Department",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "Using `ROW_NUMBER()`, assign a unique sequential rank (`rn`) within each non-NULL `dept_id`, ordered by `salary` descending and `emp_id` ascending to break ties.\n\nReturn `dept_id`, `emp_id`, `name`, `salary`, and `rn`, ordered by `dept_id` ascending then `rn` ascending.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT dept_id,\n       emp_id,\n       name,\n       salary,\n       -- Assign ROW_NUMBER partitioned by dept_id\nFROM employees\nWHERE dept_id IS NOT NULL\nORDER BY dept_id ASC, rn ASC;",
+      "referenceQuery": "SELECT dept_id,\n       emp_id,\n       name,\n       salary,\n       ROW_NUMBER() OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id ASC) AS rn\nFROM employees\nWHERE dept_id IS NOT NULL\nORDER BY dept_id ASC, rn ASC;",
+      "explanation": "ROW_NUMBER() assigns strictly unique consecutive integers inside each department partition. Adding `emp_id ASC` as a tie-breaker guarantees deterministic numbering when two employees share the same salary.",
+      "hints": [
+        "Always include a unique tie-breaker (like emp_id ASC) inside OVER (ORDER BY ...) for ROW_NUMBER()."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_id\", \"emp_id\", \"name\", \"salary\", \"rn\"], \"rows\": [[10, 1, \"Priya Sharma\", 180000.0, 1], [10, 2, \"Arjun Rao\", 120000.0, 2], [10, 3, \"Neha Gupta\", 120000.0, 3], [20, 5, \"Kavya Menon\", 102000.0, 1], [20, 4, \"Siddharth Jain\", 95000.0, 2], [30, 6, \"Rahul Bose\", 85000.0, 1], [30, 7, \"Tanya Kapoor\", 65000.0, 2]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_id\", \"emp_id\", \"name\", \"salary\", \"rn\"], \"rows\": [[10, 101, \"Maya Verma\", 200000.0, 1], [10, 102, \"Nikhil Das\", 150000.0, 2], [10, 103, \"Pooja Bhatt\", 110000.0, 3], [20, 105, \"Sneha Roy\", 135000.0, 1], [20, 104, \"Rishi Malhotra\", 130000.0, 2], [30, 106, \"Varun Nair\", 90000.0, 1]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 25,
+      "category": "Window functions",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-window-rank-vs-dense-rank",
+      "title": "Student GPA Rank vs Dense Rank",
+      "difficulty": "MEDIUM",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "For all students with a non-NULL `gpa`, compute both:\n- `gpa_rank` using `RANK()`\n- `gpa_dense_rank` using `DENSE_RANK()`\n\nOrder the window by `gpa DESC`. Return `student_id`, `name`, `gpa`, `gpa_rank`, and `gpa_dense_rank`, ordered by `gpa DESC, student_id ASC`.",
+      "schemaSql": "CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    gpa DECIMAL(3,2) NULL,\n    email VARCHAR(120) NULL,\n    admission_year INT NOT NULL\n);\n\nCREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(120) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    credits INT NOT NULL\n);\n\nCREATE TABLE enrollments (\n    enrollment_id INT PRIMARY KEY,\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    semester VARCHAR(20) NOT NULL,\n    score DECIMAL(5,2) NULL,\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"students\", \"description\": \"Enrolled university students across academic departments.\", \"columns\": [{\"name\": \"student_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"gpa\", \"type\": \"DECIMAL(3,2)\", \"nullable\": true}, {\"name\": \"email\", \"type\": \"VARCHAR(120)\", \"nullable\": true}, {\"name\": \"admission_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Aarav Mehta\", \"CS\", 3.85, \"aarav@uni.edu\", 2023], [2, \"Diya Nair\", \"CS\", 3.4, null, 2023], [3, \"Kabir Rao\", \"ECE\", 3.6, \"kabir@uni.edu\", 2022], [4, \"Meera Joshi\", \"CS\", 3.92, \"meera@uni.edu\", 2024], [5, \"Rohan Verma\", \"ME\", null, null, 2024], [6, \"Sana Khan\", \"ECE\", 3.6, \"sana@uni.edu\", 2023], [7, \"Vikram Das\", \"CS\", 3.1, \"vikram@uni.edu\", 2022]]}]}",
+      "starterQuery": "SELECT student_id,\n       name,\n       gpa,\n       -- RANK() and DENSE_RANK() over gpa DESC\nFROM students\nWHERE gpa IS NOT NULL\nORDER BY gpa DESC, student_id ASC;",
+      "referenceQuery": "SELECT student_id,\n       name,\n       gpa,\n       RANK() OVER (ORDER BY gpa DESC) AS gpa_rank,\n       DENSE_RANK() OVER (ORDER BY gpa DESC) AS gpa_dense_rank\nFROM students\nWHERE gpa IS NOT NULL\nORDER BY gpa DESC, student_id ASC;",
+      "explanation": "When two students tie at GPA `3.60`, `RANK()` assigns both rank `3` and skips `4` (next is `5`), whereas `DENSE_RANK()` assigns both `3` and continues without gaps (next is `4`).",
+      "hints": [
+        "Omit PARTITION BY inside OVER (...) to rank across the entire table."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO students VALUES\n    (1, 'Aarav Mehta', 'CS', 3.85, 'aarav@uni.edu', 2023),\n    (2, 'Diya Nair', 'CS', 3.4, NULL, 2023),\n    (3, 'Kabir Rao', 'ECE', 3.6, 'kabir@uni.edu', 2022),\n    (4, 'Meera Joshi', 'CS', 3.92, 'meera@uni.edu', 2024),\n    (5, 'Rohan Verma', 'ME', NULL, NULL, 2024),\n    (6, 'Sana Khan', 'ECE', 3.6, 'sana@uni.edu', 2023),\n    (7, 'Vikram Das', 'CS', 3.1, 'vikram@uni.edu', 2022);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"gpa\", \"gpa_rank\", \"gpa_dense_rank\"], \"rows\": [[4, \"Meera Joshi\", 3.92, 1, 1], [1, \"Aarav Mehta\", 3.85, 2, 2], [3, \"Kabir Rao\", 3.6, 3, 3], [6, \"Sana Khan\", 3.6, 3, 3], [2, \"Diya Nair\", 3.4, 5, 4], [7, \"Vikram Das\", 3.1, 6, 5]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO students VALUES\n    (10, 'Ananya Iyer', 'CS', 3.9, 'ananya@uni.edu', 2024),\n    (11, 'Dev Kapoor', 'CS', 3.55, 'dev@uni.edu', 2023),\n    (12, 'Elena Roy', 'CS', 3.5, NULL, 2022),\n    (13, 'Farhan Ali', 'ECE', 3.75, 'farhan@uni.edu', 2023),\n    (14, 'Gauri Sen', 'ME', 3.2, 'gauri@uni.edu', 2022),\n    (15, 'Harsh Patel', 'ECE', NULL, NULL, 2024);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"gpa\", \"gpa_rank\", \"gpa_dense_rank\"], \"rows\": [[10, \"Ananya Iyer\", 3.9, 1, 1], [13, \"Farhan Ali\", 3.75, 2, 2], [11, \"Dev Kapoor\", 3.55, 3, 3], [12, \"Elena Roy\", 3.5, 4, 4], [14, \"Gauri Sen\", 3.2, 5, 5]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 26,
+      "category": "Window functions",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-window-running-order-total",
+      "title": "Customer Running Total Spend",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "First compute each `'COMPLETED'` order's total (`order_total = ROUND(SUM(oi.quantity * oi.unit_price), 2)`). Then compute each customer's cumulative **running total** (`running_total`) ordered chronologically by `order_date ASC, order_id ASC`.\n\nReturn `customer_id`, `order_id`, `order_date`, `order_total`, and `running_total`, ordered by `customer_id ASC, order_date ASC, order_id ASC`.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"customers\", \"description\": \"Registered storefront customers.\", \"columns\": [{\"name\": \"customer_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"city\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"signup_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Asha Rao\", \"Bengaluru\", 2022], [2, \"Bharat Singh\", \"Mumbai\", 2023], [3, \"Chitra Das\", \"Bengaluru\", 2023], [4, \"Deepak Jain\", \"Delhi\", 2024], [5, \"Esha Verma\", \"Pune\", 2024]]}, {\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}, {\"name\": \"orders\", \"description\": \"Customer orders with date and lifecycle status.\", \"columns\": [{\"name\": \"order_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"customer_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"order_date\", \"type\": \"DATE\", \"nullable\": false}, {\"name\": \"status\", \"type\": \"VARCHAR(20)\", \"nullable\": false}], \"sampleRows\": [[1001, 1, \"2025-01-10\", \"COMPLETED\"], [1002, 1, \"2025-01-20\", \"COMPLETED\"], [1003, 2, \"2025-01-15\", \"COMPLETED\"], [1004, 3, \"2025-01-18\", \"CANCELLED\"], [1005, 4, \"2025-01-22\", \"COMPLETED\"], [1006, 2, \"2025-01-25\", \"CANCELLED\"]]}, {\"name\": \"order_items\", \"description\": \"Line items belonging to each order.\", \"columns\": [{\"name\": \"item_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"order_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"product_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"quantity\", \"type\": \"INT\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}], \"sampleRows\": [[1, 1001, 101, 1, 120.0], [2, 1001, 104, 2, 35.0], [3, 1002, 103, 1, 140.0], [4, 1003, 102, 3, 40.0], [5, 1004, 105, 1, 65.0], [6, 1005, 105, 2, 65.0]]}]}",
+      "starterQuery": "WITH order_totals AS (\n    -- Compute total per COMPLETED order\n)\nSELECT customer_id,\n       order_id,\n       order_date,\n       order_total,\n       -- Running SUM over customer partition ordered by date, order_id\nFROM order_totals\nORDER BY customer_id ASC, order_date ASC, order_id ASC;",
+      "referenceQuery": "WITH order_totals AS (\n    SELECT o.customer_id,\n           o.order_id,\n           o.order_date,\n           ROUND(SUM(oi.quantity * oi.unit_price), 2) AS order_total\n    FROM orders o\n    INNER JOIN order_items oi ON o.order_id = oi.order_id\n    WHERE o.status = 'COMPLETED'\n    GROUP BY o.customer_id, o.order_id, o.order_date\n)\nSELECT customer_id,\n       order_id,\n       order_date,\n       order_total,\n       ROUND(SUM(order_total) OVER (PARTITION BY customer_id ORDER BY order_date ASC, order_id ASC), 2) AS running_total\nFROM order_totals\nORDER BY customer_id ASC, order_date ASC, order_id ASC;",
+      "explanation": "Combining a CTE (one row per order) with `SUM(order_total) OVER (PARTITION BY customer_id ORDER BY order_date, order_id)` produces an accurate cumulative spend curve per customer without collapsing rows.",
+      "hints": [
+        "Aggregate line items to one row per order before applying the running SUM window function."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO customers VALUES\n    (1, 'Asha Rao', 'Bengaluru', 2022),\n    (2, 'Bharat Singh', 'Mumbai', 2023),\n    (3, 'Chitra Das', 'Bengaluru', 2023),\n    (4, 'Deepak Jain', 'Delhi', 2024),\n    (5, 'Esha Verma', 'Pune', 2024);\n\nINSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);\n\nINSERT INTO orders VALUES\n    (1001, 1, '2025-01-10', 'COMPLETED'),\n    (1002, 1, '2025-01-20', 'COMPLETED'),\n    (1003, 2, '2025-01-15', 'COMPLETED'),\n    (1004, 3, '2025-01-18', 'CANCELLED'),\n    (1005, 4, '2025-01-22', 'COMPLETED'),\n    (1006, 2, '2025-01-25', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (1, 1001, 101, 1, 120.0),\n    (2, 1001, 104, 2, 35.0),\n    (3, 1002, 103, 1, 140.0),\n    (4, 1003, 102, 3, 40.0),\n    (5, 1004, 105, 1, 65.0),\n    (6, 1005, 105, 2, 65.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"customer_id\", \"order_id\", \"order_date\", \"order_total\", \"running_total\"], \"rows\": [[1, 1001, \"2025-01-10\", 190.0, 190.0], [1, 1002, \"2025-01-20\", 140.0, 330.0], [2, 1003, \"2025-01-15\", 120.0, 120.0], [4, 1005, \"2025-01-22\", 130.0, 130.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO customers VALUES\n    (11, 'Gopal Rao', 'Hyderabad', 2022),\n    (12, 'Hina Shah', 'Mumbai', 2023),\n    (13, 'Ishan Sen', 'Hyderabad', 2024),\n    (14, 'Jiya Patel', 'Kolkata', 2024);\n\nINSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);\n\nINSERT INTO orders VALUES\n    (2001, 11, '2025-02-01', 'COMPLETED'),\n    (2002, 11, '2025-02-10', 'COMPLETED'),\n    (2003, 12, '2025-02-05', 'CANCELLED'),\n    (2004, 13, '2025-02-12', 'COMPLETED'),\n    (2005, 14, '2025-02-14', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (11, 2001, 201, 2, 90.0),\n    (12, 2002, 204, 1, 45.0),\n    (13, 2004, 203, 1, 300.0),\n    (14, 2004, 202, 2, 30.0);",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"customer_id\", \"order_id\", \"order_date\", \"order_total\", \"running_total\"], \"rows\": [[11, 2001, \"2025-02-01\", 180.0, 180.0], [11, 2002, \"2025-02-10\", 45.0, 225.0], [13, 2004, \"2025-02-12\", 360.0, 360.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 27,
+      "category": "Window functions",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-window-salary-share-of-dept",
+      "title": "Employee Share of Department Payroll",
+      "difficulty": "HARD",
+      "challengeMode": "QUERY",
+      "published": true,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "For every employee assigned to a department (`dept_id IS NOT NULL`), compute:\n- `dept_total_salary`: total payroll for that employee's department\n- `salary_pct`: employee's percentage share of department payroll rounded to 2 decimal places (`ROUND((salary * 100.0) / SUM(salary) OVER (...), 2)`)\n\nReturn `dept_id`, `emp_id`, `name`, `dept_total_salary`, and `salary_pct`, ordered by `dept_id ASC, salary_pct DESC, emp_id ASC`.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "SELECT dept_id,\n       emp_id,\n       name,\n       -- Compute dept_total_salary and salary_pct with window SUM\nFROM employees\nWHERE dept_id IS NOT NULL\nORDER BY dept_id ASC, salary_pct DESC, emp_id ASC;",
+      "referenceQuery": "SELECT dept_id,\n       emp_id,\n       name,\n       SUM(salary) OVER (PARTITION BY dept_id) AS dept_total_salary,\n       ROUND((salary * 100.0) / SUM(salary) OVER (PARTITION BY dept_id), 2) AS salary_pct\nFROM employees\nWHERE dept_id IS NOT NULL\nORDER BY dept_id ASC, salary_pct DESC, emp_id ASC;",
+      "explanation": "An unordered window `SUM(salary) OVER (PARTITION BY dept_id)` computes the whole department's total payroll while keeping every employee row visible so you can compute each person's percentage share directly.",
+      "hints": [
+        "Multiply by 100.0 before dividing to ensure decimal division."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_id\", \"emp_id\", \"name\", \"dept_total_salary\", \"salary_pct\"], \"rows\": [[10, 1, \"Priya Sharma\", 420000.0, 42.86], [10, 2, \"Arjun Rao\", 420000.0, 28.57], [10, 3, \"Neha Gupta\", 420000.0, 28.57], [20, 5, \"Kavya Menon\", 197000.0, 51.78], [20, 4, \"Siddharth Jain\", 197000.0, 48.22], [30, 6, \"Rahul Bose\", 150000.0, 56.67], [30, 7, \"Tanya Kapoor\", 150000.0, 43.33]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": null,
+          "expectedResultJson": "{\"columns\": [\"dept_id\", \"emp_id\", \"name\", \"dept_total_salary\", \"salary_pct\"], \"rows\": [[10, 101, \"Maya Verma\", 460000.0, 43.48], [10, 102, \"Nikhil Das\", 460000.0, 32.61], [10, 103, \"Pooja Bhatt\", 460000.0, 23.91], [20, 105, \"Sneha Roy\", 265000.0, 50.94], [20, 104, \"Rishi Malhotra\", 265000.0, 49.06], [30, 106, \"Varun Nair\", 90000.0, 100.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 28,
+      "category": "Basic DML concepts",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-dml-insert-new-student",
+      "title": "Enroll a New Student Record",
+      "difficulty": "EASY",
+      "challengeMode": "DML",
+      "published": false,
+      "xpReward": 15,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "**[Content Preparation — DML execution is disabled]**\n\nInsert a new student record into `students` with the following values:\n- `student_id`: `99`\n- `name`: `'Zoya Patel'`\n- `department`: `'CS'`\n- `gpa`: `3.75`\n- `email`: `'zoya@uni.edu'`\n- `admission_year`: `2025`",
+      "schemaSql": "CREATE TABLE students (\n    student_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    gpa DECIMAL(3,2) NULL,\n    email VARCHAR(120) NULL,\n    admission_year INT NOT NULL\n);\n\nCREATE TABLE courses (\n    course_id INT PRIMARY KEY,\n    title VARCHAR(120) NOT NULL,\n    department VARCHAR(50) NOT NULL,\n    credits INT NOT NULL\n);\n\nCREATE TABLE enrollments (\n    enrollment_id INT PRIMARY KEY,\n    student_id INT NOT NULL,\n    course_id INT NOT NULL,\n    semester VARCHAR(20) NOT NULL,\n    score DECIMAL(5,2) NULL,\n    FOREIGN KEY (student_id) REFERENCES students(student_id),\n    FOREIGN KEY (course_id) REFERENCES courses(course_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"students\", \"description\": \"Enrolled university students across academic departments.\", \"columns\": [{\"name\": \"student_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"department\", \"type\": \"VARCHAR(50)\", \"nullable\": false}, {\"name\": \"gpa\", \"type\": \"DECIMAL(3,2)\", \"nullable\": true}, {\"name\": \"email\", \"type\": \"VARCHAR(120)\", \"nullable\": true}, {\"name\": \"admission_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Aarav Mehta\", \"CS\", 3.85, \"aarav@uni.edu\", 2023], [2, \"Diya Nair\", \"CS\", 3.4, null, 2023], [3, \"Kabir Rao\", \"ECE\", 3.6, \"kabir@uni.edu\", 2022], [4, \"Meera Joshi\", \"CS\", 3.92, \"meera@uni.edu\", 2024], [5, \"Rohan Verma\", \"ME\", null, null, 2024], [6, \"Sana Khan\", \"ECE\", 3.6, \"sana@uni.edu\", 2023], [7, \"Vikram Das\", \"CS\", 3.1, \"vikram@uni.edu\", 2022]]}]}",
+      "starterQuery": "INSERT INTO students (student_id, name, department, gpa, email, admission_year)\nVALUES (-- provide values here\n);",
+      "referenceQuery": "INSERT INTO students (student_id, name, department, gpa, email, admission_year)\nVALUES (99, 'Zoya Patel', 'CS', 3.75, 'zoya@uni.edu', 2025);",
+      "explanation": "Explicitly listing column names in INSERT INTO guarantees values map to the intended columns regardless of future schema additions.",
+      "hints": [
+        "Always specify the column list before VALUES in INSERT statements."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO students VALUES\n    (1, 'Aarav Mehta', 'CS', 3.85, 'aarav@uni.edu', 2023),\n    (2, 'Diya Nair', 'CS', 3.4, NULL, 2023),\n    (3, 'Kabir Rao', 'ECE', 3.6, 'kabir@uni.edu', 2022),\n    (4, 'Meera Joshi', 'CS', 3.92, 'meera@uni.edu', 2024),\n    (5, 'Rohan Verma', 'ME', NULL, NULL, 2024),\n    (6, 'Sana Khan', 'ECE', 3.6, 'sana@uni.edu', 2023),\n    (7, 'Vikram Das', 'CS', 3.1, 'vikram@uni.edu', 2022);",
+          "verificationQuery": "SELECT student_id, name, department, gpa, email, admission_year FROM students WHERE student_id = 99;",
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"department\", \"gpa\", \"email\", \"admission_year\"], \"rows\": [[99, \"Zoya Patel\", \"CS\", 3.75, \"zoya@uni.edu\", 2025]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO students VALUES\n    (10, 'Ananya Iyer', 'CS', 3.9, 'ananya@uni.edu', 2024),\n    (11, 'Dev Kapoor', 'CS', 3.55, 'dev@uni.edu', 2023),\n    (12, 'Elena Roy', 'CS', 3.5, NULL, 2022),\n    (13, 'Farhan Ali', 'ECE', 3.75, 'farhan@uni.edu', 2023),\n    (14, 'Gauri Sen', 'ME', 3.2, 'gauri@uni.edu', 2022),\n    (15, 'Harsh Patel', 'ECE', NULL, NULL, 2024);",
+          "verificationQuery": "SELECT student_id, name, department, gpa, email, admission_year FROM students WHERE student_id = 99;",
+          "expectedResultJson": "{\"columns\": [\"student_id\", \"name\", \"department\", \"gpa\", \"email\", \"admission_year\"], \"rows\": [[99, \"Zoya Patel\", \"CS\", 3.75, \"zoya@uni.edu\", 2025]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 29,
+      "category": "Basic DML concepts",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-dml-update-department-salary",
+      "title": "Give Engineering Team a Raise",
+      "difficulty": "MEDIUM",
+      "challengeMode": "DML",
+      "published": false,
+      "xpReward": 25,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "**[Content Preparation — DML execution is disabled]**\n\nIncrease the `salary` of every employee in department `10` (`Engineering`) by **10%**, rounded to 2 decimal places.\n\nDo **not** modify salaries in any other department or employees with `dept_id IS NULL`.",
+      "schemaSql": "CREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(80) NOT NULL,\n    location VARCHAR(80) NOT NULL\n);\n\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    dept_id INT NULL,\n    manager_id INT NULL,\n    title VARCHAR(80) NOT NULL,\n    salary DECIMAL(10,2) NOT NULL,\n    hire_date DATE NOT NULL,\n    FOREIGN KEY (dept_id) REFERENCES departments(dept_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"departments\", \"description\": \"Company departments and office locations.\", \"columns\": [{\"name\": \"dept_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"dept_name\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"location\", \"type\": \"VARCHAR(80)\", \"nullable\": false}], \"sampleRows\": [[10, \"Engineering\", \"Bengaluru\"], [20, \"Analytics\", \"Mumbai\"], [30, \"Operations\", \"Pune\"], [40, \"Legal\", \"Delhi\"]]}, {\"name\": \"employees\", \"description\": \"Employee roster including optional department and manager references.\", \"columns\": [{\"name\": \"emp_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"dept_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"manager_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": true}, {\"name\": \"title\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"salary\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"hire_date\", \"type\": \"DATE\", \"nullable\": false}], \"sampleRows\": [[1, \"Priya Sharma\", 10, null, \"VP Engineering\", 180000.0, \"2020-01-15\"], [2, \"Arjun Rao\", 10, 1, \"Senior Engineer\", 120000.0, \"2021-03-10\"], [3, \"Neha Gupta\", 10, 1, \"Backend Engineer\", 120000.0, \"2022-06-01\"], [4, \"Siddharth Jain\", 20, 1, \"Lead Analyst\", 95000.0, \"2021-09-20\"], [5, \"Kavya Menon\", 20, 4, \"Data Analyst\", 102000.0, \"2023-02-14\"], [6, \"Rahul Bose\", 30, 1, \"Ops Manager\", 85000.0, \"2020-11-05\"], [7, \"Tanya Kapoor\", 30, 6, \"Ops Specialist\", 65000.0, \"2024-01-08\"], [8, \"Omkar Kulkarni\", null, null, \"External Advisor\", 75000.0, \"2024-04-01\"]]}]}",
+      "starterQuery": "UPDATE employees\nSET salary = ROUND(salary * 1.10, 2)\n-- Restrict update to dept_id = 10\n;",
+      "referenceQuery": "UPDATE employees\nSET salary = ROUND(salary * 1.10, 2)\nWHERE dept_id = 10;",
+      "explanation": "Always pair UPDATE with a precise WHERE predicate. Without `WHERE dept_id = 10`, every row in the table would receive a raise.",
+      "hints": [
+        "Use ROUND(salary * 1.10, 2) and filter with WHERE dept_id = 10."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Bengaluru'),\n    (20, 'Analytics', 'Mumbai'),\n    (30, 'Operations', 'Pune'),\n    (40, 'Legal', 'Delhi');\n\nINSERT INTO employees VALUES\n    (1, 'Priya Sharma', 10, NULL, 'VP Engineering', 180000.0, '2020-01-15'),\n    (2, 'Arjun Rao', 10, 1, 'Senior Engineer', 120000.0, '2021-03-10'),\n    (3, 'Neha Gupta', 10, 1, 'Backend Engineer', 120000.0, '2022-06-01'),\n    (4, 'Siddharth Jain', 20, 1, 'Lead Analyst', 95000.0, '2021-09-20'),\n    (5, 'Kavya Menon', 20, 4, 'Data Analyst', 102000.0, '2023-02-14'),\n    (6, 'Rahul Bose', 30, 1, 'Ops Manager', 85000.0, '2020-11-05'),\n    (7, 'Tanya Kapoor', 30, 6, 'Ops Specialist', 65000.0, '2024-01-08'),\n    (8, 'Omkar Kulkarni', NULL, NULL, 'External Advisor', 75000.0, '2024-04-01');",
+          "verificationQuery": "SELECT emp_id, name, dept_id, salary FROM employees ORDER BY emp_id ASC;",
+          "expectedResultJson": "{\"columns\": [\"emp_id\", \"name\", \"dept_id\", \"salary\"], \"rows\": [[1, \"Priya Sharma\", 10, 198000.0], [2, \"Arjun Rao\", 10, 132000.0], [3, \"Neha Gupta\", 10, 132000.0], [4, \"Siddharth Jain\", 20, 95000.0], [5, \"Kavya Menon\", 20, 102000.0], [6, \"Rahul Bose\", 30, 85000.0], [7, \"Tanya Kapoor\", 30, 65000.0], [8, \"Omkar Kulkarni\", null, 75000.0]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO departments VALUES\n    (10, 'Engineering', 'Hyderabad'),\n    (20, 'Product', 'Bengaluru'),\n    (30, 'HR', 'Chennai'),\n    (40, 'Security', 'Pune');\n\nINSERT INTO employees VALUES\n    (101, 'Maya Verma', 10, NULL, 'Director', 200000.0, '2019-05-01'),\n    (102, 'Nikhil Das', 10, 101, 'Staff Engineer', 150000.0, '2021-01-11'),\n    (103, 'Pooja Bhatt', 10, 102, 'Engineer', 110000.0, '2023-07-19'),\n    (104, 'Rishi Malhotra', 20, 101, 'PM Lead', 130000.0, '2020-08-12'),\n    (105, 'Sneha Roy', 20, 104, 'Product Manager', 135000.0, '2022-03-03'),\n    (106, 'Varun Nair', 30, 101, 'HR Lead', 90000.0, '2021-10-01'),\n    (107, 'Zoya Khan', NULL, NULL, 'Consultant', 92000.0, '2024-02-01');",
+          "verificationQuery": "SELECT emp_id, name, dept_id, salary FROM employees ORDER BY emp_id ASC;",
+          "expectedResultJson": "{\"columns\": [\"emp_id\", \"name\", \"dept_id\", \"salary\"], \"rows\": [[101, \"Maya Verma\", 10, 220000.0], [102, \"Nikhil Das\", 10, 165000.0], [103, \"Pooja Bhatt\", 10, 121000.0], [104, \"Rishi Malhotra\", 20, 130000.0], [105, \"Sneha Roy\", 20, 135000.0], [106, \"Varun Nair\", 30, 90000.0], [107, \"Zoya Khan\", null, 92000.0]]}"
+        }
+      ]
+    },
+    {
+      "displayOrder": 30,
+      "category": "Basic DML concepts",
+      "subjectSlug": "dbms",
+      "topicSlug": "sql",
+      "slug": "sql-dml-delete-cancelled-empty-orders",
+      "title": "Remove Cancelled Orders Safely",
+      "difficulty": "HARD",
+      "challengeMode": "DML",
+      "published": false,
+      "xpReward": 40,
+      "orderSensitive": true,
+      "caseSensitiveColumns": false,
+      "maxExecutionMs": 2000,
+      "maxRows": 500,
+      "statement": "**[Content Preparation — DML execution is disabled]**\n\nDelete only those orders whose `status` is `'CANCELLED'` **and** that have **no** referencing rows in `order_items` (so foreign-key integrity is never violated).\n\nKeep all `'COMPLETED'` orders and any cancelled order that still has line items.",
+      "schemaSql": "CREATE TABLE customers (\n    customer_id INT PRIMARY KEY,\n    name VARCHAR(100) NOT NULL,\n    city VARCHAR(80) NOT NULL,\n    signup_year INT NOT NULL\n);\n\nCREATE TABLE products (\n    product_id INT PRIMARY KEY,\n    product_name VARCHAR(100) NOT NULL,\n    category VARCHAR(60) NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    stock_qty INT NOT NULL\n);\n\nCREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    order_date DATE NOT NULL,\n    status VARCHAR(20) NOT NULL,\n    FOREIGN KEY (customer_id) REFERENCES customers(customer_id)\n);\n\nCREATE TABLE order_items (\n    item_id INT PRIMARY KEY,\n    order_id INT NOT NULL,\n    product_id INT NOT NULL,\n    quantity INT NOT NULL,\n    unit_price DECIMAL(10,2) NOT NULL,\n    FOREIGN KEY (order_id) REFERENCES orders(order_id),\n    FOREIGN KEY (product_id) REFERENCES products(product_id)\n);",
+      "schemaSummaryJson": "{\"tables\": [{\"name\": \"customers\", \"description\": \"Registered storefront customers.\", \"columns\": [{\"name\": \"customer_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"city\", \"type\": \"VARCHAR(80)\", \"nullable\": false}, {\"name\": \"signup_year\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[1, \"Asha Rao\", \"Bengaluru\", 2022], [2, \"Bharat Singh\", \"Mumbai\", 2023], [3, \"Chitra Das\", \"Bengaluru\", 2023], [4, \"Deepak Jain\", \"Delhi\", 2024], [5, \"Esha Verma\", \"Pune\", 2024]]}, {\"name\": \"products\", \"description\": \"Product catalog with pricing and inventory count.\", \"columns\": [{\"name\": \"product_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"product_name\", \"type\": \"VARCHAR(100)\", \"nullable\": false}, {\"name\": \"category\", \"type\": \"VARCHAR(60)\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}, {\"name\": \"stock_qty\", \"type\": \"INT\", \"nullable\": false}], \"sampleRows\": [[101, \"Mechanical Keyboard\", \"Electronics\", 120.0, 25], [102, \"USB-C Hub\", \"Electronics\", 40.0, 60], [103, \"Monitor Arm\", \"Electronics\", 140.0, 15], [104, \"SQL Handbook\", \"Books\", 35.0, 40], [105, \"Algorithms Guide\", \"Books\", 65.0, 20], [106, \"Standing Desk Mat\", \"Office\", 50.0, 30]]}, {\"name\": \"orders\", \"description\": \"Customer orders with date and lifecycle status.\", \"columns\": [{\"name\": \"order_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"customer_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"order_date\", \"type\": \"DATE\", \"nullable\": false}, {\"name\": \"status\", \"type\": \"VARCHAR(20)\", \"nullable\": false}], \"sampleRows\": [[1001, 1, \"2025-01-10\", \"COMPLETED\"], [1002, 1, \"2025-01-20\", \"COMPLETED\"], [1003, 2, \"2025-01-15\", \"COMPLETED\"], [1004, 3, \"2025-01-18\", \"CANCELLED\"], [1005, 4, \"2025-01-22\", \"COMPLETED\"], [1006, 2, \"2025-01-25\", \"CANCELLED\"]]}, {\"name\": \"order_items\", \"description\": \"Line items belonging to each order.\", \"columns\": [{\"name\": \"item_id\", \"type\": \"INT\", \"primaryKey\": true, \"nullable\": false}, {\"name\": \"order_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"product_id\", \"type\": \"INT\", \"foreignKey\": true, \"nullable\": false}, {\"name\": \"quantity\", \"type\": \"INT\", \"nullable\": false}, {\"name\": \"unit_price\", \"type\": \"DECIMAL(10,2)\", \"nullable\": false}], \"sampleRows\": [[1, 1001, 101, 1, 120.0], [2, 1001, 104, 2, 35.0], [3, 1002, 103, 1, 140.0], [4, 1003, 102, 3, 40.0], [5, 1004, 105, 1, 65.0], [6, 1005, 105, 2, 65.0]]}]}",
+      "starterQuery": "DELETE FROM orders\nWHERE status = 'CANCELLED'\n  -- Ensure no matching rows exist in order_items\n;",
+      "referenceQuery": "DELETE FROM orders\nWHERE status = 'CANCELLED'\n  AND NOT EXISTS (\n      SELECT 1\n      FROM order_items oi\n      WHERE oi.order_id = orders.order_id\n  );",
+      "explanation": "Checking `NOT EXISTS` against `order_items` ensures you delete only orphan cancelled orders without triggering foreign-key constraint violations or removing historical line-item references.",
+      "hints": [
+        "Use AND NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id = orders.order_id)."
+      ],
+      "testCases": [
+        {
+          "name": "Sample Dataset",
+          "orderIndex": 0,
+          "sample": true,
+          "seedSql": "INSERT INTO customers VALUES\n    (1, 'Asha Rao', 'Bengaluru', 2022),\n    (2, 'Bharat Singh', 'Mumbai', 2023),\n    (3, 'Chitra Das', 'Bengaluru', 2023),\n    (4, 'Deepak Jain', 'Delhi', 2024),\n    (5, 'Esha Verma', 'Pune', 2024);\n\nINSERT INTO products VALUES\n    (101, 'Mechanical Keyboard', 'Electronics', 120.0, 25),\n    (102, 'USB-C Hub', 'Electronics', 40.0, 60),\n    (103, 'Monitor Arm', 'Electronics', 140.0, 15),\n    (104, 'SQL Handbook', 'Books', 35.0, 40),\n    (105, 'Algorithms Guide', 'Books', 65.0, 20),\n    (106, 'Standing Desk Mat', 'Office', 50.0, 30);\n\nINSERT INTO orders VALUES\n    (1001, 1, '2025-01-10', 'COMPLETED'),\n    (1002, 1, '2025-01-20', 'COMPLETED'),\n    (1003, 2, '2025-01-15', 'COMPLETED'),\n    (1004, 3, '2025-01-18', 'CANCELLED'),\n    (1005, 4, '2025-01-22', 'COMPLETED'),\n    (1006, 2, '2025-01-25', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (1, 1001, 101, 1, 120.0),\n    (2, 1001, 104, 2, 35.0),\n    (3, 1002, 103, 1, 140.0),\n    (4, 1003, 102, 3, 40.0),\n    (5, 1004, 105, 1, 65.0),\n    (6, 1005, 105, 2, 65.0);",
+          "verificationQuery": "SELECT order_id, customer_id, status FROM orders ORDER BY order_id ASC;",
+          "expectedResultJson": "{\"columns\": [\"order_id\", \"customer_id\", \"status\"], \"rows\": [[1001, 1, \"COMPLETED\"], [1002, 1, \"COMPLETED\"], [1003, 2, \"COMPLETED\"], [1004, 3, \"CANCELLED\"], [1005, 4, \"COMPLETED\"]]}"
+        },
+        {
+          "name": "Hidden Edge Cases",
+          "orderIndex": 1,
+          "sample": false,
+          "seedSql": "INSERT INTO customers VALUES\n    (11, 'Gopal Rao', 'Hyderabad', 2022),\n    (12, 'Hina Shah', 'Mumbai', 2023),\n    (13, 'Ishan Sen', 'Hyderabad', 2024),\n    (14, 'Jiya Patel', 'Kolkata', 2024);\n\nINSERT INTO products VALUES\n    (201, 'Webcam HD', 'Electronics', 90.0, 18),\n    (202, 'Bluetooth Mouse', 'Electronics', 30.0, 50),\n    (203, '4K Display', 'Electronics', 300.0, 8),\n    (204, 'DBMS Notes', 'Books', 45.0, 35),\n    (205, 'Cable Tray', 'Office', 25.0, 40);\n\nINSERT INTO orders VALUES\n    (2001, 11, '2025-02-01', 'COMPLETED'),\n    (2002, 11, '2025-02-10', 'COMPLETED'),\n    (2003, 12, '2025-02-05', 'CANCELLED'),\n    (2004, 13, '2025-02-12', 'COMPLETED'),\n    (2005, 14, '2025-02-14', 'CANCELLED');\n\nINSERT INTO order_items VALUES\n    (11, 2001, 201, 2, 90.0),\n    (12, 2002, 204, 1, 45.0),\n    (13, 2004, 203, 1, 300.0),\n    (14, 2004, 202, 2, 30.0),\n    (15, 2003, 204, 1, 45.0);",
+          "verificationQuery": "SELECT order_id, customer_id, status FROM orders ORDER BY order_id ASC;",
+          "expectedResultJson": "{\"columns\": [\"order_id\", \"customer_id\", \"status\"], \"rows\": [[2001, 11, \"COMPLETED\"], [2002, 11, \"COMPLETED\"], [2003, 12, \"CANCELLED\"], [2004, 13, \"COMPLETED\"]]}"
+        }
+      ]
+    }
+  ]
+}

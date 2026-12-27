@@ -5,15 +5,17 @@ import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Verifies live SQL connectivity to the configured MySQL / TiDB Cloud database.
+ * Restricted administrator diagnostic endpoint for verifying live SQL connectivity to TiDB Cloud.
  */
 @RestController
 @RequestMapping("/api")
+@PreAuthorize("hasRole('ADMIN')")
 public class DatabaseTestController {
 
 	private static final String TEST_SQL =

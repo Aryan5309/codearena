@@ -1,0 +1,855 @@
+[
+  {
+    "slug": "py-list-comprehension-filter",
+    "title": "Squares of Even Numbers via Comprehension",
+    "subjectSlug": "python",
+    "topicSlug": "arrays",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nRead integers and produce the list of squares of all even numbers in original order using a Python list comprehension (print NONE if empty).",
+    "constraintsText": "1 <= n <= 10^4.",
+    "inputFormat": "Space-separated integers.",
+    "outputFormat": "Squared even integers or NONE.",
+    "sampleInput": "1 2 3 4 5 6",
+    "sampleOutput": "4 16 36",
+    "explanation": "List comprehensions combine filtering and mapping concisely in one readable Pythonic expression.",
+    "edgeCases": [
+      "All odd numbers",
+      "Negative evens",
+      "Zero"
+    ],
+    "xpReward": 10,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nnums = list(map(int, sys.stdin.read().split()))\nres = [x * x for x in nums if x % 2 == 0]\nprint(\" \".join(map(str, res)) if res else \"NONE\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1 2 3 4 5 6",
+        "expectedOutput": "4 16 36",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 3 5 7",
+        "expectedOutput": "NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "-4 0 3 2",
+        "expectedOutput": "16 0 4",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10",
+        "expectedOutput": "100",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-tuple-immutable-sort",
+    "title": "Sort Student Tuples Multi-Key",
+    "subjectSlug": "python",
+    "topicSlug": "sorting",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nStore n records as immutable (name, grade, age) tuples. Sort by grade descending, age ascending, name ascending and print names.",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n. Next n lines: name grade age.",
+    "outputFormat": "Space-separated sorted names.",
+    "sampleInput": "3\nZoe 90 21\nAmy 90 20\nBob 95 22",
+    "sampleOutput": "Bob Amy Zoe",
+    "explanation": "Python's key lambda returns a tuple (-grade, age, name) leveraging Timsort stability.",
+    "edgeCases": [
+      "Ties on grade and age",
+      "Single tuple"
+    ],
+    "xpReward": 10,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nn = int(toks[0])\nrows = [(toks[1+3*i], int(toks[2+3*i]), int(toks[3+3*i])) for i in range(n)]\nrows.sort(key=lambda t: (-t[1], t[2], t[0]))\nprint(\" \".join(r[0] for r in rows))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nZoe 90 21\nAmy 90 20\nBob 95 22",
+        "expectedOutput": "Bob Amy Zoe",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nDan 80 19\nCal 80 19",
+        "expectedOutput": "Cal Dan",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\nSolo 75 18",
+        "expectedOutput": "Solo",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nA 1 1\nB 2 1\nC 3 1",
+        "expectedOutput": "C B A",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-dict-group-anagrams",
+    "title": "Group Anagrams Using Dictionary",
+    "subjectSlug": "python",
+    "topicSlug": "hashing",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven n lowercase words, group anagrams together using sorted-character tuple keys. Sort words inside each group alphabetically and sort groups by their first word.",
+    "constraintsText": "1 <= n <= 10^4.",
+    "inputFormat": "Line 1: n. Line 2: n words.",
+    "outputFormat": "One group per line.",
+    "sampleInput": "6\neat tea tan ate nat bat",
+    "sampleOutput": "ate eat tea\nbat\nnat tan",
+    "explanation": "Using tuple(sorted(word)) or character-count tuples creates a hashable canonical key in dict/defaultdict.",
+    "edgeCases": [
+      "Single-char words",
+      "No anagrams"
+    ],
+    "xpReward": 20,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import defaultdict\ntoks = sys.stdin.read().split()\nwords = toks[1:]\ngroups = defaultdict(list)\nfor w in words: groups[\"\".join(sorted(w))].append(w)\nres = sorted(sorted(g) for g in groups.values())\nfor g in res: print(\" \".join(g))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\neat tea tan ate nat bat",
+        "expectedOutput": "ate eat tea\nbat\nnat tan",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nabc def ghi",
+        "expectedOutput": "abc\ndef\nghi",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\na a",
+        "expectedOutput": "a a",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nlisten silent enlist rat",
+        "expectedOutput": "enlist listen silent\nrat",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-set-symmetric-difference",
+    "title": "Unique Symmetric Difference of Sets",
+    "subjectSlug": "python",
+    "topicSlug": "hashing",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nGiven two integer lists A and B, print the sorted symmetric difference (elements in A or B but not both), or EMPTY.",
+    "constraintsText": "1 <= n, m <= 10^4.",
+    "inputFormat": "Line 1: n m. Line 2: A. Line 3: B.",
+    "outputFormat": "Sorted elements or EMPTY.",
+    "sampleInput": "4 4\n1 2 3 4\n3 4 5 6",
+    "sampleOutput": "1 2 5 6",
+    "explanation": "Python's set operator `a ^ b` computes symmetric difference in average O(len(a)+len(b)) time.",
+    "edgeCases": [
+      "Identical sets",
+      "Negative values"
+    ],
+    "xpReward": 10,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\na, b = set(d[2:2+n]), set(d[2+n:2+n+m])\nres = sorted(a ^ b)\nprint(\" \".join(map(str, res)) if res else \"EMPTY\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 4\n1 2 3 4\n3 4 5 6",
+        "expectedOutput": "1 2 5 6",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\n7 8\n8 7",
+        "expectedOutput": "EMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 2\n-1 0\n0 2",
+        "expectedOutput": "-1 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 1\n5 5\n6",
+        "expectedOutput": "5 6",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-recursive-flatten-json",
+    "title": "Recursively Sum Nested Integer Lists",
+    "subjectSlug": "python",
+    "topicSlug": "recursion",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven a Python/JSON nested list of integers (e.g. [1,[2,[3,4]],5]), recursively compute the total sum and maximum nesting depth (top level = 1).",
+    "constraintsText": "Depth <= 100.",
+    "inputFormat": "Single line valid JSON nested list.",
+    "outputFormat": "sum depth.",
+    "sampleInput": "[1,[2,[3,4]],5]",
+    "sampleOutput": "15 3",
+    "explanation": "Recursive traversal inspects isinstance(item, list) to descend cleanly while accumulating depth.",
+    "edgeCases": [
+      "Empty nested list []",
+      "Negative ints",
+      "Flat list"
+    ],
+    "xpReward": 20,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, json\ndata = json.loads(sys.stdin.read())\ndef walk(lst, d=1):\n    s, md = 0, d\n    for x in lst:\n        if isinstance(x, list):\n            cs, cd = walk(x, d + 1)\n            s += cs; md = max(md, cd)\n        else:\n            s += x\n    return s, md\ns, md = walk(data)\nprint(s, md)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "[1,[2,[3,4]],5]",
+        "expectedOutput": "15 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "[]",
+        "expectedOutput": "0 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "[-1,-2,3]",
+        "expectedOutput": "0 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "[[[10]]]",
+        "expectedOutput": "10 3",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-generator-fibonacci",
+    "title": "Lazy Fibonacci Generator Sum",
+    "subjectSlug": "python",
+    "topicSlug": "recursion",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nWrite a Python generator yielding the first n Fibonacci numbers (0, 1, 1, 2, ...). Print the sequence and its sum.",
+    "constraintsText": "1 <= n <= 50.",
+    "inputFormat": "Single integer n.",
+    "outputFormat": "Line 1: sequence. Line 2: sum.",
+    "sampleInput": "7",
+    "sampleOutput": "0 1 1 2 3 5 8\n20",
+    "explanation": "yield produces values lazily in O(1) memory without materializing an entire list until consumed.",
+    "edgeCases": [
+      "n = 1",
+      "n = 2",
+      "Large n"
+    ],
+    "xpReward": 10,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b\nn = int(sys.stdin.read().strip())\nvals = list(fib(n))\nprint(\" \".join(map(str, vals)))\nprint(sum(vals))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7",
+        "expectedOutput": "0 1 1 2 3 5 8\n20",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1",
+        "expectedOutput": "0\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2",
+        "expectedOutput": "0 1\n1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10",
+        "expectedOutput": "0 1 1 2 3 5 8 13 21 34\n88",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-custom-iterator-range",
+    "title": "Custom Step Iterator Class",
+    "subjectSlug": "python",
+    "topicSlug": "recursion",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nImplement an iterable class implementing __iter__ and __next__ producing values from start up to (excluding) stop by step (raising StopIteration cleanly).",
+    "constraintsText": "step > 0.",
+    "inputFormat": "Three integers: start stop step.",
+    "outputFormat": "Space-separated sequence or EMPTY.",
+    "sampleInput": "2 12 3",
+    "sampleOutput": "2 5 8 11",
+    "explanation": "Python's iterator protocol relies on __iter__ returning self and __next__ raising StopIteration when exhausted.",
+    "edgeCases": [
+      "start >= stop",
+      "step larger than range"
+    ],
+    "xpReward": 10,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nclass StepRange:\n    def __init__(self, start, stop, step):\n        self.cur, self.stop, self.step = start, stop, step\n    def __iter__(self): return self\n    def __next__(self):\n        if self.cur >= self.stop: raise StopIteration\n        v = self.cur; self.cur += self.step; return v\ns, e, st = map(int, sys.stdin.read().split())\nvals = list(StepRange(s, e, st))\nprint(\" \".join(map(str, vals)) if vals else \"EMPTY\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 12 3",
+        "expectedOutput": "2 5 8 11",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "10 5 2",
+        "expectedOutput": "EMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0 100 50",
+        "expectedOutput": "0 50",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "-5 5 3",
+        "expectedOutput": "-5 -2 1 4",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-oop-property-rect",
+    "title": "Rectangle OOP Properties & Validation",
+    "subjectSlug": "python",
+    "topicSlug": "arrays",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "statement": "Preparation: BEU Semester Practice\n\nImplement a Rectangle class with @property setters clamping negative width/height to 0, exposing area and perimeter methods.",
+    "constraintsText": "-10^4 <= w, h <= 10^4.",
+    "inputFormat": "Two numbers: w h.",
+    "outputFormat": "area perimeter (2 decimals).",
+    "sampleInput": "4 5",
+    "sampleOutput": "20.00 18.00",
+    "explanation": "@property lets Python enforce attribute validation transparently without breaking clean dot-access syntax.",
+    "edgeCases": [
+      "Negative dimension clamped to 0",
+      "Zero square"
+    ],
+    "xpReward": 10,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nclass Rect:\n    def __init__(self, w, h): self.w, self.h = w, h\n    @property\n    def w(self): return self._w\n    @w.setter\n    def w(self, v): self._w = max(0.0, v)\n    @property\n    def h(self): return self._h\n    @h.setter\n    def h(self, v): self._h = max(0.0, v)\n    def area(self): return self._w * self._h\n    def perim(self): return 2 * (self._w + self._h)\nw, h = map(float, sys.stdin.read().split())\nr = Rect(w, h)\nprint(f\"{r.area():.2f} {r.perim():.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 5",
+        "expectedOutput": "20.00 18.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "-3 10",
+        "expectedOutput": "0.00 20.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2.5 4.0",
+        "expectedOutput": "10.00 13.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 0",
+        "expectedOutput": "0.00 0.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-decorator-memo-climb",
+    "title": "Memoized Stair Climbing via Decorator",
+    "subjectSlug": "python",
+    "topicSlug": "recursion",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nCompute the number of distinct ways to climb n stairs taking 1, 2, or 3 steps at a time using a Python memoization decorator.",
+    "constraintsText": "0 <= n <= 50.",
+    "inputFormat": "Single integer n.",
+    "outputFormat": "Number of distinct ways.",
+    "sampleInput": "4",
+    "sampleOutput": "7",
+    "explanation": "Memoization caches overlapping subproblems reducing exponential O(3^n) recursion to linear O(n) time.",
+    "edgeCases": [
+      "n = 0 (1 way)",
+      "n = 1",
+      "n = 4"
+    ],
+    "xpReward": 20,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom functools import lru_cache\nsys.setrecursionlimit(5000)\n@lru_cache(maxsize=None)\ndef ways(n):\n    if n < 0: return 0\n    if n == 0: return 1\n    return ways(n-1) + ways(n-2) + ways(n-3)\nprint(ways(int(sys.stdin.read().strip())))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4",
+        "expectedOutput": "7",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0",
+        "expectedOutput": "1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10",
+        "expectedOutput": "274",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-dict-invert-collisions",
+    "title": "Invert Dictionary Preserving Collisions",
+    "subjectSlug": "python",
+    "topicSlug": "hashing",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nRead n key-value pairs (key -> val). Invert the mapping into val -> sorted list of keys, printed ordered by val alphabetically.",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n. Next n lines: key value.",
+    "outputFormat": "One line per unique value: 'val: k1,k2'.",
+    "sampleInput": "4\na 1\nb 2\nc 1\nd 2",
+    "sampleOutput": "1: a,c\n2: b,d",
+    "explanation": "Inverting a non-bijective dictionary loses keys unless values map to lists of colliding keys.",
+    "edgeCases": [
+      "Multiple keys sharing one value",
+      "Unique values"
+    ],
+    "xpReward": 20,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import defaultdict\ntoks = sys.stdin.read().split()\nn = int(toks[0])\ninv = defaultdict(list)\nfor i in range(n): inv[toks[2+2*i]].append(toks[1+2*i])\nfor v in sorted(inv): print(f\"{v}: {','.join(sorted(inv[v]))}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\na 1\nb 2\nc 1\nd 2",
+        "expectedOutput": "1: a,c\n2: b,d",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nx same\ny same",
+        "expectedOutput": "same: x,y",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\nsolo val",
+        "expectedOutput": "val: solo",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nk1 b\nk2 a\nk3 b",
+        "expectedOutput": "a: k2\nb: k1,k3",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-sliding-window-min-subarray",
+    "title": "Smallest Subarray With Sum >= Target",
+    "subjectSlug": "python",
+    "topicSlug": "arrays",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven positive integers and target s, return the minimum length of a contiguous subarray with sum >= s, or 0 if impossible.",
+    "constraintsText": "1 <= n <= 10^5; a[i] >= 1.",
+    "inputFormat": "Line 1: n s. Line 2: n positive ints.",
+    "outputFormat": "Minimum subarray length or 0.",
+    "sampleInput": "6 7\n2 3 1 2 4 3",
+    "sampleOutput": "2",
+    "explanation": "Because all values are positive, expanding right monotonically increases sum and shrinking left monotonically decreases it in O(n).",
+    "edgeCases": [
+      "Impossible target (0)",
+      "Single element >= s"
+    ],
+    "xpReward": 20,
+    "displayOrder": 11,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, s, a = d[0], d[1], d[2:]\nl, cur, best = 0, 0, n + 1\nfor r, x in enumerate(a):\n    cur += x\n    while cur >= s:\n        best = min(best, r - l + 1)\n        cur -= a[l]; l += 1\nprint(0 if best > n else best)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 7\n2 3 1 2 4 3",
+        "expectedOutput": "2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 100\n1 2 3 4",
+        "expectedOutput": "0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 4\n1 4 4",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1\n5",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-matrix-spiral-order",
+    "title": "Spiral Order Matrix Traversal",
+    "subjectSlug": "python",
+    "topicSlug": "arrays",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\n\nPrint the elements of an r x c matrix in clockwise spiral order.",
+    "constraintsText": "1 <= r, c <= 100.",
+    "inputFormat": "Line 1: r c. Next r lines: c integers.",
+    "outputFormat": "Space-separated spiral order.",
+    "sampleInput": "3 3\n1 2 3\n4 5 6\n7 8 9",
+    "sampleOutput": "1 2 3 6 9 8 7 4 5",
+    "explanation": "Track shrinking boundaries (top, bottom, left, right) and check bounds before scanning bottom/left edges.",
+    "edgeCases": [
+      "1x1 matrix",
+      "Single row",
+      "Single column"
+    ],
+    "xpReward": 20,
+    "displayOrder": 12,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nr, c = d[0], d[1]\nm = [d[2+i*c:2+(i+1)*c] for i in range(r)]\ntop, bot, l, ri, out = 0, r - 1, 0, c - 1, []\nwhile top <= bot and l <= ri:\n    for j in range(l, ri + 1): out.append(m[top][j])\n    top += 1\n    for i in range(top, bot + 1): out.append(m[i][ri])\n    ri -= 1\n    if top <= bot:\n        for j in range(ri, l - 1, -1): out.append(m[bot][j])\n        bot -= 1\n    if l <= ri:\n        for i in range(bot, top - 1, -1): out.append(m[i][l])\n        l += 1\nprint(\" \".join(map(str, out)))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 3\n1 2 3\n4 5 6\n7 8 9",
+        "expectedOutput": "1 2 3 6 9 8 7 4 5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 4\n10 20 30 40",
+        "expectedOutput": "10 20 30 40",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 1\n7\n8\n9",
+        "expectedOutput": "7 8 9",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1\n99",
+        "expectedOutput": "99",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-edit-distance-dp",
+    "title": "Levenshtein Edit Distance",
+    "subjectSlug": "python",
+    "topicSlug": "strings",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nCompute the minimum number of insertions, deletions, or substitutions required to transform string a into string b.",
+    "constraintsText": "0 <= len <= 500.",
+    "inputFormat": "Two lines: a and b.",
+    "outputFormat": "Minimum edit distance.",
+    "sampleInput": "horse\nros",
+    "sampleOutput": "3",
+    "explanation": "dp[i][j] equals dp[i-1][j-1] on match, else 1 + min(insert, delete, replace).",
+    "edgeCases": [
+      "Identical strings (0)",
+      "One empty string"
+    ],
+    "xpReward": 35,
+    "displayOrder": 13,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\na = sys.stdin.readline().rstrip('\\r\\n')\nb = sys.stdin.readline().rstrip('\\r\\n')\nm = len(b)\nprev = list(range(m + 1))\nfor i, ca in enumerate(a, 1):\n    cur = [i] + [0] * m\n    for j, cb in enumerate(b, 1):\n        if ca == cb: cur[j] = prev[j - 1]\n        else: cur[j] = 1 + min(prev[j], cur[j - 1], prev[j - 1])\n    prev = cur\nprint(prev[m])\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "horse\nros",
+        "expectedOutput": "3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "intention\nexecution",
+        "expectedOutput": "5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "same\nsame",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "\nabc",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "py-trie-prefix-search",
+    "title": "Prefix Count Using Trie Data Structure",
+    "subjectSlug": "python",
+    "topicSlug": "trees",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nBuild a Trie from n words and answer q queries asking how many inserted words start with a given prefix.",
+    "constraintsText": "1 <= n, q <= 10^4.",
+    "inputFormat": "Line 1: n q. Next n lines: words. Next q lines: prefixes.",
+    "outputFormat": "Count per query.",
+    "sampleInput": "4 3\napp apple apply banana\napp\nappl\ncat",
+    "sampleOutput": "3\n2\n0",
+    "explanation": "Increment a pass counter on each traversed Trie node during insertion so prefix lookups run in O(len(prefix)).",
+    "edgeCases": [
+      "Missing prefix (0)",
+      "Duplicate words counted individually"
+    ],
+    "xpReward": 35,
+    "displayOrder": 14,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nn, q = int(toks[0]), int(toks[1])\nwords, queries = toks[2:2+n], toks[2+n:2+n+q]\nroot = {\"#\": 0}\nfor w in words:\n    node = root\n    for ch in w:\n        node = node.setdefault(ch, {\"#\": 0})\n        node[\"#\"] += 1\nfor p in queries:\n    node = root\n    for ch in p:\n        if ch not in node: node = None; break\n        node = node[ch]\n    print(0 if node is None else node[\"#\"])\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 3\napp apple apply banana\napp\nappl\ncat",
+        "expectedOutput": "3\n2\n0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\ntest test\ntes\nxyz",
+        "expectedOutput": "2\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\na\na",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 2\ncar card care\ncar\ncars",
+        "expectedOutput": "3\n0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  }
+]

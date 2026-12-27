@@ -50,6 +50,16 @@ public class CodeExecutionService {
 			String sourceCode,
 			List<TestCase> testCases
 	) {
+		return execute(problemSlug, language, sourceCode, testCases, null);
+	}
+
+	public ExecutionResult execute(
+			String problemSlug,
+			ExecutionLanguage language,
+			String sourceCode,
+			List<TestCase> testCases,
+			Runnable beforeSubmissionPost
+	) {
 		validateSourceCode(sourceCode);
 		if (testCases == null || testCases.isEmpty()) {
 			throw new ExecutionUnavailableException("No test cases are configured for this problem.");
@@ -81,7 +91,9 @@ public class CodeExecutionService {
 				executionTestCases.size()
 		);
 
-		ExecutionResult result = executionEngine.execute(request);
+		ExecutionResult result = beforeSubmissionPost != null
+				? executionEngine.execute(request, beforeSubmissionPost)
+				: executionEngine.execute(request);
 		if (result == null || result.overallVerdict() == null) {
 			throw new ExecutionUnavailableException("Code execution engine returned an incomplete result.");
 		}

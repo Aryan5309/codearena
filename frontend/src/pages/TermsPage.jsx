@@ -1,32 +1,37 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 export default function TermsPage() {
+  const { maintainerEmail, maintainerName, governingJurisdiction } = SITE_CONFIG;
+
   return (
     <div className="mx-auto max-w-3xl space-y-8">
-      <div className="space-y-3 border-b border-[#D9D5CB] pb-6">
+      <div className="space-y-3 border-b border-[#E6E0D6] pb-6">
         <Link
           to="/"
-          className="inline-flex min-h-[38px] items-center gap-2 border border-[#D9D5CB] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#20283D] hover:border-[#4059C7] hover:text-[#4059C7]"
+          className="inline-flex min-h-[38px] items-center gap-2 rounded-lg border border-[#E6E0D6] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:border-[#D95D24] hover:text-[#D95D24]"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Back to CodeArena</span>
         </Link>
 
-        <p className="pt-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#D8785B]">
+        <p className="pt-2 eyebrow-label text-[#D95D24]">
           Usage Guidelines
         </p>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#20283D] sm:text-4xl">
+        <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#18181B] sm:text-4xl">
           Terms of Service
         </h1>
-        <p className="text-xs text-[#20283D]/70">
-          Educational prototype operated by [Project Owner / Institution Placeholder].
+        <p className="font-sans text-[13px] text-[#57534E]">
+          {maintainerName
+            ? `Educational coding practice platform operated by ${maintainerName}.`
+            : 'Educational coding practice platform operated by [Project Owner / Institution — Owner Input Required].'}
         </p>
       </div>
 
-      <div className="space-y-6 border border-[#D9D5CB] bg-white p-6 text-sm leading-relaxed text-[#20283D]/85">
+      <div className="space-y-6 rounded-xl border border-[#E6E0D6] bg-white p-6 font-sans text-[14.5px] leading-[1.7] text-[#44403C]">
         <section className="space-y-2">
-          <h2 className="font-serif text-xl font-semibold text-[#20283D]">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#18181B]">
             1. Educational Purpose
           </h2>
           <p>
@@ -37,7 +42,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-serif text-xl font-semibold text-[#20283D]">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#18181B]">
             2. Acceptable Code &amp; Rate Limits
           </h2>
           <p>
@@ -49,7 +54,7 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-serif text-xl font-semibold text-[#20283D]">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#18181B]">
             3. Best-Effort Availability (No SLA)
           </h2>
           <p>
@@ -61,18 +66,19 @@ export default function TermsPage() {
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-serif text-xl font-semibold text-[#20283D]">
+          <h2 className="font-display text-xl font-semibold tracking-[-0.02em] text-[#18181B]">
             4. Contact
           </h2>
           <p>
             Questions regarding these terms may be sent to{' '}
             <a
-              href="mailto:aryansingh12706@gmail.com"
-              className="font-mono text-xs text-[#4059C7] underline hover:text-[#20283D]"
+              href={`mailto:${maintainerEmail}`}
+              className="font-mono text-xs font-medium text-[#D95D24] underline underline-offset-4 hover:text-[#18181B]"
             >
-              aryansingh12706@gmail.com
+              {maintainerEmail}
             </a>{' '}
-            (Location/Jurisdiction: [Owner Jurisdiction Placeholder]).
+            (Governing Jurisdiction:{' '}
+            {governingJurisdiction || '[Owner Jurisdiction — Owner Input Required]'}).
           </p>
         </section>
       </div>

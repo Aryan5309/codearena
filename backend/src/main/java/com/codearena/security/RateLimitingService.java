@@ -69,6 +69,8 @@ public class RateLimitingService {
 			case AUTH_REGISTER -> properties.getRegister();
 			case EXECUTION_RUN -> properties.getRun();
 			case EXECUTION_SUBMIT -> properties.getSubmit();
+			case SQL_RUN -> properties.getSqlRun();
+			case SQL_SUBMIT -> properties.getSqlSubmit();
 		};
 	}
 
@@ -122,7 +124,9 @@ public class RateLimitingService {
 		AUTH_LOGIN("Too many login attempts."),
 		AUTH_REGISTER("Too many registration attempts."),
 		EXECUTION_RUN("Too many code run requests."),
-		EXECUTION_SUBMIT("Too many solution submissions.");
+		EXECUTION_SUBMIT("Too many solution submissions."),
+		SQL_RUN("Too many SQL run requests."),
+		SQL_SUBMIT("Too many SQL submissions.");
 
 		private final String rejectionPrefix;
 

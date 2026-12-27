@@ -1,0 +1,801 @@
+[
+  {
+    "slug": "dbms-attribute-closure",
+    "title": "Compute Attribute Closure X+",
+    "subjectSlug": "dbms",
+    "topicSlug": "functional-dependencies",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven m functional dependencies of the form A->B (single uppercase attribute letters) and an initial attribute set X, compute the closure X+ sorted alphabetically.",
+    "constraintsText": "1 <= m <= 50.",
+    "inputFormat": "Line 1: m X. Next m lines: LHS->RHS.",
+    "outputFormat": "Sorted attribute closure string.",
+    "sampleInput": "3 A\nA->B\nB->C\nC->D",
+    "sampleOutput": "ABCD",
+    "explanation": "Repeatedly apply any FD whose LHS is a subset of closure, adding RHS characters until a fixed point is reached.",
+    "edgeCases": [
+      "Chain of FDs",
+      "Unused FDs",
+      "Already closed set"
+    ],
+    "xpReward": 10,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nm = int(toks[0])\nclosure = set(toks[1])\nfds = [tuple(toks[2+i].split(\"->\")) for i in range(m)]\nchanged = True\nwhile changed:\n    changed = False\n    for lhs, rhs in fds:\n        if set(lhs).issubset(closure):\n            for ch in rhs:\n                if ch not in closure:\n                    closure.add(ch); changed = True\nprint(\"\".join(sorted(closure)))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 A\nA->B\nB->C\nC->D",
+        "expectedOutput": "ABCD",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 AB\nAB->C\nC->D\nE->F",
+        "expectedOutput": "ABCD",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 A\nB->C\nC->D",
+        "expectedOutput": "A",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 A\nA->BC\nC->A",
+        "expectedOutput": "ABC",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-superkey-checker",
+    "title": "Check If Attribute Set Is a Superkey",
+    "subjectSlug": "dbms",
+    "topicSlug": "keys",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven relation attributes R, m functional dependencies, and candidate set X, print YES if X+ equals R (superkey), otherwise NO.",
+    "constraintsText": "1 <= m <= 50.",
+    "inputFormat": "Line 1: R m X. Next m lines: LHS->RHS.",
+    "outputFormat": "YES or NO.",
+    "sampleInput": "ABCD 3 A\nA->B\nB->C\nC->D",
+    "sampleOutput": "YES",
+    "explanation": "An attribute set X is a superkey iff its closure X+ covers every attribute in relation R.",
+    "edgeCases": [
+      "Exact key",
+      "Extra redundant attributes",
+      "Not a superkey"
+    ],
+    "xpReward": 10,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nR, m, X = set(toks[0]), int(toks[1]), set(toks[2])\nfds = [tuple(toks[3+i].split(\"->\")) for i in range(m)]\nchanged = True\nwhile changed:\n    changed = False\n    for lhs, rhs in fds:\n        if set(lhs).issubset(X):\n            for ch in rhs:\n                if ch not in X: X.add(ch); changed = True\nprint(\"YES\" if R.issubset(X) else \"NO\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "ABCD 3 A\nA->B\nB->C\nC->D",
+        "expectedOutput": "YES",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "ABCD 2 A\nA->B\nB->C",
+        "expectedOutput": "NO",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "ABC 2 AB\nAB->C\nC->A",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "ABCD 2 AC\nA->B\nC->D",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-bcnf-violation-check",
+    "title": "BCNF Violation Detector",
+    "subjectSlug": "dbms",
+    "topicSlug": "normalization",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven relation R and m non-trivial functional dependencies, count and list every FD violating BCNF (where LHS is NOT a superkey of R), or print BCNF if none violate.",
+    "constraintsText": "1 <= m <= 50.",
+    "inputFormat": "Line 1: R m. Next m lines: LHS->RHS.",
+    "outputFormat": "Line 1: BCNF or violation count. Following lines: violating FDs.",
+    "sampleInput": "ABC 2\nA->B\nB->C",
+    "sampleOutput": "1\nB->C",
+    "explanation": "A relation is in BCNF iff for every non-trivial FD X->Y (Y not subset of X), X is a superkey.",
+    "edgeCases": [
+      "Trivial FD ignored",
+      "All FDs satisfy BCNF"
+    ],
+    "xpReward": 20,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nR, m = set(toks[0]), int(toks[1])\nfds = [tuple(toks[2+i].split(\"->\")) for i in range(m)]\ndef closure(x):\n    c = set(x); ch = True\n    while ch:\n        ch = False\n        for l, r in fds:\n            if set(l).issubset(c):\n                for a in r:\n                    if a not in c: c.add(a); ch = True\n    return c\nbad = [f\"{l}->{r}\" for l, r in fds if not set(r).issubset(set(l)) and not R.issubset(closure(l))]\nif not bad: print(\"BCNF\")\nelse:\n    print(len(bad))\n    for b in bad: print(b)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "ABC 2\nA->B\nB->C",
+        "expectedOutput": "1\nB->C",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "ABC 2\nAB->C\nC->B",
+        "expectedOutput": "1\nC->B",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "AB 2\nA->B\nA->A",
+        "expectedOutput": "BCNF",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "ABCD 2\nA->BCD\nBC->AD",
+        "expectedOutput": "BCNF",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-candidate-keys-finder",
+    "title": "Find All Minimal Candidate Keys",
+    "subjectSlug": "dbms",
+    "topicSlug": "keys",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven relation R (<= 8 attributes) and m FDs, print all minimal candidate keys sorted by length then lexicographically.",
+    "constraintsText": "1 <= |R| <= 8.",
+    "inputFormat": "Line 1: R m. Next m lines: LHS->RHS.",
+    "outputFormat": "One candidate key per line (sorted attribute letters).",
+    "sampleInput": "ABCD 3\nAB->C\nC->D\nD->A",
+    "sampleOutput": "AB\nBC\nBD",
+    "explanation": "Enumerate subsets of R in increasing size, skipping any subset that already contains a discovered candidate key.",
+    "edgeCases": [
+      "Multiple candidate keys",
+      "Composite key"
+    ],
+    "xpReward": 35,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom itertools import combinations\ntoks = sys.stdin.read().split()\nR_str = \"\".join(sorted(set(toks[0])))\nR = set(R_str); m = int(toks[1])\nfds = [tuple(toks[2+i].split(\"->\")) for i in range(m)]\ndef clos(x):\n    c = set(x); ch = True\n    while ch:\n        ch = False\n        for l, r in fds:\n            if set(l).issubset(c):\n                for a in r:\n                    if a not in c: c.add(a); ch = True\n    return c\nkeys = []\nfor sz in range(1, len(R_str) + 1):\n    for comb in combinations(R_str, sz):\n        s = set(comb)\n        if any(k.issubset(s) for k in keys): continue\n        if R.issubset(clos(s)): keys.append(s)\nfor k in keys: print(\"\".join(sorted(k)))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "ABCD 3\nAB->C\nC->D\nD->A",
+        "expectedOutput": "AB\nBC\nBD",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "ABC 2\nA->B\nB->C",
+        "expectedOutput": "A",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "ABCD 2\nA->B\nC->D",
+        "expectedOutput": "AC",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "ABC 3\nA->B\nB->C\nC->A",
+        "expectedOutput": "A\nB\nC",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-conflict-serializability",
+    "title": "Conflict Serializability Precedence Graph",
+    "subjectSlug": "dbms",
+    "topicSlug": "transactions",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven a schedule of operations (e.g. R1(A), W2(A), R2(B)), build the conflict precedence graph (RW, WR, WW on same item by different transactions) and print YES if conflict serializable (acyclic), else NO.",
+    "constraintsText": "1 <= ops <= 200.",
+    "inputFormat": "Line 1: m. Line 2: m space-separated ops like R1(A).",
+    "outputFormat": "YES or NO.",
+    "sampleInput": "4\nR1(A) W2(A) R2(B) W1(B)",
+    "sampleOutput": "NO",
+    "explanation": "A schedule is conflict serializable iff its precedence graph contains no directed cycle (checked via Kahn's topological sort).",
+    "edgeCases": [
+      "Read-read ignored",
+      "Two-cycle",
+      "Linear chain"
+    ],
+    "xpReward": 35,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, re\nfrom collections import deque\ntoks = sys.stdin.read().split()\nops = []\ntxs = set()\nfor t in toks[1:]:\n    m = re.match(r\"([RW])(\\d+)\\((\\w+)\\)\", t)\n    op, tid, item = m.group(1), int(m.group(2)), m.group(3)\n    ops.append((op, tid, item)); txs.add(tid)\nadj = {t: set() for t in txs}\nfor i in range(len(ops)):\n    o1, t1, d1 = ops[i]\n    for j in range(i + 1, len(ops)):\n        o2, t2, d2 = ops[j]\n        if t1 != t2 and d1 == d2 and (o1 == 'W' or o2 == 'W'):\n            adj[t1].add(t2)\nindeg = {t: 0 for t in txs}\nfor u in adj:\n    for v in adj[u]: indeg[v] += 1\nq = deque([t for t in txs if indeg[t] == 0])\nseen = 0\nwhile q:\n    u = q.popleft(); seen += 1\n    for v in adj[u]:\n        indeg[v] -= 1\n        if indeg[v] == 0: q.append(v)\nprint(\"YES\" if seen == len(txs) else \"NO\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nR1(A) W2(A) R2(B) W1(B)",
+        "expectedOutput": "NO",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nR1(A) W2(A) W1(A)",
+        "expectedOutput": "NO",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nR1(A) R2(A) W1(A)",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nW1(A) R2(A) W2(B) R3(B)",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-bplus-tree-order",
+    "title": "B+ Tree Internal Node Order Calculator",
+    "subjectSlug": "dbms",
+    "topicSlug": "indexing",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven disk block size B (bytes), search key size K (bytes), and block pointer size P (bytes), compute the maximum order p of a B+ tree internal node satisfying p*P + (p-1)*K <= B.",
+    "constraintsText": "B, K, P >= 1.",
+    "inputFormat": "Three integers: B K P.",
+    "outputFormat": "Maximum order p (integer).",
+    "sampleInput": "512 9 6",
+    "sampleOutput": "34",
+    "explanation": "An internal node with order p holds p block pointers and (p-1) search keys: p = floor((B + K) / (P + K)).",
+    "edgeCases": [
+      "Exact fit",
+      "Rounding down"
+    ],
+    "xpReward": 20,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nB, K, P = map(int, sys.stdin.read().split())\nprint((B + K) // (P + K))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "512 9 6",
+        "expectedOutput": "34",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1024 8 8",
+        "expectedOutput": "64",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4096 16 8",
+        "expectedOutput": "171",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "100 10 5",
+        "expectedOutput": "7",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-acid-isolation-anomalies",
+    "title": "Detect Transaction Isolation Anomalies",
+    "subjectSlug": "dbms",
+    "topicSlug": "concurrency-control",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven a schedule ending with C1/A1 (commit/abort), detect if a DIRTY_READ occurs (T2 reads an item written by T1 before T1 commits or aborts, or reads from an aborted T1). Print DIRTY_READ or CLEAN.",
+    "constraintsText": "1 <= ops <= 200.",
+    "inputFormat": "Line 1: m. Line 2: space-separated tokens (W1(X), R2(X), C1, A1).",
+    "outputFormat": "DIRTY_READ or CLEAN.",
+    "sampleInput": "4\nW1(A) R2(A) A1 C2",
+    "sampleOutput": "DIRTY_READ",
+    "explanation": "A dirty read happens whenever a transaction reads a data item whose latest writer has not yet committed (or later aborts).",
+    "edgeCases": [
+      "Commit before read (clean)",
+      "Abort after read (dirty)",
+      "Same tx read own write (clean)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, re\ntoks = sys.stdin.read().split()[1:]\nlast_writer = {}\ncommitted = set()\ndirty = False\nfor t in toks:\n    if t[0] == 'C': committed.add(int(t[1:]))\n    elif t[0] == 'A':\n        tid = int(t[1:])\n        for k in list(last_writer):\n            if last_writer[k] == tid: del last_writer[k]\n    else:\n        m = re.match(r\"([RW])(\\d+)\\((\\w+)\\)\", t)\n        op, tid, item = m.group(1), int(m.group(2)), m.group(3)\n        if op == 'W': last_writer[item] = tid; committed.discard(tid)\n        elif item in last_writer and last_writer[item] != tid and last_writer[item] not in committed:\n            dirty = True\nprint(\"DIRTY_READ\" if dirty else \"CLEAN\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nW1(A) R2(A) A1 C2",
+        "expectedOutput": "DIRTY_READ",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nW1(A) C1 R2(A) C2",
+        "expectedOutput": "CLEAN",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nW1(A) R1(A) C1",
+        "expectedOutput": "CLEAN",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nW1(A) R2(A) C1 C2",
+        "expectedOutput": "DIRTY_READ",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-2pl-lock-compatibility",
+    "title": "2PL Lock Compatibility Checker",
+    "subjectSlug": "dbms",
+    "topicSlug": "concurrency-control",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nProcess lock requests (S/X tx item, U tx item to unlock) and print GRANTED or WAIT based on Shared/Exclusive lock compatibility rules.",
+    "constraintsText": "1 <= q <= 200.",
+    "inputFormat": "Line 1: q. Next q lines: op tx item.",
+    "outputFormat": "GRANTED or WAIT for S/X requests.",
+    "sampleInput": "5\nS T1 A\nS T2 A\nX T3 A\nU T1 A\nU T2 A",
+    "sampleOutput": "GRANTED\nGRANTED\nWAIT",
+    "explanation": "Shared locks coexist with other Shared locks, while Exclusive locks conflict with every lock held by a different transaction.",
+    "edgeCases": [
+      "Multiple shared locks",
+      "Exclusive conflict",
+      "Unlock frees item"
+    ],
+    "xpReward": 10,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = sys.stdin.read().strip().splitlines()[1:]\nlocks = {}\nfor line in lines:\n    op, tx, item = line.split()\n    cur = locks.setdefault(item, {})\n    if op == 'U': cur.pop(tx, None)\n    elif op == 'S':\n        if any(t != tx and mode == 'X' for t, mode in cur.items()): print(\"WAIT\")\n        else: cur[tx] = 'S'; print(\"GRANTED\")\n    elif op == 'X':\n        if any(t != tx for t in cur): print(\"WAIT\")\n        else: cur[tx] = 'X'; print(\"GRANTED\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nS T1 A\nS T2 A\nX T3 A\nU T1 A\nU T2 A",
+        "expectedOutput": "GRANTED\nGRANTED\nWAIT",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nX T1 A\nS T2 A\nU T1 A",
+        "expectedOutput": "GRANTED\nWAIT",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nS T1 A\nX T1 A",
+        "expectedOutput": "GRANTED\nGRANTED",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nX T1 A\nU T1 A\nX T2 A",
+        "expectedOutput": "GRANTED\nGRANTED",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-join-cardinality-estimator",
+    "title": "Natural Join Output Size Estimator",
+    "subjectSlug": "dbms",
+    "topicSlug": "relational-model",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven tuple counts nR, nS and distinct join-key values V(R,A) and V(S,A), estimate the natural join cardinality assuming uniform distribution: (nR * nS) / max(V_R, V_S) rounded to nearest integer (half up).",
+    "constraintsText": "All inputs >= 1.",
+    "inputFormat": "Four integers: nR nS VR VS.",
+    "outputFormat": "Estimated integer rows.",
+    "sampleInput": "1000 500 50 100",
+    "sampleOutput": "5000",
+    "explanation": "Standard textbook query-optimizer cardinality estimate uses containment of value sets: nR * nS / max(V(R,A), V(S,A)).",
+    "edgeCases": [
+      "FK-PK join (VR == VS)",
+      "Skewed domain"
+    ],
+    "xpReward": 10,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom decimal import Decimal, ROUND_HALF_UP\nnr, ns, vr, vs = map(int, sys.stdin.read().split())\nest = (Decimal(nr) * Decimal(ns)) / Decimal(max(vr, vs))\nprint(est.quantize(Decimal(\"1\"), rounding=ROUND_HALF_UP))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1000 500 50 100",
+        "expectedOutput": "5000",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2000 100 100 100",
+        "expectedOutput": "2000",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "100 100 1 1",
+        "expectedOutput": "10000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "750 400 30 60",
+        "expectedOutput": "5000",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-relational-algebra-setops",
+    "title": "Relational Algebra Set Operations",
+    "subjectSlug": "dbms",
+    "topicSlug": "relational-model",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven two sorted integer relations R and S, output UNION, INTERSECT, and DIFF (R - S) on three separate lines (EMPTY if a result is empty).",
+    "constraintsText": "0 <= |R|, |S| <= 10^4.",
+    "inputFormat": "Line 1: n m. Line 2: R. Line 3: S.",
+    "outputFormat": "Line 1: union. Line 2: intersect. Line 3: difference.",
+    "sampleInput": "3 3\n1 2 3\n2 3 4",
+    "sampleOutput": "1 2 3 4\n2 3\n1",
+    "explanation": "Relational set operations operate on duplicate-free tuples (set semantics).",
+    "edgeCases": [
+      "Disjoint sets",
+      "Identical sets"
+    ],
+    "xpReward": 10,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nR, S = set(d[2:2+n]), set(d[2+n:2+n+m])\nfor res in [sorted(R | S), sorted(R & S), sorted(R - S)]:\n    print(\" \".join(map(str, res)) if res else \"EMPTY\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 3\n1 2 3\n2 3 4",
+        "expectedOutput": "1 2 3 4\n2 3\n1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\n1 2\n3 4",
+        "expectedOutput": "1 2 3 4\nEMPTY\n1 2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 2\n5 6\n5 6",
+        "expectedOutput": "5 6\n5 6\nEMPTY",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 1\n10 20 30\n20",
+        "expectedOutput": "10 20 30\n20\n10 30",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-disk-blocking-factor",
+    "title": "Database File Blocking Factor & Blocks Needed",
+    "subjectSlug": "dbms",
+    "topicSlug": "indexing",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven block size B, record size R, and total record count N, compute the unspanned blocking factor bfr = floor(B / R) and number of disk blocks required ceil(N / bfr).",
+    "constraintsText": "B >= R >= 1; N >= 1.",
+    "inputFormat": "Three integers: B R N.",
+    "outputFormat": "bfr blocks_needed.",
+    "sampleInput": "1024 128 100",
+    "sampleOutput": "8 13",
+    "explanation": "Unspanned organization forbids splitting a record across blocks, so each block holds floor(B / R) complete records.",
+    "edgeCases": [
+      "Exact division",
+      "1 record per block"
+    ],
+    "xpReward": 10,
+    "displayOrder": 11,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, math\nB, R, N = map(int, sys.stdin.read().split())\nbfr = B // R\nblocks = (N + bfr - 1) // bfr\nprint(bfr, blocks)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1024 128 100",
+        "expectedOutput": "8 13",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "512 100 50",
+        "expectedOutput": "5 10",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4096 250 10000",
+        "expectedOutput": "16 625",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "100 100 7",
+        "expectedOutput": "1 7",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-fd-minimal-cover-size",
+    "title": "Canonical (Minimal) Cover Reduction",
+    "subjectSlug": "dbms",
+    "topicSlug": "functional-dependencies",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven m single-attribute-RHS FDs (A->B), remove redundant FDs whose RHS is still derivable from remaining FDs and print the minimal cover sorted lexicographically.",
+    "constraintsText": "1 <= m <= 30.",
+    "inputFormat": "Line 1: m. Next m lines: LHS->RHS (single RHS char).",
+    "outputFormat": "Remaining FDs, one per line.",
+    "sampleInput": "3\nA->B\nB->C\nA->C",
+    "sampleOutput": "A->B\nB->C",
+    "explanation": "Eliminate extraneous LHS attributes first, then drop any FD implied by the rest of the set.",
+    "edgeCases": [
+      "Transitive redundant FD",
+      "Already minimal"
+    ],
+    "xpReward": 35,
+    "displayOrder": 12,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nfds = [tuple(t.split(\"->\")) for t in toks[1:]]\ndef clos(x, fd_list):\n    c = set(x); ch = True\n    while ch:\n        ch = False\n        for l, r in fd_list:\n            if set(l).issubset(c) and r not in c: c.add(r); ch = True\n    return c\n# Remove extraneous LHS attributes\nreduced = []\nfor l, r in fds:\n    l_set = list(l)\n    if len(l_set) > 1:\n        for ch in list(l_set):\n            rem = \"\".join(c for c in l_set if c != ch)\n            if rem and r in clos(rem, fds): l_set.remove(ch)\n    reduced.append((\"\".join(sorted(l_set)), r))\n# Deduplicate keeping order\nseen, cur = set(), []\nfor item in reduced:\n    if item not in seen: seen.add(item); cur.append(item)\n# Remove redundant FDs\ni = 0\nwhile i < len(cur):\n    others = cur[:i] + cur[i+1:]\n    if cur[i][1] in clos(cur[i][0], others): cur.pop(i)\n    else: i += 1\nfor l, r in sorted(cur): print(f\"{l}->{r}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nA->B\nB->C\nA->C",
+        "expectedOutput": "A->B\nB->C",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nA->B\nAB->C\nB->C",
+        "expectedOutput": "A->B\nB->C",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nA->B\nC->D",
+        "expectedOutput": "A->B\nC->D",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nA->B\nB->C\nC->A\nA->C",
+        "expectedOutput": "A->B\nB->C\nC->A",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "dbms-recoverable-schedule-check",
+    "title": "Check Recoverable & Cascadeless Schedule",
+    "subjectSlug": "dbms",
+    "topicSlug": "transactions",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven a schedule of W/R/C operations, check whether every transaction that reads from another commits AFTER the writer (RECOVERABLE) or before commit (NON_RECOVERABLE).",
+    "constraintsText": "1 <= ops <= 200.",
+    "inputFormat": "Line 1: m. Line 2: m space-separated ops.",
+    "outputFormat": "RECOVERABLE or NON_RECOVERABLE.",
+    "sampleInput": "4\nW1(A) R2(A) C2 C1",
+    "sampleOutput": "NON_RECOVERABLE",
+    "explanation": "In a recoverable schedule, if Tj reads data written by Ti, Ti must commit before Tj commits.",
+    "edgeCases": [
+      "Same transaction read",
+      "Commit in valid order",
+      "Early reader commit"
+    ],
+    "xpReward": 20,
+    "displayOrder": 13,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, re\ntoks = sys.stdin.read().split()[1:]\nlast_w, reads_from, commit_pos = {}, [], {}\nfor idx, t in enumerate(toks):\n    if t[0] == 'C': commit_pos[int(t[1:])] = idx\n    else:\n        m = re.match(r\"([RW])(\\d+)\\((\\w+)\\)\", t)\n        op, tid, item = m.group(1), int(m.group(2)), m.group(3)\n        if op == 'W': last_w[item] = tid\n        elif item in last_w and last_w[item] != tid: reads_from.append((last_w[item], tid))\nok = all(commit_pos.get(w, 10**9) < commit_pos.get(r, 10**9) for w, r in reads_from)\nprint(\"RECOVERABLE\" if ok else \"NON_RECOVERABLE\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nW1(A) R2(A) C2 C1",
+        "expectedOutput": "NON_RECOVERABLE",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nW1(A) R2(A) C1 C2",
+        "expectedOutput": "RECOVERABLE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nW1(A) R1(A) C1",
+        "expectedOutput": "RECOVERABLE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nW1(A) C1 R2(A) C2",
+        "expectedOutput": "RECOVERABLE",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  }
+]

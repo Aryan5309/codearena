@@ -1,7 +1,8 @@
 import apiClient from './api';
+import { createIdempotencyKey } from '../utils/submissionQueueUtils';
 import { classifyWorkspaceApiError } from '../utils/workspaceUtils';
 
-// Aligned above backend's 45s sequential execution wall budget so server budget/503 returns cleanly first
+// Aligned above backend's 45s sequential execution wall budget for synchronous Run Code
 const EXECUTION_TIMEOUT_MS = 55000;
 
 function toWorkspaceError(error, fallbackMessage) {
@@ -26,7 +27,7 @@ export async function fetchProblemDetail(slug) {
 }
 
 /**
- * Runs student source code against sample test cases only (requires JWT):
+ * Runs student source code against sample test cases only (non-persistent, requires JWT):
  * POST /api/problems/{slug}/run
  */
 export async function runProblemCode(slug, { language, sourceCode }) {
@@ -43,19 +44,65 @@ export async function runProblemCode(slug, { language, sourceCode }) {
 }
 
 /**
- * Submits student source code for evaluation against all test cases (requires JWT):
+ * Enqueues a durable graded submission (HTTP 202 Accepted, or legacy 200 result in mocks):
  * POST /api/problems/{slug}/submit
  */
-export async function submitProblemSolution(slug, { language, sourceCode }) {
+export async function submitProblemSolution(slug, { language, sourceCode, idempotencyKey }) {
+  const key = idempotencyKey || createIdempotencyKey();
   try {
     const response = await apiClient.post(
       `/api/problems/${encodeURIComponent(slug)}/submit`,
       { language, sourceCode },
-      { timeout: EXECUTION_TIMEOUT_MS },
+      {
+        timeout: 20000,
+        headers: { 'Idempotency-Key': key },
+      },
     );
     return response.data;
   } catch (error) {
     throw toWorkspaceError(error, 'Submission failed.');
+  }
+}
+
+/**
+ * Polls an owned submission job's durable status:
+ * GET /api/problems/{slug}/submissions/jobs/{jobId}
+ */
+export async function fetchSubmissionJob(slug, jobId, { signal } = {}) {
+  try {
+    const response = await apiClient.get(
+      `/api/problems/${encodeURIComponent(slug)}/submissions/jobs/${encodeURIComponent(jobId)}`,
+      { signal },
+    );
+    return response.data;
+  } catch (error) {
+    if (error?.name === 'CanceledError' || error?.code === 'ERR_CANCELED') {
+      throw error;
+    }
+    throw toWorkspaceError(error, 'Could not fetch submission status.');
+  }
+}
+
+/**
+ * Recovers active QUEUED/RUNNING jobs for this student & problem after page reload:
+ * GET /api/problems/{slug}/submissions/active
+ */
+export async function fetchActiveSubmissionJobs(slug, { signal } = {}) {
+  try {
+    const response = await apiClient.get(
+      `/api/problems/${encodeURIComponent(slug)}/submissions/active`,
+      { signal },
+    );
+    return Array.isArray(response.data) ? response.data : [];
+  } catch (error) {
+    if (error?.name === 'CanceledError' || error?.code === 'ERR_CANCELED') {
+      throw error;
+    }
+    // Gracefully treat absent/404 active-job endpoints as empty list
+    if (error?.response?.status === 404 || error?.response?.status === 401) {
+      return [];
+    }
+    throw toWorkspaceError(error, 'Could not check active submissions.');
   }
 }
 

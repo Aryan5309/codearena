@@ -1,4 +1,11 @@
-import apiClient, { clearStoredToken, getStoredToken, setStoredToken } from './api';
+import apiClient, {
+  clearStoredToken,
+  getAuthSyncBus,
+  getStoredToken,
+  refreshSessionWithCookie,
+  setStoredToken,
+} from './api';
+import { AUTH_SYNC_EVENTS, hasSessionHint } from '../utils/authSessionSync';
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9_.-]+$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -17,7 +24,7 @@ function extractAuthErrorMessage(error, fallbackMessage) {
     return serverMessage || 'An account with this email or username already exists.';
   }
   if (!error.response || [502, 503, 504].includes(status)) {
-    return 'Unable to reach the CodeArena server. If the cloud backend was sleeping, please wait 30 seconds and try again.';
+    return 'Could not connect to CodeArena right now. Please wait a moment and try again.';
   }
   return serverMessage || fallbackMessage;
 }
@@ -38,12 +45,14 @@ export async function signIn({ email, password, rememberMe = false }) {
       {
         email: trimmedEmail,
         password,
+        rememberMe: Boolean(rememberMe),
       },
-      { timeout: 25000 },
+      { timeout: 25000, withCredentials: true },
     );
     const data = response.data;
     if (data?.accessToken) {
-      setStoredToken(data.accessToken, rememberMe);
+      setStoredToken(data.accessToken, data.expiresInMs);
+      getAuthSyncBus().publish(AUTH_SYNC_EVENTS.LOGIN);
     }
     return data;
   } catch (error) {
@@ -87,12 +96,12 @@ export async function signUp({ fullName, username, email, password, confirmPassw
         email: trimmedEmail,
         password,
       },
-      { timeout: 25000 },
+      { timeout: 25000, withCredentials: true },
     );
     const data = response.data;
     if (data?.accessToken) {
-      // Registration defaults to sessionStorage unless explicitly remembered on login
-      setStoredToken(data.accessToken, false);
+      setStoredToken(data.accessToken, data.expiresInMs);
+      getAuthSyncBus().publish(AUTH_SYNC_EVENTS.LOGIN);
     }
     return data;
   } catch (error) {
@@ -100,15 +109,32 @@ export async function signUp({ fullName, username, email, password, confirmPassw
   }
 }
 
+export async function restoreSession({ broadcast = false } = {}) {
+  return refreshSessionWithCookie({ broadcast });
+}
+
 export async function fetchCurrentUser() {
   const response = await apiClient.get('/api/users/me');
   return response.data;
 }
 
-export function signOut() {
+export async function signOut() {
   clearStoredToken();
+  getAuthSyncBus().publish(AUTH_SYNC_EVENTS.LOGOUT);
+  try {
+    await apiClient.post(
+      '/api/auth/logout',
+      {},
+      {
+        withCredentials: true,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      },
+    );
+  } catch {
+    // Local session state and cross-tab logout are already cleared even if offline.
+  }
 }
 
 export function hasStoredToken() {
-  return Boolean(getStoredToken());
+  return Boolean(getStoredToken() || hasSessionHint());
 }

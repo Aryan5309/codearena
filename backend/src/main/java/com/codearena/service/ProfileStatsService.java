@@ -7,16 +7,23 @@ import com.codearena.dto.SolvedProblemResponse;
 import com.codearena.dto.SubjectProgressResponse;
 import com.codearena.dto.UserSubmissionItemResponse;
 import com.codearena.entity.Difficulty;
+import com.codearena.entity.SqlSubmissionVerdict;
 import com.codearena.entity.Subject;
 import com.codearena.entity.SubmissionVerdict;
 import com.codearena.entity.User;
 import com.codearena.entity.UserRole;
 import com.codearena.exception.ResourceNotFoundException;
+import com.codearena.repository.McqAttemptAnswerRepository;
+import com.codearena.repository.McqAttemptRepository;
 import com.codearena.repository.ProblemRepository;
+import com.codearena.repository.SqlSubmissionRepository;
 import com.codearena.repository.SubjectRepository;
 import com.codearena.repository.SubmissionRepository;
+import com.codearena.repository.UserMcqSolveRepository;
 import com.codearena.repository.UserProblemSolveRepository;
 import com.codearena.repository.UserRepository;
+import com.codearena.repository.UserSqlSolveRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
@@ -43,6 +50,11 @@ public class ProfileStatsService {
 	private final ProblemRepository problemRepository;
 	private final SubmissionRepository submissionRepository;
 	private final UserProblemSolveRepository userProblemSolveRepository;
+	private final UserMcqSolveRepository userMcqSolveRepository;
+	private final McqAttemptRepository mcqAttemptRepository;
+	private final McqAttemptAnswerRepository mcqAttemptAnswerRepository;
+	private final UserSqlSolveRepository userSqlSolveRepository;
+	private final SqlSubmissionRepository sqlSubmissionRepository;
 
 	public ProfileStatsService(
 			UserRepository userRepository,
@@ -51,11 +63,48 @@ public class ProfileStatsService {
 			SubmissionRepository submissionRepository,
 			UserProblemSolveRepository userProblemSolveRepository
 	) {
+		this(userRepository, subjectRepository, problemRepository, submissionRepository,
+				userProblemSolveRepository, null, null, null, null, null);
+	}
+
+	public ProfileStatsService(
+			UserRepository userRepository,
+			SubjectRepository subjectRepository,
+			ProblemRepository problemRepository,
+			SubmissionRepository submissionRepository,
+			UserProblemSolveRepository userProblemSolveRepository,
+			UserMcqSolveRepository userMcqSolveRepository,
+			McqAttemptRepository mcqAttemptRepository,
+			McqAttemptAnswerRepository mcqAttemptAnswerRepository
+	) {
+		this(userRepository, subjectRepository, problemRepository, submissionRepository,
+				userProblemSolveRepository, userMcqSolveRepository, mcqAttemptRepository,
+				mcqAttemptAnswerRepository, null, null);
+	}
+
+	@Autowired
+	public ProfileStatsService(
+			UserRepository userRepository,
+			SubjectRepository subjectRepository,
+			ProblemRepository problemRepository,
+			SubmissionRepository submissionRepository,
+			UserProblemSolveRepository userProblemSolveRepository,
+			UserMcqSolveRepository userMcqSolveRepository,
+			McqAttemptRepository mcqAttemptRepository,
+			McqAttemptAnswerRepository mcqAttemptAnswerRepository,
+			UserSqlSolveRepository userSqlSolveRepository,
+			SqlSubmissionRepository sqlSubmissionRepository
+	) {
 		this.userRepository = userRepository;
 		this.subjectRepository = subjectRepository;
 		this.problemRepository = problemRepository;
 		this.submissionRepository = submissionRepository;
 		this.userProblemSolveRepository = userProblemSolveRepository;
+		this.userMcqSolveRepository = userMcqSolveRepository;
+		this.mcqAttemptRepository = mcqAttemptRepository;
+		this.mcqAttemptAnswerRepository = mcqAttemptAnswerRepository;
+		this.userSqlSolveRepository = userSqlSolveRepository;
+		this.sqlSubmissionRepository = sqlSubmissionRepository;
 	}
 
 	@Transactional(readOnly = true)
@@ -101,6 +150,30 @@ public class ProfileStatsService {
 				))
 				.toList();
 
+		int codingXp = userProblemSolveRepository.sumXpAwardedByUserId(userId);
+		int mcqXp = userMcqSolveRepository != null ? userMcqSolveRepository.sumXpAwardedByUserId(userId) : 0;
+		long mcqSolvedCount = userMcqSolveRepository != null ? userMcqSolveRepository.countByUserId(userId) : 0L;
+		long mcqQuizAttemptCount = mcqAttemptRepository != null ? mcqAttemptRepository.countSubmittedByUserId(userId) : 0L;
+		long mcqAttemptedCount = mcqAttemptAnswerRepository != null
+				? mcqAttemptAnswerRepository.countSubmittedAnswersByUserId(userId)
+				: 0L;
+		long mcqCorrectCount = mcqAttemptAnswerRepository != null
+				? mcqAttemptAnswerRepository.countCorrectSubmittedAnswersByUserId(userId)
+				: 0L;
+		double mcqAccuracyPercent = mcqAttemptedCount == 0
+				? 0.0
+				: Math.round((mcqCorrectCount * 1000.0) / mcqAttemptedCount) / 10.0;
+
+		int sqlXp = userSqlSolveRepository != null ? userSqlSolveRepository.sumXpAwardedByUserId(userId) : 0;
+		long sqlSolvedCount = userSqlSolveRepository != null ? userSqlSolveRepository.countByUserId(userId) : 0L;
+		long sqlSubmissionCount = sqlSubmissionRepository != null ? sqlSubmissionRepository.countByUserId(userId) : 0L;
+		long sqlAcceptedCount = sqlSubmissionRepository != null
+				? sqlSubmissionRepository.countByUserIdAndVerdict(userId, SqlSubmissionVerdict.ACCEPTED)
+				: 0L;
+		double sqlAccuracyPercent = sqlSubmissionCount == 0
+				? 0.0
+				: Math.round((sqlAcceptedCount * 1000.0) / sqlSubmissionCount) / 10.0;
+
 		return new ProfileStatsResponse(
 				totalXp,
 				solvedCount,
@@ -109,7 +182,17 @@ public class ProfileStatsService {
 				accuracyPercent,
 				rank,
 				difficultyBreakdown,
-				subjectProgress
+				subjectProgress,
+				codingXp,
+				mcqXp,
+				mcqAttemptedCount,
+				mcqSolvedCount,
+				mcqAccuracyPercent,
+				mcqQuizAttemptCount,
+				sqlXp,
+				sqlSolvedCount,
+				sqlSubmissionCount,
+				sqlAccuracyPercent
 		);
 	}
 

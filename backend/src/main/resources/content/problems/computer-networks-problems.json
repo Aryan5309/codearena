@@ -1,0 +1,859 @@
+[
+  {
+    "slug": "cn-ipv4-subnet-calculator",
+    "title": "IPv4 CIDR Subnet Calculator",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "network-layer",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven an IPv4 CIDR address (a.b.c.d/p with 0 <= p <= 30), compute Network Address, Broadcast Address, and Usable Host Count (2^(32-p) - 2).",
+    "constraintsText": "0 <= p <= 30.",
+    "inputFormat": "Single line IPv4/prefix.",
+    "outputFormat": "Line 1: network. Line 2: broadcast. Line 3: usable_hosts.",
+    "sampleInput": "192.168.10.45/26",
+    "sampleOutput": "192.168.10.0\n192.168.10.63\n62",
+    "explanation": "Mask = (~0 << (32-p)) & 0xFFFFFFFF. Network = ip & mask; Broadcast = network | (~mask & 0xFFFFFFFF).",
+    "edgeCases": [
+      "/24 standard subnet",
+      "/30 point-to-point (2 hosts)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nip_str, p_str = sys.stdin.read().strip().split(\"/\")\np = int(p_str)\noctets = list(map(int, ip_str.split(\".\")))\nip = (octets[0]<<24) | (octets[1]<<16) | (octets[2]<<8) | octets[3]\nmask = (0xFFFFFFFF << (32 - p)) & 0xFFFFFFFF if p > 0 else 0\nnet = ip & mask\nbcast = net | (~mask & 0xFFFFFFFF)\nfmt = lambda x: \".\".join(str((x >> s) & 255) for s in (24, 16, 8, 0))\nprint(fmt(net))\nprint(fmt(bcast))\nprint((1 << (32 - p)) - 2)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "192.168.10.45/26",
+        "expectedOutput": "192.168.10.0\n192.168.10.63\n62",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "10.0.5.13/24",
+        "expectedOutput": "10.0.5.0\n10.0.5.255\n254",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "172.16.0.1/30",
+        "expectedOutput": "172.16.0.0\n172.16.0.3\n2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "192.168.1.130/25",
+        "expectedOutput": "192.168.1.128\n192.168.1.255\n126",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-binary-decimal-ip",
+    "title": "IPv4 Binary and Decimal Conversion",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "physical-layer",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "statement": "Preparation: BEU Semester Practice\n\nConvert an IPv4 address from dotted-decimal to 8-bit dotted-binary (DEC2BIN) or dotted-binary to dotted-decimal (BIN2DEC).",
+    "constraintsText": "Valid IPv4 address.",
+    "inputFormat": "Single line: mode address.",
+    "outputFormat": "Converted IPv4 string.",
+    "sampleInput": "DEC2BIN 192.168.1.1",
+    "sampleOutput": "11000000.10101000.00000001.00000001",
+    "explanation": "Each IPv4 octet maps directly to an 8-bit unsigned binary field.",
+    "edgeCases": [
+      "All zeros 0.0.0.0",
+      "All ones 255.255.255.255"
+    ],
+    "xpReward": 10,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nmode, addr = sys.stdin.read().strip().split()\nparts = addr.split(\".\")\nif mode == \"DEC2BIN\":\n    print(\".\".join(f\"{int(x):08b}\" for x in parts))\nelse:\n    print(\".\".join(str(int(x, 2)) for x in parts))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "DEC2BIN 192.168.1.1",
+        "expectedOutput": "11000000.10101000.00000001.00000001",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "BIN2DEC 10101100.00010000.00000000.00000001",
+        "expectedOutput": "172.16.0.1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "DEC2BIN 0.0.0.0",
+        "expectedOutput": "00000000.00000000.00000000.00000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "BIN2DEC 11111111.11111111.11111111.00000000",
+        "expectedOutput": "255.255.255.0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-classful-ip-classifier",
+    "title": "Classful IPv4 Address Class & Default Mask",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "network-layer",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven a dotted-decimal IPv4 address, classify it into Class A, B, C, D, or E based on its first octet and print its default subnet mask (or NONE for D/E).",
+    "constraintsText": "Valid octets 0..255.",
+    "inputFormat": "Single IPv4 address.",
+    "outputFormat": "class default_mask.",
+    "sampleInput": "10.20.30.40",
+    "sampleOutput": "A 255.0.0.0",
+    "explanation": "First-octet ranges: A (0-127), B (128-191), C (192-223), D (224-239), E (240-255).",
+    "edgeCases": [
+      "Boundary octets 127, 128, 191, 192, 224, 240"
+    ],
+    "xpReward": 10,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfirst = int(sys.stdin.read().strip().split(\".\")[0])\nif first <= 127: print(\"A 255.0.0.0\")\nelif first <= 191: print(\"B 255.255.0.0\")\nelif first <= 223: print(\"C 255.255.255.0\")\nelif first <= 239: print(\"D NONE\")\nelse: print(\"E NONE\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "10.20.30.40",
+        "expectedOutput": "A 255.0.0.0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "172.16.5.1",
+        "expectedOutput": "B 255.255.0.0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "192.168.1.1",
+        "expectedOutput": "C 255.255.255.0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "224.0.0.5",
+        "expectedOutput": "D NONE",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-crc-remainder",
+    "title": "CRC Remainder & Transmitted Frame",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "data-link-layer",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nCompute the Cyclic Redundancy Check (CRC) remainder using modulo-2 binary polynomial division. Print the CRC remainder and the full transmitted frame (data + remainder).",
+    "constraintsText": "len(data) <= 64; len(gen) >= 2.",
+    "inputFormat": "Line 1: binary data. Line 2: generator polynomial bits.",
+    "outputFormat": "Line 1: CRC remainder. Line 2: transmitted codeword.",
+    "sampleInput": "1101011011\n10011",
+    "sampleOutput": "1110\n11010110111110",
+    "explanation": "Append (len(gen)-1) zero bits to data and repeatedly XOR with the generator whenever the leading bit is 1.",
+    "edgeCases": [
+      "Zero remainder",
+      "All-1s data"
+    ],
+    "xpReward": 20,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ndata, gen = sys.stdin.read().split()\nk = len(gen) - 1\nbuf = list(data + \"0\" * k)\nfor i in range(len(data)):\n    if buf[i] == '1':\n        for j in range(len(gen)):\n            buf[i + j] = '0' if buf[i + j] == gen[j] else '1'\nrem = \"\".join(buf[len(data):])\nprint(rem)\nprint(data + rem)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1101011011\n10011",
+        "expectedOutput": "1110\n11010110111110",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "100100\n1101",
+        "expectedOutput": "001\n100100001",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1010\n101",
+        "expectedOutput": "00\n101000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1111\n11",
+        "expectedOutput": "0\n11110",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-internet-checksum",
+    "title": "16-Bit Ones' Complement Checksum",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "transport-layer",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nCompute the standard 16-bit Internet checksum over n hexadecimal 16-bit words (sum with end-around carry, then bitwise invert). Output as 4-digit uppercase hex.",
+    "constraintsText": "1 <= n <= 100.",
+    "inputFormat": "Line 1: n. Line 2: n 16-bit hex words.",
+    "outputFormat": "4-character uppercase hex checksum.",
+    "sampleInput": "3\nE34F 2396 4427",
+    "sampleOutput": "B4F2",
+    "explanation": "Wrap carries beyond bit 15 back into the low 16 bits, then return (~sum) & 0xFFFF.",
+    "edgeCases": [
+      "Carry wrapping",
+      "Multiple words"
+    ],
+    "xpReward": 20,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()[1:]\ntotal = sum(int(x, 16) for x in toks)\nwhile total >> 16:\n    total = (total & 0xFFFF) + (total >> 16)\nprint(f\"{(~total) & 0xFFFF:04X}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nE34F 2396 4427",
+        "expectedOutput": "B4F2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nFFFF 0001",
+        "expectedOutput": "FFFE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n0000",
+        "expectedOutput": "FFFF",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\n1234 5678",
+        "expectedOutput": "9753",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-stop-and-wait-efficiency",
+    "title": "Stop-and-Wait ARQ Link Efficiency",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "data-link-layer",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven transmission delay Tt (ms) and propagation delay Tp (ms), compute Stop-and-Wait utilization U = Tt / (Tt + 2*Tp) as a percentage to 2 decimal places.",
+    "constraintsText": "Tt > 0; Tp >= 0.",
+    "inputFormat": "Two numbers: Tt Tp.",
+    "outputFormat": "Efficiency percentage (2 decimals).",
+    "sampleInput": "1 2",
+    "sampleOutput": "20.00",
+    "explanation": "Efficiency depends on a = Tp / Tt as 1 / (1 + 2a); high bandwidth-delay products severely hurt Stop-and-Wait.",
+    "edgeCases": [
+      "Zero propagation delay (100%)",
+      "Large Tp"
+    ],
+    "xpReward": 10,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntt, tp = map(float, sys.stdin.read().split())\nprint(f\"{(tt / (tt + 2.0 * tp)) * 100.0:.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1 2",
+        "expectedOutput": "20.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 0",
+        "expectedOutput": "100.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 10",
+        "expectedOutput": "4.76",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 4",
+        "expectedOutput": "33.33",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-sliding-window-efficiency",
+    "title": "Go-Back-N Optimal Window & Efficiency",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "data-link-layer",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven window size W, transmission time Tt (ms), and propagation delay Tp (ms), compute sliding-window utilization min(1, W / (1 + 2*Tp/Tt)) as a percentage to 2 decimals.",
+    "constraintsText": "W >= 1; Tt > 0; Tp >= 0.",
+    "inputFormat": "Three numbers: W Tt Tp.",
+    "outputFormat": "Utilization percentage (2 decimals).",
+    "sampleInput": "7 1 4",
+    "sampleOutput": "77.78",
+    "explanation": "When W >= 1 + 2a, the sender keeps the pipe continuously full achieving 100% utilization.",
+    "edgeCases": [
+      "Saturated pipe (100.00)",
+      "Underfilled pipe"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nW, tt, tp = map(float, sys.stdin.read().split())\na = tp / tt\neff = min(1.0, W / (1.0 + 2.0 * a)) * 100.0\nprint(f\"{eff:.2f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7 1 4",
+        "expectedOutput": "77.78",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "15 1 4",
+        "expectedOutput": "100.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1 5",
+        "expectedOutput": "9.09",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 2 3",
+        "expectedOutput": "100.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-hamming-parity-bits",
+    "title": "Minimum Hamming Code Parity Bits",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "data-link-layer",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nCompute the minimum number of parity bits r required to detect and correct any 1-bit error in a message of length m bits using 2^r >= m + r + 1.",
+    "constraintsText": "1 <= m <= 10^6.",
+    "inputFormat": "Single integer m.",
+    "outputFormat": "Minimum integer r.",
+    "sampleInput": "4",
+    "sampleOutput": "3",
+    "explanation": "Each codeword of length (m + r) needs (m + r + 1) distinct syndromes (1 for no error, m+r for each bit position).",
+    "edgeCases": [
+      "m = 1",
+      "m = 4",
+      "m = 11"
+    ],
+    "xpReward": 10,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nm = int(sys.stdin.read().strip())\nr = 0\nwhile (1 << r) < m + r + 1:\n    r += 1\nprint(r)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4",
+        "expectedOutput": "3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "11",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "64",
+        "expectedOutput": "7",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-tx-prop-delay-total",
+    "title": "Total Packet Transmission + Propagation Delay",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "physical-layer",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\n\nGiven packet size L (bits), link bandwidth B (bits/sec), distance D (meters), and speed S (m/sec), compute total end-to-end delay in milliseconds (L/B + D/S)*1000 to 3 decimals.",
+    "constraintsText": "L, B, D, S > 0.",
+    "inputFormat": "Four numbers: L B D S.",
+    "outputFormat": "Total delay in ms (3 decimals).",
+    "sampleInput": "8000 1000000 2000 200000000",
+    "sampleOutput": "8.010",
+    "explanation": "Total one-hop latency equals transmission delay (serialization) plus propagation delay (signal flight time).",
+    "edgeCases": [
+      "High latency WAN",
+      "Short LAN"
+    ],
+    "xpReward": 10,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nL, B, D, S = map(float, sys.stdin.read().split())\nprint(f\"{((L / B) + (D / S)) * 1000.0:.3f}\")\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "8000 1000000 2000 200000000",
+        "expectedOutput": "8.010",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "12000 10000000 100000 200000000",
+        "expectedOutput": "1.700",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1000 1000 1000 1000000",
+        "expectedOutput": "1001.000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1500 100000 500 250000000",
+        "expectedOutput": "15.002",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-ipv4-fragmentation",
+    "title": "IPv4 Packet Fragmentation Offsets",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "network-layer",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nFragment an IPv4 packet of total size T bytes (header H bytes, default 20) over a link with MTU bytes. Data payload per non-last fragment must be a multiple of 8. Print each fragment's total_size, MF bit (1/0), and fragment offset (data_bytes/8).",
+    "constraintsText": "T > H; MTU > H + 8.",
+    "inputFormat": "Three integers: T MTU H.",
+    "outputFormat": "One line per fragment: total_size MF offset.",
+    "sampleInput": "4000 1500 20",
+    "sampleOutput": "1500 1 0\n1500 1 185\n1040 0 370",
+    "explanation": "Non-final fragments carry floor((MTU - H) / 8) * 8 data bytes; offsets are measured strictly in 8-byte units.",
+    "edgeCases": [
+      "No fragmentation needed",
+      "Non-multiple-of-8 MTU payload"
+    ],
+    "xpReward": 35,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nT, MTU, H = map(int, sys.stdin.read().split())\nrem = T - H\nmax_data = ((MTU - H) // 8) * 8\noff = 0\nwhile rem > 0:\n    payload = rem if rem <= max_data else max_data\n    rem -= payload\n    mf = 1 if rem > 0 else 0\n    print(payload + H, mf, off // 8)\n    off += payload\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4000 1500 20",
+        "expectedOutput": "1500 1 0\n1500 1 185\n1040 0 370",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1000 1500 20",
+        "expectedOutput": "1000 0 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2020 520 20",
+        "expectedOutput": "516 1 0\n516 1 62\n516 1 124\n516 1 186\n36 0 248",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "500 200 20",
+        "expectedOutput": "196 1 0\n196 1 22\n148 0 44",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-dijkstra-routing-table",
+    "title": "Link-State Routing Table (Dijkstra)",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "routing",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven an undirected weighted router graph (V routers 0..V-1, E links) and source router s, print each router's shortest cost from s (-1 if unreachable).",
+    "constraintsText": "1 <= V <= 1000; w >= 1.",
+    "inputFormat": "Line 1: V E s. Next E lines: u v w.",
+    "outputFormat": "V space-separated costs.",
+    "sampleInput": "4 4 0\n0 1 10\n0 2 2\n2 1 3\n1 3 1",
+    "sampleOutput": "0 5 2 6",
+    "explanation": "OSPF link-state routing runs Dijkstra's algorithm on the topology database to compute least-cost paths.",
+    "edgeCases": [
+      "Disconnected router",
+      "Alternate cheaper multi-hop path"
+    ],
+    "xpReward": 20,
+    "displayOrder": 11,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nV, E, s = d[0], d[1], d[2]\nadj = [[] for _ in range(V)]\nfor i in range(E):\n    u, v, w = d[3+3*i], d[4+3*i], d[5+3*i]\n    adj[u].append((v, w)); adj[v].append((u, w))\nINF = 10**18; dist = [INF]*V; dist[s] = 0; pq = [(0, s)]\nwhile pq:\n    du, u = heapq.heappop(pq)\n    if du != dist[u]: continue\n    for v, w in adj[u]:\n        if du + w < dist[v]: dist[v] = du + w; heapq.heappush(pq, (dist[v], v))\nprint(\" \".join(str(-1 if x == INF else x) for x in dist))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 4 0\n0 1 10\n0 2 2\n2 1 3\n1 3 1",
+        "expectedOutput": "0 5 2 6",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 1 0\n0 1 5",
+        "expectedOutput": "0 5 -1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 0 0",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 3 1\n0 1 4\n1 2 1\n0 2 2",
+        "expectedOutput": "3 0 1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-bellman-ford-distance-vector",
+    "title": "Distance-Vector Routing (Bellman-Ford)",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "routing",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nSimulate Bellman-Ford shortest-path computation on a directed weighted graph (V nodes, E edges, source s). Print NEG_CYCLE if a negative cycle is reachable from s, else V shortest distances (INF for unreachable).",
+    "constraintsText": "1 <= V <= 500.",
+    "inputFormat": "Line 1: V E s. Next E lines: u v w.",
+    "outputFormat": "NEG_CYCLE or V space-separated distances.",
+    "sampleInput": "4 5 0\n0 1 4\n0 2 5\n1 2 -3\n2 3 4\n1 3 6",
+    "sampleOutput": "0 4 1 5",
+    "explanation": "Distance-vector protocols relax all edges V-1 times; a further relaxation on pass V proves a negative-weight cycle.",
+    "edgeCases": [
+      "Negative edge without cycle",
+      "Negative cycle",
+      "Unreachable node"
+    ],
+    "xpReward": 35,
+    "displayOrder": 12,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nV, E, s = d[0], d[1], d[2]\nedges = [(d[3+3*i], d[4+3*i], d[5+3*i]) for i in range(E)]\nINF = 10**18; dist = [INF]*V; dist[s] = 0\nfor _ in range(V - 1):\n    for u, v, w in edges:\n        if dist[u] < INF and dist[u] + w < dist[v]: dist[v] = dist[u] + w\nfor u, v, w in edges:\n    if dist[u] < INF and dist[u] + w < dist[v]:\n        print(\"NEG_CYCLE\"); sys.exit(0)\nprint(\" \".join(\"INF\" if x == INF else str(x) for x in dist))\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 5 0\n0 1 4\n0 2 5\n1 2 -3\n2 3 4\n1 3 6",
+        "expectedOutput": "0 4 1 5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3 0\n0 1 1\n1 2 -2\n2 0 -1",
+        "expectedOutput": "NEG_CYCLE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 1 0\n0 1 5",
+        "expectedOutput": "0 5 INF",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 1 1\n0 1 3",
+        "expectedOutput": "INF 0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-selective-repeat-seq-bits",
+    "title": "Selective Repeat Sequence Bits & Window",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "data-link-layer",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "BEU"
+    ],
+    "statement": "Preparation: GATE Concept Practice · BEU Semester Practice\n\nGiven sequence-number bit count k for Selective Repeat ARQ, print total sequence numbers (2^k) and maximum safe sender window size (2^(k-1)). For Go-Back-N max window is (2^k - 1).",
+    "constraintsText": "1 <= k <= 20.",
+    "inputFormat": "Single integer k.",
+    "outputFormat": "seq_count sr_max_window gbn_max_window.",
+    "sampleInput": "3",
+    "sampleOutput": "8 4 7",
+    "explanation": "Selective Repeat requires sender + receiver windows <= 2^k to prevent old retransmissions from wrapping into the current window.",
+    "edgeCases": [
+      "k = 1",
+      "k = 3"
+    ],
+    "xpReward": 10,
+    "displayOrder": 13,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nk = int(sys.stdin.read().strip())\nprint(1 << k, 1 << (k - 1), (1 << k) - 1)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3",
+        "expectedOutput": "8 4 7",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4",
+        "expectedOutput": "16 8 15",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1",
+        "expectedOutput": "2 1 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "8",
+        "expectedOutput": "256 128 255",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cn-tcp-slow-start-cwnd",
+    "title": "TCP Congestion Window (Slow Start & AIMD)",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "transport-layer",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: GATE Concept Practice · Interview Frequently Tested Concept\n\nSimulate TCP cwnd (in MSS) across RTTs starting at cwnd=1 with threshold ssthresh. Events: ACK (double while < ssthresh, else +1), TO (timeout: ssthresh = max(1, floor(cwnd/2)), cwnd = 1), DUP (3 dup ACKs: ssthresh = max(1, floor(cwnd/2)), cwnd = ssthresh). Print final cwnd and ssthresh.",
+    "constraintsText": "1 <= events <= 200.",
+    "inputFormat": "Line 1: ssthresh n. Line 2: n events (ACK, TO, DUP).",
+    "outputFormat": "cwnd ssthresh.",
+    "sampleInput": "8 6\nACK ACK ACK ACK ACK ACK",
+    "sampleOutput": "11 8",
+    "explanation": "TCP Tahoe resets cwnd to 1 on timeout, whereas TCP Reno enters fast recovery by halving cwnd on triple duplicate ACKs.",
+    "edgeCases": [
+      "Timeout in slow start",
+      "Triple dup ACK",
+      "Congestion avoidance linear growth"
+    ],
+    "xpReward": 35,
+    "displayOrder": 14,
+    "published": true,
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nssthresh = int(toks[0]); cwnd = 1\nfor ev in toks[2:]:\n    if ev == \"ACK\":\n        if cwnd < ssthresh: cwnd = min(cwnd * 2, ssthresh) if cwnd * 2 > ssthresh else cwnd * 2\n        else: cwnd += 1\n    elif ev == \"TO\":\n        ssthresh = max(1, cwnd // 2); cwnd = 1\n    elif ev == \"DUP\":\n        ssthresh = max(1, cwnd // 2); cwnd = ssthresh\nprint(cwnd, ssthresh)\n",
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "8 6\nACK ACK ACK ACK ACK ACK",
+        "expectedOutput": "11 8",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "16 5\nACK ACK ACK TO ACK",
+        "expectedOutput": "2 4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "16 5\nACK ACK ACK DUP ACK",
+        "expectedOutput": "5 4",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 4\nACK ACK DUP TO",
+        "expectedOutput": "1 1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  }
+]

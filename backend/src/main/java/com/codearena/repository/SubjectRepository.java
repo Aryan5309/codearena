@@ -12,7 +12,17 @@ public interface SubjectRepository extends JpaRepository<Subject, Long> {
 
 	List<Subject> findByActiveTrueOrderByDisplayOrderAscNameAsc();
 
+	List<Subject> findAllByOrderByDisplayOrderAscNameAsc();
+
 	List<Subject> findByCategoryAndActiveTrueOrderByDisplayOrderAscNameAsc(String category);
 
 	Optional<Subject> findBySlugAndActiveTrue(String slug);
+
+	Optional<Subject> findBySlugIgnoreCase(String slug);
+
+	boolean existsBySlugIgnoreCase(String slug);
+
+	boolean existsBySlugIgnoreCaseAndIdNot(String slug, Long id);
+
+	long countByComingSoonTrueAndActiveTrue();
 }

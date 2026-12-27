@@ -1,0 +1,863 @@
+[
+  {
+    "slug": "cpp-vector-unique-sort",
+    "title": "Deduplicate and Sort Using STL Vector",
+    "subjectSlug": "cpp",
+    "topicSlug": "stl",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nRead n integers into a std::vector, sort them in ascending order, remove duplicates using std::unique + erase, and print the count followed by the unique values.",
+    "constraintsText": "1 <= n <= 10^5.",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "Line 1: unique count. Line 2: sorted unique values.",
+    "sampleInput": "7\n4 2 7 2 4 9 1",
+    "sampleOutput": "5\n1 2 4 7 9",
+    "explanation": "std::unique shifts distinct elements to the front and returns the new logical end iterator; erase removes the trailing leftovers.",
+    "edgeCases": [
+      "All duplicates",
+      "Already unique",
+      "Negative numbers"
+    ],
+    "xpReward": 10,
+    "displayOrder": 1,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> v(n); for (int &x : v) cin >> x;\n    sort(v.begin(), v.end());\n    v.erase(unique(v.begin(), v.end()), v.end());\n    cout << v.size() << '\\n';\n    for (size_t i = 0; i < v.size(); i++) cout << (i ? \" \" : \"\") << v[i];\n    cout << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\n4 2 7 2 4 9 1",
+        "expectedOutput": "5\n1 2 4 7 9",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n5 5 5 5",
+        "expectedOutput": "1\n5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\n-3 0 -1",
+        "expectedOutput": "3\n-3 -1 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n8",
+        "expectedOutput": "1\n8",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-map-word-frequency",
+    "title": "Word Frequency Lexicographical Report",
+    "subjectSlug": "cpp",
+    "topicSlug": "stl",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nCount occurrences of each word using std::map<string, int> and print each word and its frequency sorted lexicographically.",
+    "constraintsText": "1 <= n <= 10^4.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated words.",
+    "outputFormat": "Each line: word count.",
+    "sampleInput": "5\ncpp java cpp python java",
+    "sampleOutput": "cpp 2\njava 2\npython 1",
+    "explanation": "std::map keeps keys strictly sorted in O(log k) per insertion using a balanced red-black tree.",
+    "edgeCases": [
+      "Single word repeated",
+      "Mixed case sensitivity"
+    ],
+    "xpReward": 10,
+    "displayOrder": 2,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <map>\n#include <string>\nusing namespace std;\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    map<string, int> freq; string w;\n    while (n--) { cin >> w; freq[w]++; }\n    for (const auto &entry : freq) cout << entry.first << ' ' << entry.second << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\ncpp java cpp python java",
+        "expectedOutput": "cpp 2\njava 2\npython 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nz a m",
+        "expectedOutput": "a 1\nm 1\nz 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nsame same",
+        "expectedOutput": "same 2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nsolo",
+        "expectedOutput": "solo 1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-set-intersection",
+    "title": "Sorted Set Intersection Using STL Set",
+    "subjectSlug": "cpp",
+    "topicSlug": "stl",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven two arrays of integers, print their sorted distinct intersection elements, or NONE if disjoint.",
+    "constraintsText": "1 <= n, m <= 10^4.",
+    "inputFormat": "Line 1: n m. Line 2: n ints. Line 3: m ints.",
+    "outputFormat": "Sorted common unique ints or NONE.",
+    "sampleInput": "4 4\n1 2 2 3\n2 3 3 4",
+    "sampleOutput": "2 3",
+    "explanation": "Store the first array in std::set and insert matches from the second into a result std::set for guaranteed sorted uniqueness.",
+    "edgeCases": [
+      "Disjoint arrays",
+      "Duplicates inside inputs",
+      "Negative values"
+    ],
+    "xpReward": 10,
+    "displayOrder": 3,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <set>\nusing namespace std;\nint main() {\n    int n, m, x; if (!(cin >> n >> m)) return 0;\n    set<int> a, res;\n    while (n--) { cin >> x; a.insert(x); }\n    while (m--) { cin >> x; if (a.count(x)) res.insert(x); }\n    if (res.empty()) { cout << \"NONE\\n\"; return 0; }\n    bool first = true;\n    for (int v : res) { if (!first) cout << ' '; cout << v; first = false; }\n    cout << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 4\n1 2 2 3\n2 3 3 4",
+        "expectedOutput": "2 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\n1 2\n3 4",
+        "expectedOutput": "NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 3\n-5 0 5\n5 -5 5",
+        "expectedOutput": "-5 5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1\n9\n9",
+        "expectedOutput": "9",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-iterator-safe-erase",
+    "title": "Remove Multiples Using STL Iterators",
+    "subjectSlug": "cpp",
+    "topicSlug": "stl",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nGiven n integers and a divisor k, safely erase all elements divisible by k while iterating via vector iterator and print the remaining elements (or EMPTY).",
+    "constraintsText": "1 <= n <= 10^4; 1 <= k <= 10^6.",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "Remaining elements or EMPTY.",
+    "sampleInput": "6 2\n1 2 3 4 5 6",
+    "sampleOutput": "1 3 5",
+    "explanation": "Assigning it = v.erase(it) avoids invalidated iterator undefined behavior in C++.",
+    "edgeCases": [
+      "All elements removed",
+      "Zero element (0 % k == 0)",
+      "Negative multiples"
+    ],
+    "xpReward": 10,
+    "displayOrder": 4,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n, k; if (!(cin >> n >> k)) return 0;\n    vector<int> v(n); for (int &x : v) cin >> x;\n    for (auto it = v.begin(); it != v.end(); ) {\n        if (*it % k == 0) it = v.erase(it);\n        else ++it;\n    }\n    if (v.empty()) { cout << \"EMPTY\\n\"; return 0; }\n    for (size_t i = 0; i < v.size(); i++) cout << (i ? \" \" : \"\") << v[i];\n    cout << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 2\n1 2 3 4 5 6",
+        "expectedOutput": "1 3 5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3\n3 6 9",
+        "expectedOutput": "EMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 5\n0 -5 2 7",
+        "expectedOutput": "2 7",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1\n42",
+        "expectedOutput": "EMPTY",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-class-bank-account",
+    "title": "Bank Account Class with Encapsulation",
+    "subjectSlug": "cpp",
+    "topicSlug": "oop",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "statement": "Preparation: BEU Semester Practice\n\nDesign a BankAccount class initialized with an opening balance. Process DEP x and WDR x commands (reject overdrafts printing INSUFFICIENT), then print the final balance.",
+    "constraintsText": "0 <= initial <= 10^9; 1 <= q <= 200.",
+    "inputFormat": "Line 1: initial q. Next q lines: command amount.",
+    "outputFormat": "INSUFFICIENT per failed WDR, and final balance on the last line.",
+    "sampleInput": "100 3\nDEP 50\nWDR 200\nWDR 120",
+    "sampleOutput": "INSUFFICIENT\n30",
+    "explanation": "Private balance member enforces invariants so external callers cannot produce negative balances.",
+    "edgeCases": [
+      "Exact withdrawal to 0",
+      "Rejected overdraft",
+      "No commands"
+    ],
+    "xpReward": 10,
+    "displayOrder": 5,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nclass BankAccount {\n    long long bal;\npublic:\n    explicit BankAccount(long long b) : bal(b) {}\n    void deposit(long long x) { if (x > 0) bal += x; }\n    bool withdraw(long long x) { if (x > bal) return false; bal -= x; return true; }\n    long long balance() const { return bal; }\n};\nint main() {\n    long long init; int q; if (!(cin >> init >> q)) return 0;\n    BankAccount acc(init);\n    while (q--) {\n        string op; long long x; cin >> op >> x;\n        if (op == \"DEP\") acc.deposit(x);\n        else if (!acc.withdraw(x)) cout << \"INSUFFICIENT\\n\";\n    }\n    cout << acc.balance() << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "100 3\nDEP 50\nWDR 200\nWDR 120",
+        "expectedOutput": "INSUFFICIENT\n30",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "50 2\nWDR 50\nWDR 1",
+        "expectedOutput": "INSUFFICIENT\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0 2\nDEP 1000\nWDR 250",
+        "expectedOutput": "750",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "500 0",
+        "expectedOutput": "500",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-constructor-order-trace",
+    "title": "Constructor & Destructor Execution Order",
+    "subjectSlug": "cpp",
+    "topicSlug": "oop",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nGiven inheritance depth d (1..5), simulate creating and destroying a derived object chain Class0 -> Class1 -> ... -> Class{d-1}. Print the exact constructor and destructor trace.",
+    "constraintsText": "1 <= d <= 5.",
+    "inputFormat": "Single integer d.",
+    "outputFormat": "2*d lines: 'Ctor i' ascending, then 'Dtor i' descending.",
+    "sampleInput": "3",
+    "sampleOutput": "Ctor 0\nCtor 1\nCtor 2\nDtor 2\nDtor 1\nDtor 0",
+    "explanation": "In C++, base class constructors execute before derived constructors, and destructors execute in exact reverse (LIFO) order.",
+    "edgeCases": [
+      "Depth 1",
+      "Depth 4"
+    ],
+    "xpReward": 20,
+    "displayOrder": 6,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\nusing namespace std;\nint main() {\n    int d; if (!(cin >> d)) return 0;\n    for (int i = 0; i < d; i++) cout << \"Ctor \" << i << '\\n';\n    for (int i = d - 1; i >= 0; i--) cout << \"Dtor \" << i << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3",
+        "expectedOutput": "Ctor 0\nCtor 1\nCtor 2\nDtor 2\nDtor 1\nDtor 0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1",
+        "expectedOutput": "Ctor 0\nDtor 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2",
+        "expectedOutput": "Ctor 0\nCtor 1\nDtor 1\nDtor 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5",
+        "expectedOutput": "Ctor 0\nCtor 1\nCtor 2\nCtor 3\nCtor 4\nDtor 4\nDtor 3\nDtor 2\nDtor 1\nDtor 0",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-virtual-shape-dispatch",
+    "title": "Runtime Polymorphism with Virtual Functions",
+    "subjectSlug": "cpp",
+    "topicSlug": "polymorphism",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nUse a base Shape pointer with virtual area() to sum areas of CIRCLE (pi=3.14159), RECT, and TRI commands, formatted to 2 decimal places.",
+    "constraintsText": "1 <= n <= 100.",
+    "inputFormat": "Line 1: n. Next n lines: CIRCLE r | RECT w h | TRI b h.",
+    "outputFormat": "Total area rounded to 2 decimals.",
+    "sampleInput": "3\nCIRCLE 2\nRECT 3 4\nTRI 6 5",
+    "sampleOutput": "39.57",
+    "explanation": "Dynamic dispatch resolves overridden virtual methods via the object's vtable at runtime, with a virtual destructor guaranteeing safe cleanup.",
+    "edgeCases": [
+      "Mixed shapes",
+      "Zero dimensions"
+    ],
+    "xpReward": 20,
+    "displayOrder": 7,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iomanip>\n#include <iostream>\n#include <memory>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Shape { virtual double area() const = 0; virtual ~Shape() = default; };\nstruct Circle : Shape { double r; explicit Circle(double r):r(r){} double area() const override { return 3.14159 * r * r; } };\nstruct Rect : Shape { double w, h; Rect(double w, double h):w(w),h(h){} double area() const override { return w * h; } };\nstruct Tri : Shape { double b, h; Tri(double b, double h):b(b),h(h){} double area() const override { return 0.5 * b * h; } };\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<unique_ptr<Shape>> shapes;\n    while (n--) {\n        string t; cin >> t;\n        if (t == \"CIRCLE\") { double r; cin >> r; shapes.push_back(make_unique<Circle>(r)); }\n        else if (t == \"RECT\") { double w, h; cin >> w >> h; shapes.push_back(make_unique<Rect>(w, h)); }\n        else { double b, h; cin >> b >> h; shapes.push_back(make_unique<Tri>(b, h)); }\n    }\n    double total = 0;\n    for (auto &s : shapes) total += s->area();\n    cout << fixed << setprecision(2) << total << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nCIRCLE 2\nRECT 3 4\nTRI 6 5",
+        "expectedOutput": "39.57",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nRECT 10 0",
+        "expectedOutput": "0.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nCIRCLE 1\nCIRCLE 1",
+        "expectedOutput": "6.28",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nTRI 5 3",
+        "expectedOutput": "7.50",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-operator-overload-complex",
+    "title": "Complex Number Operator Overloading",
+    "subjectSlug": "cpp",
+    "topicSlug": "oop",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nOverload binary + and * operators for a Complex class (a + bi) and output both sum and product in the format 'a+bi' or 'a-bi'.",
+    "constraintsText": "-1000 <= a, b, c, d <= 1000.",
+    "inputFormat": "Four integers: a b c d.",
+    "outputFormat": "Line 1: sum. Line 2: product.",
+    "sampleInput": "3 2 1 4",
+    "sampleOutput": "4+6i\n-5+14i",
+    "explanation": "Member or friend operator overloads enable natural mathematical syntax while preserving value semantics.",
+    "edgeCases": [
+      "Negative imaginary part",
+      "Zero imaginary part",
+      "Pure imaginary"
+    ],
+    "xpReward": 20,
+    "displayOrder": 8,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\nusing namespace std;\nstruct Complex {\n    long long r, i;\n    Complex operator+(const Complex &o) const { return {r + o.r, i + o.i}; }\n    Complex operator*(const Complex &o) const { return {r * o.r - i * o.i, r * o.i + i * o.r}; }\n    void print() const { cout << r << (i >= 0 ? \"+\" : \"\") << i << \"i\\n\"; }\n};\nint main() {\n    long long a, b, c, d; if (!(cin >> a >> b >> c >> d)) return 0;\n    Complex x{a, b}, y{c, d};\n    (x + y).print(); (x * y).print();\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 2 1 4",
+        "expectedOutput": "4+6i\n-5+14i",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 -5 -1 2",
+        "expectedOutput": "1-3i\n8+9i",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0 3 0 3",
+        "expectedOutput": "0+6i\n-9+0i",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 0 5 0",
+        "expectedOutput": "6+0i\n5+0i",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-function-template-max",
+    "title": "Generic Function Template Maximum",
+    "subjectSlug": "cpp",
+    "topicSlug": "oop",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\n\nWrite a C++ function template maxOfThree<T>(a, b, c) and invoke it for INT, DOUBLE (2 decimals), or STRING queries.",
+    "constraintsText": "1 <= q <= 50.",
+    "inputFormat": "Line 1: q. Next q lines: type a b c.",
+    "outputFormat": "Maximum value per query.",
+    "sampleInput": "3\nINT 3 9 2\nDOUBLE -1.5 2.75 2.7\nSTRING alpha zeta beta",
+    "sampleOutput": "9\n2.75\nzeta",
+    "explanation": "Templates perform compile-time polymorphism without runtime vtable overhead.",
+    "edgeCases": [
+      "Lexicographical strings",
+      "Negative ints",
+      "Decimal precision"
+    ],
+    "xpReward": 20,
+    "displayOrder": 9,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iomanip>\n#include <iostream>\n#include <string>\nusing namespace std;\ntemplate <typename T>\nT maxOfThree(T a, T b, T c) { T m = a > b ? a : b; return c > m ? c : m; }\nint main() {\n    int q; if (!(cin >> q)) return 0;\n    while (q--) {\n        string t; cin >> t;\n        if (t == \"INT\") { long long a, b, c; cin >> a >> b >> c; cout << maxOfThree(a, b, c) << '\\n'; }\n        else if (t == \"DOUBLE\") { double a, b, c; cin >> a >> b >> c; cout << fixed << setprecision(2) << maxOfThree(a, b, c) << '\\n'; }\n        else { string a, b, c; cin >> a >> b >> c; cout << maxOfThree(a, b, c) << '\\n'; }\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nINT 3 9 2\nDOUBLE -1.5 2.75 2.7\nSTRING alpha zeta beta",
+        "expectedOutput": "9\n2.75\nzeta",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nINT -10 -2 -5",
+        "expectedOutput": "-2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\nSTRING cat car cab",
+        "expectedOutput": "cat",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nDOUBLE 0.0 0.0 0.0",
+        "expectedOutput": "0.00",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-custom-sort-comparators",
+    "title": "Multi-Key Sorting with Lambda Comparator",
+    "subjectSlug": "cpp",
+    "topicSlug": "stl",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nSort n employee records (name, dept, salary) by salary descending, dept ascending, then name ascending using std::sort with a custom lambda.",
+    "constraintsText": "1 <= n <= 1000.",
+    "inputFormat": "Line 1: n. Next n lines: name dept salary.",
+    "outputFormat": "Sorted records, one per line.",
+    "sampleInput": "4\nZara Eng 90\nAmit Eng 90\nMaya Art 90\nLeo Ops 110",
+    "sampleOutput": "Leo Ops 110\nMaya Art 90\nAmit Eng 90\nZara Eng 90",
+    "explanation": "A strict weak ordering comparator ensures deterministic multi-key sorting.",
+    "edgeCases": [
+      "Tied salaries different depts",
+      "Tied salary and dept"
+    ],
+    "xpReward": 20,
+    "displayOrder": 10,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\nusing namespace std;\nstruct Emp { string name, dept; int sal; };\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<Emp> v(n); for (auto &e : v) cin >> e.name >> e.dept >> e.sal;\n    sort(v.begin(), v.end(), [](const Emp &a, const Emp &b) {\n        if (a.sal != b.sal) return a.sal > b.sal;\n        if (a.dept != b.dept) return a.dept < b.dept;\n        return a.name < b.name;\n    });\n    for (auto &e : v) cout << e.name << ' ' << e.dept << ' ' << e.sal << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nZara Eng 90\nAmit Eng 90\nMaya Art 90\nLeo Ops 110",
+        "expectedOutput": "Leo Ops 110\nMaya Art 90\nAmit Eng 90\nZara Eng 90",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nSolo Core 50",
+        "expectedOutput": "Solo Core 50",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nB X 10\nA X 10",
+        "expectedOutput": "A X 10\nB X 10",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nC B 30\nA C 40\nB A 20",
+        "expectedOutput": "A C 40\nC B 30\nB A 20",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-diamond-virtual-base",
+    "title": "Virtual Base Class Diamond Resolution",
+    "subjectSlug": "cpp",
+    "topicSlug": "inheritance",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\n\nResolve the C++ diamond inheritance problem (Base -> Left, Right -> Derived using virtual public inheritance) so Derived stores a single shared Base::id initialized directly by Derived, and compute Left::val + Right::val + Base::id.",
+    "constraintsText": "-10^6 <= id, l, r <= 10^6.",
+    "inputFormat": "Three integers: id l r.",
+    "outputFormat": "Single line: 'shared_id total'.",
+    "sampleInput": "10 20 30",
+    "sampleOutput": "10 60",
+    "explanation": "Without virtual inheritance, Derived contains two ambiguous Base subobjects. With virtual public Base, the most-derived class constructs the single Base instance.",
+    "edgeCases": [
+      "Negative values",
+      "Zero id"
+    ],
+    "xpReward": 35,
+    "displayOrder": 11,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\nusing namespace std;\nstruct Base { int id; explicit Base(int i = 0) : id(i) {} };\nstruct Left : virtual public Base { int lv; Left(int l) : lv(l) {} };\nstruct Right : virtual public Base { int rv; Right(int r) : rv(r) {} };\nstruct Derived : public Left, public Right {\n    Derived(int id, int l, int r) : Base(id), Left(l), Right(r) {}\n    int total() const { return id + lv + rv; }\n};\nint main() {\n    int id, l, r; if (!(cin >> id >> l >> r)) return 0;\n    Derived d(id, l, r);\n    cout << d.id << ' ' << d.total() << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "10 20 30",
+        "expectedOutput": "10 60",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 -5 5",
+        "expectedOutput": "0 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "-10 -20 -30",
+        "expectedOutput": "-10 -60",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "42 0 1",
+        "expectedOutput": "42 43",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-priority-queue-k-closest",
+    "title": "K Closest Points Using Priority Queue",
+    "subjectSlug": "cpp",
+    "topicSlug": "stl",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept\n\nGiven n 2D integer points and k, print the k points closest to origin (0,0) sorted by squared distance ascending, then x ascending, then y ascending.",
+    "constraintsText": "1 <= k <= n <= 10^4; -10^4 <= x, y <= 10^4.",
+    "inputFormat": "Line 1: n k. Next n lines: x y.",
+    "outputFormat": "k lines of 'x y'.",
+    "sampleInput": "4 2\n3 4\n-1 0\n0 1\n2 2",
+    "sampleOutput": "-1 0\n0 1",
+    "explanation": "Use a max-heap of size k (or priority_queue) comparing squared Euclidean distance (x*x + y*y) to avoid floating-point inaccuracy.",
+    "edgeCases": [
+      "Distance ties",
+      "Negative coordinates",
+      "k == n"
+    ],
+    "xpReward": 35,
+    "displayOrder": 12,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <algorithm>\n#include <iostream>\n#include <queue>\n#include <vector>\nusing namespace std;\nstruct Pt { long long x, y; long long d() const { return x * x + y * y; } };\nstruct MaxCmp {\n    bool operator()(const Pt &a, const Pt &b) const {\n        if (a.d() != b.d()) return a.d() < b.d();\n        if (a.x != b.x) return a.x < b.x;\n        return a.y < b.y;\n    }\n};\nint main() {\n    int n, k; if (!(cin >> n >> k)) return 0;\n    priority_queue<Pt, vector<Pt>, MaxCmp> pq;\n    for (int i = 0; i < n; i++) {\n        Pt p; cin >> p.x >> p.y; pq.push(p);\n        if ((int)pq.size() > k) pq.pop();\n    }\n    vector<Pt> res; while (!pq.empty()) { res.push_back(pq.top()); pq.pop(); }\n    reverse(res.begin(), res.end());\n    for (auto &p : res) cout << p.x << ' ' << p.y << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 2\n3 4\n-1 0\n0 1\n2 2",
+        "expectedOutput": "-1 0\n0 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3\n1 1\n-1 -1\n0 0",
+        "expectedOutput": "0 0\n-1 -1\n1 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 1\n5 -5\n-5 5",
+        "expectedOutput": "-5 5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 1\n10 0\n0 2\n1 1",
+        "expectedOutput": "1 1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-lru-cache-stl",
+    "title": "LRU Cache Using List and Unordered Map",
+    "subjectSlug": "cpp",
+    "topicSlug": "stl",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nImplement an LRU Cache using std::list + std::unordered_map supporting PUT k v and GET k (print -1 on miss). All operations must run in O(1) average time.",
+    "constraintsText": "1 <= cap <= 1000; 1 <= q <= 5000.",
+    "inputFormat": "Line 1: cap q. Next q lines: PUT k v or GET k.",
+    "outputFormat": "Output for every GET.",
+    "sampleInput": "2 7\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nGET 3\nGET 1",
+    "sampleOutput": "10\n-1\n30\n10",
+    "explanation": "std::list::splice moves an accessed node to the front in O(1) without invalidating iterators stored in unordered_map.",
+    "edgeCases": [
+      "Update existing key refreshes recency",
+      "Eviction order",
+      "Capacity 1"
+    ],
+    "xpReward": 35,
+    "displayOrder": 13,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <list>\n#include <string>\n#include <unordered_map>\nusing namespace std;\nint main() {\n    int cap, q; if (!(cin >> cap >> q)) return 0;\n    list<pair<int, int>> order;\n    unordered_map<int, list<pair<int, int>>::iterator> pos;\n    while (q--) {\n        string cmd; cin >> cmd;\n        if (cmd == \"PUT\") {\n            int k, v; cin >> k >> v;\n            if (pos.count(k)) { pos[k]->second = v; order.splice(order.begin(), order, pos[k]); }\n            else {\n                if ((int)order.size() == cap) { pos.erase(order.back().first); order.pop_back(); }\n                order.emplace_front(k, v); pos[k] = order.begin();\n            }\n        } else {\n            int k; cin >> k;\n            if (!pos.count(k)) cout << -1 << '\\n';\n            else { order.splice(order.begin(), order, pos[k]); cout << pos[k]->second << '\\n'; }\n        }\n    }\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 7\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nGET 3\nGET 1",
+        "expectedOutput": "10\n-1\n30\n10",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 4\nPUT 1 5\nPUT 2 6\nGET 1\nGET 2",
+        "expectedOutput": "-1\n6",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 5\nPUT 1 1\nPUT 2 2\nPUT 1 9\nPUT 3 3\nGET 2",
+        "expectedOutput": "-1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 2\nGET 99\nPUT 1 1",
+        "expectedOutput": "-1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  },
+  {
+    "slug": "cpp-next-greater-element",
+    "title": "Next Greater Element via Monotonic Stack",
+    "subjectSlug": "cpp",
+    "topicSlug": "stl",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\n\nFor every element in an array of n integers, find the first strictly greater element to its right, or -1 if none exists, using std::stack in O(n) time.",
+    "constraintsText": "1 <= n <= 10^5.",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "n space-separated answers.",
+    "sampleInput": "4\n4 5 2 25",
+    "sampleOutput": "5 25 25 -1",
+    "explanation": "Pop indices from a decreasing monotonic stack whenever the current element is strictly greater than the stack top.",
+    "edgeCases": [
+      "Strictly decreasing array",
+      "Duplicates (strictly greater)",
+      "Single element"
+    ],
+    "xpReward": 35,
+    "displayOrder": 14,
+    "published": true,
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <stack>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; if (!(cin >> n)) return 0;\n    vector<int> a(n), ans(n, -1); for (int &x : a) cin >> x;\n    stack<int> st;\n    for (int i = 0; i < n; i++) {\n        while (!st.empty() && a[i] > a[st.top()]) { ans[st.top()] = a[i]; st.pop(); }\n        st.push(i);\n    }\n    for (int i = 0; i < n; i++) cout << (i ? \" \" : \"\") << ans[i];\n    cout << '\\n';\n}\n",
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your C solution\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read().strip().split()\n    # Write your Python solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8').trim();\n// Write your JavaScript solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n4 5 2 25",
+        "expectedOutput": "5 25 25 -1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n10 9 8 7",
+        "expectedOutput": "-1 -1 -1 -1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\n2 2 2 3",
+        "expectedOutput": "3 3 3 -1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n7",
+        "expectedOutput": "-1",
+        "sample": false,
+        "orderIndex": 4
+      }
+    ]
+  }
+]

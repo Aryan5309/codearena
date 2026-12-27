@@ -27,9 +27,17 @@ public class ProblemController {
 	@GetMapping("/subjects/{slug}/problems")
 	public ResponseEntity<List<ProblemResponse>> getProblemsBySubject(
 			@PathVariable String slug,
-			@RequestParam(required = false) String difficulty
+			@RequestParam(required = false) String difficulty,
+			@RequestParam(required = false) String topicSlug,
+			@RequestParam(required = false) String prep
 	) {
-		return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty));
+		if ((topicSlug == null || topicSlug.isBlank()) && (prep == null || prep.isBlank())) {
+			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty));
+		}
+		if (prep == null || prep.isBlank()) {
+			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty, topicSlug));
+		}
+		return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty, topicSlug, prep));
 	}
 
 	@GetMapping("/problems/{slug}")
