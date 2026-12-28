@@ -35,6 +35,7 @@ export default function AuthPage() {
   const [otp, setOtp] = useState('');
   const [resendCooldown, setResendCooldown] = useState(0);
   const [resetUnavailable, setResetUnavailable] = useState(false);
+  const [resetAccountMissing, setResetAccountMissing] = useState(false);
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -54,6 +55,7 @@ export default function AuthPage() {
     setErrorMessage('');
     setStatusMessage('');
     setResetUnavailable(false);
+    setResetAccountMissing(false);
     if (nextMode === 'forgot') {
       setResetStep('email');
       setOtp('');
@@ -77,12 +79,13 @@ export default function AuthPage() {
     setErrorMessage('');
     setStatusMessage('');
     setResetUnavailable(false);
+    setResetAccountMissing(false);
     setLoading(true);
     try {
       const res = await requestPasswordResetOtp({ email });
       setStatusMessage(
         res?.message ||
-          "If an account exists for that email, we've sent a 6-digit verification code from CodeArena.",
+          "We've sent a 6-digit verification code from CodeArena to your email address.",
       );
       setResendCooldown(
         typeof res?.resendCooldownSeconds === 'number' ? res.resendCooldownSeconds : 60,
@@ -92,6 +95,8 @@ export default function AuthPage() {
       setErrorMessage(error.message || 'Unable to send verification code right now.');
       if (error.status === 503) {
         setResetUnavailable(true);
+      } else if (error.status === 404) {
+        setResetAccountMissing(true);
       }
     } finally {
       setLoading(false);
@@ -331,6 +336,18 @@ export default function AuthPage() {
                         className="space-y-1.5 rounded-md border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800"
                       >
                         <p>{errorMessage}</p>
+                        {resetAccountMissing && (
+                          <p className="text-[11px] text-rose-700">
+                            New to CodeArena?{' '}
+                            <button
+                              type="button"
+                              onClick={() => switchMode('signup')}
+                              className="font-semibold text-[#D95D24] underline underline-offset-2 hover:text-[#18181B]"
+                            >
+                              Create an account
+                            </button>
+                          </p>
+                        )}
                         {resetUnavailable && (
                           <p className="text-[11px] text-rose-700">
                             Need immediate help? Visit{' '}

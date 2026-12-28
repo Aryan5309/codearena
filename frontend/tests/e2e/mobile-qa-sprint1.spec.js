@@ -752,6 +752,24 @@ test('Forgot Password OTP flow: send code, enter OTP, reset password, and return
   let resetPayload = null;
   await installCommonMocks(context, { refreshServer });
   await context.route('**/api/auth/forgot-password', async (route) => {
+    const body = route.request().postDataJSON();
+    if (body?.email === 'missing@college.edu') {
+      await route.fulfill({
+        status: 404,
+        contentType: 'application/json',
+        headers: {
+          'Access-Control-Allow-Origin': 'http://127.0.0.1:4173',
+          'Access-Control-Allow-Credentials': 'true',
+        },
+        body: JSON.stringify({
+          status: 404,
+          error: 'Not Found',
+          message:
+            'No CodeArena account was found with this email address. Please sign up first to create an account.',
+        }),
+      });
+      return;
+    }
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
@@ -760,8 +778,7 @@ test('Forgot Password OTP flow: send code, enter OTP, reset password, and return
         'Access-Control-Allow-Credentials': 'true',
       },
       body: JSON.stringify({
-        message:
-          "If an account exists for that email, we've sent a 6-digit verification code from CodeArena.",
+        message: "We've sent a 6-digit verification code from CodeArena to your email address.",
         expiresInSeconds: 600,
         resendCooldownSeconds: 60,
       }),
@@ -788,6 +805,11 @@ test('Forgot Password OTP flow: send code, enter OTP, reset password, and return
   await page.goto('/auth?mode=signin');
   await page.getByRole('button', { name: 'Forgot password?' }).click();
   await expect(page.getByRole('heading', { name: 'Reset your password' })).toBeVisible();
+
+  await page.getByLabel('Registered Email Address').fill('missing@college.edu');
+  await page.getByRole('button', { name: 'Send Verification Code' }).click();
+  await expect(page.getByRole('alert')).toContainText('No CodeArena account was found');
+  await expect(page.getByRole('button', { name: 'Create an account' })).toBeVisible();
 
   await page.getByLabel('Registered Email Address').fill('qa@college.edu');
   await page.getByRole('button', { name: 'Send Verification Code' }).click();

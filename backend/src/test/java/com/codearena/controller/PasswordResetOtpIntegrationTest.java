@@ -202,7 +202,7 @@ class PasswordResetOtpIntegrationTest {
 	}
 
 	@Test
-	void unknownEmailIsNonEnumeratingAndUnconfiguredEmailReturns503() throws Exception {
+	void unknownEmailReturns404AndUnconfiguredEmailReturns503() throws Exception {
 		when(emailDeliveryService.isEnabled()).thenReturn(false);
 		mockMvc.perform(post("/api/auth/forgot-password")
 						.contentType(MediaType.APPLICATION_JSON)
@@ -213,9 +213,9 @@ class PasswordResetOtpIntegrationTest {
 		mockMvc.perform(post("/api/auth/forgot-password")
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("{\"email\":\"nobody@college.edu\"}"))
-				.andExpect(status().isOk())
+				.andExpect(status().isNotFound())
 				.andExpect(jsonPath("$.message").value(
-						"If an account exists for that email, we've sent a 6-digit verification code from CodeArena."
+						"No CodeArena account was found with this email address. Please sign up first to create an account."
 				));
 		verify(emailDeliveryService, never()).sendPasswordResetOtpEmail(anyString(), anyString(), anyString(), anyInt());
 	}

@@ -164,6 +164,14 @@ export async function requestPasswordResetOtp({ email }) {
           'Too many reset requests. Please wait a few minutes and try again.',
       );
     }
+    if (status === 404) {
+      const err = new Error(
+        error.response?.data?.message ||
+          'No CodeArena account was found with this email address. Please sign up first to create an account.',
+      );
+      err.status = 404;
+      throw err;
+    }
     if (status === 503) {
       const err = new Error(
         error.response?.data?.message ||

@@ -3,6 +3,7 @@ package com.codearena.service;
 import com.codearena.entity.PasswordResetOtp;
 import com.codearena.entity.User;
 import com.codearena.exception.ExecutionUnavailableException;
+import com.codearena.exception.ResourceNotFoundException;
 import com.codearena.repository.PasswordResetOtpRepository;
 import com.codearena.repository.RefreshTokenRepository;
 import com.codearena.repository.UserRepository;
@@ -41,7 +42,9 @@ public class PasswordResetService {
 	private static final String HMAC_ALGORITHM = "HmacSHA256";
 	private static final String HMAC_DOMAIN = "codearena:password-reset-otp:";
 	private static final String GENERIC_SENT_MESSAGE =
-			"If an account exists for that email, we've sent a 6-digit verification code from CodeArena.";
+			"We've sent a 6-digit verification code from CodeArena to your email address.";
+	private static final String ACCOUNT_NOT_FOUND_MESSAGE =
+			"No CodeArena account was found with this email address. Please sign up first to create an account.";
 	private static final String INVALID_CODE_MESSAGE =
 			"Invalid or expired verification code. Please check the code or request a new one.";
 
@@ -83,8 +86,7 @@ public class PasswordResetService {
 				.filter(u -> Boolean.TRUE.equals(u.getActive()));
 
 		if (userOpt.isEmpty()) {
-			// Non-enumerating response: never reveal whether an email exists.
-			return new ForgotPasswordResult(GENERIC_SENT_MESSAGE, OTP_EXPIRATION_SECONDS, RESEND_COOLDOWN_SECONDS);
+			throw new ResourceNotFoundException(ACCOUNT_NOT_FOUND_MESSAGE);
 		}
 
 		User user = userOpt.get();
