@@ -550,8 +550,11 @@ function trackBrowserErrors(page) {
     }
   });
   page.on('requestfailed', (req) => {
+    const errorText = req.failure()?.errorText || 'failed';
+    // Ignore benign cancellations caused by rapid sequential page.goto() navigations in tests
+    if (errorText === 'net::ERR_ABORTED') return;
     if (req.url().startsWith('http://127.0.0.1:4173')) {
-      failedAssets.push(`${req.url()} (${req.failure()?.errorText || 'failed'})`);
+      failedAssets.push(`${req.url()} (${errorText})`);
     }
   });
 

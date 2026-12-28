@@ -139,7 +139,8 @@ export default function EditorToolbar({
       </div>
 
       {/* Right: Editor actions + Preferences */}
-      <div className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto sm:flex-wrap sm:gap-1.5 sm:overflow-visible">
+      <div className="relative min-w-0 flex-1 sm:flex-initial">
+      <div className="no-scrollbar flex min-w-0 items-center justify-start gap-1 overflow-x-auto pr-5 sm:flex-wrap sm:justify-end sm:gap-1.5 sm:overflow-visible sm:pr-0">
         {pendingAction ? (
           <div className="flex shrink-0 items-center gap-1">
             <button
@@ -361,6 +362,11 @@ export default function EditorToolbar({
             )}
           </button>
         )}
+      </div>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 bottom-0 w-6 bg-gradient-to-l from-[#FDFBF7] to-transparent sm:hidden"
+      />
       </div>
     </div>
   );

@@ -549,6 +549,7 @@ export default function AuthPage() {
                       <GlowInput className="mt-1.5">
                         <input
                           id="auth-name"
+                          name="fullName"
                           type="text"
                           autoComplete="name"
                           value={fullName}
@@ -572,6 +573,7 @@ export default function AuthPage() {
                       <GlowInput className="mt-1.5">
                         <input
                           id="auth-username"
+                          name="username"
                           type="text"
                           autoComplete="username"
                           value={username}
@@ -606,6 +608,7 @@ export default function AuthPage() {
                   <GlowInput className="mt-1.5">
                     <input
                       id="auth-email"
+                      name="email"
                       type="email"
                       autoComplete="email"
                       value={email}
@@ -648,6 +651,7 @@ export default function AuthPage() {
                     <div className="relative">
                       <input
                         id="auth-password"
+                        name="password"
                         type={showPassword ? 'text' : 'password'}
                         autoComplete={isSignUp ? 'new-password' : 'current-password'}
                         value={password}
@@ -691,6 +695,7 @@ export default function AuthPage() {
                       <div className="relative">
                         <input
                           id="auth-confirm-password"
+                          name="confirmPassword"
                           type={showConfirmPassword ? 'text' : 'password'}
                           autoComplete="new-password"
                           value={confirmPassword}

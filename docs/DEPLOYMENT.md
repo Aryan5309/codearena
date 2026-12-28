@@ -4,7 +4,7 @@ This guide describes how to deploy CodeArena publicly with:
 
 - **Backend**: **Northflank** (Docker + Java 21 + Spring Boot 3.5.16)
 - **Frontend**: **Cloudflare Pages** (React 19 + Vite 8 + Tailwind CSS 4 SPA)
-- **Database**: **TiDB Cloud Starter** (`codearena_db`, TLS `VERIFY_IDENTITY`, Flyway `V1`–`V14`)
+- **Database**: **TiDB Cloud Starter** (`codearena_db`, TLS `VERIFY_IDENTITY`, Flyway `V1`–`V15`)
 - **Code Execution (OnlineCompiler.io / Judge0-Compatible API)**: Integrated server-side (`Judge0CodeExecutionEngine`) targeting `https://api.onlinecompiler.io/api/judge0`, **disabled by default** (`JUDGE0_ENABLED=false`, `EXECUTION_QUEUE_WORKER_ENABLED=false`, `SQL_RUNNER_ENABLED=false`). The public UI reads `GET /api/execution/capabilities` and disables Run/Submit honestly until isolated remote runners are explicitly approved, configured, and security-tested.
 
 ---
@@ -88,8 +88,14 @@ See `backend/.env.example` for reference (never commit real values):
 | `RATE_LIMIT_TRUST_FORWARDED_HEADERS` | `false` by default *(see Section 4 before enabling)* |
 | `RATE_LIMIT_FORWARDED_HEADER_NAME` | `X-Forwarded-For` default; use `X-Envoy-External-Address` on Northflank public HTTP/S ingress |
 | `RATE_LIMIT_TRUSTED_PROXIES` | Comma-separated trusted proxy IP/CIDR entries *(leave empty while forwarding trust is `false`)* |
+| `EMAIL_ENABLED` | `true` to enable Forgot Password OTP emails (`false` returns HTTP `503`) |
+| `EMAIL_PROVIDER` | `brevo` (300/day free, works with dedicated Gmail) or `resend` (requires custom domain) |
+| `EMAIL_FROM_NAME` | `CodeArena` |
+| `EMAIL_FROM_ADDRESS` | Verified sender email (dedicated address, never personal Gmail) |
+| `BREVO_API_KEY` | Brevo restricted transactional-email API key *(secret; backend-only)* |
+| `RESEND_API_KEY` | Resend API key if using `EMAIL_PROVIDER=resend` *(secret; backend-only)* |
 
-**Flyway Migration Reference (`V1`–`V14`):**
+**Flyway Migration Reference (`V1`–`V15`):**
 - `V1__init_schema.sql` — `subjects`, `problems`, `test_cases`
 - `V2__seed_subjects.sql` — 11 initial subjects
 - `V3__seed_initial_problems.sql` — 10 initial problems (5 DSA, 5 Java), 10 sample + 20 hidden test cases
@@ -104,6 +110,7 @@ See `backend/.env.example` for reference (never commit real values):
 - `V12__seed_topics_and_mcqs.sql` — seeded curriculum topics and 150 MCQs
 - `V13__sql_challenge_foundation.sql` — `sql_challenges`, `sql_test_cases`, `sql_submissions`, `user_sql_solves`
 - `V14__problem_metadata_and_prep_tracks.sql` — additive `problem_metadata` table for BEU/GATE/Interview tracks & provenance
+- `V15__create_password_reset_otps_table.sql` — HMAC-SHA256 hashed 6-digit OTPs for self-service password reset
 
 Optional rate-limit and execution tuning variables (`RATE_LIMIT_LOGIN_*`, `RATE_LIMIT_REGISTER_*`, `RATE_LIMIT_RUN_*`, `RATE_LIMIT_SUBMIT_*`, `RATE_LIMIT_MAX_BUCKETS`, `JUDGE0_*_TIMEOUT_MS`, `JUDGE0_MAX_*`) keep safe defaults in `application.properties`.
 
