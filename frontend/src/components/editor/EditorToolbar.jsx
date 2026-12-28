@@ -232,33 +232,49 @@ export default function EditorToolbar({
           </>
         )}
 
-        {/* Font size presets */}
+        {/* Font size presets (desktop row + compact mobile cycle button) */}
         {prefs && onPrefsChange && (
-          <div
-            role="group"
-            aria-label="Editor font size"
-            className="hidden items-center gap-0.5 rounded-lg border border-[#E6E0D6] bg-white p-0.5 sm:inline-flex"
-          >
-            {FONT_SIZE_PRESETS.map((size) => {
-              const active = prefs.fontSize === size;
-              return (
-                <button
-                  key={size}
-                  type="button"
-                  onClick={() => onPrefsChange({ ...prefs, fontSize: size })}
-                  aria-pressed={active}
-                  className={[
-                    'min-h-[26px] rounded px-1.5 font-mono text-[10px] font-medium tabular-nums transition-colors',
-                    active
-                      ? 'bg-[#18181B] text-white'
-                      : 'text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#18181B]',
-                  ].join(' ')}
-                >
-                  {size}
-                </button>
-              );
-            })}
-          </div>
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                const currentIdx = FONT_SIZE_PRESETS.indexOf(prefs.fontSize);
+                const nextSize = FONT_SIZE_PRESETS[(currentIdx + 1) % FONT_SIZE_PRESETS.length];
+                onPrefsChange({ ...prefs, fontSize: nextSize });
+              }}
+              title="Cycle editor font size"
+              aria-label={`Cycle editor font size (current ${prefs.fontSize}px)`}
+              className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg border border-[#E6E0D6] bg-white px-2 font-mono text-xs font-semibold tabular-nums text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B] sm:hidden"
+            >
+              {prefs.fontSize}
+            </button>
+
+            <div
+              role="group"
+              aria-label="Editor font size"
+              className="hidden items-center gap-0.5 rounded-lg border border-[#E6E0D6] bg-white p-0.5 sm:inline-flex"
+            >
+              {FONT_SIZE_PRESETS.map((size) => {
+                const active = prefs.fontSize === size;
+                return (
+                  <button
+                    key={size}
+                    type="button"
+                    onClick={() => onPrefsChange({ ...prefs, fontSize: size })}
+                    aria-pressed={active}
+                    className={[
+                      'min-h-[26px] rounded px-1.5 font-mono text-[10px] font-medium tabular-nums transition-colors',
+                      active
+                        ? 'bg-[#18181B] text-white'
+                        : 'text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#18181B]',
+                    ].join(' ')}
+                  >
+                    {size}
+                  </button>
+                );
+              })}
+            </div>
+          </>
         )}
 
         {/* Toggle buttons: Wrap, Line Numbers, Theme */}

@@ -343,10 +343,10 @@ export default function SubjectProblemsPage() {
       </div>
 
       {/* Horizontal Scrollable Subject Selector Pill Bar (reserve height to avoid CLS) */}
-      <nav aria-label="Switch subject track" className="min-h-[48px]">
+      <nav aria-label="Switch subject track" className="relative min-h-[48px]">
         <LayoutGroup id="subject-track-pills">
           {allSubjects.length > 0 ? (
-            <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+            <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 pr-6 sm:flex-wrap sm:overflow-visible sm:pr-0">
               {allSubjects.map((subject) => {
                 const isCurrent = subject.slug === slug;
                 return (
@@ -385,6 +385,10 @@ export default function SubjectProblemsPage() {
             </div>
           )}
         </LayoutGroup>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 right-0 bottom-1 w-8 bg-gradient-to-l from-[#FAF7F2] to-transparent sm:hidden"
+        />
       </nav>
 
       {/* Learning Modes & Topics Section (Stage 18.2) */}
@@ -562,6 +566,8 @@ export default function SubjectProblemsPage() {
             aria-hidden="true"
           />
           <input
+            id="subject-problem-search"
+            name="problemSearch"
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}

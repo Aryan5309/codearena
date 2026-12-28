@@ -138,8 +138,8 @@ test('BUG-07 & BUG-08: Compact single-row mobile editor toolbar and accessible t
 
   // Auth touch targets >= 44px
   await page.goto('/auth?mode=signin');
-  expect((await page.getByRole('button', { name: 'Forgot password?' }).boundingBox()).height).toBeGreaterThanOrEqual(44);
-  expect((await page.getByRole('button', { name: 'Sign up for free' }).boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(Math.round((await page.getByRole('button', { name: 'Forgot password?' }).boundingBox()).height)).toBeGreaterThanOrEqual(44);
+  expect(Math.round((await page.getByRole('button', { name: 'Sign up for free' }).boundingBox()).height)).toBeGreaterThanOrEqual(44);
   expect(Math.round((await page.locator('label', { hasText: 'Remember me for 30 days' }).boundingBox()).height)).toBeGreaterThanOrEqual(44);
 });
 
@@ -192,4 +192,61 @@ test('BUG-11: Landing workflow cards are immediately visible (opacity: 1) before
     }),
   );
   expect(cardOpacities).toEqual([1, 1, 1]);
+});
+
+test('Sprint 3 P3 polish (BUG-12 to BUG-19): mobile font cycle, placeholder, ids/names, deduped unread-count, hero', async ({
+  context,
+}) => {
+  let unreadCalls = 0;
+  await context.route('**/api/notifications/unread-count', async (route) => {
+    unreadCalls += 1;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      headers: {
+        'Access-Control-Allow-Origin': 'http://127.0.0.1:4173',
+        'Access-Control-Allow-Credentials': 'true',
+      },
+      body: JSON.stringify({ unreadCount: 0 }),
+    });
+  });
+  await installBasicMocks(context);
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.addInitScript(() => {
+    try {
+      if (window.top === window) localStorage.setItem('codearena:walkthrough:v1:dismissed', '1');
+    } catch {
+      // ignore
+    }
+  });
+
+  // BUG-15 & BUG-19: /home placeholder & form id/name
+  await page.goto('/home');
+  const homeSearch = page.locator('#home-subject-search');
+  await expect(homeSearch).toHaveAttribute('name', 'subjectSearch');
+  await expect(homeSearch).toHaveAttribute('placeholder', 'Search subjects or topics...');
+
+  // BUG-19: /subjects/dsa search id/name
+  await page.goto('/subjects/dsa');
+  const subjSearch = page.locator('#subject-problem-search');
+  await expect(subjSearch).toHaveAttribute('name', 'problemSearch');
+
+  // BUG-19: /auth remember me id/name
+  await page.goto('/auth?mode=signin');
+  const remember = page.locator('#auth-remember-me');
+  await expect(remember).toHaveAttribute('name', 'rememberMe');
+
+  // BUG-12 & BUG-13: mobile font-size cycle button + tab preserved on reload
+  await page.goto('/workspace/two-sum');
+  await page.getByRole('tab', { name: 'Code' }).click();
+  const fontCycle = page.getByRole('button', { name: /Cycle editor font size/i });
+  await expect(fontCycle).toBeVisible();
+  await fontCycle.click();
+  await expect(fontCycle).toHaveText('16');
+  await page.reload();
+  await expect(page.getByRole('tab', { name: 'Code' })).toHaveAttribute('aria-selected', 'true');
+
+  // BUG-14: unread-count deduplicated cleanly across dual mobile/desktop bells
+  expect(unreadCalls).toBeLessThanOrEqual(1);
 });

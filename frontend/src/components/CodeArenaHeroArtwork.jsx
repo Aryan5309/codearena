@@ -26,7 +26,7 @@ export default function CodeArenaHeroArtwork() {
           maskImage:
             'linear-gradient(to bottom, transparent 0%, black 9%, black 100%)',
         }}
-        className="block h-[200px] w-full object-cover object-bottom sm:h-[290px] md:h-auto lg:max-h-[470px] xl:max-h-[540px] lg:object-contain lg:object-bottom"
+        className="block aspect-[1344/601] w-full object-contain object-bottom sm:aspect-auto sm:h-[290px] sm:object-cover md:h-auto lg:max-h-[470px] lg:object-contain xl:max-h-[540px]"
       />
     </motion.div>
   );

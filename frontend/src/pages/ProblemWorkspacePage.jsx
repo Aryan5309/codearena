@@ -138,7 +138,28 @@ export default function ProblemWorkspacePage() {
   const [draftMetaStore, setDraftMetaStore] = useState({});
 
   const [leftTab, setLeftTab] = useState('description');
-  const [mobileTab, setMobileTab] = useState('problem');
+  const [mobileTab, setMobileTabState] = useState(() => {
+    if (typeof window === 'undefined' || !slug) return 'problem';
+    try {
+      const saved = window.sessionStorage.getItem(`codearena:workspace-tab:${slug}`);
+      return saved === 'code' || saved === 'output' ? saved : 'problem';
+    } catch {
+      return 'problem';
+    }
+  });
+  const setMobileTab = useCallback(
+    (nextTab) => {
+      setMobileTabState(nextTab);
+      if (typeof window !== 'undefined' && slug) {
+        try {
+          window.sessionStorage.setItem(`codearena:workspace-tab:${slug}`, nextTab);
+        } catch {
+          // ignore storage errors
+        }
+      }
+    },
+    [slug],
+  );
   const [isEditorExpanded, setIsEditorExpanded] = useState(false);
   const [isConsoleOpen, setIsConsoleOpen] = useState(false);
 
@@ -227,7 +248,12 @@ export default function ProblemWorkspacePage() {
         setExecutionMode(null);
         setIsConsoleOpen(false);
         setLeftTab('description');
-        setMobileTab('problem');
+        try {
+          const savedTab = window.sessionStorage.getItem(`codearena:workspace-tab:${targetSlug}`);
+          setMobileTabState(savedTab === 'code' || savedTab === 'output' ? savedTab : 'problem');
+        } catch {
+          setMobileTabState('problem');
+        }
         setLoadedSlug(targetSlug);
       })
       .catch((error) => {

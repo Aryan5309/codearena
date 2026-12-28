@@ -222,6 +222,20 @@ export default function LandingPage() {
               className="border-t border-[#121212]/10 bg-[#F8F6F1] px-4 py-3 lg:hidden"
             >
               <div className="flex flex-col gap-2">
+                <Link
+                  to="/home"
+                  onClick={closeMenu}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#121212]/15 bg-white px-4 text-sm font-medium text-[#121212]"
+                >
+                  Subjects
+                </Link>
+                <Link
+                  to="/leaderboard"
+                  onClick={closeMenu}
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#121212]/15 bg-white px-4 text-sm font-medium text-[#121212]"
+                >
+                  Leaderboard
+                </Link>
                 {isAdmin && (
                   <Link
                     to="/admin"
@@ -302,10 +316,10 @@ export default function LandingPage() {
             className="mt-7 flex flex-wrap items-center justify-center gap-5"
           >
             <Link
-              to="/auth?mode=signup"
+              to={isAuthenticated ? '/home' : '/auth?mode=signup'}
               className="group inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#D24B3E] px-6 py-3 font-['Figtree'] text-[15px] font-semibold text-white transition-all duration-200 hover:-translate-y-[1px] hover:bg-[#BC3F33]"
             >
-              <span>Start Practicing</span>
+              <span>{isAuthenticated ? 'Go to Subjects' : 'Start Practicing'}</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-45"
                 aria-hidden="true"

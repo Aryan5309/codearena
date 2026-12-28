@@ -209,10 +209,12 @@ export default function HomePage() {
                 aria-hidden="true"
               />
               <input
+                id="home-subject-search"
+                name="subjectSearch"
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search subjects by name, category, or topic..."
+                placeholder="Search subjects or topics..."
                 aria-label="Search subjects"
                 className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-white pr-4 pl-10 text-sm text-[#18181B] placeholder:text-[#A1A1AA] focus:border-[#D95D24] focus:outline-none"
               />
@@ -227,10 +229,11 @@ export default function HomePage() {
           </div>
 
           {/* Horizontal Scrollable Pill Bar on Mobile / Wrapped on Desktop */}
+          <div className="relative">
           <div
             role="tablist"
             aria-label="Filter subjects by category"
-            className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible"
+            className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 pr-6 sm:flex-wrap sm:overflow-visible sm:pr-0"
           >
             {categoryFilters.map((category) => {
               const isSelected = effectiveCategory === category;
@@ -261,6 +264,11 @@ export default function HomePage() {
                 </button>
               );
             })}
+          </div>
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 right-0 bottom-1 w-8 bg-gradient-to-l from-[#FAF7F2] to-transparent sm:hidden"
+          />
           </div>
 
           {/* Loading, Error, Empty, and Subject Cards */}

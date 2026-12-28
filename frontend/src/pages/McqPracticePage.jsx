@@ -205,14 +205,16 @@ export default function McqPracticePage() {
       {/* Filters */}
       {activeView !== 'history' && (
         <section className="grid gap-3 rounded-2xl border border-[#E6E0D6] bg-white p-4 sm:grid-cols-3">
-          <label className="space-y-1">
+          <label htmlFor="mcq-subject" className="space-y-1">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
               Subject
             </span>
             <select
+              id="mcq-subject"
+              name="subject"
               value={selectedSubject}
               onChange={(e) => handleSubjectChange(e.target.value)}
-              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] py-2 pr-8 pl-3 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
             >
               {subjects.map((sub) => (
                 <option key={sub.slug} value={sub.slug}>
@@ -222,14 +224,16 @@ export default function McqPracticePage() {
             </select>
           </label>
 
-          <label className="space-y-1">
+          <label htmlFor="mcq-topic" className="space-y-1">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
               Topic
             </span>
             <select
+              id="mcq-topic"
+              name="topic"
               value={selectedTopic}
               onChange={(e) => handleTopicChange(e.target.value)}
-              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] py-2 pr-8 pl-3 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
             >
               <option value="">All Topics</option>
               {topics.map((t) => (
@@ -240,14 +244,16 @@ export default function McqPracticePage() {
             </select>
           </label>
 
-          <label className="space-y-1">
+          <label htmlFor="mcq-difficulty" className="space-y-1">
             <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
               Difficulty
             </span>
             <select
+              id="mcq-difficulty"
+              name="difficulty"
               value={difficulty}
               onChange={(e) => handleDifficultyChange(e.target.value)}
-              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] py-2 pr-8 pl-3 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
             >
               {MCQ_DIFFICULTY_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -306,7 +312,7 @@ export default function McqPracticePage() {
             </div>
           ) : history.length === 0 ? (
             <p className="py-8 text-center text-xs text-[#57534E]">
-              No MCQ attempts recorded yet. Start an MCQ Practice quiz above!
+              No MCQ attempts recorded yet. Switch back to MCQ Practice above to start a quiz.
             </p>
           ) : (
             <div className="overflow-x-auto">

@@ -720,8 +720,10 @@ export default function AuthPage() {
               )}
 
               {!isSignUp && (
-                <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-xs text-[#57534E]">
+                <label htmlFor="auth-remember-me" className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-xs text-[#57534E]">
                   <input
+                    id="auth-remember-me"
+                    name="rememberMe"
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
