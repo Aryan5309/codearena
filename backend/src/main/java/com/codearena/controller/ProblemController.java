@@ -29,15 +29,28 @@ public class ProblemController {
 			@PathVariable String slug,
 			@RequestParam(required = false) String difficulty,
 			@RequestParam(required = false) String topicSlug,
-			@RequestParam(required = false) String prep
+			@RequestParam(required = false) String prep,
+			@RequestParam(required = false) String pattern,
+			@RequestParam(required = false) Integer semester,
+			@RequestParam(required = false) String subjectCode
 	) {
-		if ((topicSlug == null || topicSlug.isBlank()) && (prep == null || prep.isBlank())) {
+		boolean hasTopic = topicSlug != null && !topicSlug.isBlank();
+		boolean hasPrep = prep != null && !prep.isBlank();
+		boolean hasStage21 = (pattern != null && !pattern.isBlank())
+				|| semester != null
+				|| (subjectCode != null && !subjectCode.isBlank());
+		if (!hasTopic && !hasPrep && !hasStage21) {
 			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty));
 		}
-		if (prep == null || prep.isBlank()) {
+		if (!hasPrep && !hasStage21) {
 			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty, topicSlug));
 		}
-		return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty, topicSlug, prep));
+		if (!hasStage21) {
+			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty, topicSlug, prep));
+		}
+		return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(
+				slug, difficulty, topicSlug, prep, pattern, semester, subjectCode
+		));
 	}
 
 	@GetMapping("/problems/{slug}")

@@ -21,6 +21,11 @@ import { fetchSubjectTopics } from '../services/learningService';
 import { fetchMySolvedProblems } from '../services/profileService';
 import {
   DIFFICULTY_OPTIONS,
+  INTERVIEW_PATTERN_OPTIONS,
+  PREP_TRACK_OPTIONS,
+  STATUS_FILTER_OPTIONS,
+  computePrepProgress,
+  filterProblemsList,
   getProblemWorkspacePath,
   getSubjectSupportMeta,
   normalizeDifficultyFilter,
@@ -48,11 +53,15 @@ export default function SubjectProblemsPage() {
   const difficultyFilter = normalizeDifficultyFilter(searchParams.get('difficulty'));
   const topicFilter = searchParams.get('topicSlug') || '';
   const prepFilter = (searchParams.get('prep') || 'ALL').toUpperCase();
-  const requestKey = `${slug}:${difficultyFilter}:${topicFilter}:${prepFilter}`;
+  const patternFilter = searchParams.get('pattern') || '';
+  const semesterFilter = searchParams.get('semester') || '';
+  const statusFilter = (searchParams.get('status') || 'ALL').toUpperCase();
+  const requestKey = `${slug}:${difficultyFilter}:${topicFilter}:${prepFilter}:${patternFilter}:${semesterFilter}`;
 
   const [allSubjects, setAllSubjects] = useState([]);
   const [topics, setTopics] = useState([]);
   const [problems, setProblems] = useState([]);
+  const [knownPatternsBySlug, setKnownPatternsBySlug] = useState({});
   const [solvedSlugs, setSolvedSlugs] = useState(() => new Set());
   const [searchQuery, setSearchQuery] = useState('');
   const [fetchedKey, setFetchedKey] = useState('');
@@ -83,15 +92,24 @@ export default function SubjectProblemsPage() {
     }
     let active = true;
 
-    fetchMySolvedProblems({ page: 0, size: 100 })
-      .then((data) => {
-        if (!active) return;
-        const items = Array.isArray(data?.items) ? data.items : [];
-        setSolvedSlugs(new Set(items.map((item) => item.problemSlug).filter(Boolean)));
-      })
-      .catch(() => {
+    (async () => {
+      try {
+        const collected = new Set();
+        const maxPages = 20;
+        for (let page = 0; page < maxPages; page += 1) {
+          const data = await fetchMySolvedProblems({ page, size: 100 });
+          if (!active) return;
+          const items = Array.isArray(data?.items) ? data.items : [];
+          for (const item of items) {
+            if (item?.problemSlug) collected.add(item.problemSlug);
+          }
+          if (!data?.hasNext || items.length === 0) break;
+        }
+        if (active) setSolvedSlugs(collected);
+      } catch {
         // Silently ignore if optional solved-status badge data is unavailable.
-      });
+      }
+    })();
 
     return () => {
       active = false;
@@ -120,10 +138,28 @@ export default function SubjectProblemsPage() {
     if (!slug) return;
     let active = true;
 
-    fetchSubjectProblems(slug, difficultyFilter, topicFilter, prepFilter)
+    fetchSubjectProblems(slug, difficultyFilter, topicFilter, prepFilter, {
+      pattern: patternFilter,
+      semester: semesterFilter,
+    })
       .then((data) => {
         if (!active) return;
         setProblems(data);
+        if (!patternFilter && Array.isArray(data) && data.length > 0) {
+          const discovered = new Set();
+          for (const p of data) {
+            for (const pat of Array.isArray(p.interviewPatterns) ? p.interviewPatterns : []) {
+              if (pat) discovered.add(pat);
+            }
+          }
+          if (discovered.size > 0) {
+            const ordered = INTERVIEW_PATTERN_OPTIONS.filter((pat) => discovered.has(pat));
+            setKnownPatternsBySlug((prev) => ({
+              ...prev,
+              [slug]: [...new Set([...(prev[slug] || []), ...ordered])],
+            }));
+          }
+        }
         setErrorMessage('');
         setErrorStatus(null);
         setFetchedKey(requestKey);
@@ -139,7 +175,7 @@ export default function SubjectProblemsPage() {
     return () => {
       active = false;
     };
-  }, [slug, difficultyFilter, topicFilter, prepFilter, requestKey]);
+  }, [slug, difficultyFilter, topicFilter, prepFilter, patternFilter, semesterFilter, requestKey]);
 
   const handleRetry = async () => {
     if (!slug) return;
@@ -148,7 +184,10 @@ export default function SubjectProblemsPage() {
     setErrorStatus(null);
 
     try {
-      const data = await fetchSubjectProblems(slug, difficultyFilter, topicFilter, prepFilter);
+      const data = await fetchSubjectProblems(slug, difficultyFilter, topicFilter, prepFilter, {
+        pattern: patternFilter,
+        semester: semesterFilter,
+      });
       setProblems(data);
       setFetchedKey(requestKey);
     } catch (error) {
@@ -161,28 +200,40 @@ export default function SubjectProblemsPage() {
     }
   };
 
-  const handleDifficultyChange = (nextDifficulty) => {
+  const updateFilterParams = (overrides = {}) => {
+    const merged = {
+      difficulty: difficultyFilter,
+      topicSlug: topicFilter,
+      prep: prepFilter,
+      pattern: patternFilter,
+      semester: semesterFilter,
+      status: statusFilter,
+      ...overrides,
+    };
     const next = {};
-    if (nextDifficulty !== 'ALL') next.difficulty = nextDifficulty;
-    if (topicFilter) next.topicSlug = topicFilter;
-    if (prepFilter !== 'ALL') next.prep = prepFilter;
+    if (merged.difficulty && merged.difficulty !== 'ALL') next.difficulty = merged.difficulty;
+    if (merged.topicSlug) next.topicSlug = merged.topicSlug;
+    if (merged.prep && merged.prep !== 'ALL') next.prep = merged.prep;
+    if (merged.pattern) next.pattern = merged.pattern;
+    if (merged.semester) next.semester = merged.semester;
+    if (merged.status && merged.status !== 'ALL') next.status = merged.status;
     setSearchParams(next, { replace: true });
   };
 
-  const handleTopicFilterChange = (nextTopic) => {
-    const next = {};
-    if (difficultyFilter !== 'ALL') next.difficulty = difficultyFilter;
-    if (nextTopic) next.topicSlug = nextTopic;
-    if (prepFilter !== 'ALL') next.prep = prepFilter;
-    setSearchParams(next, { replace: true });
-  };
-
-  const handlePrepFilterChange = (nextPrep) => {
-    const next = {};
-    if (difficultyFilter !== 'ALL') next.difficulty = difficultyFilter;
-    if (topicFilter) next.topicSlug = topicFilter;
-    if (nextPrep !== 'ALL') next.prep = nextPrep;
-    setSearchParams(next, { replace: true });
+  const handleDifficultyChange = (nextDifficulty) => updateFilterParams({ difficulty: nextDifficulty });
+  const handleTopicFilterChange = (nextTopic) => updateFilterParams({ topicSlug: nextTopic });
+  const handlePrepFilterChange = (nextPrep) =>
+    updateFilterParams({
+      prep: nextPrep,
+      semester: nextPrep === 'BEU' ? semesterFilter : '',
+      pattern: nextPrep === 'INTERVIEW' || nextPrep === 'ALL' ? patternFilter : '',
+    });
+  const handlePatternFilterChange = (nextPattern) => updateFilterParams({ pattern: nextPattern });
+  const handleSemesterFilterChange = (nextSem) => updateFilterParams({ semester: nextSem });
+  const handleStatusFilterChange = (nextStatus) => updateFilterParams({ status: nextStatus });
+  const handleResetFilters = () => {
+    setSearchQuery('');
+    setSearchParams({}, { replace: true });
   };
 
   const loading = retrying || fetchedKey !== requestKey;
@@ -193,21 +244,45 @@ export default function SubjectProblemsPage() {
     activeSubjectMeta || { slug, publishedProblemCount: problems.length },
   );
 
-  const visibleProblems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return problems;
-    return problems.filter(
-      (p) =>
-        (p.title || '').toLowerCase().includes(q) ||
-        (p.slug || '').toLowerCase().includes(q),
-    );
-  }, [problems, searchQuery]);
-
   const activeSolvedSlugs = isAuthenticated ? solvedSlugs : EMPTY_SOLVED_SET;
-  const solvedInViewCount = useMemo(
-    () => problems.filter((p) => activeSolvedSlugs.has(p.slug)).length,
+  const effectiveStatusFilter = isAuthenticated ? statusFilter : 'ALL';
+  const visibleProblems = useMemo(
+    () =>
+      filterProblemsList(problems, {
+        searchQuery,
+        statusFilter: effectiveStatusFilter,
+        solvedSlugs: activeSolvedSlugs,
+      }),
+    [problems, searchQuery, effectiveStatusFilter, activeSolvedSlugs],
+  );
+  const progress = useMemo(
+    () => computePrepProgress(problems, activeSolvedSlugs),
     [problems, activeSolvedSlugs],
   );
+  const solvedInViewCount = progress.solved;
+  const hasActiveFilters =
+    difficultyFilter !== 'ALL' ||
+    Boolean(topicFilter) ||
+    prepFilter !== 'ALL' ||
+    Boolean(patternFilter) ||
+    Boolean(semesterFilter) ||
+    statusFilter !== 'ALL' ||
+    Boolean(searchQuery.trim());
+  const availablePatterns = useMemo(() => {
+    const cached = knownPatternsBySlug[slug];
+    if (Array.isArray(cached) && cached.length > 0) {
+      return INTERVIEW_PATTERN_OPTIONS.filter((pat) => cached.includes(pat));
+    }
+    const set = new Set();
+    for (const p of problems) {
+      for (const pat of Array.isArray(p.interviewPatterns) ? p.interviewPatterns : []) {
+        if (pat) set.add(pat);
+      }
+    }
+    return set.size > 0
+      ? INTERVIEW_PATTERN_OPTIONS.filter((pat) => set.has(pat))
+      : INTERVIEW_PATTERN_OPTIONS;
+  }, [knownPatternsBySlug, slug, problems]);
   const totalXp = typeof user?.totalXp === 'number' ? user.totalXp : 0;
 
   return (
@@ -493,35 +568,120 @@ export default function SubjectProblemsPage() {
         </div>
       </div>
 
-      {/* Prep Category Filter (Stage 20: BEU / GATE / Interview) */}
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by preparation track">
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
-          Prep Track:
-        </span>
-        {[
-          { id: 'ALL', label: 'All' },
-          { id: 'BEU', label: 'BEU Semester' },
-          { id: 'GATE', label: 'GATE CSE' },
-          { id: 'INTERVIEW', label: 'Interview' },
-        ].map((item) => {
-          const active = prepFilter === item.id;
-          return (
+      {/* Prep Category, Pattern, Semester & Completion Filters (Stage 20/21) */}
+      <div className="space-y-3 rounded-xl border border-[#E6E0D6] bg-white p-3.5 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by preparation track">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+              Prep Track:
+            </span>
+            {PREP_TRACK_OPTIONS.map((item) => {
+              const active = prepFilter === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handlePrepFilterChange(item.id)}
+                  aria-pressed={active}
+                  className={[
+                    'min-h-[34px] rounded-md border px-3 py-1 font-mono text-[11px] font-medium transition-colors',
+                    active
+                      ? 'border-[#D95D24] bg-[#FFF4EE] text-[#B94A17]'
+                      : 'border-[#E6E0D6] bg-[#FAF7F2] text-[#57534E] hover:border-[#18181B] hover:text-[#18181B]',
+                  ].join(' ')}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {hasActiveFilters && (
             <button
-              key={item.id}
               type="button"
-              onClick={() => handlePrepFilterChange(item.id)}
-              aria-pressed={active}
-              className={[
-                'min-h-[34px] rounded-md border px-3 py-1 font-mono text-[11px] font-medium transition-colors',
-                active
-                  ? 'border-[#D95D24] bg-[#FFF4EE] text-[#B94A17]'
-                  : 'border-[#E6E0D6] bg-white text-[#57534E] hover:border-[#18181B] hover:text-[#18181B]',
-              ].join(' ')}
+              onClick={handleResetFilters}
+              className="font-mono text-[11px] font-medium text-[#D95D24] hover:underline"
             >
-              {item.label}
+              Reset Filters
             </button>
-          );
-        })}
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          {prepFilter === 'BEU' && (
+            <label className="inline-flex items-center gap-2 font-mono text-[11px] text-[#57534E]">
+              <span>Semester:</span>
+              <select
+                value={semesterFilter}
+                onChange={(e) => handleSemesterFilterChange(e.target.value)}
+                aria-label="Filter by BEU semester"
+                className="min-h-[34px] rounded-md border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-1 text-xs text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              >
+                <option value="">All</option>
+                {[1, 2, 3, 4, 5, 6].map((sem) => (
+                  <option key={sem} value={String(sem)}>Sem {sem}</option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          {(prepFilter === 'INTERVIEW' || prepFilter === 'GATE' || patternFilter) && (
+            <label className="inline-flex items-center gap-2 font-mono text-[11px] text-[#57534E]">
+              <span>Pattern:</span>
+              <select
+                value={patternFilter}
+                onChange={(e) => handlePatternFilterChange(e.target.value)}
+                aria-label="Filter by algorithmic pattern"
+                className="min-h-[34px] rounded-md border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-1 text-xs text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              >
+                <option value="">All Patterns</option>
+                {availablePatterns.map((pat) => (
+                  <option key={pat} value={pat}>{pat}</option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          {isAuthenticated && (
+            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by completion status">
+              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+                Status:
+              </span>
+              {STATUS_FILTER_OPTIONS.map((opt) => {
+                const active = statusFilter === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleStatusFilterChange(opt.id)}
+                    aria-pressed={active}
+                    className={[
+                      'min-h-[32px] rounded-md border px-2.5 py-0.5 font-mono text-[11px] transition-colors',
+                      active
+                        ? 'border-[#18181B] bg-[#18181B] text-white'
+                        : 'border-[#E6E0D6] bg-white text-[#57534E] hover:border-[#18181B]',
+                    ].join(' ')}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {!loading && !errorMessage && problems.length > 0 && (
+            <div className="ml-auto flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#57534E]">
+              <span>E:{progress.byDifficulty.EASY}</span>
+              <span>M:{progress.byDifficulty.MEDIUM}</span>
+              <span>H:{progress.byDifficulty.HARD}</span>
+              {isAuthenticated && (
+                <span className="rounded border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800">
+                  {progress.percent}% complete
+                </span>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* States: Loading / Error (incl. 404) / Empty / Scannable Problem Cards */}
@@ -679,8 +839,35 @@ export default function SubjectProblemsPage() {
                     </span>
 
                     <span className="rounded border border-[#E6E0D6] bg-white px-2 py-0.5 font-mono text-[11px] text-[#57534E]">
-                      {problem.subjectName}
+                      {problem.topicLabel || problem.topicName || problem.subjectName}
                     </span>
+
+                    {problem.beuSubjectCode && (
+                      <span className="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-900">
+                        BEU {problem.beuSubjectCode}{problem.beuSemester ? ` · Sem ${problem.beuSemester}` : ''}
+                      </span>
+                    )}
+
+                    {problem.gateTopic && (
+                      <span className="rounded border border-violet-200 bg-violet-50 px-2 py-0.5 font-mono text-[10px] font-medium text-violet-900">
+                        GATE
+                      </span>
+                    )}
+
+                    {problem.challengeType === 'PRACTICAL_FRONTEND' && (
+                      <span className="rounded border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-medium text-amber-900">
+                        Practical UI
+                      </span>
+                    )}
+
+                    {Array.isArray(problem.interviewPatterns) && problem.interviewPatterns.slice(0, 2).map((pat) => (
+                      <span
+                        key={pat}
+                        className="rounded border border-[#E6E0D6] bg-[#FDFBF7] px-2 py-0.5 font-mono text-[10px] text-[#57534E]"
+                      >
+                        {pat}
+                      </span>
+                    ))}
                   </div>
                 </div>
 

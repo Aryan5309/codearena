@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { Check, Copy } from 'lucide-react';
+import { BookOpen, Check, ChevronDown, Copy, ExternalLink } from 'lucide-react';
 import { extractSampleCases, parseConstraintsList } from '../../utils/workspaceUtils';
+import { getProblemTypeLabel, isPracticalFrontendProblem, isSafeHttpUrl } from '../../utils/editorConfig';
 
 function getDifficultyBadgeClass(difficulty) {
   switch (difficulty) {
@@ -24,9 +25,17 @@ function formatDifficultyLabel(difficulty) {
 export default function ProblemStatementPane({ problem }) {
   const shouldReduceMotion = useReducedMotion();
   const [copiedId, setCopiedId] = useState(null);
+  const [showEditorial, setShowEditorial] = useState(false);
 
   const constraints = parseConstraintsList(problem?.constraints);
   const sampleCases = extractSampleCases(problem);
+  const sampleExplanations = Array.isArray(problem?.sampleExplanations) ? problem.sampleExplanations : [];
+  const prepCategories = Array.isArray(problem?.prepCategories) ? problem.prepCategories : [];
+  const interviewPatterns = Array.isArray(problem?.interviewPatterns) ? problem.interviewPatterns : [];
+  const isPracticalFrontend =
+    isPracticalFrontendProblem(problem) ||
+    String(problem.statement || '').includes('Practical Frontend Challenge');
+  const safeSourceUrl = isSafeHttpUrl(problem.sourceUrl) ? problem.sourceUrl.trim() : null;
 
   const handleCopy = async (caseId, text) => {
     try {
@@ -52,16 +61,76 @@ export default function ProblemStatementPane({ problem }) {
           <span className="font-mono text-[11px] text-[#57534E]">
             {problem.subjectName}
           </span>
+          <span className="rounded border border-[#E6E0D6] bg-[#FAF7F2] px-2 py-0.5 font-mono text-[10px] font-medium text-[#57534E]">
+            {getProblemTypeLabel(problem.problemType, problem.subjectSlug)}
+          </span>
         </div>
 
         <h1 className="mt-3 font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-[#18181B] sm:text-[26px]">
           {problem.title}
         </h1>
+
+        {/* Structured Stage 21 Metadata & Provenance Strip */}
+        {(prepCategories.length > 0 || problem.provenanceLabel || problem.timeComplexity || problem.subtopic) && (
+          <div className="mt-3 space-y-2 rounded-xl border border-[#E6E0D6] bg-[#FDFBF7] p-3 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {prepCategories.map((cat) => (
+                <span
+                  key={cat}
+                  className="rounded border border-[#D95D24]/30 bg-[#FFF4EE] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#B94A17]"
+                >
+                  {cat}
+                </span>
+              ))}
+              {problem.beuSubjectCode && (
+                <span className="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-[10px] text-sky-900">
+                  BEU {problem.beuSubjectCode}{problem.beuSemester ? ` · Sem ${problem.beuSemester}` : ''}
+                </span>
+              )}
+              {problem.gateTopic && (
+                <span className="rounded border border-violet-200 bg-violet-50 px-2 py-0.5 font-mono text-[10px] text-violet-900">
+                  GATE: {problem.gateTopic}
+                </span>
+              )}
+              {interviewPatterns.map((pat) => (
+                <span
+                  key={pat}
+                  className="rounded border border-[#E6E0D6] bg-white px-2 py-0.5 font-mono text-[10px] text-[#57534E]"
+                >
+                  {pat}
+                </span>
+              ))}
+            </div>
+
+            {(problem.provenanceLabel || safeSourceUrl) && (
+              <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#57534E]">
+                <span>{problem.provenanceLabel || problem.sourceName}</span>
+                {safeSourceUrl && (
+                  <a
+                    href={safeSourceUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-center gap-1 font-medium text-[#D95D24] hover:underline"
+                  >
+                    <span>Source</span>
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            )}
+
+            {(problem.timeComplexity || problem.spaceComplexity) && (
+              <div className="flex flex-wrap gap-3 font-mono text-[11px] text-[#44403C]">
+                {problem.timeComplexity && <span>Time: {problem.timeComplexity}</span>}
+                {problem.spaceComplexity && <span>Space: {problem.spaceComplexity}</span>}
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Practical HTML/CSS Challenge Banner (never falsely executed as stdin/stdout) */}
-      {(problem.subjectSlug === 'html' || problem.subjectSlug === 'css'
-        || String(problem.statement || '').includes('Practical Frontend Challenge')) && (
+      {isPracticalFrontend && (
         <div
           role="note"
           className="rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900"
@@ -140,8 +209,10 @@ export default function ProblemStatementPane({ problem }) {
           </div>
 
           <div className="space-y-3">
-            {sampleCases.map((sample) => {
+            {sampleCases.map((sample, idx) => {
               const isCopied = copiedId === sample.id;
+              const sampleNote =
+                sampleExplanations[sample.orderIndex - 1] ?? sampleExplanations[idx] ?? null;
               return (
                 <div
                   key={sample.id}
@@ -204,6 +275,12 @@ export default function ProblemStatementPane({ problem }) {
                       </pre>
                     </div>
                   </div>
+                  {sampleNote && (
+                    <p className="mt-2.5 border-t border-[#E6E0D6] pt-2 font-sans text-xs leading-relaxed text-[#57534E]">
+                      <span className="font-semibold text-[#18181B]">Explanation:</span>{' '}
+                      {sampleNote}
+                    </p>
+                  )}
                 </div>
               );
             })}
@@ -211,15 +288,45 @@ export default function ProblemStatementPane({ problem }) {
         </section>
       )}
 
-      {/* Optional Explanation */}
-      {problem.explanation && (
-        <section aria-labelledby="explanation-heading" className="space-y-2">
-          <h2 id="explanation-heading" className="eyebrow-label text-[#57534E]">
-            Explanation
-          </h2>
-          <p className="max-w-prose whitespace-pre-wrap rounded-xl border border-[#E6E0D6] bg-[#FDFBF7] p-3.5 font-sans text-[14px] leading-[1.7] text-[#44403C]">
-            {problem.explanation}
-          </p>
+      {/* Collapsible Approach & Editorial */}
+      {(problem.approachSummary || problem.explanation) && (
+        <section aria-labelledby="explanation-heading" className="rounded-xl border border-[#E6E0D6] bg-[#FDFBF7]">
+          <button
+            type="button"
+            id="explanation-heading"
+            aria-expanded={showEditorial}
+            onClick={() => setShowEditorial((prev) => !prev)}
+            className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-left transition-colors hover:bg-[#FAF7F2]"
+          >
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#18181B]">
+              <BookOpen className="h-3.5 w-3.5 text-[#D95D24]" aria-hidden="true" />
+              <span>{showEditorial ? 'Hide Approach & Editorial' : 'Reveal Approach & Editorial'}</span>
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 text-[#57534E] transition-transform ${showEditorial ? 'rotate-180' : ''}`}
+              aria-hidden="true"
+            />
+          </button>
+          {showEditorial && (
+            <div className="space-y-3 border-t border-[#E6E0D6] px-3.5 py-3 text-[14px] leading-[1.7] text-[#44403C]">
+              {problem.approachSummary && (
+                <div>
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+                    Expected Approach
+                  </p>
+                  <p className="mt-1 max-w-prose whitespace-pre-wrap">{problem.approachSummary}</p>
+                </div>
+              )}
+              {problem.explanation && (
+                <div>
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+                    Editorial Explanation
+                  </p>
+                  <p className="mt-1 max-w-prose whitespace-pre-wrap">{problem.explanation}</p>
+                </div>
+              )}
+            </div>
+          )}
         </section>
       )}
     </div>

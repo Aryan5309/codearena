@@ -1,0 +1,91 @@
+{
+  "exam": "GATE Computer Science and Information Technology (CS)",
+  "officialPortal": "https://gate2026.iitg.ac.in/",
+  "downloadsPortal": "https://gate2026.iitg.ac.in/download.html",
+  "recentVerifiedArchives": [
+    {
+      "year": 2025,
+      "organizingInstitute": "IIT Roorkee",
+      "shifts": ["CS1", "CS2"],
+      "url": "https://gate2025.iitr.ac.in/"
+    },
+    {
+      "year": 2024,
+      "organizingInstitute": "IISc Bangalore",
+      "shifts": ["CS1", "CS2"],
+      "url": "https://gate2024.iisc.ac.in/"
+    },
+    {
+      "year": 2023,
+      "organizingInstitute": "IIT Kanpur",
+      "shifts": ["CS"],
+      "url": "https://gate2026.iitg.ac.in/download.html"
+    }
+  ],
+  "classificationPolicy": "Executable coding problems in CodeArena are classified as CONCEPT_PRACTICE when implementing official GATE CS syllabus algorithms/data-structures without claiming a verbatim MCQ/NAT exam question number. Purely conceptual MCQs and NAT trace questions remain in CodeArena's separate mcq_questions table.",
+  "syllabusSections": [
+    {
+      "sectionNumber": 4,
+      "title": "Programming and Data Structures",
+      "topics": [
+        "Programming in C",
+        "Arrays and Pointers",
+        "Recursion",
+        "Stacks and Queues",
+        "Linked Lists",
+        "Trees and Binary Search Trees",
+        "Binary Heaps",
+        "Graphs"
+      ]
+    },
+    {
+      "sectionNumber": 5,
+      "title": "Algorithms",
+      "topics": [
+        "Searching and Sorting",
+        "Hashing",
+        "Asymptotic Complexity Analysis",
+        "Divide and Conquer",
+        "Greedy Algorithms",
+        "Dynamic Programming",
+        "Graph Traversals (BFS, DFS)",
+        "Minimum Spanning Trees (Kruskal, Prim)",
+        "Shortest Paths (Dijkstra, Bellman-Ford, Floyd-Warshall)"
+      ]
+    },
+    {
+      "sectionNumber": 8,
+      "title": "Operating System",
+      "topics": [
+        "CPU Scheduling",
+        "Process Synchronization",
+        "Deadlocks",
+        "Memory Management & Paging",
+        "Virtual Memory & Page Replacement",
+        "Disk Scheduling"
+      ]
+    },
+    {
+      "sectionNumber": 9,
+      "title": "Databases",
+      "topics": [
+        "Relational Algebra & Tuple Calculus",
+        "Functional Dependencies & Normalization",
+        "Indexing, B-Trees & B+ Trees",
+        "Transactions & Serializability",
+        "Concurrency Control"
+      ]
+    },
+    {
+      "sectionNumber": 10,
+      "title": "Computer Networks",
+      "topics": [
+        "Error Detection & Correction",
+        "Sliding Window Protocols",
+        "IPv4, CIDR & Fragmentation",
+        "Routing Algorithms",
+        "TCP Flow & Congestion Control"
+      ]
+    }
+  ]
+}

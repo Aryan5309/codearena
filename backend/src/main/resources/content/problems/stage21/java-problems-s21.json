@@ -1,0 +1,2319 @@
+[
+  {
+    "stableKey": "CA-S21-JAVA-001",
+    "packId": "stage21-master-bank",
+    "slug": "java-constructor-chaining-trace",
+    "title": "Constructor Chaining Order (this and super)",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "topicLabel": "OOP",
+    "subtopic": "Constructor Chaining",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (OOP Java 105303)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Constructor Chaining",
+    "interviewPatterns": [
+      "Recursion & Backtracking"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Use real Java classes Base, Mid extends Base, and Leaf extends Mid with super(...) and this(...) calls as the first statement of each constructor.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (OOP Java 105303)\n\nSimulate Java constructor chaining across a 3-level hierarchy: Base(code) -> Mid(code, name) -> Leaf(code, name, tag). Given a query mode 'FULL' (invoke Leaf(code, name, tag)), 'DEFAULT_LEAF' (invoke Leaf() which chains this(0, \"anon\", \"default\")), or 'MID' (invoke Mid(code, name)), print each constructor invocation line in exact execution order.",
+    "constraintsText": "0 <= code <= 10^6; single-token name and tag.",
+    "inputFormat": "Line 1: mode (FULL, DEFAULT_LEAF, or MID). If FULL: code name tag. If MID: code name.",
+    "outputFormat": "Constructor trace lines in exact top-down execution order.",
+    "sampleInput": "FULL\n101 Core Demo",
+    "sampleOutput": "Base:101\nMid:Core\nLeaf:Demo",
+    "sampleExplanations": [
+      "super() always executes before the subclass constructor body: Base -> Mid -> Leaf.",
+      "this(...) delegates to the parameterized Leaf constructor, which then calls super() upward."
+    ],
+    "explanation": "In Java, constructor chaining executes bodies strictly from java.lang.Object downward to the instantiated subclass, even when this(...) delegates laterally first.",
+    "edgeCases": [
+      "Lateral this() delegation before super()",
+      "Partial hierarchy MID",
+      "Zero code"
+    ],
+    "xpReward": 10,
+    "displayOrder": 16,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    static class Base {\n        Base(int code) { System.out.println(\"Base:\" + code); }\n    }\n    static class Mid extends Base {\n        Mid(int code, String name) { super(code); System.out.println(\"Mid:\" + name); }\n    }\n    static class Leaf extends Mid {\n        Leaf() { this(0, \"anon\", \"default\"); }\n        Leaf(int code, String name, String tag) { super(code, name); System.out.println(\"Leaf:\" + tag); }\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        String mode = sc.next();\n        if (mode.equals(\"DEFAULT_LEAF\")) new Leaf();\n        else if (mode.equals(\"MID\")) new Mid(sc.nextInt(), sc.next());\n        else new Leaf(sc.nextInt(), sc.next(), sc.next());\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\npublic class Main {\n    static class Base {\n        Base(int code) { System.out.println(\"Base:\" + code); }\n    }\n    static class Mid extends Base {\n        Mid(int code, String name) { super(code); System.out.println(\"Mid:\" + name); }\n    }\n    static class Leaf extends Mid {\n        Leaf() { this(0, \"anon\", \"default\"); }\n        Leaf(int code, String name, String tag) { super(code, name); System.out.println(\"Leaf:\" + tag); }\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        String mode = sc.next();\n        if (mode.equals(\"DEFAULT_LEAF\")) new Leaf();\n        else if (mode.equals(\"MID\")) new Mid(sc.nextInt(), sc.next());\n        else new Leaf(sc.nextInt(), sc.next(), sc.next());\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "FULL\n101 Core Demo",
+        "expectedOutput": "Base:101\nMid:Core\nLeaf:Demo",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "DEFAULT_LEAF",
+        "expectedOutput": "Base:0\nMid:anon\nLeaf:default",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "MID\n55 Alpha",
+        "expectedOutput": "Base:55\nMid:Alpha",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "FULL\n0 Root Init",
+        "expectedOutput": "Base:0\nMid:Root\nLeaf:Init",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "FULL\n999999 Java21 Seal",
+        "expectedOutput": "Base:999999\nMid:Java21\nLeaf:Seal",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "MID\n1 Start",
+        "expectedOutput": "Base:1\nMid:Start",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "FULL\n7 A B",
+        "expectedOutput": "Base:7\nMid:A\nLeaf:B",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-002",
+    "packId": "stage21-master-bank",
+    "slug": "java-encapsulation-student-gpa",
+    "title": "Encapsulated Student Record and SGPA Calculator",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "topicLabel": "OOP",
+    "subtopic": "Encapsulation & Validation",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP Java 105303)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Encapsulation & Validation",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Validate invariants inside mutator/addCourse methods so object state never holds invalid credits or grade points.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU syllabus practice (OOP Java 105303)\n\nEncapsulate student course grades inside a class. Read n courses each with integer credit (1..5) and gradePoint (0..10). Reject invalid rows (credit < 1 or credit > 5 or gradePoint < 0 or gradePoint > 10) and count them. Print SGPA rounded to 2 decimal places (0.00 if zero valid courses) and the number of rejected rows separated by a space.",
+    "constraintsText": "1 <= n <= 100.",
+    "inputFormat": "Line 1: n. Next n lines: credit gradePoint.",
+    "outputFormat": "<sgpa_2dp> <rejected_count>",
+    "sampleInput": "4\n4 9\n3 8\n2 10\n3 7",
+    "sampleOutput": "8.42 0",
+    "sampleExplanations": [
+      "Weighted sum = 36+24+20+21 = 101; total credits = 12; SGPA = 101/12 = 8.42, rejected = 0.",
+      "First two rows violate invariants; only (3, 8) counts -> SGPA = 8.00, rejected = 2."
+    ],
+    "explanation": "Encapsulation prevents callers from mutating private fields directly into inconsistent states, isolating validation in one authoritative place.",
+    "edgeCases": [
+      "All rows invalid (0.00 SGPA)",
+      "Boundary credits 1 and 5",
+      "Grade point 0 and 10",
+      "Negative credit/grade"
+    ],
+    "xpReward": 10,
+    "displayOrder": 17,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "python"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    static class Transcript {\n        private long weighted = 0, credits = 0, rejected = 0;\n        void addCourse(int c, int gp) {\n            if (c < 1 || c > 5 || gp < 0 || gp > 10) { rejected++; return; }\n            weighted += (long) c * gp;\n            credits += c;\n        }\n        String summary() {\n            double sgpa = credits == 0 ? 0.0 : (double) weighted / credits;\n            return String.format(Locale.US, \"%.2f %d\", sgpa, rejected);\n        }\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Transcript t = new Transcript();\n        for (int i = 0; i < n; i++) t.addCourse(sc.nextInt(), sc.nextInt());\n        System.out.println(t.summary());\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\npublic class Main {\n    static class Transcript {\n        private long weighted = 0, credits = 0, rejected = 0;\n        void addCourse(int c, int gp) {\n            if (c < 1 || c > 5 || gp < 0 || gp > 10) { rejected++; return; }\n            weighted += (long) c * gp;\n            credits += c;\n        }\n        String summary() {\n            double sgpa = credits == 0 ? 0.0 : (double) weighted / credits;\n            return String.format(Locale.US, \"%.2f %d\", sgpa, rejected);\n        }\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Transcript t = new Transcript();\n        for (int i = 0; i < n; i++) t.addCourse(sc.nextInt(), sc.nextInt());\n        System.out.println(t.summary());\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n4 9\n3 8\n2 10\n3 7",
+        "expectedOutput": "8.42 0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n0 9\n4 11\n3 8",
+        "expectedOutput": "8.00 2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n6 9\n-1 5",
+        "expectedOutput": "0.00 2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n5 10",
+        "expectedOutput": "10.00 0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1\n1 0",
+        "expectedOutput": "0.00 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\n4 9\n4 10\n4 8",
+        "expectedOutput": "9.00 0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n2 -2\n2 5\n2 7",
+        "expectedOutput": "6.00 1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-003",
+    "packId": "stage21-master-bank",
+    "slug": "java-switch-expression-grade",
+    "title": "Java 21 Switch Expression Fee and Discount Engine",
+    "subjectSlug": "java",
+    "topicSlug": "control-flow",
+    "topicLabel": "Control Flow",
+    "subtopic": "Java 21 Switch Expressions",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP Java 105303)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Java 21 Switch Expressions",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Normalize category with toUpperCase(Locale.ROOT) and map discount percentage using an exhaustive switch expression returning an int.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU syllabus practice (OOP Java 105303)\n\nUse a Java 21 switch expression (arrow syntax) to compute final semester fee payable from base fee and student category: MERIT (50% discount), SPORTS (30% discount), STAFF (25% discount), GENERAL (0% discount), or any other category (UNKNOWN). Use integer math base - (base * pct) / 100. Print each result per line.",
+    "constraintsText": "1 <= q <= 10000; 0 <= baseFee <= 10^9.",
+    "inputFormat": "Line 1: q. Next q lines: category baseFee.",
+    "outputFormat": "One line per query: payable fee integer or UNKNOWN.",
+    "sampleInput": "4\nMERIT 40000\nSPORTS 30000\nGENERAL 50000\nGUEST 10000",
+    "sampleOutput": "20000\n21000\n50000\nUNKNOWN",
+    "sampleExplanations": [
+      "MERIT pays 50% (20000), SPORTS pays 70% (21000), GENERAL pays 100% (50000), GUEST -> UNKNOWN.",
+      "STAFF gets 25% off: 1000 - 250 = 750."
+    ],
+    "explanation": "Java switch expressions eliminate fall-through bugs, return values directly, and enforce exhaustiveness at compile time.",
+    "edgeCases": [
+      "Lowercase category input",
+      "Zero base fee",
+      "Odd integer truncation",
+      "Unknown category"
+    ],
+    "xpReward": 10,
+    "displayOrder": 18,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String cat = sc.next().toUpperCase(Locale.ROOT);\n            long base = sc.nextLong();\n            int pct = switch (cat) {\n                case \"MERIT\" -> 50;\n                case \"SPORTS\" -> 30;\n                case \"STAFF\" -> 25;\n                case \"GENERAL\" -> 0;\n                default -> -1;\n            };\n            if (pct < 0) sb.append(\"UNKNOWN\\n\");\n            else sb.append(base - (base * pct) / 100L).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String cat = sc.next().toUpperCase(Locale.ROOT);\n            long base = sc.nextLong();\n            int pct = switch (cat) {\n                case \"MERIT\" -> 50;\n                case \"SPORTS\" -> 30;\n                case \"STAFF\" -> 25;\n                case \"GENERAL\" -> 0;\n                default -> -1;\n            };\n            if (pct < 0) sb.append(\"UNKNOWN\\n\");\n            else sb.append(base - (base * pct) / 100L).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nMERIT 40000\nSPORTS 30000\nGENERAL 50000\nGUEST 10000",
+        "expectedOutput": "20000\n21000\n50000\nUNKNOWN",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nSTAFF 1000",
+        "expectedOutput": "750",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nmerit 100\nSPORTS 0",
+        "expectedOutput": "50\n0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nMERIT 1000000000",
+        "expectedOutput": "500000000",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nSTAFF 99\nSPORTS 99\nMERIT 99",
+        "expectedOutput": "75\n70\n50",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\nOTHER 500",
+        "expectedOutput": "UNKNOWN",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\nGENERAL 0\nSTAFF 400",
+        "expectedOutput": "0\n300",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-004",
+    "packId": "stage21-master-bank",
+    "slug": "java-stringbuilder-run-length",
+    "title": "Run-Length String Compression With StringBuilder",
+    "subjectSlug": "java",
+    "topicSlug": "data-types",
+    "topicLabel": "Strings",
+    "subtopic": "StringBuilder O(n) Compression",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Strings)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "StringBuilder O(n) Compression",
+    "interviewPatterns": [
+      "Strings",
+      "Two Pointers"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Accumulate runs using StringBuilder to avoid quadratic immutable String concatenation inside a loop.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Strings)\n\nCompress a string s using run-length encoding: each maximal consecutive run of character c of length k becomes '<c><k>' (e.g., aaabbc -> a3b2c1). If the compressed string is strictly shorter than s, print the compressed string; otherwise print the original string s.",
+    "constraintsText": "1 <= len(s) <= 2 * 10^5.",
+    "inputFormat": "Single line non-empty string s.",
+    "outputFormat": "Compressed string if strictly shorter, else original s.",
+    "sampleInput": "aaabbbccca",
+    "sampleOutput": "a3b3c3a1",
+    "sampleExplanations": [
+      "Encoded 'a3b3c3a1' (len 8) < 'aaabbbccca' (len 10), so return 'a3b3c3a1'.",
+      "Encoded 'a1b1c1d1' (len 8) is NOT shorter than 'abcd' (len 4), so return 'abcd'."
+    ],
+    "explanation": "In Java, concatenating with '+' inside a loop allocates O(n^2) total characters; StringBuilder guarantees amortized O(n) time.",
+    "edgeCases": [
+      "Tie in length (return original)",
+      "Single character",
+      "All same characters",
+      "Case sensitivity"
+    ],
+    "xpReward": 10,
+    "displayOrder": 19,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "c",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String s = br.readLine();\n        if (s == null || s.isEmpty()) return;\n        StringBuilder sb = new StringBuilder();\n        int i = 0, n = s.length();\n        while (i < n) {\n            int j = i + 1;\n            while (j < n && s.charAt(j) == s.charAt(i)) j++;\n            sb.append(s.charAt(i)).append(j - i);\n            i = j;\n        }\n        System.out.println(sb.length() < n ? sb.toString() : s);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String s = br.readLine();\n        if (s == null || s.isEmpty()) return;\n        StringBuilder sb = new StringBuilder();\n        int i = 0, n = s.length();\n        while (i < n) {\n            int j = i + 1;\n            while (j < n && s.charAt(j) == s.charAt(i)) j++;\n            sb.append(s.charAt(i)).append(j - i);\n            i = j;\n        }\n        System.out.println(sb.length() < n ? sb.toString() : s);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "aaabbbccca",
+        "expectedOutput": "a3b3c3a1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "abcd",
+        "expectedOutput": "abcd",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "a",
+        "expectedOutput": "a",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "aabb",
+        "expectedOutput": "aabb",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "aaaa",
+        "expectedOutput": "a4",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "ZZZZZZYYYY",
+        "expectedOutput": "Z6Y4",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "aabcccccaaa",
+        "expectedOutput": "a2b1c5a3",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "xxxy",
+        "expectedOutput": "xxxy",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-005",
+    "packId": "stage21-master-bank",
+    "slug": "java-arraylist-dedup-preserve",
+    "title": "Deduplicate Sequence Preserving First Occurrence",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Collections",
+    "subtopic": "LinkedHashSet Deduplication",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Hashing & Order)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "LinkedHashSet Deduplication",
+    "interviewPatterns": [
+      "Hashing",
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n) average",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Insert elements into a LinkedHashSet<Long>, which combines O(1) hash lookup with a doubly linked list maintaining insertion order.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Hashing & Order)\n\nGiven n integers, remove duplicate values while strictly preserving the order of each value's first appearance. Print the unique sequence on line 1 and the total count of removed duplicates on line 2.",
+    "constraintsText": "1 <= n <= 10^5; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated integers.",
+    "outputFormat": "Line 1: deduplicated integers. Line 2: number of removed duplicates.",
+    "sampleInput": "7\n4 2 4 1 2 9 1",
+    "sampleOutput": "4 2 1 9\n3",
+    "sampleExplanations": [
+      "First occurrences: 4, 2, 1, 9; 3 duplicates removed.",
+      "All values are already distinct; 0 duplicates removed."
+    ],
+    "explanation": "Unlike HashSet (unordered) and TreeSet (sorted), LinkedHashSet guarantees iteration in exact first-insertion order.",
+    "edgeCases": [
+      "All duplicates",
+      "All unique",
+      "Negatives and zero",
+      "Singleton"
+    ],
+    "xpReward": 10,
+    "displayOrder": 20,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "c",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String line = br.readLine();\n        if (line == null) return;\n        int n = Integer.parseInt(line.trim());\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        LinkedHashSet<Long> seen = new LinkedHashSet<>();\n        for (int i = 0; i < n; i++) seen.add(Long.parseLong(st.nextToken()));\n        StringBuilder sb = new StringBuilder();\n        for (long v : seen) {\n            if (sb.length() > 0) sb.append(' ');\n            sb.append(v);\n        }\n        System.out.println(sb);\n        System.out.println(n - seen.size());\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String line = br.readLine();\n        if (line == null) return;\n        int n = Integer.parseInt(line.trim());\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        LinkedHashSet<Long> seen = new LinkedHashSet<>();\n        for (int i = 0; i < n; i++) seen.add(Long.parseLong(st.nextToken()));\n        StringBuilder sb = new StringBuilder();\n        for (long v : seen) {\n            if (sb.length() > 0) sb.append(' ');\n            sb.append(v);\n        }\n        System.out.println(sb);\n        System.out.println(n - seen.size());\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\n4 2 4 1 2 9 1",
+        "expectedOutput": "4 2 1 9\n3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n10 20 30 40",
+        "expectedOutput": "10 20 30 40\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n-5",
+        "expectedOutput": "-5\n0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n7 7 7 7 7",
+        "expectedOutput": "7\n4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\n-1 0 -1 1 0 1",
+        "expectedOutput": "-1 0 1\n3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\n1000000000 -1000000000 1000000000 0",
+        "expectedOutput": "1000000000 -1000000000 0\n1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\n3 2 1 2 3",
+        "expectedOutput": "3 2 1\n2",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-006",
+    "packId": "stage21-master-bank",
+    "slug": "java-hashset-common-students",
+    "title": "Common and Exclusive Enrolled Students via Sets",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Collections",
+    "subtopic": "Set Intersection & Difference",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Set Operations)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Set Intersection & Difference",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O((n + m) log n)",
+    "spaceComplexity": "O(n + m)",
+    "approachSummary": "Load into TreeSet/HashSet; copy setA into both and diff using retainAll and removeAll.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: Common interview pattern (Set Operations)\n\nGiven roll numbers enrolled in Course A and Course B (duplicates may appear in each list), print on line 1 the sorted distinct roll numbers enrolled in BOTH courses (or NONE), and on line 2 the sorted distinct roll numbers enrolled in Course A ONLY (or NONE).",
+    "constraintsText": "1 <= n, m <= 50000; 1 <= roll <= 10^9.",
+    "inputFormat": "Line 1: n m. Line 2: n roll numbers for Course A. Line 3: m roll numbers for Course B.",
+    "outputFormat": "Line 1: A intersect B (sorted or NONE). Line 2: A minus B (sorted or NONE).",
+    "sampleInput": "5 4\n10 20 30 20 40\n30 50 10 60",
+    "sampleOutput": "10 30\n20 40",
+    "sampleExplanations": [
+      "Both: 10 30; Only in A: 20 40.",
+      "Disjoint sets -> intersection is NONE; A only is 1 2."
+    ],
+    "explanation": "Defensive copying before retainAll/removeAll avoids mutating the source set needed for the second set operation.",
+    "edgeCases": [
+      "Disjoint sets",
+      "Identical sets",
+      "Duplicate roll numbers within input",
+      "Empty difference"
+    ],
+    "xpReward": 10,
+    "displayOrder": 21,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "c",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    private static String fmt(Collection<Long> c) {\n        if (c.isEmpty()) return \"NONE\";\n        StringBuilder sb = new StringBuilder();\n        for (long x : c) { if (sb.length() > 0) sb.append(' '); sb.append(x); }\n        return sb.toString();\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int n = Integer.parseInt(st.nextToken()), m = Integer.parseInt(st.nextToken());\n        TreeSet<Long> a = new TreeSet<>();\n        st = new StringTokenizer(br.readLine());\n        for (int i = 0; i < n; i++) a.add(Long.parseLong(st.nextToken()));\n        HashSet<Long> b = new HashSet<>();\n        st = new StringTokenizer(br.readLine());\n        for (int i = 0; i < m; i++) b.add(Long.parseLong(st.nextToken()));\n        TreeSet<Long> inter = new TreeSet<>(a); inter.retainAll(b);\n        TreeSet<Long> diff = new TreeSet<>(a); diff.removeAll(b);\n        System.out.println(fmt(inter));\n        System.out.println(fmt(diff));\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    private static String fmt(Collection<Long> c) {\n        if (c.isEmpty()) return \"NONE\";\n        StringBuilder sb = new StringBuilder();\n        for (long x : c) { if (sb.length() > 0) sb.append(' '); sb.append(x); }\n        return sb.toString();\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int n = Integer.parseInt(st.nextToken()), m = Integer.parseInt(st.nextToken());\n        TreeSet<Long> a = new TreeSet<>();\n        st = new StringTokenizer(br.readLine());\n        for (int i = 0; i < n; i++) a.add(Long.parseLong(st.nextToken()));\n        HashSet<Long> b = new HashSet<>();\n        st = new StringTokenizer(br.readLine());\n        for (int i = 0; i < m; i++) b.add(Long.parseLong(st.nextToken()));\n        TreeSet<Long> inter = new TreeSet<>(a); inter.retainAll(b);\n        TreeSet<Long> diff = new TreeSet<>(a); diff.removeAll(b);\n        System.out.println(fmt(inter));\n        System.out.println(fmt(diff));\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 4\n10 20 30 20 40\n30 50 10 60",
+        "expectedOutput": "10 30\n20 40",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\n1 2\n3 4",
+        "expectedOutput": "NONE\n1 2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 3\n5 5 5\n5 5 5",
+        "expectedOutput": "5\nNONE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 2\n1 2\n1 2",
+        "expectedOutput": "1 2\nNONE",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 1\n9\n10",
+        "expectedOutput": "NONE\n9",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 2\n40 10 30 20\n20 40",
+        "expectedOutput": "20 40\n10 30",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 1\n100 200 300\n50",
+        "expectedOutput": "NONE\n100 200 300",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-007",
+    "packId": "stage21-master-bank",
+    "slug": "java-treemap-word-ranking",
+    "title": "Sorted Frequency Leaderboard With TreeMap",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Collections",
+    "subtopic": "TreeMap & Entry Ranking",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Frequency Ranking)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "TreeMap & Entry Ranking",
+    "interviewPatterns": [
+      "Hashing",
+      "Strings"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log d)",
+    "spaceComplexity": "O(d)",
+    "approachSummary": "Use TreeMap.merge(word, 1, Integer::sum) to aggregate counts in alphabetical order, then sort entries by descending frequency.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: Common interview pattern (Frequency Ranking)\n\nRead n tokens (case-insensitive; normalize to lowercase) and count occurrences using a TreeMap. Print the top k most frequent words formatted as '<word> <count>', ordered by count descending and alphabetically ascending on ties.",
+    "constraintsText": "1 <= n <= 10^5; 1 <= k <= n.",
+    "inputFormat": "Line 1: n k. Line 2: n space-separated words.",
+    "outputFormat": "min(k, distinct) lines '<word> <count>'.",
+    "sampleInput": "7 2\nJava java code Arena CODE java dsa",
+    "sampleOutput": "java 3\ncode 2",
+    "sampleExplanations": [
+      "Counts: java=3, code=2, arena=1, dsa=1. Top 2 are java 3 and code 2.",
+      "k (5) exceeds distinct count (3), so all 3 words are printed alphabetically."
+    ],
+    "explanation": "Because TreeMap already stores keys alphabetically, Java's stable List.sort comparing only descending count preserves alphabetical tie-breaking automatically.",
+    "edgeCases": [
+      "k > distinct words",
+      "Case folding",
+      "All equal counts",
+      "Single word"
+    ],
+    "xpReward": 20,
+    "displayOrder": 22,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "python",
+      "cpp",
+      "javascript"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), k = sc.nextInt();\n        TreeMap<String, Integer> map = new TreeMap<>();\n        for (int i = 0; i < n; i++) {\n            String w = sc.next().toLowerCase(Locale.ROOT);\n            map.merge(w, 1, Integer::sum);\n        }\n        List<Map.Entry<String, Integer>> list = new ArrayList<>(map.entrySet());\n        list.sort((a, b) -> Integer.compare(b.getValue(), a.getValue()));\n        int lim = Math.min(k, list.size());\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < lim; i++) {\n            sb.append(list.get(i).getKey()).append(' ').append(list.get(i).getValue()).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), k = sc.nextInt();\n        TreeMap<String, Integer> map = new TreeMap<>();\n        for (int i = 0; i < n; i++) {\n            String w = sc.next().toLowerCase(Locale.ROOT);\n            map.merge(w, 1, Integer::sum);\n        }\n        List<Map.Entry<String, Integer>> list = new ArrayList<>(map.entrySet());\n        list.sort((a, b) -> Integer.compare(b.getValue(), a.getValue()));\n        int lim = Math.min(k, list.size());\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < lim; i++) {\n            sb.append(list.get(i).getKey()).append(' ').append(list.get(i).getValue()).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7 2\nJava java code Arena CODE java dsa",
+        "expectedOutput": "java 3\ncode 2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 5\nbeta alpha gamma",
+        "expectedOutput": "alpha 1\nbeta 1\ngamma 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\nSolo",
+        "expectedOutput": "solo 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 2\nz a z a",
+        "expectedOutput": "a 2\nz 2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 3\nC cpp java C CPP",
+        "expectedOutput": "c 2\ncpp 2\njava 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6 6\none two three four five six",
+        "expectedOutput": "five 1\nfour 1\none 1\nsix 1\nthree 1\ntwo 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 1\na b c d e",
+        "expectedOutput": "a 1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-008",
+    "packId": "stage21-master-bank",
+    "slug": "java-priorityqueue-task-sched",
+    "title": "PriorityQueue Job Execution Simulator",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Collections",
+    "subtopic": "PriorityQueue Comparator",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Heap / Priority Queue)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Binary Heaps",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "PriorityQueue Comparator",
+    "interviewPatterns": [
+      "Heaps"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(q log q)",
+    "spaceComplexity": "O(q)",
+    "approachSummary": "Use Integer.compare(b.prio, a.prio) (NEVER b.prio - a.prio which overflows near MIN_VALUE/MAX_VALUE!) with fallback a.id.compareTo(b.id).",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Heap / Priority Queue)\n\nSimulate a PriorityQueue of tasks processing q commands: ADD <id> <priority> (higher priority runs first; ties break by smaller lexical id) and RUN (dequeue and print the next task id, or IDLE if empty).",
+    "constraintsText": "1 <= q <= 50000; -10^9 <= priority <= 10^9.",
+    "inputFormat": "Line 1: q. Next q lines: ADD id priority or RUN.",
+    "outputFormat": "One line per RUN command.",
+    "sampleInput": "6\nADD T2 5\nADD T1 5\nADD T3 9\nRUN\nRUN\nRUN",
+    "sampleOutput": "T3\nT1\nT2",
+    "sampleExplanations": [
+      "T3 (prio 9) runs first; T1 and T2 tie at prio 5 so T1 runs before T2.",
+      "Empty RUN outputs IDLE; then A runs."
+    ],
+    "explanation": "Subtraction comparators silently overflow when comparing -10^9 and +10^9 in Java; always use Integer.compare or Long.compare.",
+    "edgeCases": [
+      "Extreme opposite-sign priorities (overflow safety)",
+      "Empty RUN",
+      "Tie-breaking by task id",
+      "Interleaved ADD/RUN"
+    ],
+    "xpReward": 20,
+    "displayOrder": 23,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "python"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    record Task(String id, int prio) {}\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String line = br.readLine();\n        if (line == null) return;\n        int q = Integer.parseInt(line.trim());\n        PriorityQueue<Task> pq = new PriorityQueue<>((a, b) -> {\n            int c = Integer.compare(b.prio(), a.prio());\n            return c != 0 ? c : a.id().compareTo(b.id());\n        });\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            String cmd = st.nextToken();\n            if (cmd.equals(\"ADD\")) pq.offer(new Task(st.nextToken(), Integer.parseInt(st.nextToken())));\n            else sb.append(pq.isEmpty() ? \"IDLE\" : pq.poll().id()).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    record Task(String id, int prio) {}\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String line = br.readLine();\n        if (line == null) return;\n        int q = Integer.parseInt(line.trim());\n        PriorityQueue<Task> pq = new PriorityQueue<>((a, b) -> {\n            int c = Integer.compare(b.prio(), a.prio());\n            return c != 0 ? c : a.id().compareTo(b.id());\n        });\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            String cmd = st.nextToken();\n            if (cmd.equals(\"ADD\")) pq.offer(new Task(st.nextToken(), Integer.parseInt(st.nextToken())));\n            else sb.append(pq.isEmpty() ? \"IDLE\" : pq.poll().id()).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\nADD T2 5\nADD T1 5\nADD T3 9\nRUN\nRUN\nRUN",
+        "expectedOutput": "T3\nT1\nT2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nRUN\nADD A -10\nRUN",
+        "expectedOutput": "IDLE\nA",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nADD x 1\nADD y 2\nRUN\nADD z 10\nRUN",
+        "expectedOutput": "y\nz",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nADD a -1000000000\nADD b 1000000000\nRUN\nRUN",
+        "expectedOutput": "b\na",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nADD m 0\nADD k 0\nADD n 0\nRUN",
+        "expectedOutput": "k",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\nRUN\nRUN\nRUN",
+        "expectedOutput": "IDLE\nIDLE\nIDLE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nADD j1 5\nRUN\nRUN\nADD j2 1\nRUN",
+        "expectedOutput": "j1\nIDLE\nj2",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-009",
+    "packId": "stage21-master-bank",
+    "slug": "java-arraydeque-undo-redo",
+    "title": "Text Editor Undo and Redo Using ArrayDeque",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Collections",
+    "subtopic": "Dual-Stack ArrayDeque",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Stacks & Design)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Dual-Stack ArrayDeque",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(1) per TYPE/UNDO/REDO",
+    "spaceComplexity": "O(q)",
+    "approachSummary": "Maintain doc + undoStack + redoStack using ArrayDeque (preferred over legacy synchronized Stack class). Always clear redoStack on TYPE.",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\nProvenance: Common interview pattern (Stacks & Design)\n\nImplement a word-level editor using two ArrayDeque stacks (undo and redo). Process q commands: TYPE word (append word to doc, push onto undo, CLEAR redo stack), UNDO (if possible move last word to redo), REDO (if possible move top of redo back to doc and undo), SHOW (print current document words joined by single spaces, or EMPTY).",
+    "constraintsText": "1 <= q <= 20000.",
+    "inputFormat": "Line 1: q. Next q lines: TYPE w, UNDO, REDO, or SHOW.",
+    "outputFormat": "One line per SHOW command.",
+    "sampleInput": "7\nTYPE hello\nTYPE world\nUNDO\nSHOW\nREDO\nTYPE !\nSHOW",
+    "sampleOutput": "hello\nhello world !",
+    "sampleExplanations": [
+      "After UNDO doc is 'hello'; REDO restores 'world'; TYPE ! appends '!' -> 'hello world !'.",
+      "TYPE b clears the redo stack, so REDO becomes a no-op and doc stays 'b'."
+    ],
+    "explanation": "ArrayDeque outperforms java.util.Stack because it avoids Vector synchronization locks and supports contiguous circular array storage.",
+    "edgeCases": [
+      "TYPE clears redo history",
+      "UNDO/REDO when stacks are empty",
+      "Empty SHOW",
+      "Multiple consecutive UNDOs"
+    ],
+    "xpReward": 20,
+    "displayOrder": 24,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int q = Integer.parseInt(br.readLine().trim());\n        Deque<String> undo = new ArrayDeque<>(), redo = new ArrayDeque<>();\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            String op = st.nextToken();\n            if (op.equals(\"TYPE\")) { undo.addLast(st.nextToken()); redo.clear(); }\n            else if (op.equals(\"UNDO\")) { if (!undo.isEmpty()) redo.addLast(undo.removeLast()); }\n            else if (op.equals(\"REDO\")) { if (!redo.isEmpty()) undo.addLast(redo.removeLast()); }\n            else if (op.equals(\"SHOW\")) {\n                out.append(undo.isEmpty() ? \"EMPTY\" : String.join(\" \", undo)).append('\\n');\n            }\n        }\n        System.out.print(out);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int q = Integer.parseInt(br.readLine().trim());\n        Deque<String> undo = new ArrayDeque<>(), redo = new ArrayDeque<>();\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            String op = st.nextToken();\n            if (op.equals(\"TYPE\")) { undo.addLast(st.nextToken()); redo.clear(); }\n            else if (op.equals(\"UNDO\")) { if (!undo.isEmpty()) redo.addLast(undo.removeLast()); }\n            else if (op.equals(\"REDO\")) { if (!redo.isEmpty()) undo.addLast(redo.removeLast()); }\n            else if (op.equals(\"SHOW\")) {\n                out.append(undo.isEmpty() ? \"EMPTY\" : String.join(\" \", undo)).append('\\n');\n            }\n        }\n        System.out.print(out);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nTYPE hello\nTYPE world\nUNDO\nSHOW\nREDO\nTYPE !\nSHOW",
+        "expectedOutput": "hello\nhello world !",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nTYPE a\nUNDO\nTYPE b\nREDO\nSHOW",
+        "expectedOutput": "b",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nUNDO\nREDO\nSHOW",
+        "expectedOutput": "EMPTY",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nTYPE x\nTYPE y\nUNDO\nUNDO\nSHOW",
+        "expectedOutput": "EMPTY",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\nTYPE one\nTYPE two\nUNDO\nREDO\nUNDO\nSHOW",
+        "expectedOutput": "one",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nTYPE alpha\nREDO\nTYPE beta\nSHOW",
+        "expectedOutput": "alpha beta",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nTYPE first\nTYPE second\nSHOW",
+        "expectedOutput": "first second",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-010",
+    "packId": "stage21-master-bank",
+    "slug": "java-enum-strategy-calculator",
+    "title": "Enum Constant-Specific Strategy Calculator",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "topicLabel": "OOP & Enums",
+    "subtopic": "Enum Strategy Pattern",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Java Enum Pattern)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Enum Strategy Pattern",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(q log b)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Declare abstract long apply(long a, long b) on enum Op and implement binary exponentiation for POW.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: Original interview-style practice (Java Enum Pattern)\n\nDefine a Java enum Op with constant-specific apply(long a, long b) implementations: ADD, SUB, MUL, DIV (truncated toward zero; print DIV_ZERO if b == 0), MOD (print DIV_ZERO if b == 0), and POW (a^b for 0 <= b <= 60; assume result fits in long). Evaluate q operations.",
+    "constraintsText": "1 <= q <= 10000; results fit in signed 64-bit long.",
+    "inputFormat": "Line 1: q. Next q lines: OP a b.",
+    "outputFormat": "One line per query.",
+    "sampleInput": "5\nADD 10 20\nSUB 5 9\nMUL -3 7\nDIV 10 0\nPOW 2 10",
+    "sampleOutput": "30\n-4\n-21\nDIV_ZERO\n1024",
+    "sampleExplanations": [
+      "30, -4, -21, DIV_ZERO, 1024.",
+      "17 % 5 = 2; division/mod by zero prints DIV_ZERO."
+    ],
+    "explanation": "Constant-specific enum methods implement the Strategy pattern cleanly in Java without switch boilerplate or reflection.",
+    "edgeCases": [
+      "Division/modulo by zero",
+      "Negative dividend truncation",
+      "x^0 = 1",
+      "2^60 requiring 64-bit long"
+    ],
+    "xpReward": 20,
+    "displayOrder": 25,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    enum Op {\n        ADD { long apply(long a, long b) { return a + b; } },\n        SUB { long apply(long a, long b) { return a - b; } },\n        MUL { long apply(long a, long b) { return a * b; } },\n        DIV { long apply(long a, long b) { return a / b; } },\n        MOD { long apply(long a, long b) { return a % b; } },\n        POW {\n            long apply(long a, long b) {\n                long res = 1, base = a, exp = b;\n                while (exp > 0) {\n                    if ((exp & 1L) == 1L) res *= base;\n                    exp >>= 1;\n                    if (exp > 0) base *= base;\n                }\n                return res;\n            }\n        };\n        abstract long apply(long a, long b);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            Op op = Op.valueOf(sc.next());\n            long a = sc.nextLong(), b = sc.nextLong();\n            if ((op == Op.DIV || op == Op.MOD) && b == 0) sb.append(\"DIV_ZERO\\n\");\n            else sb.append(op.apply(a, b)).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\npublic class Main {\n    enum Op {\n        ADD { long apply(long a, long b) { return a + b; } },\n        SUB { long apply(long a, long b) { return a - b; } },\n        MUL { long apply(long a, long b) { return a * b; } },\n        DIV { long apply(long a, long b) { return a / b; } },\n        MOD { long apply(long a, long b) { return a % b; } },\n        POW {\n            long apply(long a, long b) {\n                long res = 1, base = a, exp = b;\n                while (exp > 0) {\n                    if ((exp & 1L) == 1L) res *= base;\n                    exp >>= 1;\n                    if (exp > 0) base *= base;\n                }\n                return res;\n            }\n        };\n        abstract long apply(long a, long b);\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            Op op = Op.valueOf(sc.next());\n            long a = sc.nextLong(), b = sc.nextLong();\n            if ((op == Op.DIV || op == Op.MOD) && b == 0) sb.append(\"DIV_ZERO\\n\");\n            else sb.append(op.apply(a, b)).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nADD 10 20\nSUB 5 9\nMUL -3 7\nDIV 10 0\nPOW 2 10",
+        "expectedOutput": "30\n-4\n-21\nDIV_ZERO\n1024",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nMOD 17 5\nMOD 7 0",
+        "expectedOutput": "2\nDIV_ZERO",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nPOW 5 0\nPOW 0 5\nPOW -2 3",
+        "expectedOutput": "1\n0\n-8",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nDIV -7 2\nMOD -7 2",
+        "expectedOutput": "-3\n-1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1\nMUL 1000000000 1000000000",
+        "expectedOutput": "1000000000000000000",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nADD -100 100\nSUB -100 -100",
+        "expectedOutput": "0\n0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1\nPOW 2 60",
+        "expectedOutput": "1152921504606846976",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-011",
+    "packId": "stage21-master-bank",
+    "slug": "java-record-invoice-summary",
+    "title": "Java 21 Records Immutable Invoice Aggregator",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "topicLabel": "Java 21 Modern Features",
+    "subtopic": "Records & Compact Constructors",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Java 21 Records)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Records & Compact Constructors",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(n + d log d)",
+    "spaceComplexity": "O(d)",
+    "approachSummary": "Model line items as immutable Java records, aggregate with HashMap.merge, and sort by descending long revenue then department name.",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\nProvenance: Original interview-style practice (Java 21 Records)\n\nUse a Java record Invoice(String dept, long qty, long unitPrice) with a compact constructor validating qty > 0 and unitPrice >= 0. Sum total revenue (qty * unitPrice) grouped by department. Print departments sorted by total revenue descending, then department name ascending as '<dept> <revenue>'.",
+    "constraintsText": "1 <= n <= 10^5; 1 <= qty <= 10^4; 0 <= unitPrice <= 10^6.",
+    "inputFormat": "Line 1: n. Next n lines: dept qty unitPrice.",
+    "outputFormat": "One line per unique department.",
+    "sampleInput": "4\nCSE 10 500\nECE 5 1000\nCSE 2 1000\nME 3 1000",
+    "sampleOutput": "CSE 7000\nECE 5000\nME 3000",
+    "sampleExplanations": [
+      "CSE=7000, ECE=5000, ME=3000.",
+      "Both have revenue 0 -> sorted alphabetically: AI before IT."
+    ],
+    "explanation": "Java records automatically generate canonical constructor, accessors, equals, hashCode, and toString with immutable value semantics.",
+    "edgeCases": [
+      "Zero unit price",
+      "Equal revenues tie-break alphabetically",
+      "Large 64-bit revenue totals"
+    ],
+    "xpReward": 20,
+    "displayOrder": 26,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    record Invoice(String dept, long qty, long unitPrice) {\n        Invoice {\n            if (qty <= 0 || unitPrice < 0) throw new IllegalArgumentException(\"Invalid invoice\");\n        }\n        long revenue() { return qty * unitPrice; }\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(br.readLine().trim());\n        Map<String, Long> totals = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            Invoice inv = new Invoice(st.nextToken(), Long.parseLong(st.nextToken()), Long.parseLong(st.nextToken()));\n            totals.merge(inv.dept(), inv.revenue(), Long::sum);\n        }\n        List<Map.Entry<String, Long>> list = new ArrayList<>(totals.entrySet());\n        list.sort((a, b) -> {\n            int c = Long.compare(b.getValue(), a.getValue());\n            return c != 0 ? c : a.getKey().compareTo(b.getKey());\n        });\n        StringBuilder sb = new StringBuilder();\n        for (var e : list) sb.append(e.getKey()).append(' ').append(e.getValue()).append('\\n');\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    record Invoice(String dept, long qty, long unitPrice) {\n        Invoice {\n            if (qty <= 0 || unitPrice < 0) throw new IllegalArgumentException(\"Invalid invoice\");\n        }\n        long revenue() { return qty * unitPrice; }\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(br.readLine().trim());\n        Map<String, Long> totals = new HashMap<>();\n        for (int i = 0; i < n; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            Invoice inv = new Invoice(st.nextToken(), Long.parseLong(st.nextToken()), Long.parseLong(st.nextToken()));\n            totals.merge(inv.dept(), inv.revenue(), Long::sum);\n        }\n        List<Map.Entry<String, Long>> list = new ArrayList<>(totals.entrySet());\n        list.sort((a, b) -> {\n            int c = Long.compare(b.getValue(), a.getValue());\n            return c != 0 ? c : a.getKey().compareTo(b.getKey());\n        });\n        StringBuilder sb = new StringBuilder();\n        for (var e : list) sb.append(e.getKey()).append(' ').append(e.getValue()).append('\\n');\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nCSE 10 500\nECE 5 1000\nCSE 2 1000\nME 3 1000",
+        "expectedOutput": "CSE 7000\nECE 5000\nME 3000",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nIT 1 0\nAI 1 0",
+        "expectedOutput": "AI 0\nIT 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\nCORE 100 100000",
+        "expectedOutput": "CORE 10000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nB 2 50\nA 1 100\nC 4 25",
+        "expectedOutput": "A 100\nB 100\nC 100",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nX 1 10\nX 2 20\nX 3 30\nX 4 40",
+        "expectedOutput": "X 300",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nZ 10000 1000000\nY 10000 1000000",
+        "expectedOutput": "Y 10000000000\nZ 10000000000",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nA 5 0\nB 5 1\nA 1 10",
+        "expectedOutput": "A 10\nB 5",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-012",
+    "packId": "stage21-master-bank",
+    "slug": "java-sealed-shape-dispatch",
+    "title": "Sealed Interface and Pattern Matching Switch",
+    "subjectSlug": "java",
+    "topicSlug": "interfaces",
+    "topicLabel": "Java 21 Modern Features",
+    "subtopic": "Sealed Types & Pattern Matching",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Java 21 Sealed Types)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Sealed Types & Pattern Matching",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Define sealed interface Metric permits Cpu, Mem, Net and exhaustively match via Java 21 record deconstruction patterns in switch without a default branch.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Original interview-style practice (Java 21 Sealed Types)\n\nModel a closed algebraic type using a Java 21 sealed interface Metric permitting Cpu(double pct), Mem(long mb), and Net(long kbps). Read n events and sum a weighted health score using pattern matching for switch: Cpu -> pct * 2.0, Mem -> mb / 1024.0, Net -> kbps / 100.0. Print total score to 2 decimal places.",
+    "constraintsText": "1 <= n <= 50000; non-negative values.",
+    "inputFormat": "Line 1: n. Next n lines: 'CPU pct', 'MEM mb', or 'NET kbps'.",
+    "outputFormat": "Single number rounded to 2 decimal places.",
+    "sampleInput": "3\nCPU 50\nMEM 2048\nNET 500",
+    "sampleOutput": "107.00",
+    "sampleExplanations": [
+      "50*2.0 + 2048/1024.0 + 500/100.0 = 100.0 + 2.0 + 5.0 = 107.00.",
+      "Single zero CPU event gives 0.00."
+    ],
+    "explanation": "Sealed hierarchies let javac prove exhaustiveness at compile time whenever every permitted subtype is handled in a switch expression.",
+    "edgeCases": [
+      "Fractional CPU values",
+      "Non-multiple MEM/NET values",
+      "All zeros"
+    ],
+    "xpReward": 20,
+    "displayOrder": 27,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    sealed interface Metric permits Cpu, Mem, Net {}\n    record Cpu(double pct) implements Metric {}\n    record Mem(long mb) implements Metric {}\n    record Net(long kbps) implements Metric {}\n    static double score(Metric m) {\n        return switch (m) {\n            case Cpu(double pct) -> pct * 2.0;\n            case Mem(long mb) -> mb / 1024.0;\n            case Net(long kbps) -> kbps / 100.0;\n        };\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(br.readLine().trim());\n        double sum = 0.0;\n        for (int i = 0; i < n; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            String t = st.nextToken();\n            Metric m = switch (t) {\n                case \"CPU\" -> new Cpu(Double.parseDouble(st.nextToken()));\n                case \"MEM\" -> new Mem(Long.parseLong(st.nextToken()));\n                default -> new Net(Long.parseLong(st.nextToken()));\n            };\n            sum += score(m);\n        }\n        System.out.printf(Locale.US, \"%.2f%n\", sum);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    sealed interface Metric permits Cpu, Mem, Net {}\n    record Cpu(double pct) implements Metric {}\n    record Mem(long mb) implements Metric {}\n    record Net(long kbps) implements Metric {}\n    static double score(Metric m) {\n        return switch (m) {\n            case Cpu(double pct) -> pct * 2.0;\n            case Mem(long mb) -> mb / 1024.0;\n            case Net(long kbps) -> kbps / 100.0;\n        };\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(br.readLine().trim());\n        double sum = 0.0;\n        for (int i = 0; i < n; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            String t = st.nextToken();\n            Metric m = switch (t) {\n                case \"CPU\" -> new Cpu(Double.parseDouble(st.nextToken()));\n                case \"MEM\" -> new Mem(Long.parseLong(st.nextToken()));\n                default -> new Net(Long.parseLong(st.nextToken()));\n            };\n            sum += score(m);\n        }\n        System.out.printf(Locale.US, \"%.2f%n\", sum);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nCPU 50\nMEM 2048\nNET 500",
+        "expectedOutput": "107.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nCPU 0",
+        "expectedOutput": "0.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nMEM 512\nNET 25",
+        "expectedOutput": "0.75",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nMEM 102400",
+        "expectedOutput": "100.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nCPU 12.5\nCPU 12.5\nNET 50",
+        "expectedOutput": "50.50",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nNET 0\nMEM 0",
+        "expectedOutput": "0.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nCPU 100\nMEM 4096\nNET 1000",
+        "expectedOutput": "214.00",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-013",
+    "packId": "stage21-master-bank",
+    "slug": "java-checked-vs-unchecked-flow",
+    "title": "Try-With-Resources Suppressed Exception Trace",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "topicLabel": "Exception Handling",
+    "subtopic": "AutoCloseable & Suppressed",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP Java 105303)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "AutoCloseable & Suppressed",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Use an AutoCloseable inside try(...) and inspect e.getSuppressed() inside catch.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (OOP Java 105303)\n\nGiven two boolean flags failBody and failClose (0 or 1), execute a real Java try-with-resources block wrapping an AutoCloseable resource named 'R'. Print 'PRIMARY:<msg>' for the caught exception (or 'NONE' if no exception) and 'SUPPRESSED:<count>' on line 2 (followed by suppressed messages comma-separated if count > 0).",
+    "constraintsText": "failBody, failClose in {0, 1}.",
+    "inputFormat": "Single line: two integers failBody failClose (each 0 or 1).",
+    "outputFormat": "Line 1: PRIMARY:<msg> or NONE. Line 2: SUPPRESSED:<count> (or SUPPRESSED:<count>:<list>).",
+    "sampleInput": "1 1",
+    "sampleOutput": "PRIMARY:BODY_FAIL\nSUPPRESSED:1:CLOSE_FAIL",
+    "sampleExplanations": [
+      "Both body and close() throw: try-with-resources keeps the body exception as primary and attaches close() as suppressed.",
+      "Only close() throws: close()'s exception becomes primary with 0 suppressed."
+    ],
+    "explanation": "Unlike manual finally blocks (where a close() exception silently overwrites the body exception), try-with-resources preserves the primary failure and attaches close() errors via addSuppressed().",
+    "edgeCases": [
+      "0 0 no failure",
+      "1 0 body only",
+      "0 1 close only",
+      "1 1 suppressed preservation"
+    ],
+    "xpReward": 20,
+    "displayOrder": 28,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\npublic class Main {\n    static class Res implements AutoCloseable {\n        final boolean failClose;\n        Res(boolean fc) { this.failClose = fc; }\n        public void close() { if (failClose) throw new RuntimeException(\"CLOSE_FAIL\"); }\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        boolean fb = sc.nextInt() == 1, fc = sc.nextInt() == 1;\n        try (Res r = new Res(fc)) {\n            if (fb) throw new RuntimeException(\"BODY_FAIL\");\n            System.out.println(\"NONE\");\n            System.out.println(\"SUPPRESSED:0\");\n        } catch (RuntimeException e) {\n            System.out.println(\"PRIMARY:\" + e.getMessage());\n            Throwable[] sup = e.getSuppressed();\n            if (sup.length == 0) System.out.println(\"SUPPRESSED:0\");\n            else {\n                StringJoiner sj = new StringJoiner(\",\");\n                for (Throwable t : sup) sj.add(t.getMessage());\n                System.out.println(\"SUPPRESSED:\" + sup.length + \":\" + sj);\n            }\n        }\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\npublic class Main {\n    static class Res implements AutoCloseable {\n        final boolean failClose;\n        Res(boolean fc) { this.failClose = fc; }\n        public void close() { if (failClose) throw new RuntimeException(\"CLOSE_FAIL\"); }\n    }\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        boolean fb = sc.nextInt() == 1, fc = sc.nextInt() == 1;\n        try (Res r = new Res(fc)) {\n            if (fb) throw new RuntimeException(\"BODY_FAIL\");\n            System.out.println(\"NONE\");\n            System.out.println(\"SUPPRESSED:0\");\n        } catch (RuntimeException e) {\n            System.out.println(\"PRIMARY:\" + e.getMessage());\n            Throwable[] sup = e.getSuppressed();\n            if (sup.length == 0) System.out.println(\"SUPPRESSED:0\");\n            else {\n                StringJoiner sj = new StringJoiner(\",\");\n                for (Throwable t : sup) sj.add(t.getMessage());\n                System.out.println(\"SUPPRESSED:\" + sup.length + \":\" + sj);\n            }\n        }\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1 1",
+        "expectedOutput": "PRIMARY:BODY_FAIL\nSUPPRESSED:1:CLOSE_FAIL",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 1",
+        "expectedOutput": "NONE\nSUPPRESSED:0\nPRIMARY:CLOSE_FAIL\nSUPPRESSED:0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0 0",
+        "expectedOutput": "NONE\nSUPPRESSED:0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 0",
+        "expectedOutput": "PRIMARY:BODY_FAIL\nSUPPRESSED:0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 1\n",
+        "expectedOutput": "PRIMARY:BODY_FAIL\nSUPPRESSED:1:CLOSE_FAIL",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "0 1\n",
+        "expectedOutput": "NONE\nSUPPRESSED:0\nPRIMARY:CLOSE_FAIL\nSUPPRESSED:0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 0\n",
+        "expectedOutput": "PRIMARY:BODY_FAIL\nSUPPRESSED:0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-014",
+    "packId": "stage21-master-bank",
+    "slug": "java-varargs-generic-filter",
+    "title": "Generic Predicate Filter and Summary Utility",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Generics & Lambdas",
+    "subtopic": "Functional Interfaces",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP Java 105303)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Functional Interfaces",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Build a Predicate<Long> via switch expression and pass it to the generic helper filterList.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (OOP Java 105303)\n\nWrite a generic method <T> List<T> filterList(List<T> items, Predicate<T> pred). Given n integers and a rule ('EVEN', 'ODD', 'POS', 'NEG', or 'GT k'), print the filtered elements preserving order (or NONE) on line 1, and their count on line 2.",
+    "constraintsText": "1 <= n <= 10^5; -10^9 <= values, k <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n integers. Line 3: rule (EVEN, ODD, POS, NEG, or GT k).",
+    "outputFormat": "Line 1: filtered integers or NONE. Line 2: count.",
+    "sampleInput": "6\n-3 -2 0 1 4 7\nEVEN",
+    "sampleOutput": "-2 0 4\n3",
+    "sampleExplanations": [
+      "Note 0 and -2 are even (n % 2 == 0): -2 0 4 (count 3).",
+      "No strictly positive numbers exist -> NONE and 0."
+    ],
+    "explanation": "In Java, negative odd integers give x % 2 == -1, so test oddness with x % 2 != 0 (never x % 2 == 1)!",
+    "edgeCases": [
+      "Negative odd numbers (-3 % 2 == -1)",
+      "Zero is EVEN, neither POS nor NEG",
+      "Empty filtered output"
+    ],
+    "xpReward": 20,
+    "displayOrder": 29,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "c",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\nimport java.util.function.Predicate;\npublic class Main {\n    static <T> List<T> filterList(List<T> items, Predicate<T> pred) {\n        List<T> out = new ArrayList<>();\n        for (T item : items) if (pred.test(item)) out.add(item);\n        return out;\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(br.readLine().trim());\n        List<Long> arr = new ArrayList<>(n);\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        for (int i = 0; i < n; i++) arr.add(Long.parseLong(st.nextToken()));\n        StringTokenizer rt = new StringTokenizer(br.readLine());\n        String rule = rt.nextToken();\n        long k = rule.equals(\"GT\") ? Long.parseLong(rt.nextToken()) : 0;\n        Predicate<Long> pred = switch (rule) {\n            case \"EVEN\" -> x -> x % 2 == 0;\n            case \"ODD\" -> x -> x % 2 != 0;\n            case \"POS\" -> x -> x > 0;\n            case \"NEG\" -> x -> x < 0;\n            default -> x -> x > k;\n        };\n        List<Long> res = filterList(arr, pred);\n        if (res.isEmpty()) System.out.println(\"NONE\");\n        else {\n            StringBuilder sb = new StringBuilder();\n            for (long v : res) { if (sb.length() > 0) sb.append(' '); sb.append(v); }\n            System.out.println(sb);\n        }\n        System.out.println(res.size());\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.function.Predicate;\npublic class Main {\n    static <T> List<T> filterList(List<T> items, Predicate<T> pred) {\n        List<T> out = new ArrayList<>();\n        for (T item : items) if (pred.test(item)) out.add(item);\n        return out;\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(br.readLine().trim());\n        List<Long> arr = new ArrayList<>(n);\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        for (int i = 0; i < n; i++) arr.add(Long.parseLong(st.nextToken()));\n        StringTokenizer rt = new StringTokenizer(br.readLine());\n        String rule = rt.nextToken();\n        long k = rule.equals(\"GT\") ? Long.parseLong(rt.nextToken()) : 0;\n        Predicate<Long> pred = switch (rule) {\n            case \"EVEN\" -> x -> x % 2 == 0;\n            case \"ODD\" -> x -> x % 2 != 0;\n            case \"POS\" -> x -> x > 0;\n            case \"NEG\" -> x -> x < 0;\n            default -> x -> x > k;\n        };\n        List<Long> res = filterList(arr, pred);\n        if (res.isEmpty()) System.out.println(\"NONE\");\n        else {\n            StringBuilder sb = new StringBuilder();\n            for (long v : res) { if (sb.length() > 0) sb.append(' '); sb.append(v); }\n            System.out.println(sb);\n        }\n        System.out.println(res.size());\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\n-3 -2 0 1 4 7\nEVEN",
+        "expectedOutput": "-2 0 4\n3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n-1 -2 -3 -4\nPOS",
+        "expectedOutput": "NONE\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\n-3 -2 -1 0 1\nODD",
+        "expectedOutput": "-3 -1 1\n3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n1 2 3 4 5\nGT 3",
+        "expectedOutput": "4 5\n2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\n-5 -4 -3 -2 -1\nNEG",
+        "expectedOutput": "-5 -4 -3 -2 -1\n5",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\n10 20 30\nGT 100",
+        "expectedOutput": "NONE\n0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1\n0\nNEG",
+        "expectedOutput": "NONE\n0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-015",
+    "packId": "stage21-master-bank",
+    "slug": "java-streams-top-k-products",
+    "title": "Streams Top-K Products per Category",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Java Streams",
+    "subtopic": "groupingBy & Ranking",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Java Streams API)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "groupingBy & Ranking",
+    "interviewPatterns": [
+      "Hashing",
+      "Heaps"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Group into TreeMap<String, List<Product>> using Collectors.groupingBy(..., TreeMap::new, Collectors.toList()), then sort each bucket by price desc then name asc and limit(k).",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common interview pattern (Java Streams API)\n\nGiven n products formatted as '<category> <name> <price>', use Java Streams (Collectors.groupingBy) to print categories in alphabetical order, each formatted as '<category>: <p1>,<p2>,...' containing up to k highest-priced product names (ties broken by name ascending).",
+    "constraintsText": "1 <= n <= 10000; 1 <= k <= 100; 0 <= price <= 10^9.",
+    "inputFormat": "Line 1: n k. Next n lines: category name price.",
+    "outputFormat": "One line per category in alphabetical order.",
+    "sampleInput": "5 2\nTech Mouse 800\nTech Laptop 55000\nTech Keyboard 1500\nBooks Algo 600\nBooks OS 600",
+    "sampleOutput": "Books: Algo,OS\nTech: Laptop,Keyboard",
+    "sampleExplanations": [
+      "Books ties at 600 -> alphabetical Algo,OS. Tech top 2 -> Laptop,Keyboard.",
+      "Food top 1 by price is Coffee."
+    ],
+    "explanation": "Using TreeMap as the map supplier keeps output category ordering deterministic without a second sort.",
+    "edgeCases": [
+      "k exceeds category size",
+      "Equal price tie-break by name",
+      "Single category",
+      "Large prices"
+    ],
+    "xpReward": 20,
+    "displayOrder": 30,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\npublic class Main {\n    record Product(String cat, String name, long price) {}\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int n = Integer.parseInt(st.nextToken()), k = Integer.parseInt(st.nextToken());\n        List<Product> all = new ArrayList<>(n);\n        for (int i = 0; i < n; i++) {\n            st = new StringTokenizer(br.readLine());\n            all.add(new Product(st.nextToken(), st.nextToken(), Long.parseLong(st.nextToken())));\n        }\n        Map<String, List<Product>> grouped = all.stream()\n                .collect(Collectors.groupingBy(Product::cat, TreeMap::new, Collectors.toList()));\n        StringBuilder sb = new StringBuilder();\n        for (var entry : grouped.entrySet()) {\n            String names = entry.getValue().stream()\n                    .sorted(Comparator.comparingLong(Product::price).reversed().thenComparing(Product::name))\n                    .limit(k)\n                    .map(Product::name)\n                    .collect(Collectors.joining(\",\"));\n            sb.append(entry.getKey()).append(\": \").append(names).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.stream.*;\npublic class Main {\n    record Product(String cat, String name, long price) {}\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int n = Integer.parseInt(st.nextToken()), k = Integer.parseInt(st.nextToken());\n        List<Product> all = new ArrayList<>(n);\n        for (int i = 0; i < n; i++) {\n            st = new StringTokenizer(br.readLine());\n            all.add(new Product(st.nextToken(), st.nextToken(), Long.parseLong(st.nextToken())));\n        }\n        Map<String, List<Product>> grouped = all.stream()\n                .collect(Collectors.groupingBy(Product::cat, TreeMap::new, Collectors.toList()));\n        StringBuilder sb = new StringBuilder();\n        for (var entry : grouped.entrySet()) {\n            String names = entry.getValue().stream()\n                    .sorted(Comparator.comparingLong(Product::price).reversed().thenComparing(Product::name))\n                    .limit(k)\n                    .map(Product::name)\n                    .collect(Collectors.joining(\",\"));\n            sb.append(entry.getKey()).append(\": \").append(names).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 2\nTech Mouse 800\nTech Laptop 55000\nTech Keyboard 1500\nBooks Algo 600\nBooks OS 600",
+        "expectedOutput": "Books: Algo,OS\nTech: Laptop,Keyboard",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 1\nFood Tea 20\nFood Coffee 50",
+        "expectedOutput": "Food: Coffee",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 5\nCat Item 0",
+        "expectedOutput": "Cat: Item",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 1\nB b1 10\nB b2 10\nA a2 5\nA a1 5",
+        "expectedOutput": "A: a1\nB: b1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 2\nZ p1 1\nZ p2 2\nZ p3 3",
+        "expectedOutput": "Z: p3,p2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 3\nM x 100\nM y 200\nM z 100\nM w 300",
+        "expectedOutput": "M: w,y,x",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 2\nA first 1000000000\nA second 999999999",
+        "expectedOutput": "A: first,second",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-016",
+    "packId": "stage21-master-bank",
+    "slug": "java-streams-sliding-window-avg",
+    "title": "Fixed-Window Moving Average Stream",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Sliding Window",
+    "subtopic": "Running Sum Average",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Sliding Window)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Running Sum Average",
+    "interviewPatterns": [
+      "Sliding Window",
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Maintain a 64-bit running windowSum; add a[i] and subtract a[i - w] once i >= w.",
+    "statement": "Preparation: Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Sliding Window)\n\nGiven n integers and window size w, output the average of every contiguous subarray of size w formatted to 2 decimal places, separated by spaces. Run in strict O(n) time.",
+    "constraintsText": "1 <= w <= n <= 10^5; -10^6 <= a[i] <= 10^6.",
+    "inputFormat": "Line 1: n w. Line 2: n integers.",
+    "outputFormat": "n - w + 1 space-separated averages formatted to 2 decimal places.",
+    "sampleInput": "5 3\n1 2 3 4 5",
+    "sampleOutput": "2.00 3.00 4.00",
+    "sampleExplanations": [
+      "Windows: (1+2+3)/3=2.00, (2+3+4)/3=3.00, (3+4+5)/3=4.00.",
+      "Windows: 1.00, -1.00, 1.00."
+    ],
+    "explanation": "Maintaining an integer running sum instead of floating-point addition/subtraction prevents cumulative floating-point drift on long streams.",
+    "edgeCases": [
+      "w = 1",
+      "w = n",
+      "Negative running sums",
+      "Non-exact divisions"
+    ],
+    "xpReward": 20,
+    "displayOrder": 31,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "c",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int n = Integer.parseInt(st.nextToken()), w = Integer.parseInt(st.nextToken());\n        long[] a = new long[n];\n        st = new StringTokenizer(br.readLine());\n        for (int i = 0; i < n; i++) a[i] = Long.parseLong(st.nextToken());\n        long sum = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            sum += a[i];\n            if (i >= w) sum -= a[i - w];\n            if (i >= w - 1) {\n                if (sb.length() > 0) sb.append(' ');\n                sb.append(String.format(Locale.US, \"%.2f\", (double) sum / w));\n            }\n        }\n        System.out.println(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int n = Integer.parseInt(st.nextToken()), w = Integer.parseInt(st.nextToken());\n        long[] a = new long[n];\n        st = new StringTokenizer(br.readLine());\n        for (int i = 0; i < n; i++) a[i] = Long.parseLong(st.nextToken());\n        long sum = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            sum += a[i];\n            if (i >= w) sum -= a[i - w];\n            if (i >= w - 1) {\n                if (sb.length() > 0) sb.append(' ');\n                sb.append(String.format(Locale.US, \"%.2f\", (double) sum / w));\n            }\n        }\n        System.out.println(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 3\n1 2 3 4 5",
+        "expectedOutput": "2.00 3.00 4.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 2\n-2 4 -6 8",
+        "expectedOutput": "1.00 -1.00 1.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n42",
+        "expectedOutput": "42.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 4\n10 20 30 40",
+        "expectedOutput": "25.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 1\n-1 0 1 2 3",
+        "expectedOutput": "-1.00 0.00 1.00 2.00 3.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 2\n1 2 4",
+        "expectedOutput": "1.50 3.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4 3\n1000000 1000000 1000000 -1000000",
+        "expectedOutput": "1000000.00 333333.33",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-017",
+    "packId": "stage21-master-bank",
+    "slug": "java-regex-log-extractor",
+    "title": "Structured Server Log Parser and Error Aggregator",
+    "subjectSlug": "java",
+    "topicSlug": "data-types",
+    "topicLabel": "Regex & Parsing",
+    "subtopic": "java.util.regex.Pattern",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Log Parsing)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "java.util.regex.Pattern",
+    "interviewPatterns": [
+      "Strings",
+      "Hashing"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(total chars)",
+    "spaceComplexity": "O(services)",
+    "approachSummary": "Precompile a single Pattern regex with capturing groups for level, service, and status code; validate 100 <= status <= 599.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Original interview-style practice (Log Parsing)\n\nParse n raw log lines. A valid line matches exact format '[LEVEL] svc=<service> status=<code>' where LEVEL is INFO, WARN, or ERROR, <service> matches [a-z0-9-]+, and <code> is a 3-digit HTTP status (100..599). Ignore malformed lines. Print '<validCount> <malformedCount>' on line 1, followed by each service having at least one status >= 500 or LEVEL == ERROR sorted alphabetically as '<service> <errorCount>' (or NONE).",
+    "constraintsText": "1 <= n <= 20000.",
+    "inputFormat": "Line 1: n. Next n lines: raw log strings.",
+    "outputFormat": "Line 1: valid malformed. Following lines: error counts per failing service, or NONE.",
+    "sampleInput": "5\n[ERROR] svc=auth status=500\n[INFO] svc=api status=200\nBAD LINE\n[WARN] svc=auth status=503\n[ERROR] svc=db status=404",
+    "sampleOutput": "4 1\nauth 2\ndb 1",
+    "sampleExplanations": [
+      "4 valid lines, 1 malformed. Failures: auth (2: ERROR+503), db (1: ERROR).",
+      "Both valid, zero ERROR/5xx -> NONE."
+    ],
+    "explanation": "Precompiling java.util.regex.Pattern once outside the loop prevents repeated regex compilation overhead.",
+    "edgeCases": [
+      "Uppercase service rejected",
+      "Status 99/600 out of range",
+      "WARN with 5xx still counts as failure",
+      "Zero errors prints NONE"
+    ],
+    "xpReward": 35,
+    "displayOrder": 32,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\nimport java.util.regex.*;\npublic class Main {\n    private static final Pattern LOG = Pattern.compile(\"^\\\\[(INFO|WARN|ERROR)\\\\] svc=([a-z0-9-]+) status=(\\\\d{3})$\");\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(br.readLine().trim());\n        int valid = 0, bad = 0;\n        TreeMap<String, Integer> errs = new TreeMap<>();\n        for (int i = 0; i < n; i++) {\n            String line = br.readLine();\n            if (line == null) { bad++; continue; }\n            line = line.replace(\"\\r\", \"\");\n            Matcher m = LOG.matcher(line);\n            if (!m.matches()) { bad++; continue; }\n            int code = Integer.parseInt(m.group(3));\n            if (code < 100 || code > 599) { bad++; continue; }\n            valid++;\n            if (m.group(1).equals(\"ERROR\") || code >= 500) {\n                errs.merge(m.group(2), 1, Integer::sum);\n            }\n        }\n        System.out.println(valid + \" \" + bad);\n        if (errs.isEmpty()) System.out.println(\"NONE\");\n        else {\n            StringBuilder sb = new StringBuilder();\n            for (var e : errs.entrySet()) sb.append(e.getKey()).append(' ').append(e.getValue()).append('\\n');\n            System.out.print(sb);\n        }\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.regex.*;\npublic class Main {\n    private static final Pattern LOG = Pattern.compile(\"^\\\\[(INFO|WARN|ERROR)\\\\] svc=([a-z0-9-]+) status=(\\\\d{3})$\");\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int n = Integer.parseInt(br.readLine().trim());\n        int valid = 0, bad = 0;\n        TreeMap<String, Integer> errs = new TreeMap<>();\n        for (int i = 0; i < n; i++) {\n            String line = br.readLine();\n            if (line == null) { bad++; continue; }\n            line = line.replace(\"\\r\", \"\");\n            Matcher m = LOG.matcher(line);\n            if (!m.matches()) { bad++; continue; }\n            int code = Integer.parseInt(m.group(3));\n            if (code < 100 || code > 599) { bad++; continue; }\n            valid++;\n            if (m.group(1).equals(\"ERROR\") || code >= 500) {\n                errs.merge(m.group(2), 1, Integer::sum);\n            }\n        }\n        System.out.println(valid + \" \" + bad);\n        if (errs.isEmpty()) System.out.println(\"NONE\");\n        else {\n            StringBuilder sb = new StringBuilder();\n            for (var e : errs.entrySet()) sb.append(e.getKey()).append(' ').append(e.getValue()).append('\\n');\n            System.out.print(sb);\n        }\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n[ERROR] svc=auth status=500\n[INFO] svc=api status=200\nBAD LINE\n[WARN] svc=auth status=503\n[ERROR] svc=db status=404",
+        "expectedOutput": "4 1\nauth 2\ndb 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n[INFO] svc=web status=200\n[WARN] svc=web status=429",
+        "expectedOutput": "2 0\nNONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\n[ERROR] svc=AUTH status=500\n[INFO] svc=a status=99\n[INFO] svc=a status=600",
+        "expectedOutput": "0 3\nNONE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\n[INFO] svc=svc-1 status=502\n[INFO] svc=svc-1 status=599",
+        "expectedOutput": "2 0\nsvc-1 2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1\ncompletely malformed",
+        "expectedOutput": "0 1\nNONE",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\n[ERROR] svc=z status=500\n[ERROR] svc=a status=500\n[ERROR] svc=a status=501\n[INFO] svc=m status=201",
+        "expectedOutput": "4 0\na 2\nz 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n[ERROR] svc=core status=100\n[INFO] svc=core status=500",
+        "expectedOutput": "2 0\ncore 2",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-018",
+    "packId": "stage21-master-bank",
+    "slug": "java-producer-consumer-blocking",
+    "title": "Bounded Queue Event Pipeline Backpressure Trace",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "topicLabel": "Concurrency Patterns",
+    "subtopic": "Bounded Blocking Queue",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Bounded Queue)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Bounded Blocking Queue",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(total enqueues + dequeues)",
+    "spaceComplexity": "O(C)",
+    "approachSummary": "Use java.util.concurrent.ArrayBlockingQueue<String>(C) with non-blocking offer() and poll() so capacity limits are enforced safely without blocking the single-threaded judge.",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\nProvenance: Original interview-style practice (Bounded Queue)\n\nDeterministically simulate a bounded FIFO queue of capacity C (mirroring ArrayBlockingQueue offer/poll). Process q events: OFFER id (enqueue; if full drop it and increment dropped), POLL (dequeue and print id, or EMPTY if empty), and DRAIN k (dequeue up to k items and print them comma-separated or EMPTY). On the final line print '<remaining> <dropped>'.",
+    "constraintsText": "1 <= C <= 10^4; 1 <= q <= 50000.",
+    "inputFormat": "Line 1: C q. Next q lines: OFFER id, POLL, or DRAIN k.",
+    "outputFormat": "One line per POLL/DRAIN, followed by '<remaining> <dropped>'.",
+    "sampleInput": "2 6\nOFFER a\nOFFER b\nOFFER c\nPOLL\nDRAIN 2\nOFFER d",
+    "sampleOutput": "a\nb\n1 1",
+    "sampleExplanations": [
+      "c is dropped (cap 2). POLL emits a; DRAIN 2 emits b; OFFER d leaves 1 remaining and 1 dropped.",
+      "Empty POLL and DRAIN emit EMPTY; OFFER x leaves 1 remaining and 0 dropped."
+    ],
+    "explanation": "Deterministic single-threaded simulation verifies bounded-queue backpressure logic reliably without thread-scheduling nondeterminism.",
+    "edgeCases": [
+      "DRAIN 0",
+      "DRAIN > current size",
+      "Capacity 1",
+      "Multiple drops"
+    ],
+    "xpReward": 35,
+    "displayOrder": 33,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\nimport java.util.concurrent.ArrayBlockingQueue;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int cap = Integer.parseInt(st.nextToken()), q = Integer.parseInt(st.nextToken());\n        ArrayBlockingQueue<String> queue = new ArrayBlockingQueue<>(cap);\n        int dropped = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            st = new StringTokenizer(br.readLine());\n            String op = st.nextToken();\n            if (op.equals(\"OFFER\")) {\n                if (!queue.offer(st.nextToken())) dropped++;\n            } else if (op.equals(\"POLL\")) {\n                String v = queue.poll();\n                sb.append(v == null ? \"EMPTY\" : v).append('\\n');\n            } else if (op.equals(\"DRAIN\")) {\n                int k = Integer.parseInt(st.nextToken());\n                List<String> drained = new ArrayList<>();\n                queue.drainTo(drained, k);\n                sb.append(drained.isEmpty() ? \"EMPTY\" : String.join(\",\", drained)).append('\\n');\n            }\n        }\n        sb.append(queue.size()).append(' ').append(dropped).append('\\n');\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\nimport java.util.concurrent.ArrayBlockingQueue;\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int cap = Integer.parseInt(st.nextToken()), q = Integer.parseInt(st.nextToken());\n        ArrayBlockingQueue<String> queue = new ArrayBlockingQueue<>(cap);\n        int dropped = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            st = new StringTokenizer(br.readLine());\n            String op = st.nextToken();\n            if (op.equals(\"OFFER\")) {\n                if (!queue.offer(st.nextToken())) dropped++;\n            } else if (op.equals(\"POLL\")) {\n                String v = queue.poll();\n                sb.append(v == null ? \"EMPTY\" : v).append('\\n');\n            } else if (op.equals(\"DRAIN\")) {\n                int k = Integer.parseInt(st.nextToken());\n                List<String> drained = new ArrayList<>();\n                queue.drainTo(drained, k);\n                sb.append(drained.isEmpty() ? \"EMPTY\" : String.join(\",\", drained)).append('\\n');\n            }\n        }\n        sb.append(queue.size()).append(' ').append(dropped).append('\\n');\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 6\nOFFER a\nOFFER b\nOFFER c\nPOLL\nDRAIN 2\nOFFER d",
+        "expectedOutput": "a\nb\n1 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 3\nPOLL\nDRAIN 3\nOFFER x",
+        "expectedOutput": "EMPTY\nEMPTY\n1 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 5\nOFFER 1\nOFFER 2\nOFFER 3\nOFFER 4\nDRAIN 2",
+        "expectedOutput": "1,2\n1 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 4\nOFFER a\nOFFER b\nPOLL\nOFFER c",
+        "expectedOutput": "a\n1 1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 4\nOFFER x\nDRAIN 0\nPOLL\nPOLL",
+        "expectedOutput": "EMPTY\nx\nEMPTY\n0 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 6\nOFFER e1\nOFFER e2\nDRAIN 5\nOFFER e3\nOFFER e4\nOFFER e5",
+        "expectedOutput": "e1,e2\n2 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 2\nOFFER only\nPOLL",
+        "expectedOutput": "only\n0 0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-019",
+    "packId": "stage21-master-bank",
+    "slug": "java-trie-autocomplete-treemap",
+    "title": "Lexicographical Top-3 Autocomplete Trie",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Tries",
+    "subtopic": "Prefix Tree Search",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Trie)",
+    "sourceName": "BEU Connect — OOP using Java (105303) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Trees and Binary Search Trees",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Prefix Tree Search",
+    "interviewPatterns": [
+      "Tries",
+      "Strings"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(sum(|w|) + sum(|p| + result))",
+    "spaceComplexity": "O(sum(|w|))",
+    "approachSummary": "Store children in a TreeMap<Character, Node> (or 26-array) and perform bounded DFS stopping immediately once 3 suggestions are collected.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Trie)\n\nBuild a Trie storing lowercase English dictionary words (duplicates deduplicated). For each of q prefix queries, print up to the first 3 lexicographically smallest words starting with that prefix separated by spaces, or NONE if no word matches.",
+    "constraintsText": "1 <= n, q <= 5000; 1 <= word/prefix length <= 30.",
+    "inputFormat": "Line 1: n q. Next n lines: dictionary words. Next q lines: prefix strings.",
+    "outputFormat": "One line per prefix query.",
+    "sampleInput": "5 3\napp\napple\napply\nape\nbanana\nap\napp\nz",
+    "sampleOutput": "ape app apple\napp apple apply\nNONE",
+    "sampleExplanations": [
+      "Prefix 'ap' matches ape, app, apple (first 3 alphabetically). 'app' matches app, apple, apply. 'z' -> NONE.",
+      "Both 'c' and 'cod' return code coder."
+    ],
+    "explanation": "Sorted child iteration guarantees lexicographically smallest matches first without sorting the entire subtree.",
+    "edgeCases": [
+      "Duplicate dictionary entries",
+      "Prefix longer than word",
+      "No matching prefix",
+      "Exactly 1..3 matches"
+    ],
+    "xpReward": 35,
+    "displayOrder": 34,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "python"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    static class Node {\n        TreeMap<Character, Node> next = new TreeMap<>();\n        boolean end = false;\n    }\n    static void insert(Node root, String w) {\n        Node cur = root;\n        for (char c : w.toCharArray()) cur = cur.next.computeIfAbsent(c, k -> new Node());\n        cur.end = true;\n    }\n    static void dfs(Node cur, StringBuilder path, List<String> out) {\n        if (out.size() == 3) return;\n        if (cur.end) out.add(path.toString());\n        for (var e : cur.next.entrySet()) {\n            if (out.size() == 3) return;\n            path.append(e.getKey());\n            dfs(e.getValue(), path, out);\n            path.deleteCharAt(path.length() - 1);\n        }\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int n = Integer.parseInt(st.nextToken()), q = Integer.parseInt(st.nextToken());\n        Node root = new Node();\n        for (int i = 0; i < n; i++) insert(root, br.readLine().trim());\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String pref = br.readLine().trim();\n            Node cur = root;\n            for (char c : pref.toCharArray()) {\n                cur = cur.next.get(c);\n                if (cur == null) break;\n            }\n            if (cur == null) { sb.append(\"NONE\\n\"); continue; }\n            List<String> res = new ArrayList<>(3);\n            dfs(cur, new StringBuilder(pref), res);\n            sb.append(String.join(\" \", res)).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    static class Node {\n        TreeMap<Character, Node> next = new TreeMap<>();\n        boolean end = false;\n    }\n    static void insert(Node root, String w) {\n        Node cur = root;\n        for (char c : w.toCharArray()) cur = cur.next.computeIfAbsent(c, k -> new Node());\n        cur.end = true;\n    }\n    static void dfs(Node cur, StringBuilder path, List<String> out) {\n        if (out.size() == 3) return;\n        if (cur.end) out.add(path.toString());\n        for (var e : cur.next.entrySet()) {\n            if (out.size() == 3) return;\n            path.append(e.getKey());\n            dfs(e.getValue(), path, out);\n            path.deleteCharAt(path.length() - 1);\n        }\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        int n = Integer.parseInt(st.nextToken()), q = Integer.parseInt(st.nextToken());\n        Node root = new Node();\n        for (int i = 0; i < n; i++) insert(root, br.readLine().trim());\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String pref = br.readLine().trim();\n            Node cur = root;\n            for (char c : pref.toCharArray()) {\n                cur = cur.next.get(c);\n                if (cur == null) break;\n            }\n            if (cur == null) { sb.append(\"NONE\\n\"); continue; }\n            List<String> res = new ArrayList<>(3);\n            dfs(cur, new StringBuilder(pref), res);\n            sb.append(String.join(\" \", res)).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 3\napp\napple\napply\nape\nbanana\nap\napp\nz",
+        "expectedOutput": "ape app apple\napp apple apply\nNONE",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\ncode\ncoder\nc\ncod",
+        "expectedOutput": "code coder\ncode coder",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 2\ndup\ndup\ndup\ndu\nd",
+        "expectedOutput": "dup\ndup",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 2\nd\nc\nb\na\na\ne",
+        "expectedOutput": "a\nNONE",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 2\na\nab\nabc\nabcd\nabcde\na\nabcd",
+        "expectedOutput": "a ab abc\nabcd abcde",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 2\nhello\nh\nhelloo",
+        "expectedOutput": "hello\nNONE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4 2\ncat\ncar\ncard\ncare\ncar\ncat",
+        "expectedOutput": "car card care\ncat",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JAVA-020",
+    "packId": "stage21-master-bank",
+    "slug": "java-custom-min-heap-generics",
+    "title": "Custom Binary Min-Heap With Decrease-Key",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "topicLabel": "Heaps",
+    "subtopic": "Indexed Binary Heap",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Binary Heap Operations)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Binary Heaps",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Indexed Binary Heap",
+    "interviewPatterns": [
+      "Heaps"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(log n) per op",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Maintain an ArrayList of heap nodes alongside a HashMap<String, Integer> position map updated inside every swap() so siftUp after DECREASE runs in strict O(log n).",
+    "statement": "Preparation: GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Binary Heap Operations)\n\nImplement an indexed binary min-heap supporting unique string keys with integer values. Process q commands: INSERT key val, DECREASE key newVal (only updates if newVal < current val), EXTRACT_MIN (remove and print '<key> <val>', breaking ties by smaller key; print EMPTY if empty).",
+    "constraintsText": "1 <= q <= 50000; -10^9 <= val <= 10^9.",
+    "inputFormat": "Line 1: q. Next q lines: INSERT key val, DECREASE key newVal, or EXTRACT_MIN.",
+    "outputFormat": "One line per EXTRACT_MIN.",
+    "sampleInput": "6\nINSERT a 10\nINSERT b 5\nDECREASE a 3\nEXTRACT_MIN\nEXTRACT_MIN\nEXTRACT_MIN",
+    "sampleOutput": "a 3\nb 5\nEMPTY",
+    "sampleExplanations": [
+      "Decreasing 'a' to 3 promotes it above 'b' (5), so order is a 3, b 5, EMPTY.",
+      "DECREASE ignores 20 because 20 >= 5, leaving x at 5."
+    ],
+    "explanation": "Indexed heaps power efficient Dijkstra and Prim implementations by avoiding duplicate stale entries.",
+    "edgeCases": [
+      "DECREASE with larger value ignored",
+      "DECREASE nonexistent key ignored",
+      "Tie-break by key name",
+      "Empty extract"
+    ],
+    "xpReward": 35,
+    "displayOrder": 35,
+    "published": true,
+    "acceptedLanguages": [
+      "java",
+      "cpp",
+      "python"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    static class Entry { String k; long v; Entry(String k, long v) { this.k = k; this.v = v; } }\n    static class IndexedMinHeap {\n        private final List<Entry> heap = new ArrayList<>();\n        private final Map<String, Integer> pos = new HashMap<>();\n        private boolean less(int i, int j) {\n            Entry a = heap.get(i), b = heap.get(j);\n            int c = Long.compare(a.v, b.v);\n            return c != 0 ? c < 0 : a.k.compareTo(b.k) < 0;\n        }\n        private void swap(int i, int j) {\n            Entry a = heap.get(i), b = heap.get(j);\n            heap.set(i, b); heap.set(j, a);\n            pos.put(b.k, i); pos.put(a.k, j);\n        }\n        private void siftUp(int i) {\n            while (i > 0) {\n                int p = (i - 1) >>> 1;\n                if (!less(i, p)) break;\n                swap(i, p); i = p;\n            }\n        }\n        private void siftDown(int i) {\n            int n = heap.size();\n            while (true) {\n                int l = 2 * i + 1, r = 2 * i + 2, best = i;\n                if (l < n && less(l, best)) best = l;\n                if (r < n && less(r, best)) best = r;\n                if (best == i) break;\n                swap(i, best); i = best;\n            }\n        }\n        void insert(String k, long v) {\n            if (pos.containsKey(k)) return;\n            heap.add(new Entry(k, v));\n            int idx = heap.size() - 1;\n            pos.put(k, idx);\n            siftUp(idx);\n        }\n        void decrease(String k, long nv) {\n            Integer idx = pos.get(k);\n            if (idx == null || nv >= heap.get(idx).v) return;\n            heap.get(idx).v = nv;\n            siftUp(idx);\n        }\n        String extractMin() {\n            if (heap.isEmpty()) return \"EMPTY\";\n            Entry top = heap.get(0);\n            int last = heap.size() - 1;\n            swap(0, last);\n            heap.remove(last);\n            pos.remove(top.k);\n            if (!heap.isEmpty()) siftDown(0);\n            return top.k + \" \" + top.v;\n        }\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int q = Integer.parseInt(br.readLine().trim());\n        IndexedMinHeap h = new IndexedMinHeap();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            String op = st.nextToken();\n            if (op.equals(\"INSERT\")) h.insert(st.nextToken(), Long.parseLong(st.nextToken()));\n            else if (op.equals(\"DECREASE\")) h.decrease(st.nextToken(), Long.parseLong(st.nextToken()));\n            else sb.append(h.extractMin()).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\npublic class Main {\n    static class Entry { String k; long v; Entry(String k, long v) { this.k = k; this.v = v; } }\n    static class IndexedMinHeap {\n        private final List<Entry> heap = new ArrayList<>();\n        private final Map<String, Integer> pos = new HashMap<>();\n        private boolean less(int i, int j) {\n            Entry a = heap.get(i), b = heap.get(j);\n            int c = Long.compare(a.v, b.v);\n            return c != 0 ? c < 0 : a.k.compareTo(b.k) < 0;\n        }\n        private void swap(int i, int j) {\n            Entry a = heap.get(i), b = heap.get(j);\n            heap.set(i, b); heap.set(j, a);\n            pos.put(b.k, i); pos.put(a.k, j);\n        }\n        private void siftUp(int i) {\n            while (i > 0) {\n                int p = (i - 1) >>> 1;\n                if (!less(i, p)) break;\n                swap(i, p); i = p;\n            }\n        }\n        private void siftDown(int i) {\n            int n = heap.size();\n            while (true) {\n                int l = 2 * i + 1, r = 2 * i + 2, best = i;\n                if (l < n && less(l, best)) best = l;\n                if (r < n && less(r, best)) best = r;\n                if (best == i) break;\n                swap(i, best); i = best;\n            }\n        }\n        void insert(String k, long v) {\n            if (pos.containsKey(k)) return;\n            heap.add(new Entry(k, v));\n            int idx = heap.size() - 1;\n            pos.put(k, idx);\n            siftUp(idx);\n        }\n        void decrease(String k, long nv) {\n            Integer idx = pos.get(k);\n            if (idx == null || nv >= heap.get(idx).v) return;\n            heap.get(idx).v = nv;\n            siftUp(idx);\n        }\n        String extractMin() {\n            if (heap.isEmpty()) return \"EMPTY\";\n            Entry top = heap.get(0);\n            int last = heap.size() - 1;\n            swap(0, last);\n            heap.remove(last);\n            pos.remove(top.k);\n            if (!heap.isEmpty()) siftDown(0);\n            return top.k + \" \" + top.v;\n        }\n    }\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int q = Integer.parseInt(br.readLine().trim());\n        IndexedMinHeap h = new IndexedMinHeap();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            StringTokenizer st = new StringTokenizer(br.readLine());\n            String op = st.nextToken();\n            if (op.equals(\"INSERT\")) h.insert(st.nextToken(), Long.parseLong(st.nextToken()));\n            else if (op.equals(\"DECREASE\")) h.decrease(st.nextToken(), Long.parseLong(st.nextToken()));\n            else sb.append(h.extractMin()).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\nINSERT a 10\nINSERT b 5\nDECREASE a 3\nEXTRACT_MIN\nEXTRACT_MIN\nEXTRACT_MIN",
+        "expectedOutput": "a 3\nb 5\nEMPTY",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nINSERT x 5\nDECREASE x 20\nEXTRACT_MIN\nEXTRACT_MIN",
+        "expectedOutput": "x 5\nEMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nINSERT b 1\nINSERT a 1\nDECREASE b 0\nEXTRACT_MIN\nEXTRACT_MIN",
+        "expectedOutput": "b 0\na 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nINSERT k2 10\nINSERT k1 10\nEXTRACT_MIN\nEXTRACT_MIN\nEXTRACT_MIN",
+        "expectedOutput": "k1 10\nk2 10\nEMPTY",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nDECREASE missing 1\nEXTRACT_MIN\nINSERT z -1000000000\nEXTRACT_MIN",
+        "expectedOutput": "EMPTY\nz -1000000000",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\nINSERT p 50\nINSERT q 40\nINSERT r 30\nDECREASE p 10\nDECREASE q 20\nEXTRACT_MIN",
+        "expectedOutput": "p 10",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nEXTRACT_MIN\nINSERT a 0\nEXTRACT_MIN",
+        "expectedOutput": "EMPTY\na 0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  }
+]

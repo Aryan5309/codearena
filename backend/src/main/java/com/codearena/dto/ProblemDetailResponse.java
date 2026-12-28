@@ -2,9 +2,11 @@ package com.codearena.dto;
 
 import com.codearena.entity.Difficulty;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Complete student-facing details of a published problem and its visible sample test cases.
+ * Strictly excludes hidden test cases and reference solutions.
  */
 public record ProblemDetailResponse(
 		Long id,
@@ -21,7 +23,43 @@ public record ProblemDetailResponse(
 		String sampleInput,
 		String sampleOutput,
 		List<SampleTestCaseResponse> sampleTestCases,
-		String explanation
+		String explanation,
+		String challengeType,
+		String topicLabel,
+		String subtopic,
+		List<String> prepCategories,
+		String provenanceType,
+		String provenanceLabel,
+		String sourceName,
+		String sourceUrl,
+		Integer beuSemester,
+		String beuSubjectCode,
+		Integer beuExamYear,
+		String beuQuestionNo,
+		String gateTopic,
+		Integer gateExamYear,
+		String gateQuestionNo,
+		String gateClassification,
+		String algorithmicConcept,
+		List<String> interviewPatterns,
+		String companyTagStatus,
+		String timeComplexity,
+		String spaceComplexity,
+		String approachSummary,
+		List<String> acceptedLanguages,
+		List<String> sampleExplanations,
+		String problemType,
+		String executionMode,
+		String defaultLanguage,
+		String entryPoint,
+		String requiredClass,
+		String requiredMethod,
+		String inputMode,
+		String outputMode,
+		Map<String, String> starterTemplates,
+		List<String> starterExplanation,
+		String previewHtml,
+		String templateVersion
 ) {
 	public ProblemDetailResponse(
 			Long id,
@@ -39,22 +77,85 @@ public record ProblemDetailResponse(
 			String sampleOutput,
 			List<SampleTestCaseResponse> sampleTestCases
 	) {
-		this(
-				id,
-				slug,
-				title,
-				difficulty,
-				xpReward,
-				subjectSlug,
-				subjectName,
-				statement,
-				constraints,
-				inputFormat,
-				outputFormat,
-				sampleInput,
-				sampleOutput,
-				sampleTestCases,
-				null
-		);
+		this(id, slug, title, difficulty, xpReward, subjectSlug, subjectName,
+				statement, constraints, inputFormat, outputFormat, sampleInput, sampleOutput, sampleTestCases,
+				null, null, null, null, List.of(), null, null, null, null, null, null, null, null,
+				null, null, null, null, null, List.of(), null, null, null, null, List.of(), List.of(),
+				null, null, null, null, null, null, null, null, Map.of(), List.of(), null, null);
+	}
+
+	public ProblemDetailResponse(
+			Long id,
+			String slug,
+			String title,
+			Difficulty difficulty,
+			Integer xpReward,
+			String subjectSlug,
+			String subjectName,
+			String statement,
+			String constraints,
+			String inputFormat,
+			String outputFormat,
+			String sampleInput,
+			String sampleOutput,
+			List<SampleTestCaseResponse> sampleTestCases,
+			String explanation
+	) {
+		this(id, slug, title, difficulty, xpReward, subjectSlug, subjectName,
+				statement, constraints, inputFormat, outputFormat, sampleInput, sampleOutput, sampleTestCases,
+				explanation, null, null, null, List.of(), null, null, null, null, null, null, null, null,
+				null, null, null, null, null, List.of(), null, null, null, null, List.of(), List.of(),
+				null, null, null, null, null, null, null, null, Map.of(), List.of(), null, null);
+	}
+
+	public ProblemDetailResponse(
+			Long id,
+			String slug,
+			String title,
+			Difficulty difficulty,
+			Integer xpReward,
+			String subjectSlug,
+			String subjectName,
+			String statement,
+			String constraints,
+			String inputFormat,
+			String outputFormat,
+			String sampleInput,
+			String sampleOutput,
+			List<SampleTestCaseResponse> sampleTestCases,
+			String explanation,
+			String challengeType,
+			String topicLabel,
+			String subtopic,
+			List<String> prepCategories,
+			String provenanceType,
+			String provenanceLabel,
+			String sourceName,
+			String sourceUrl,
+			Integer beuSemester,
+			String beuSubjectCode,
+			Integer beuExamYear,
+			String beuQuestionNo,
+			String gateTopic,
+			Integer gateExamYear,
+			String gateQuestionNo,
+			String gateClassification,
+			String algorithmicConcept,
+			List<String> interviewPatterns,
+			String companyTagStatus,
+			String timeComplexity,
+			String spaceComplexity,
+			String approachSummary,
+			List<String> acceptedLanguages,
+			List<String> sampleExplanations
+	) {
+		this(id, slug, title, difficulty, xpReward, subjectSlug, subjectName,
+				statement, constraints, inputFormat, outputFormat, sampleInput, sampleOutput, sampleTestCases,
+				explanation, challengeType, topicLabel, subtopic, prepCategories, provenanceType, provenanceLabel,
+				sourceName, sourceUrl, beuSemester, beuSubjectCode, beuExamYear, beuQuestionNo,
+				gateTopic, gateExamYear, gateQuestionNo, gateClassification, algorithmicConcept,
+				interviewPatterns, companyTagStatus, timeComplexity, spaceComplexity, approachSummary,
+				acceptedLanguages, sampleExplanations,
+				null, null, null, null, null, null, null, null, Map.of(), List.of(), null, null);
 	}
 }

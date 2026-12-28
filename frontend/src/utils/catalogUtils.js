@@ -1,3 +1,106 @@
+export const PREP_TRACK_OPTIONS = [
+  { id: 'ALL', label: 'All' },
+  { id: 'BEU', label: 'BEU Semester' },
+  { id: 'GATE', label: 'GATE CSE' },
+  { id: 'INTERVIEW', label: 'Interview' },
+  { id: 'FUNDAMENTALS', label: 'Fundamentals' },
+];
+
+export const STATUS_FILTER_OPTIONS = [
+  { id: 'ALL', label: 'All' },
+  { id: 'UNSOLVED', label: 'Unsolved' },
+  { id: 'SOLVED', label: 'Solved' },
+];
+
+export const INTERVIEW_PATTERN_OPTIONS = [
+  'Arrays',
+  'Strings',
+  'Hashing',
+  'Two Pointers',
+  'Sliding Window',
+  'Binary Search',
+  'Recursion & Backtracking',
+  'Linked Lists',
+  'Stacks & Queues',
+  'Trees & BST',
+  'Heaps',
+  'Graphs',
+  'Greedy',
+  'Dynamic Programming',
+  'Tries',
+  'Bit Manipulation',
+  'Divide & Conquer',
+  'Frontend & Accessibility',
+];
+
+/**
+ * Filters a problem list client-side by search query (title, slug, topic, subtopic, pattern)
+ * and optional solved status.
+ */
+export function filterProblemsList(
+  problems = [],
+  { searchQuery = '', statusFilter = 'ALL', solvedSlugs = new Set() } = {},
+) {
+  const q = String(searchQuery || '').trim().toLowerCase();
+  const status = String(statusFilter || 'ALL').toUpperCase();
+
+  return problems.filter((p) => {
+    if (status === 'SOLVED' && !solvedSlugs.has(p.slug)) {
+      return false;
+    }
+    if (status === 'UNSOLVED' && solvedSlugs.has(p.slug)) {
+      return false;
+    }
+    if (!q) {
+      return true;
+    }
+    const haystack = [
+      p.title,
+      p.slug,
+      p.topicName,
+      p.topicLabel,
+      p.subtopic,
+      p.provenanceLabel,
+      p.beuSubjectCode,
+      p.gateTopic,
+      ...(Array.isArray(p.interviewPatterns) ? p.interviewPatterns : []),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(q);
+  });
+}
+
+/**
+ * Computes difficulty and preparation-track progress counts over a list of problems.
+ */
+export function computePrepProgress(problems = [], solvedSlugs = new Set()) {
+  const byDifficulty = { EASY: 0, MEDIUM: 0, HARD: 0 };
+  const byTrack = { BEU: 0, GATE: 0, INTERVIEW: 0, FUNDAMENTALS: 0 };
+  let solved = 0;
+
+  for (const p of problems) {
+    if (solvedSlugs.has(p.slug)) solved += 1;
+    if (p.difficulty && Object.prototype.hasOwnProperty.call(byDifficulty, p.difficulty)) {
+      byDifficulty[p.difficulty] += 1;
+    }
+    for (const cat of Array.isArray(p.prepCategories) ? p.prepCategories : []) {
+      if (Object.prototype.hasOwnProperty.call(byTrack, cat)) {
+        byTrack[cat] += 1;
+      }
+    }
+  }
+
+  return {
+    total: problems.length,
+    solved,
+    percent: problems.length > 0 ? Math.round((solved / problems.length) * 100) : 0,
+    byDifficulty,
+    byTrack,
+  };
+}
+
 export const DIFFICULTY_OPTIONS = ['ALL', 'EASY', 'MEDIUM', 'HARD'];
 
 /**

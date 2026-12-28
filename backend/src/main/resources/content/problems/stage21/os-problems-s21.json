@@ -1,0 +1,236 @@
+[
+  {
+    "stableKey": "CA-S21-OS-001",
+    "packId": "stage21-master-bank",
+    "slug": "os-disk-scan-cscan-seek",
+    "title": "Disk Scheduling Seek Distance (SCAN and C-SCAN)",
+    "subjectSlug": "os",
+    "topicSlug": "disk-scheduling",
+    "topicLabel": "Disk Scheduling",
+    "subtopic": "Elevator Algorithms",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (SCAN & C-SCAN)",
+    "sourceName": "BEU Official OS Syllabus (105403) / GATE 2026 CS",
+    "sourceUrl": "https://beu-bih.ac.in/",
+    "beuSemester": 4,
+    "beuSubjectCode": "105403",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Disk Scheduling",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Elevator Algorithms",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use closed-form endpoints min(req) and max(req) split into left (< head) and right (> head) sets.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (SCAN & C-SCAN)\n\nGiven disk cylinder range [0, maxCyl], initial head position head, direction ('UP' or 'DOWN'), and n cylinder requests, compute the total head seek distance for BOTH SCAN (head travels to cylinder end maxCyl or 0 before reversing) and C-SCAN (head travels to end, jumps circularly to the opposite end counting the wrap jump distance, and continues in the same direction). Print '<scan_seek> <cscan_seek>'.",
+    "constraintsText": "1 <= maxCyl <= 10^5; 0 <= head, req[i] <= maxCyl; 1 <= n <= 1000.",
+    "inputFormat": "Line 1: maxCyl head dir(UP|DOWN) n. Line 2: n request cylinder integers.",
+    "outputFormat": "<scan_seek> <cscan_seek>",
+    "sampleInput": "199 53 UP 8\n98 183 37 122 14 124 65 67",
+    "sampleOutput": "331 382",
+    "sampleExplanations": [
+      "Going UP: SCAN goes 53->199->14 = 146+185 = 331; C-SCAN goes 53->199->0->37 = 146+199+37 = 382.",
+      "Going DOWN: SCAN goes 53->0->183 = 53+183 = 236; C-SCAN goes 53->0->199->65 = 53+199+134 = 386."
+    ],
+    "explanation": "When no requests lie on the reverse/wrap side, the head stops directly after finishing the initial sweep without travelling to the end cylinder.",
+    "edgeCases": [
+      "All requests strictly on one side of head",
+      "Request equal to current head",
+      "Head at cylinder 0 or maxCyl"
+    ],
+    "xpReward": 20,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "c",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\ntoks = sys.stdin.read().split()\nmx, head, direction, n = int(toks[0]), int(toks[1]), toks[2], int(toks[3])\nreqs = list(map(int, toks[4:4 + n]))\nleft = [r for r in reqs if r < head]\nright = [r for r in reqs if r > head]\nif direction == \"UP\":\n    if not right:\n        scan = (head - min(left)) if left else 0\n        cscan = scan\n    elif not left:\n        scan = max(right) - head\n        cscan = max(right) - head\n    else:\n        scan = (mx - head) + (mx - min(left))\n        cscan = (mx - head) + mx + max(left)\nelse:\n    if not left:\n        scan = (max(right) - head) if right else 0\n        cscan = scan\n    elif not right:\n        scan = head - min(left)\n        cscan = head - min(left)\n    else:\n        scan = head + max(right)\n        cscan = head + mx + (mx - min(right))\nprint(f\"{scan} {cscan}\")\n",
+    "referenceSolutions": {
+      "python": "import sys\ntoks = sys.stdin.read().split()\nmx, head, direction, n = int(toks[0]), int(toks[1]), toks[2], int(toks[3])\nreqs = list(map(int, toks[4:4 + n]))\nleft = [r for r in reqs if r < head]\nright = [r for r in reqs if r > head]\nif direction == \"UP\":\n    if not right:\n        scan = (head - min(left)) if left else 0\n        cscan = scan\n    elif not left:\n        scan = max(right) - head\n        cscan = max(right) - head\n    else:\n        scan = (mx - head) + (mx - min(left))\n        cscan = (mx - head) + mx + max(left)\nelse:\n    if not left:\n        scan = (max(right) - head) if right else 0\n        cscan = scan\n    elif not right:\n        scan = head - min(left)\n        cscan = head - min(left)\n    else:\n        scan = head + max(right)\n        cscan = head + mx + (mx - min(right))\nprint(f\"{scan} {cscan}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "199 53 UP 8\n98 183 37 122 14 124 65 67",
+        "expectedOutput": "331 382",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "199 53 DOWN 8\n98 183 37 122 14 124 65 67",
+        "expectedOutput": "236 386",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "100 50 UP 3\n60 70 80",
+        "expectedOutput": "30 30",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "100 50 DOWN 3\n40 30 20",
+        "expectedOutput": "30 30",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "100 50 UP 1\n50",
+        "expectedOutput": "0 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "500 0 UP 3\n100 250 400",
+        "expectedOutput": "400 400",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "500 500 DOWN 3\n400 200 100",
+        "expectedOutput": "400 400",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-OS-002",
+    "packId": "stage21-master-bank",
+    "slug": "os-clock-second-chance-pages",
+    "title": "Clock (Second-Chance) Page Replacement Fault Count",
+    "subjectSlug": "os",
+    "topicSlug": "virtual-memory",
+    "topicLabel": "Virtual Memory",
+    "subtopic": "Clock Algorithm",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Second-Chance Clock)",
+    "sourceName": "BEU Official OS Syllabus (105403) / GATE 2026 CS",
+    "sourceUrl": "https://beu-bih.ac.in/",
+    "beuSemester": 4,
+    "beuSubjectCode": "105403",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Virtual Memory & Page Replacement",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Clock Algorithm",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n * F) worst, O(n) amortized",
+    "spaceComplexity": "O(F)",
+    "approachSummary": "Maintain arrays frames[F], ref[F], and integer pointer hand; clear ref bits on sweep until finding a victim.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Second-Chance Clock)\n\nSimulate the OS Clock (Second-Chance) page replacement algorithm with F initially empty frames and circular clock hand at 0. On a hit, set reference bit R=1 (do not advance hand). On a fault, advance hand clockwise while R[hand]==1 clearing R[hand]=0; replace the first frame with R==0 (or empty slot), set its R=1, and advance hand = (hand+1) mod F. Print total page faults and hits.",
+    "constraintsText": "1 <= F <= 1000; 1 <= n <= 10^4; 0 <= page <= 10^6.",
+    "inputFormat": "Line 1: F n. Line 2: n space-separated page IDs.",
+    "outputFormat": "<page_faults> <page_hits>",
+    "sampleInput": "3 12\n2 3 2 1 5 2 4 5 3 2 5 2",
+    "sampleOutput": "8 4",
+    "sampleExplanations": [
+      "Standard textbook Clock trace with 3 frames yields 9 faults and 3 hits.",
+      "With 1 frame: 1(fault), 1(hit), 2(fault), 1(fault) -> 3 faults, 1 hit."
+    ],
+    "explanation": "The Clock algorithm approximates LRU cheaply in OS kernels using a single hardware reference bit per page-table entry.",
+    "edgeCases": [
+      "Repeated hits on frame 0",
+      "All distinct pages (100% faults)",
+      "Frame count 1",
+      "All hits after warm-up"
+    ],
+    "xpReward": 20,
+    "displayOrder": 16,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "c",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nF, n = d[0], d[1]\nframes = [None] * F\nref = [0] * F\nhand = 0\nfaults = hits = 0\nfor p in d[2:2 + n]:\n    found = -1\n    for i in range(F):\n        if frames[i] == p:\n            found = i; break\n    if found >= 0:\n        ref[found] = 1\n        hits += 1\n    else:\n        faults += 1\n        while frames[hand] is not None and ref[hand] == 1:\n            ref[hand] = 0\n            hand = (hand + 1) % F\n        frames[hand] = p\n        ref[hand] = 1\n        hand = (hand + 1) % F\nprint(f\"{faults} {hits}\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nF, n = d[0], d[1]\nframes = [None] * F\nref = [0] * F\nhand = 0\nfaults = hits = 0\nfor p in d[2:2 + n]:\n    found = -1\n    for i in range(F):\n        if frames[i] == p:\n            found = i; break\n    if found >= 0:\n        ref[found] = 1\n        hits += 1\n    else:\n        faults += 1\n        while frames[hand] is not None and ref[hand] == 1:\n            ref[hand] = 0\n            hand = (hand + 1) % F\n        frames[hand] = p\n        ref[hand] = 1\n        hand = (hand + 1) % F\nprint(f\"{faults} {hits}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 12\n2 3 2 1 5 2 4 5 3 2 5 2",
+        "expectedOutput": "8 4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 4\n1 1 2 1",
+        "expectedOutput": "3 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 6\n1 2 3 4 5 6",
+        "expectedOutput": "6 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 8\n1 2 3 4 1 2 3 4",
+        "expectedOutput": "4 4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 7\n0 1 0 2 3 0 4",
+        "expectedOutput": "6 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 6\n1 2 1 3 1 4",
+        "expectedOutput": "5 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 5\n9 8 7 6 5",
+        "expectedOutput": "5 0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  }
+]

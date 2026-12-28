@@ -1,0 +1,2775 @@
+[
+  {
+    "stableKey": "CA-S21-DSA-025",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-min-stack-queries",
+    "title": "Min Stack O(1) Query Simulator",
+    "subjectSlug": "dsa",
+    "topicSlug": "stacks",
+    "topicLabel": "Stacks",
+    "subtopic": "Auxiliary Min Stack",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Min Stack)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Stacks and Queues",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Auxiliary Min Stack",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(1) per op",
+    "spaceComplexity": "O(q)",
+    "approachSummary": "Push onto auxiliary min-stack whenever x <= minStack.top() (crucial '<=' for duplicate minimums!) and pop from minStack when popped value == minStack.top().",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice · GATE Concept Practice\nProvenance: Common interview pattern (Min Stack)\n\nDesign a stack supporting PUSH x, POP (safe no-op if empty), TOP (print top or EMPTY), and GET_MIN (print current minimum or EMPTY), all in O(1) time.",
+    "constraintsText": "1 <= q <= 10^5; -10^9 <= x <= 10^9.",
+    "inputFormat": "Line 1: q. Next q lines: commands.",
+    "outputFormat": "One line per TOP or GET_MIN query.",
+    "sampleInput": "7\nPUSH -2\nPUSH 0\nPUSH -3\nGET_MIN\nPOP\nTOP\nGET_MIN",
+    "sampleOutput": "-3\n0\n-2",
+    "sampleExplanations": [
+      "Min is -3; popping -3 restores min to -2 and top to 0.",
+      "Empty queries emit EMPTY and POP is a safe no-op."
+    ],
+    "explanation": "Using strict '<' instead of '<=' is a classic bug: popping one copy of a duplicated minimum would prematurely lose track of the remaining minimum.",
+    "edgeCases": [
+      "Duplicate minimum values",
+      "Empty POP/TOP/GET_MIN",
+      "Negative extreme values"
+    ],
+    "xpReward": 20,
+    "displayOrder": 43,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = sys.stdin.read().splitlines()\nq = int(lines[0])\nst, mn = [], []\nout = []\nfor ln in lines[1:1 + q]:\n    p = ln.split()\n    op = p[0]\n    if op == \"PUSH\":\n        x = int(p[1]); st.append(x)\n        if not mn or x <= mn[-1]: mn.append(x)\n    elif op == \"POP\":\n        if st:\n            v = st.pop()\n            if v == mn[-1]: mn.pop()\n    elif op == \"TOP\":\n        out.append(str(st[-1]) if st else \"EMPTY\")\n    elif op == \"GET_MIN\":\n        out.append(str(mn[-1]) if mn else \"EMPTY\")\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = sys.stdin.read().splitlines()\nq = int(lines[0])\nst, mn = [], []\nout = []\nfor ln in lines[1:1 + q]:\n    p = ln.split()\n    op = p[0]\n    if op == \"PUSH\":\n        x = int(p[1]); st.append(x)\n        if not mn or x <= mn[-1]: mn.append(x)\n    elif op == \"POP\":\n        if st:\n            v = st.pop()\n            if v == mn[-1]: mn.pop()\n    elif op == \"TOP\":\n        out.append(str(st[-1]) if st else \"EMPTY\")\n    elif op == \"GET_MIN\":\n        out.append(str(mn[-1]) if mn else \"EMPTY\")\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nPUSH -2\nPUSH 0\nPUSH -3\nGET_MIN\nPOP\nTOP\nGET_MIN",
+        "expectedOutput": "-3\n0\n-2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nTOP\nGET_MIN\nPOP\nPUSH 5",
+        "expectedOutput": "EMPTY\nEMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "6\nPUSH 2\nPUSH 2\nPOP\nGET_MIN\nPOP\nGET_MIN",
+        "expectedOutput": "2\nEMPTY",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nPUSH 10\nPUSH 5\nPUSH 8\nPOP\nGET_MIN",
+        "expectedOutput": "5",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nPUSH 1000000000\nPUSH -1000000000\nGET_MIN\nTOP",
+        "expectedOutput": "-1000000000\n-1000000000",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\nPUSH 3\nPUSH 1\nPUSH 1\nPOP\nGET_MIN",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nPUSH 0\nTOP\nGET_MIN",
+        "expectedOutput": "0\n0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-026",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-daily-temperatures-wait",
+    "title": "Daily Temperatures Wait Days",
+    "subjectSlug": "dsa",
+    "topicSlug": "stacks",
+    "topicLabel": "Stacks",
+    "subtopic": "Monotonic Decreasing Stack",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Monotonic Stack)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Monotonic Decreasing Stack",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Maintain a monotonic decreasing stack of indices; when temp[i] > temp[st[-1]], pop j and record ans[j] = i - j.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common interview pattern (Monotonic Stack)\n\nGiven daily temperatures temp[0..n-1], compute for each day i how many days you must wait until a STRICTLY warmer temperature occurs (0 if none exists) in O(n) time.",
+    "constraintsText": "1 <= n <= 2 * 10^5; -10^6 <= temp[i] <= 10^6.",
+    "inputFormat": "Line 1: n. Line 2: n integer temperatures.",
+    "outputFormat": "n space-separated wait day counts.",
+    "sampleInput": "8\n73 74 75 71 69 72 76 73",
+    "sampleOutput": "1 1 4 2 1 1 0 0",
+    "sampleExplanations": [
+      "Day 0 waits 1 day (74), day 2 waits 4 days (76), days 6 and 7 wait 0.",
+      "Every day except the last sees a warmer day immediately next -> 1 1 1 0."
+    ],
+    "explanation": "Each index is pushed once and popped at most once, ensuring strict O(n) total work.",
+    "edgeCases": [
+      "Strictly decreasing (all 0s)",
+      "Equal temperatures do NOT qualify (strict '>')",
+      "Singleton",
+      "Negative temperatures"
+    ],
+    "xpReward": 20,
+    "displayOrder": 44,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, t = d[0], d[1:1 + d[0]]\nans = [0] * n\nst = []\nfor i, v in enumerate(t):\n    while st and v > t[st[-1]]:\n        j = st.pop()\n        ans[j] = i - j\n    st.append(i)\nprint(\" \".join(map(str, ans)))\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, t = d[0], d[1:1 + d[0]]\nans = [0] * n\nst = []\nfor i, v in enumerate(t):\n    while st and v > t[st[-1]]:\n        j = st.pop()\n        ans[j] = i - j\n    st.append(i)\nprint(\" \".join(map(str, ans)))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "8\n73 74 75 71 69 72 76 73",
+        "expectedOutput": "1 1 4 2 1 1 0 0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n30 40 50 60",
+        "expectedOutput": "1 1 1 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n25",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\n50 50 50 50",
+        "expectedOutput": "0 0 0 0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\n90 80 70 60 50",
+        "expectedOutput": "0 0 0 0 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\n30 30 31 29 35",
+        "expectedOutput": "2 1 2 1 0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\n-10 -5 -20 0",
+        "expectedOutput": "1 2 1 0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-027",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-stock-span-monotonic",
+    "title": "Stock Span Problem (Monotonic Stack)",
+    "subjectSlug": "dsa",
+    "topicSlug": "stacks",
+    "topicLabel": "Stacks",
+    "subtopic": "Previous Greater Element",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Monotonic Stack Span)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Stacks and Queues",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Previous Greater Element",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Pop all indices with price[st[-1]] <= price[i]; span is i + 1 if stack is empty else i - st[-1].",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Monotonic Stack Span)\n\nGiven stock prices for n consecutive days, compute the span for each day i: the maximum number of consecutive days ending at day i (inclusive) where price <= price[i].",
+    "constraintsText": "1 <= n <= 2 * 10^5; 1 <= price[i] <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n integer prices.",
+    "outputFormat": "n space-separated span values.",
+    "sampleInput": "7\n100 80 60 70 60 75 85",
+    "sampleOutput": "1 1 1 2 1 4 6",
+    "sampleExplanations": [
+      "Day 5 (75) covers [60, 70, 60, 75] -> span 4; day 6 (85) covers [80..85] -> span 6.",
+      "Equal prices count toward span -> 1 2 3 4."
+    ],
+    "explanation": "Notice the subtle contrast with Daily Temperatures: Stock Span uses '<=' so equal prior days extend the span.",
+    "edgeCases": [
+      "All equal prices",
+      "Strictly decreasing (all 1s)",
+      "Strictly increasing (1..n)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 45,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, p = d[0], d[1:1 + d[0]]\nst, ans = [], []\nfor i, v in enumerate(p):\n    while st and p[st[-1]] <= v:\n        st.pop()\n    ans.append(str(i + 1 if not st else i - st[-1]))\n    st.append(i)\nprint(\" \".join(ans))\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, p = d[0], d[1:1 + d[0]]\nst, ans = [], []\nfor i, v in enumerate(p):\n    while st and p[st[-1]] <= v:\n        st.pop()\n    ans.append(str(i + 1 if not st else i - st[-1]))\n    st.append(i)\nprint(\" \".join(ans))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\n100 80 60 70 60 75 85",
+        "expectedOutput": "1 1 1 2 1 4 6",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n10 10 10 10",
+        "expectedOutput": "1 2 3 4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n50",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n50 40 30 20 10",
+        "expectedOutput": "1 1 1 1 1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\n10 20 30 40 50",
+        "expectedOutput": "1 2 3 4 5",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\n10 4 5 90 120 80",
+        "expectedOutput": "1 1 2 4 5 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\n30 20 20 25 30",
+        "expectedOutput": "1 1 2 3 5",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-028",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-rotten-oranges-bfs",
+    "title": "Rotting Oranges Multi-Source BFS",
+    "subjectSlug": "dsa",
+    "topicSlug": "queues",
+    "topicLabel": "Queues & BFS",
+    "subtopic": "Multi-Source Grid BFS",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Multi-Source BFS)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Graphs",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Multi-Source Grid BFS",
+    "interviewPatterns": [
+      "Graphs",
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(r * c)",
+    "spaceComplexity": "O(r * c)",
+    "approachSummary": "Enqueue ALL initially rotten cells simultaneously at distance 0; BFS spreads minute-by-minute converting fresh oranges and decrementing fresh count.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Multi-Source BFS)\n\nGiven an r x c grid where 0=empty, 1=fresh orange, 2=rotten orange, every minute each fresh orange 4-directionally adjacent to a rotten orange rots. Print the minimum minutes until NO fresh orange remains, or -1 if impossible.",
+    "constraintsText": "1 <= r, c <= 500.",
+    "inputFormat": "Line 1: r c. Next r lines: c integers in {0, 1, 2}.",
+    "outputFormat": "Minimum minutes, or -1.",
+    "sampleInput": "3 3\n2 1 1\n1 1 0\n0 1 1",
+    "sampleOutput": "4",
+    "sampleExplanations": [
+      "Wavefront reaches bottom-right corner at minute 4.",
+      "Bottom-left fresh orange is isolated by empty cells -> -1."
+    ],
+    "explanation": "Seeding the FIFO queue with all sources upfront calculates simultaneous wavefront arrival in a single O(r*c) pass.",
+    "edgeCases": [
+      "Zero fresh oranges initially (answer 0)",
+      "Multiple initial rotten oranges",
+      "Isolated fresh orange (-1)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 46,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nr, c = d[0], d[1]\ng = [d[2 + i*c : 2 + (i+1)*c] for i in range(r)]\nq = deque()\nfresh = 0\nfor i in range(r):\n    for j in range(c):\n        if g[i][j] == 2: q.append((i, j, 0))\n        elif g[i][j] == 1: fresh += 1\nif fresh == 0:\n    print(0); sys.exit(0)\nmins = 0\nwhile q:\n    i, j, t = q.popleft()\n    for ni, nj in ((i-1,j),(i+1,j),(i,j-1),(i,j+1)):\n        if 0 <= ni < r and 0 <= nj < c and g[ni][nj] == 1:\n            g[ni][nj] = 2; fresh -= 1\n            mins = t + 1\n            q.append((ni, nj, mins))\nprint(mins if fresh == 0 else -1)\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nr, c = d[0], d[1]\ng = [d[2 + i*c : 2 + (i+1)*c] for i in range(r)]\nq = deque()\nfresh = 0\nfor i in range(r):\n    for j in range(c):\n        if g[i][j] == 2: q.append((i, j, 0))\n        elif g[i][j] == 1: fresh += 1\nif fresh == 0:\n    print(0); sys.exit(0)\nmins = 0\nwhile q:\n    i, j, t = q.popleft()\n    for ni, nj in ((i-1,j),(i+1,j),(i,j-1),(i,j+1)):\n        if 0 <= ni < r and 0 <= nj < c and g[ni][nj] == 1:\n            g[ni][nj] = 2; fresh -= 1\n            mins = t + 1\n            q.append((ni, nj, mins))\nprint(mins if fresh == 0 else -1)\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 3\n2 1 1\n1 1 0\n0 1 1",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3\n2 1 1\n0 1 1\n1 0 1",
+        "expectedOutput": "-1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n0",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1\n1",
+        "expectedOutput": "-1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 1\n2",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 2\n2 1\n1 2",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 3\n0 2 0\n0 0 0",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-029",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-tree-level-order-zigzag",
+    "title": "Binary Tree Zigzag Level Order Traversal",
+    "subjectSlug": "dsa",
+    "topicSlug": "trees",
+    "topicLabel": "Trees",
+    "subtopic": "BFS Level Order",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Binary Tree BFS)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "BFS Level Order",
+    "interviewPatterns": [
+      "Trees & BST",
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Reconstruct the binary tree via a queue from level-order tokens, then run level-by-level BFS reversing odd-indexed levels.",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\nProvenance: Common interview pattern (Binary Tree BFS)\n\nGiven a binary tree serialized in level order where 'N' denotes null, print each depth level on its own line alternating direction: level 0 left-to-right, level 1 right-to-left, level 2 left-to-right, and so on.",
+    "constraintsText": "1 <= nodes <= 10^4; -10^6 <= val <= 10^6.",
+    "inputFormat": "Single line of space-separated node values and 'N' placeholders.",
+    "outputFormat": "One line per tree depth level with space-separated node values.",
+    "sampleInput": "3 9 20 N N 15 7",
+    "sampleOutput": "3\n20 9\n15 7",
+    "sampleExplanations": [
+      "Level 0: 3; level 1 reversed: 20 9; level 2: 15 7.",
+      "Level 0: 1; level 1 reversed: 3 2; level 2: 4 5 6 7."
+    ],
+    "explanation": "Collecting each level in a list and reversing on odd depths preserves simple BFS queue semantics without juggling two stacks.",
+    "edgeCases": [
+      "Skewed left/right tree",
+      "Single node",
+      "Negative node values",
+      "Sparse null children"
+    ],
+    "xpReward": 20,
+    "displayOrder": 47,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\ntoks = sys.stdin.read().split()\nif not toks or toks[0] == 'N': sys.exit(0)\nclass Node:\n    def __init__(self, v): self.v = v; self.l = None; self.r = None\nroot = Node(toks[0])\nq = deque([root])\ni = 1\nwhile q and i < len(toks):\n    cur = q.popleft()\n    if i < len(toks) and toks[i] != 'N':\n        cur.l = Node(toks[i]); q.append(cur.l)\n    i += 1\n    if i < len(toks) and toks[i] != 'N':\n        cur.r = Node(toks[i]); q.append(cur.r)\n    i += 1\nq = deque([root])\nlvl = 0\nwhile q:\n    vals = []\n    for _ in range(len(q)):\n        nd = q.popleft()\n        vals.append(nd.v)\n        if nd.l: q.append(nd.l)\n        if nd.r: q.append(nd.r)\n    if lvl % 2 == 1: vals.reverse()\n    print(\" \".join(vals))\n    lvl += 1\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import deque\ntoks = sys.stdin.read().split()\nif not toks or toks[0] == 'N': sys.exit(0)\nclass Node:\n    def __init__(self, v): self.v = v; self.l = None; self.r = None\nroot = Node(toks[0])\nq = deque([root])\ni = 1\nwhile q and i < len(toks):\n    cur = q.popleft()\n    if i < len(toks) and toks[i] != 'N':\n        cur.l = Node(toks[i]); q.append(cur.l)\n    i += 1\n    if i < len(toks) and toks[i] != 'N':\n        cur.r = Node(toks[i]); q.append(cur.r)\n    i += 1\nq = deque([root])\nlvl = 0\nwhile q:\n    vals = []\n    for _ in range(len(q)):\n        nd = q.popleft()\n        vals.append(nd.v)\n        if nd.l: q.append(nd.l)\n        if nd.r: q.append(nd.r)\n    if lvl % 2 == 1: vals.reverse()\n    print(\" \".join(vals))\n    lvl += 1\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 9 20 N N 15 7",
+        "expectedOutput": "3\n20 9\n15 7",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 2 3 4 5 6 7",
+        "expectedOutput": "1\n3 2\n4 5 6 7",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "42",
+        "expectedOutput": "42",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 2 N 3 N 4",
+        "expectedOutput": "1\n2\n3\n4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 N 2 N 3",
+        "expectedOutput": "1\n2\n3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "10 -5 20 1 N N 30",
+        "expectedOutput": "10\n20 -5\n1 30",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 2 3 4 N N 5",
+        "expectedOutput": "1\n3 2\n4 5",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-030",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-tree-validate-bst",
+    "title": "Validate Binary Search Tree (Strict Inequality)",
+    "subjectSlug": "dsa",
+    "topicSlug": "trees",
+    "topicLabel": "Trees & BST",
+    "subtopic": "BST Range Invariant",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (BST Property)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Trees and Binary Search Trees",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "BST Range Invariant",
+    "interviewPatterns": [
+      "Trees & BST"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(h)",
+    "approachSummary": "Carry (lo, hi) open bounds down an iterative/recursive DFS (or check strictly increasing inorder traversal).",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (BST Property)\n\nGiven a binary tree in level-order serialization ('N' = null), print YES if it is a strictly valid Binary Search Tree (every node in left subtree strictly < node.val, every node in right subtree strictly > node.val), otherwise print NO.",
+    "constraintsText": "1 <= nodes <= 10^4; -10^12 <= val <= 10^12.",
+    "inputFormat": "Single line level-order tokens (integers and 'N').",
+    "outputFormat": "YES or NO.",
+    "sampleInput": "5 1 7 N N 6 8",
+    "sampleOutput": "YES",
+    "sampleExplanations": [
+      "Every descendant satisfies strict (lo, hi) bounds -> YES.",
+      "Node 3 sits in the right subtree of root 5 despite 3 < 5 -> NO."
+    ],
+    "explanation": "Checking only direct children (left < root < right) fails when a grandchild violates an ancestor bound, like 3 in root 5's right subtree.",
+    "edgeCases": [
+      "Grandchild violating root bound",
+      "Duplicate keys rejected (strict BST)",
+      "10^12 values requiring unbounded/64-bit bounds"
+    ],
+    "xpReward": 20,
+    "displayOrder": 48,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\ntoks = sys.stdin.read().split()\nn = len(toks)\nif not toks or toks[0] == 'N': print(\"YES\"); sys.exit(0)\nclass Node:\n    def __init__(self, v): self.v = v; self.l = None; self.r = None\nroot = Node(int(toks[0]))\nq = deque([root]); i = 1\nwhile q and i < n:\n    cur = q.popleft()\n    if i < n and toks[i] != 'N': cur.l = Node(int(toks[i])); q.append(cur.l)\n    i += 1\n    if i < n and toks[i] != 'N': cur.r = Node(int(toks[i])); q.append(cur.r)\n    i += 1\nst = [(root, None, None)]\nwhile st:\n    nd, lo, hi = st.pop()\n    if (lo is not None and nd.v <= lo) or (hi is not None and nd.v >= hi):\n        print(\"NO\"); sys.exit(0)\n    if nd.l: st.append((nd.l, lo, nd.v))\n    if nd.r: st.append((nd.r, nd.v, hi))\nprint(\"YES\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import deque\ntoks = sys.stdin.read().split()\nn = len(toks)\nif not toks or toks[0] == 'N': print(\"YES\"); sys.exit(0)\nclass Node:\n    def __init__(self, v): self.v = v; self.l = None; self.r = None\nroot = Node(int(toks[0]))\nq = deque([root]); i = 1\nwhile q and i < n:\n    cur = q.popleft()\n    if i < n and toks[i] != 'N': cur.l = Node(int(toks[i])); q.append(cur.l)\n    i += 1\n    if i < n and toks[i] != 'N': cur.r = Node(int(toks[i])); q.append(cur.r)\n    i += 1\nst = [(root, None, None)]\nwhile st:\n    nd, lo, hi = st.pop()\n    if (lo is not None and nd.v <= lo) or (hi is not None and nd.v >= hi):\n        print(\"NO\"); sys.exit(0)\n    if nd.l: st.append((nd.l, lo, nd.v))\n    if nd.r: st.append((nd.r, nd.v, hi))\nprint(\"YES\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 1 7 N N 6 8",
+        "expectedOutput": "YES",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 4 6 N N 3 7",
+        "expectedOutput": "NO",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "10",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 2 3",
+        "expectedOutput": "NO",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 1 2",
+        "expectedOutput": "NO",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "10 5 15 2 8 12 20",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 2 3",
+        "expectedOutput": "NO",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "100 -1000000000000 1000000000000",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-031",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-tree-lca-binary-tree",
+    "title": "Lowest Common Ancestor in Binary Tree",
+    "subjectSlug": "dsa",
+    "topicSlug": "trees",
+    "topicLabel": "Trees",
+    "subtopic": "Recursive Postorder LCA",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Lowest Common Ancestor)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Trees and Binary Search Trees",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Recursive Postorder LCA",
+    "interviewPatterns": [
+      "Trees & BST",
+      "Recursion & Backtracking"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Record parent pointers via BFS, collect ancestors of p into a set, then walk upward from q until hitting the first shared ancestor (handles deep trees without stack overflow!).",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice · GATE Concept Practice\nProvenance: Common interview pattern (Lowest Common Ancestor)\n\nGiven a binary tree with DISTINCT integer node values in level-order format ('N' = null) and two target values p and q guaranteed to exist in the tree, print the value of their Lowest Common Ancestor (LCA).",
+    "constraintsText": "2 <= nodes <= 10^4; all values distinct.",
+    "inputFormat": "Line 1: p q. Line 2: level-order tokens.",
+    "outputFormat": "Integer value of LCA(p, q).",
+    "sampleInput": "5 1\n3 5 1 6 2 0 8 N N 7 4",
+    "sampleOutput": "3",
+    "sampleExplanations": [
+      "5 is in left subtree and 1 in right subtree of root 3 -> LCA is 3.",
+      "Node 4 is a descendant of 5, so LCA(5, 4) = 5."
+    ],
+    "explanation": "An iterative parent-pointer walk matches recursive postorder LCA's O(n) time while remaining completely immune to Python/Java recursion limits on skewed trees.",
+    "edgeCases": [
+      "One target is ancestor of the other",
+      "Root is one target",
+      "Deep skewed tree"
+    ],
+    "xpReward": 20,
+    "displayOrder": 49,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nlines = sys.stdin.read().splitlines()\np, qv = map(int, lines[0].split())\ntoks = lines[1].split()\nroot = int(toks[0])\nparent = {root: None}\nque = deque([root])\ni = 1\nwhile que and i < len(toks):\n    u = que.popleft()\n    if i < len(toks) and toks[i] != 'N':\n        v = int(toks[i]); parent[v] = u; que.append(v)\n    i += 1\n    if i < len(toks) and toks[i] != 'N':\n        v = int(toks[i]); parent[v] = u; que.append(v)\n    i += 1\nanc = set()\ncur = p\nwhile cur is not None:\n    anc.add(cur); cur = parent[cur]\ncur = qv\nwhile cur not in anc:\n    cur = parent[cur]\nprint(cur)\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import deque\nlines = sys.stdin.read().splitlines()\np, qv = map(int, lines[0].split())\ntoks = lines[1].split()\nroot = int(toks[0])\nparent = {root: None}\nque = deque([root])\ni = 1\nwhile que and i < len(toks):\n    u = que.popleft()\n    if i < len(toks) and toks[i] != 'N':\n        v = int(toks[i]); parent[v] = u; que.append(v)\n    i += 1\n    if i < len(toks) and toks[i] != 'N':\n        v = int(toks[i]); parent[v] = u; que.append(v)\n    i += 1\nanc = set()\ncur = p\nwhile cur is not None:\n    anc.add(cur); cur = parent[cur]\ncur = qv\nwhile cur not in anc:\n    cur = parent[cur]\nprint(cur)\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 1\n3 5 1 6 2 0 8 N N 7 4",
+        "expectedOutput": "3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 4\n3 5 1 6 2 0 8 N N 7 4",
+        "expectedOutput": "5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "6 4\n3 5 1 6 2 0 8 N N 7 4",
+        "expectedOutput": "5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "7 8\n3 5 1 6 2 0 8 N N 7 4",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 3\n1 2 N 3",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 2\n1 2",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4 5\n1 2 3 4 5",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-032",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-tree-right-side-view",
+    "title": "Binary Tree Right Side View",
+    "subjectSlug": "dsa",
+    "topicSlug": "trees",
+    "topicLabel": "Trees",
+    "subtopic": "Level-Last BFS Projection",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Tree View)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Level-Last BFS Projection",
+    "interviewPatterns": [
+      "Trees & BST",
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Run BFS level by level and record the value of the last node popped in each level.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common interview pattern (Tree View)\n\nGiven a binary tree serialized in level order ('N' = null), print the rightmost visible node value at each depth from top to bottom.",
+    "constraintsText": "1 <= nodes <= 10^4.",
+    "inputFormat": "Single line level-order tokens.",
+    "outputFormat": "Space-separated right-side view node values.",
+    "sampleInput": "1 2 3 N 5 N 4",
+    "sampleOutput": "1 3 4",
+    "sampleExplanations": [
+      "At depths 0, 1, 2 rightmost nodes are 1, 3, 4.",
+      "Depth 2 only has node 4 (left child of 2), which is STILL visible from the right -> 1 3 4."
+    ],
+    "explanation": "Simply following root->right pointers fails when a deeper left-subtree branch extends past the right subtree (like '1 2 3 4').",
+    "edgeCases": [
+      "Left branch deeper than right branch",
+      "Single node",
+      "Right-skewed chain"
+    ],
+    "xpReward": 20,
+    "displayOrder": 50,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\ntoks = sys.stdin.read().split()\nclass Node:\n    def __init__(self, v): self.v = v; self.l = None; self.r = None\nroot = Node(toks[0])\nq = deque([root]); i = 1\nwhile q and i < len(toks):\n    cur = q.popleft()\n    if i < len(toks) and toks[i] != 'N': cur.l = Node(toks[i]); q.append(cur.l)\n    i += 1\n    if i < len(toks) and toks[i] != 'N': cur.r = Node(toks[i]); q.append(cur.r)\n    i += 1\nq = deque([root]); out = []\nwhile q:\n    sz = len(q)\n    for k in range(sz):\n        nd = q.popleft()\n        if k == sz - 1: out.append(nd.v)\n        if nd.l: q.append(nd.l)\n        if nd.r: q.append(nd.r)\nprint(\" \".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import deque\ntoks = sys.stdin.read().split()\nclass Node:\n    def __init__(self, v): self.v = v; self.l = None; self.r = None\nroot = Node(toks[0])\nq = deque([root]); i = 1\nwhile q and i < len(toks):\n    cur = q.popleft()\n    if i < len(toks) and toks[i] != 'N': cur.l = Node(toks[i]); q.append(cur.l)\n    i += 1\n    if i < len(toks) and toks[i] != 'N': cur.r = Node(toks[i]); q.append(cur.r)\n    i += 1\nq = deque([root]); out = []\nwhile q:\n    sz = len(q)\n    for k in range(sz):\n        nd = q.popleft()\n        if k == sz - 1: out.append(nd.v)\n        if nd.l: q.append(nd.l)\n        if nd.r: q.append(nd.r)\nprint(\" \".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1 2 3 N 5 N 4",
+        "expectedOutput": "1 3 4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 2 3 4",
+        "expectedOutput": "1 3 4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "7",
+        "expectedOutput": "7",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 2 N 3 N 4",
+        "expectedOutput": "1 2 3 4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 N 2 N 3",
+        "expectedOutput": "1 2 3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "10 20 30 40 50 N N 60",
+        "expectedOutput": "10 30 50 60",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 3 8 1 4 7 9",
+        "expectedOutput": "5 8 9",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-033",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-tree-max-path-sum",
+    "title": "Binary Tree Maximum Path Sum",
+    "subjectSlug": "dsa",
+    "topicSlug": "trees",
+    "topicLabel": "Trees & Tree DP",
+    "subtopic": "Postorder Path Gain",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Tree DP)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Dynamic Programming",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Postorder Path Gain",
+    "interviewPatterns": [
+      "Trees & BST",
+      "Dynamic Programming"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Compute iterative postorder bottom-up: gain[u] = max(0, gain[L]) + ... — update global answer with val + lg + rg, and return val + max(lg, rg) upward to parent.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Tree DP)\n\nGiven a binary tree in level-order format ('N' = null) with integer node values (possibly all negative), find the maximum sum of ANY non-empty simple path between two nodes (a single node counts as a path).",
+    "constraintsText": "1 <= nodes <= 10^4; -10^6 <= val <= 10^6.",
+    "inputFormat": "Single line level-order tokens.",
+    "outputFormat": "Maximum path sum integer.",
+    "sampleInput": "-10 9 20 N N 15 7",
+    "sampleOutput": "42",
+    "sampleExplanations": [
+      "Optimal path is 15 -> 20 -> 7 = 42.",
+      "Optimal path is 2 -> 1 -> 3 = 6."
+    ],
+    "explanation": "Clamping negative child contributions to 0 allows discarding losing branches while initializing global best to root.val ensures all-negative trees still return the least-negative single node.",
+    "edgeCases": [
+      "All negative tree",
+      "Single negative node",
+      "Path not passing through root"
+    ],
+    "xpReward": 35,
+    "displayOrder": 51,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\ntoks = sys.stdin.read().split()\nclass Node:\n    def __init__(self, v): self.v = v; self.l = None; self.r = None\nroot = Node(int(toks[0]))\nq = deque([root]); i = 1\nwhile q and i < len(toks):\n    cur = q.popleft()\n    if i < len(toks) and toks[i] != 'N': cur.l = Node(int(toks[i])); q.append(cur.l)\n    i += 1\n    if i < len(toks) and toks[i] != 'N': cur.r = Node(int(toks[i])); q.append(cur.r)\n    i += 1\norder = []\nst = [root]\nwhile st:\n    nd = st.pop(); order.append(nd)\n    if nd.l: st.append(nd.l)\n    if nd.r: st.append(nd.r)\nbest = root.v\ngain = {}\nfor nd in reversed(order):\n    lg = max(0, gain[nd.l]) if nd.l else 0\n    rg = max(0, gain[nd.r]) if nd.r else 0\n    if nd.v + lg + rg > best: best = nd.v + lg + rg\n    gain[nd] = nd.v + max(lg, rg)\nprint(best)\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import deque\ntoks = sys.stdin.read().split()\nclass Node:\n    def __init__(self, v): self.v = v; self.l = None; self.r = None\nroot = Node(int(toks[0]))\nq = deque([root]); i = 1\nwhile q and i < len(toks):\n    cur = q.popleft()\n    if i < len(toks) and toks[i] != 'N': cur.l = Node(int(toks[i])); q.append(cur.l)\n    i += 1\n    if i < len(toks) and toks[i] != 'N': cur.r = Node(int(toks[i])); q.append(cur.r)\n    i += 1\norder = []\nst = [root]\nwhile st:\n    nd = st.pop(); order.append(nd)\n    if nd.l: st.append(nd.l)\n    if nd.r: st.append(nd.r)\nbest = root.v\ngain = {}\nfor nd in reversed(order):\n    lg = max(0, gain[nd.l]) if nd.l else 0\n    rg = max(0, gain[nd.r]) if nd.r else 0\n    if nd.v + lg + rg > best: best = nd.v + lg + rg\n    gain[nd] = nd.v + max(lg, rg)\nprint(best)\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "-10 9 20 N N 15 7",
+        "expectedOutput": "42",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 2 3",
+        "expectedOutput": "6",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "-3",
+        "expectedOutput": "-3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "-5 -2 -8",
+        "expectedOutput": "-2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 -1",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5 4 8 11 N 13 4 7 2 N N N 1",
+        "expectedOutput": "48",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 -2 -3 1 3 -2 N -1",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-034",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-heap-kth-largest-stream",
+    "title": "Kth Largest Element Using Min-Heap",
+    "subjectSlug": "dsa",
+    "topicSlug": "sorting",
+    "topicLabel": "Heaps",
+    "subtopic": "Fixed-Size K Min-Heap",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Kth Largest Heap)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Binary Heaps",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Fixed-Size K Min-Heap",
+    "interviewPatterns": [
+      "Heaps"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log k)",
+    "spaceComplexity": "O(k)",
+    "approachSummary": "Push each element into a min-heap and pop whenever size > k; the top at the end is the exact k-th largest element.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice · Programming Fundamentals\nProvenance: GATE Concept Practice (Kth Largest Heap)\n\nGiven n integers (duplicates counted separately) and integer k (1 <= k <= n), find the k-th largest element in O(n log k) time using a min-heap of size k.",
+    "constraintsText": "1 <= k <= n <= 2 * 10^5; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "The k-th largest integer.",
+    "sampleInput": "6 2\n3 2 1 5 6 4",
+    "sampleOutput": "5",
+    "sampleExplanations": [
+      "Sorted descending: 6, 5, 4, 3, 2, 1 -> 2nd largest is 5.",
+      "Sorted descending: 6, 5, 5, 4, 3, 3, 2, 2, 1 -> 4th largest is 4."
+    ],
+    "explanation": "Using a size-k min-heap beats sorting all n elements when k << n and streams naturally without storing the entire input.",
+    "edgeCases": [
+      "k = 1 (max)",
+      "k = n (min)",
+      "Duplicates",
+      "All negatives"
+    ],
+    "xpReward": 10,
+    "displayOrder": 52,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nn, k = d[0], d[1]\nh = []\nfor x in d[2:2 + n]:\n    if len(h) < k: heapq.heappush(h, x)\n    elif x > h[0]: heapq.heapreplace(h, x)\nprint(h[0])\n",
+    "referenceSolutions": {
+      "python": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nn, k = d[0], d[1]\nh = []\nfor x in d[2:2 + n]:\n    if len(h) < k: heapq.heappush(h, x)\n    elif x > h[0]: heapq.heapreplace(h, x)\nprint(h[0])\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 2\n3 2 1 5 6 4",
+        "expectedOutput": "5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "9 4\n3 2 3 1 2 4 5 5 6",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n-7",
+        "expectedOutput": "-7",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 5\n1 2 3 4 5",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 1\n-10 -20 -3 -40 -5",
+        "expectedOutput": "-3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 2\n7 7 7 7",
+        "expectedOutput": "7",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 3\n1000000000 -1000000000 0 500 -500",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-035",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-heap-running-median",
+    "title": "Median of Running Integer Stream (Two Heaps)",
+    "subjectSlug": "dsa",
+    "topicSlug": "sorting",
+    "topicLabel": "Heaps",
+    "subtopic": "Max-Heap + Min-Heap Balance",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Two Heaps)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Binary Heaps",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Max-Heap + Min-Heap Balance",
+    "interviewPatterns": [
+      "Heaps"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Maintain max-heap 'lo' (negated in Python heapq) for the smaller half and min-heap 'hi' for the larger half with len(lo) in {len(hi), len(hi)+1}.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Two Heaps)\n\nGiven a stream of n integers arriving one by one, print the running median after each arrival formatted to 1 decimal place (exact mean of the two middle values when count is even) in O(n log n) total time.",
+    "constraintsText": "1 <= n <= 10^5; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "n lines each containing the current median rounded to 1 decimal place.",
+    "sampleInput": "4\n5 15 1 3",
+    "sampleOutput": "5.0\n10.0\n5.0\n4.0",
+    "sampleExplanations": [
+      "[5]->5.0; [5,15]->10.0; [1,5,15]->5.0; [1,3,5,15]->4.0.",
+      "[1]->1.0; [1,2]->1.5."
+    ],
+    "explanation": "Two balanced heaps expose the median in O(1) after each O(log n) insertion.",
+    "edgeCases": [
+      "Alternating +/-1e9",
+      "All duplicates",
+      "Reverse sorted arrivals",
+      "Negative medians"
+    ],
+    "xpReward": 35,
+    "displayOrder": 53,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nlo, hi = [], []\nout = []\nfor x in d[1:1 + n]:\n    heapq.heappush(lo, -x)\n    heapq.heappush(hi, -heapq.heappop(lo))\n    if len(hi) > len(lo):\n        heapq.heappush(lo, -heapq.heappop(hi))\n    if len(lo) > len(hi):\n        out.append(f\"{-lo[0]:.1f}\")\n    else:\n        out.append(f\"{(-lo[0] + hi[0]) / 2.0:.1f}\")\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nlo, hi = [], []\nout = []\nfor x in d[1:1 + n]:\n    heapq.heappush(lo, -x)\n    heapq.heappush(hi, -heapq.heappop(lo))\n    if len(hi) > len(lo):\n        heapq.heappush(lo, -heapq.heappop(hi))\n    if len(lo) > len(hi):\n        out.append(f\"{-lo[0]:.1f}\")\n    else:\n        out.append(f\"{(-lo[0] + hi[0]) / 2.0:.1f}\")\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n5 15 1 3",
+        "expectedOutput": "5.0\n10.0\n5.0\n4.0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n1 2",
+        "expectedOutput": "1.0\n1.5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n-7",
+        "expectedOutput": "-7.0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n10 10 10 10 10",
+        "expectedOutput": "10.0\n10.0\n10.0\n10.0\n10.0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\n5 4 3 2 1",
+        "expectedOutput": "5.0\n4.5\n4.0\n3.5\n3.0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\n-1000000000 1000000000 -1000000000 1000000000",
+        "expectedOutput": "-1000000000.0\n0.0\n-1000000000.0\n0.0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n-5 -2 -10",
+        "expectedOutput": "-5.0\n-3.5\n-5.0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-036",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-greedy-fractional-knapsack",
+    "title": "Fractional Knapsack Maximum Value",
+    "subjectSlug": "dsa",
+    "topicSlug": "sorting",
+    "topicLabel": "Greedy Algorithms",
+    "subtopic": "Value/Weight Ratio Sort",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Greedy Fractional Knapsack)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Greedy Algorithms",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Value/Weight Ratio Sort",
+    "interviewPatterns": [
+      "Greedy"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Sort items by value/weight descending; take whole items while weight <= remaining, then take the remaining fraction of the next item and stop.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: GATE Concept Practice (Greedy Fractional Knapsack)\n\nGiven capacity W and n items each with (value, weight), items may be broken into arbitrary fractions. Maximize total value collected and print it rounded to 2 decimal places.",
+    "constraintsText": "1 <= n <= 10^5; 0 <= W <= 10^9; 0 <= value <= 10^9; 1 <= weight <= 10^9.",
+    "inputFormat": "Line 1: n W. Next n lines: value weight.",
+    "outputFormat": "Maximum achievable value formatted to 2 decimal places.",
+    "sampleInput": "3 50\n60 10\n100 20\n120 30",
+    "sampleOutput": "240.00",
+    "sampleExplanations": [
+      "Take full (60,10) and (100,20), then 2/3 of (120,30) -> 60+100+80 = 240.00.",
+      "Zero capacity holds 0.00 value."
+    ],
+    "explanation": "Unlike 0/1 Knapsack (NP-hard / DP), Fractional Knapsack exhibits the greedy-choice property so sorting by density is provably optimal.",
+    "edgeCases": [
+      "Zero capacity",
+      "Total weight < W",
+      "Zero-value items",
+      "Repeating fractional result"
+    ],
+    "xpReward": 10,
+    "displayOrder": 54,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, W = d[0], d[1]\nitems = [(d[2 + 2*i], d[3 + 2*i]) for i in range(n)]\nitems.sort(key=lambda vw: vw[0] / vw[1], reverse=True)\nrem = W\nval = 0.0\nfor v, w in items:\n    if rem == 0: break\n    take = min(rem, w)\n    val += v * (take / w)\n    rem -= take\nprint(f\"{val:.2f}\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, W = d[0], d[1]\nitems = [(d[2 + 2*i], d[3 + 2*i]) for i in range(n)]\nitems.sort(key=lambda vw: vw[0] / vw[1], reverse=True)\nrem = W\nval = 0.0\nfor v, w in items:\n    if rem == 0: break\n    take = min(rem, w)\n    val += v * (take / w)\n    rem -= take\nprint(f\"{val:.2f}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 50\n60 10\n100 20\n120 30",
+        "expectedOutput": "240.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 0\n500 10",
+        "expectedOutput": "0.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 100\n10 20\n30 40",
+        "expectedOutput": "40.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 10\n100 30\n50 10",
+        "expectedOutput": "50.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 5\n1 10\n2 10\n3 10",
+        "expectedOutput": "1.50",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 1\n0 5\n0 1",
+        "expectedOutput": "0.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 10\n100 3",
+        "expectedOutput": "100.00",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-037",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-greedy-job-sequencing",
+    "title": "Job Sequencing With Deadlines",
+    "subjectSlug": "dsa",
+    "topicSlug": "sorting",
+    "topicLabel": "Greedy Algorithms",
+    "subtopic": "Deadline Slot Scheduling",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Job Sequencing)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Greedy Algorithms",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Deadline Slot Scheduling",
+    "interviewPatterns": [
+      "Greedy"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(min(n, maxD))",
+    "approachSummary": "Sort jobs by profit descending; use DSU (Disjoint Set Union) next-free-slot pointers initialized to parent[t] = t so finding the latest free slot <= min(d, n) takes amortized O(alpha(n)).",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Job Sequencing)\n\nEach of n unit-time jobs has a positive integer deadline d (1..maxD) and profit p. At most one job can run per time slot 1, 2, .... Maximize total profit and print '<jobs_scheduled> <max_profit>'.",
+    "constraintsText": "1 <= n <= 10^5; 1 <= d <= 10^5; 0 <= p <= 10^9.",
+    "inputFormat": "Line 1: n. Next n lines: deadline profit.",
+    "outputFormat": "<count> <total_profit>",
+    "sampleInput": "5\n2 100\n1 19\n2 27\n1 25\n3 15",
+    "sampleOutput": "3 142",
+    "sampleExplanations": [
+      "Pick profit 100 (slot 2), 27 (slot 1), 15 (slot 3) -> 3 jobs, profit 142.",
+      "Pick profit 40 (slot 1) and 20 (slot 4) -> 2 jobs, profit 60."
+    ],
+    "explanation": "DSU slot compression eliminates the O(n^2) backward linear scan for free slots when deadlines approach 10^5.",
+    "edgeCases": [
+      "Deadline exceeding n clamped to n",
+      "Multiple jobs competing for slot 1",
+      "Zero-profit jobs"
+    ],
+    "xpReward": 20,
+    "displayOrder": 55,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\njobs = [(d[1 + 2*i], d[2 + 2*i]) for i in range(n)]\njobs.sort(key=lambda x: -x[1])\nmx = min(n, max(dl for dl, _ in jobs))\nparent = list(range(mx + 1))\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\ncnt = prof = 0\nfor dl, p in jobs:\n    slot = find(min(dl, mx))\n    if slot > 0:\n        parent[slot] = find(slot - 1)\n        cnt += 1; prof += p\nprint(f\"{cnt} {prof}\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\njobs = [(d[1 + 2*i], d[2 + 2*i]) for i in range(n)]\njobs.sort(key=lambda x: -x[1])\nmx = min(n, max(dl for dl, _ in jobs))\nparent = list(range(mx + 1))\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\ncnt = prof = 0\nfor dl, p in jobs:\n    slot = find(min(dl, mx))\n    if slot > 0:\n        parent[slot] = find(slot - 1)\n        cnt += 1; prof += p\nprint(f\"{cnt} {prof}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n2 100\n1 19\n2 27\n1 25\n3 15",
+        "expectedOutput": "3 142",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n4 20\n1 10\n1 40\n1 30",
+        "expectedOutput": "2 60",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n5 1000000000",
+        "expectedOutput": "1 1000000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n1 10\n1 20\n1 30",
+        "expectedOutput": "1 30",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\n2 50\n2 60\n2 70\n2 80",
+        "expectedOutput": "2 150",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\n3 0\n2 0\n1 1",
+        "expectedOutput": "3 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\n100000 5\n100000 10\n1 1\n1 2",
+        "expectedOutput": "3 17",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-038",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-graph-topological-sort-kahn",
+    "title": "Lexicographical Topological Sort (Kahn's Algorithm)",
+    "subjectSlug": "dsa",
+    "topicSlug": "queues",
+    "topicLabel": "Graphs",
+    "subtopic": "DAG Ordering & Cycle Check",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Topological Sort)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Graph Traversals (BFS, DFS)",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "DAG Ordering & Cycle Check",
+    "interviewPatterns": [
+      "Graphs"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O((V + E) log V)",
+    "spaceComplexity": "O(V + E)",
+    "approachSummary": "Push all indegree-0 vertices into a min-heap; repeatedly pop smallest u, append to result, decrement neighbor indegrees, and push newly zero-indegree neighbors. Verify len(order) == n.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Topological Sort)\n\nGiven a directed graph with n vertices (0..n-1) and m edges u -> v, print the lexicographically smallest topological ordering using Kahn's algorithm with a min-heap. If the graph contains a cycle, print CYCLE.",
+    "constraintsText": "1 <= n <= 10^5; 0 <= m <= 2 * 10^5.",
+    "inputFormat": "Line 1: n m. Next m lines: u v.",
+    "outputFormat": "Space-separated vertex order, or CYCLE.",
+    "sampleInput": "4 4\n0 1\n0 2\n1 3\n2 3",
+    "sampleOutput": "0 1 2 3",
+    "sampleExplanations": [
+      "Both 1 and 2 unlock simultaneously; min-heap outputs 0 1 2 3.",
+      "Directed cycle 0 <-> 1 has no valid topological order -> CYCLE."
+    ],
+    "explanation": "Kahn's algorithm simultaneously computes a valid DAG ordering and detects cycles cleanly without recursion depth risk.",
+    "edgeCases": [
+      "Self-loop cycle",
+      "Disconnected graph with 0 edges",
+      "Multiple independent sources"
+    ],
+    "xpReward": 20,
+    "displayOrder": 56,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nadj = [[] for _ in range(n)]\nindeg = [0] * n\nfor i in range(m):\n    u, v = d[2 + 2*i], d[3 + 2*i]\n    adj[u].append(v); indeg[v] += 1\nh = [i for i in range(n) if indeg[i] == 0]\nheapq.heapify(h)\nout = []\nwhile h:\n    u = heapq.heappop(h)\n    out.append(str(u))\n    for v in adj[u]:\n        indeg[v] -= 1\n        if indeg[v] == 0: heapq.heappush(h, v)\nprint(\" \".join(out) if len(out) == n else \"CYCLE\")\n",
+    "referenceSolutions": {
+      "python": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nadj = [[] for _ in range(n)]\nindeg = [0] * n\nfor i in range(m):\n    u, v = d[2 + 2*i], d[3 + 2*i]\n    adj[u].append(v); indeg[v] += 1\nh = [i for i in range(n) if indeg[i] == 0]\nheapq.heapify(h)\nout = []\nwhile h:\n    u = heapq.heappop(h)\n    out.append(str(u))\n    for v in adj[u]:\n        indeg[v] -= 1\n        if indeg[v] == 0: heapq.heappush(h, v)\nprint(\" \".join(out) if len(out) == n else \"CYCLE\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 4\n0 1\n0 2\n1 3\n2 3",
+        "expectedOutput": "0 1 2 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\n0 1\n1 0",
+        "expectedOutput": "CYCLE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 0",
+        "expectedOutput": "0 1 2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1\n0 0",
+        "expectedOutput": "CYCLE",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 4\n4 3\n3 2\n2 1\n1 0",
+        "expectedOutput": "4 3 2 1 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 2\n2 0\n3 1",
+        "expectedOutput": "2 0 3 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 5\n0 1\n1 2\n2 3\n3 1\n3 4",
+        "expectedOutput": "CYCLE",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-039",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-graph-bipartite-check",
+    "title": "Check If Undirected Graph Is Bipartite",
+    "subjectSlug": "dsa",
+    "topicSlug": "queues",
+    "topicLabel": "Graphs",
+    "subtopic": "Two-Coloring BFS",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Bipartite 2-Coloring)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Graph Traversals (BFS, DFS)",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Two-Coloring BFS",
+    "interviewPatterns": [
+      "Graphs"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(V + E)",
+    "spaceComplexity": "O(V + E)",
+    "approachSummary": "Iterate over all vertices; for each uncolored node run BFS assigning alternating colors 0/1 and fail immediately if an edge links two same-color vertices.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: GATE Concept Practice (Bipartite 2-Coloring)\n\nGiven an undirected graph with n vertices (0..n-1) and m edges (possibly disconnected), determine whether it is bipartite (2-colorable, equivalently contains no odd-length cycle). Print YES or NO.",
+    "constraintsText": "1 <= n <= 10^5; 0 <= m <= 2 * 10^5.",
+    "inputFormat": "Line 1: n m. Next m lines: u v.",
+    "outputFormat": "YES or NO.",
+    "sampleInput": "4 4\n0 1\n1 2\n2 3\n3 0",
+    "sampleOutput": "YES",
+    "sampleExplanations": [
+      "Even cycle (length 4) 2-colors cleanly -> YES.",
+      "Triangle (length 3 odd cycle) cannot be 2-colored -> NO."
+    ],
+    "explanation": "Checking every connected component ensures disconnected graphs containing an odd cycle in a secondary component are still caught.",
+    "edgeCases": [
+      "Self-loop (odd cycle of length 1 -> NO)",
+      "Disconnected odd cycle",
+      "Star graph/tree (always YES)",
+      "Empty edges"
+    ],
+    "xpReward": 20,
+    "displayOrder": 57,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nadj = [[] for _ in range(n)]\nfor i in range(m):\n    u, v = d[2 + 2*i], d[3 + 2*i]\n    if u == v:\n        print(\"NO\"); sys.exit(0)\n    adj[u].append(v); adj[v].append(u)\ncol = [-1] * n\nfor s in range(n):\n    if col[s] != -1: continue\n    col[s] = 0\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in adj[u]:\n            if col[v] == -1:\n                col[v] = 1 - col[u]; q.append(v)\n            elif col[v] == col[u]:\n                print(\"NO\"); sys.exit(0)\nprint(\"YES\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nadj = [[] for _ in range(n)]\nfor i in range(m):\n    u, v = d[2 + 2*i], d[3 + 2*i]\n    if u == v:\n        print(\"NO\"); sys.exit(0)\n    adj[u].append(v); adj[v].append(u)\ncol = [-1] * n\nfor s in range(n):\n    if col[s] != -1: continue\n    col[s] = 0\n    q = deque([s])\n    while q:\n        u = q.popleft()\n        for v in adj[u]:\n            if col[v] == -1:\n                col[v] = 1 - col[u]; q.append(v)\n            elif col[v] == col[u]:\n                print(\"NO\"); sys.exit(0)\nprint(\"YES\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 4\n0 1\n1 2\n2 3\n3 0",
+        "expectedOutput": "YES",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3\n0 1\n1 2\n2 0",
+        "expectedOutput": "NO",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 0",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1\n0 0",
+        "expectedOutput": "NO",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 4\n0 1\n2 3\n3 4\n4 2",
+        "expectedOutput": "NO",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6 5\n0 1\n1 2\n3 4\n4 5\n5 3",
+        "expectedOutput": "NO",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 4\n0 1\n0 2\n0 3\n0 4",
+        "expectedOutput": "YES",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-040",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-graph-kruskal-mst-cost",
+    "title": "Minimum Spanning Tree Cost (Kruskal + DSU)",
+    "subjectSlug": "dsa",
+    "topicSlug": "sorting",
+    "topicLabel": "Graphs & MST",
+    "subtopic": "Kruskal's Algorithm",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Kruskal MST)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Minimum Spanning Trees (Kruskal, Prim)",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Kruskal's Algorithm",
+    "interviewPatterns": [
+      "Graphs",
+      "Greedy"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(E log E)",
+    "spaceComplexity": "O(V + E)",
+    "approachSummary": "Sort edges by ascending weight, greedily add edge (u, v) iff find(u) != find(v), and check used_edges == n - 1.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Kruskal MST)\n\nGiven an undirected weighted graph with n vertices (0..n-1) and m edges (u, v, w), compute the total weight of a Minimum Spanning Tree using Kruskal's algorithm with Disjoint Set Union. Print DISCONNECTED if the graph is not connected.",
+    "constraintsText": "1 <= n <= 10^5; 0 <= m <= 2 * 10^5; -10^9 <= w <= 10^9.",
+    "inputFormat": "Line 1: n m. Next m lines: u v w.",
+    "outputFormat": "Total MST weight integer, or DISCONNECTED.",
+    "sampleInput": "4 5\n0 1 10\n0 2 6\n0 3 5\n1 3 15\n2 3 4",
+    "sampleOutput": "19",
+    "sampleExplanations": [
+      "Edges chosen: (2,3,4), (0,3,5), (0,1,10) -> total cost 19.",
+      "Vertex 2 is isolated -> DISCONNECTED."
+    ],
+    "explanation": "Kruskal's algorithm works correctly even with negative edge weights and parallel edges, stopping cleanly once n - 1 edges form a spanning tree.",
+    "edgeCases": [
+      "Single vertex n=1 (MST cost 0)",
+      "Negative edge weights",
+      "Parallel edges",
+      "Disconnected graph"
+    ],
+    "xpReward": 20,
+    "displayOrder": 58,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nedges = [(d[4 + 3*i], d[2 + 3*i], d[3 + 3*i]) for i in range(m)]\nedges.sort()\np = list(range(n))\nsz = [1] * n\ndef find(x):\n    while p[x] != x:\n        p[x] = p[p[x]]; x = p[x]\n    return x\ncost = used = 0\nfor w, u, v in edges:\n    ru, rv = find(u), find(v)\n    if ru != rv:\n        if sz[ru] < sz[rv]: ru, rv = rv, ru\n        p[rv] = ru; sz[ru] += sz[rv]\n        cost += w; used += 1\n        if used == n - 1: break\nprint(cost if used == n - 1 else \"DISCONNECTED\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nedges = [(d[4 + 3*i], d[2 + 3*i], d[3 + 3*i]) for i in range(m)]\nedges.sort()\np = list(range(n))\nsz = [1] * n\ndef find(x):\n    while p[x] != x:\n        p[x] = p[p[x]]; x = p[x]\n    return x\ncost = used = 0\nfor w, u, v in edges:\n    ru, rv = find(u), find(v)\n    if ru != rv:\n        if sz[ru] < sz[rv]: ru, rv = rv, ru\n        p[rv] = ru; sz[ru] += sz[rv]\n        cost += w; used += 1\n        if used == n - 1: break\nprint(cost if used == n - 1 else \"DISCONNECTED\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 5\n0 1 10\n0 2 6\n0 3 5\n1 3 15\n2 3 4",
+        "expectedOutput": "19",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 1\n0 1 5",
+        "expectedOutput": "DISCONNECTED",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 0",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 3\n0 1 -5\n1 2 -3\n0 2 10",
+        "expectedOutput": "-8",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4 6\n0 1 1\n1 2 1\n2 3 1\n3 0 1\n0 2 1\n1 3 1",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 4\n0 1 100\n0 1 5\n1 2 2\n0 2 50",
+        "expectedOutput": "7",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 1\n0 1 1000000000",
+        "expectedOutput": "1000000000",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-041",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-graph-floyd-warshall-apsp",
+    "title": "All-Pairs Shortest Paths (Floyd-Warshall)",
+    "subjectSlug": "dsa",
+    "topicSlug": "queues",
+    "topicLabel": "Graphs & DP",
+    "subtopic": "Floyd-Warshall & Negative Cycle",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Floyd-Warshall)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Shortest Paths (Dijkstra, Bellman-Ford, Floyd-Warshall)",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Floyd-Warshall & Negative Cycle",
+    "interviewPatterns": [
+      "Graphs",
+      "Dynamic Programming"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n^3)",
+    "spaceComplexity": "O(n^2)",
+    "approachSummary": "Initialize dist[i][i] = 0 and take min for parallel edges; relax dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) only when both halves are reachable; check any dist[i][i] < 0 for negative cycle.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Floyd-Warshall)\n\nGiven a directed weighted graph with n vertices (0..n-1) and m edges (possibly negative weights and parallel edges), compute all-pairs shortest paths via Floyd-Warshall. If a negative-weight cycle exists print NEG_CYCLE; otherwise print an n x n matrix using 'INF' for unreachable pairs.",
+    "constraintsText": "1 <= n <= 120; 0 <= m <= 5000; -10^6 <= w <= 10^6.",
+    "inputFormat": "Line 1: n m. Next m lines: u v w.",
+    "outputFormat": "NEG_CYCLE, or n lines of n space-separated distances/INF.",
+    "sampleInput": "4 5\n0 1 5\n0 3 10\n1 2 3\n2 3 1\n3 0 2",
+    "sampleOutput": "0 5 8 9\n6 0 3 4\n3 8 0 1\n2 7 10 0",
+    "sampleExplanations": [
+      "Shortest 0->3 is 0->1->2->3 (cost 9), shorter than direct edge 10.",
+      "Cycle 0->1->2->0 has weight 1-3+1 = -1 -> NEG_CYCLE."
+    ],
+    "explanation": "Always guard against INF + negative_edge corruption by checking dist[i][k] < INF and dist[k][j] < INF before adding.",
+    "edgeCases": [
+      "Parallel edges (keep min)",
+      "Zero-weight cycle (NOT negative!)",
+      "Negative self-loop",
+      "Unreachable INF cells"
+    ],
+    "xpReward": 35,
+    "displayOrder": 59,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nINF = 10**18\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\ndist = [[INF] * n for _ in range(n)]\nfor i in range(n): dist[i][i] = 0\nfor i in range(m):\n    u, v, w = d[2 + 3*i], d[3 + 3*i], d[4 + 3*i]\n    if w < dist[u][v]: dist[u][v] = w\nfor k in range(n):\n    dk = dist[k]\n    for i in range(n):\n        dik = dist[i][k]\n        if dik == INF: continue\n        di = dist[i]\n        for j in range(n):\n            if dk[j] < INF and dik + dk[j] < di[j]:\n                di[j] = dik + dk[j]\nif any(dist[i][i] < 0 for i in range(n)):\n    print(\"NEG_CYCLE\")\nelse:\n    for row in dist:\n        print(\" \".join(\"INF\" if v == INF else str(v) for v in row))\n",
+    "referenceSolutions": {
+      "python": "import sys\nINF = 10**18\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\ndist = [[INF] * n for _ in range(n)]\nfor i in range(n): dist[i][i] = 0\nfor i in range(m):\n    u, v, w = d[2 + 3*i], d[3 + 3*i], d[4 + 3*i]\n    if w < dist[u][v]: dist[u][v] = w\nfor k in range(n):\n    dk = dist[k]\n    for i in range(n):\n        dik = dist[i][k]\n        if dik == INF: continue\n        di = dist[i]\n        for j in range(n):\n            if dk[j] < INF and dik + dk[j] < di[j]:\n                di[j] = dik + dk[j]\nif any(dist[i][i] < 0 for i in range(n)):\n    print(\"NEG_CYCLE\")\nelse:\n    for row in dist:\n        print(\" \".join(\"INF\" if v == INF else str(v) for v in row))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 5\n0 1 5\n0 3 10\n1 2 3\n2 3 1\n3 0 2",
+        "expectedOutput": "0 5 8 9\n6 0 3 4\n3 8 0 1\n2 7 10 0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3\n0 1 1\n1 2 -3\n2 0 1",
+        "expectedOutput": "NEG_CYCLE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 0",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 0",
+        "expectedOutput": "0 INF INF\nINF 0 INF\nINF INF 0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 2\n0 1 10\n0 1 3",
+        "expectedOutput": "0 3\nINF 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 2\n0 1 -5\n1 2 2",
+        "expectedOutput": "0 -5 -3\nINF 0 2\nINF INF 0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 3\n0 1 2\n1 2 2\n2 0 -4",
+        "expectedOutput": "0 2 4\n-2 0 2\n-4 -2 0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-042",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-graph-bridges-tarjan",
+    "title": "Find Critical Bridges in Undirected Graph (Tarjan)",
+    "subjectSlug": "dsa",
+    "topicSlug": "recursion",
+    "topicLabel": "Graphs",
+    "subtopic": "Tarjan's Low-Link Bridges",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Bridges / Cut-Edges)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Graphs",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Tarjan's Low-Link Bridges",
+    "interviewPatterns": [
+      "Graphs"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(V + E)",
+    "spaceComplexity": "O(V + E)",
+    "approachSummary": "Run iterative Tarjan DFS computing discovery time disc[u] and low-link low[u]; tree edge (u, v) is a bridge iff low[v] > disc[u].",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: GATE Concept Practice (Bridges / Cut-Edges)\n\nGiven a simple undirected graph (no self-loops or parallel edges) with n vertices (0..n-1) and m edges, find all bridges (cut-edges whose removal increases the number of connected components). Normalize each bridge as (u, v) with u < v, sort ascending by (u, v), and print one per line, or NONE if no bridges exist.",
+    "constraintsText": "1 <= n <= 50000; 0 <= m <= 10^5.",
+    "inputFormat": "Line 1: n m. Next m lines: u v.",
+    "outputFormat": "Sorted bridge edges 'u v' one per line, or NONE.",
+    "sampleInput": "4 4\n0 1\n1 2\n2 0\n1 3",
+    "sampleOutput": "1 3",
+    "sampleExplanations": [
+      "Cycle 0-1-2 keeps those edges resilient; removing (1, 3) disconnects vertex 3 -> '1 3'.",
+      "Every edge sits inside a cycle -> NONE."
+    ],
+    "explanation": "Using an explicit DFS stack avoids stack-overflow crashes on 50,000-vertex path graphs.",
+    "edgeCases": [
+      "Disconnected components",
+      "All edges are bridges (tree)",
+      "Zero bridges (biconnected cycle)",
+      "Single node"
+    ],
+    "xpReward": 35,
+    "displayOrder": 60,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nadj = [[] for _ in range(n)]\nfor i in range(m):\n    u, v = d[2 + 2*i], d[3 + 2*i]\n    adj[u].append(v); adj[v].append(u)\ndisc = [-1] * n\nlow = [0] * n\nparent = [-1] * n\ntimer = 0\nbridges = []\nfor s in range(n):\n    if disc[s] != -1: continue\n    disc[s] = low[s] = timer; timer += 1\n    st = [(s, 0)]\n    while st:\n        u, idx = st[-1]\n        if idx < len(adj[u]):\n            st[-1] = (u, idx + 1)\n            v = adj[u][idx]\n            if v == parent[u]: continue\n            if disc[v] == -1:\n                parent[v] = u\n                disc[v] = low[v] = timer; timer += 1\n                st.append((v, 0))\n            else:\n                if disc[v] < low[u]: low[u] = disc[v]\n        else:\n            st.pop()\n            p = parent[u]\n            if p != -1:\n                if low[u] < low[p]: low[p] = low[u]\n                if low[u] > disc[p]:\n                    bridges.append((min(p, u), max(p, u)))\nbridges.sort()\nprint(\"\\n\".join(f\"{u} {v}\" for u, v in bridges) if bridges else \"NONE\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\nadj = [[] for _ in range(n)]\nfor i in range(m):\n    u, v = d[2 + 2*i], d[3 + 2*i]\n    adj[u].append(v); adj[v].append(u)\ndisc = [-1] * n\nlow = [0] * n\nparent = [-1] * n\ntimer = 0\nbridges = []\nfor s in range(n):\n    if disc[s] != -1: continue\n    disc[s] = low[s] = timer; timer += 1\n    st = [(s, 0)]\n    while st:\n        u, idx = st[-1]\n        if idx < len(adj[u]):\n            st[-1] = (u, idx + 1)\n            v = adj[u][idx]\n            if v == parent[u]: continue\n            if disc[v] == -1:\n                parent[v] = u\n                disc[v] = low[v] = timer; timer += 1\n                st.append((v, 0))\n            else:\n                if disc[v] < low[u]: low[u] = disc[v]\n        else:\n            st.pop()\n            p = parent[u]\n            if p != -1:\n                if low[u] < low[p]: low[p] = low[u]\n                if low[u] > disc[p]:\n                    bridges.append((min(p, u), max(p, u)))\nbridges.sort()\nprint(\"\\n\".join(f\"{u} {v}\" for u, v in bridges) if bridges else \"NONE\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 4\n0 1\n1 2\n2 0\n1 3",
+        "expectedOutput": "1 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3\n0 1\n1 2\n2 0",
+        "expectedOutput": "NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 0",
+        "expectedOutput": "NONE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 3\n0 1\n1 2\n2 3",
+        "expectedOutput": "0 1\n1 2\n2 3",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 5\n0 1\n1 2\n2 0\n2 3\n3 4",
+        "expectedOutput": "2 3\n3 4",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6 6\n0 1\n1 2\n2 0\n3 4\n4 5\n5 3",
+        "expectedOutput": "NONE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 1\n1 0",
+        "expectedOutput": "0 1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-043",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-dp-coin-change-min",
+    "title": "Minimum Coins to Make Amount (Unbounded DP)",
+    "subjectSlug": "dsa",
+    "topicSlug": "arrays",
+    "topicLabel": "Dynamic Programming",
+    "subtopic": "Unbounded Knapsack",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE",
+      "BEU"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Coin Change DP)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Dynamic Programming",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Unbounded Knapsack",
+    "interviewPatterns": [
+      "Dynamic Programming"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n * A)",
+    "spaceComplexity": "O(A)",
+    "approachSummary": "Initialize dp[0] = 0 and dp[1..A] = INF; iterate each amount a from coin to A updating dp[a] = min(dp[a], dp[a - coin] + 1).",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice · BEU Semester Practice\nProvenance: GATE Concept Practice (Coin Change DP)\n\nGiven n coin denominations (unlimited supply of each) and target amount A, find the minimum number of coins required to sum exactly to A. Print -1 if A cannot be formed.",
+    "constraintsText": "1 <= n <= 100; 0 <= A <= 10^4; 1 <= coin[i] <= 10^5.",
+    "inputFormat": "Line 1: n A. Line 2: n positive coin values.",
+    "outputFormat": "Minimum coin count, or -1.",
+    "sampleInput": "3 11\n1 2 5",
+    "sampleOutput": "3",
+    "sampleExplanations": [
+      "5 + 5 + 1 = 11 uses 3 coins.",
+      "Greedy picks 4+1+1 (3 coins), whereas DP finds optimal 3+3 (2 coins)!"
+    ],
+    "explanation": "The {1, 3, 4} for A=6 counterexample proves greedy largest-coin-first fails in general, motivating Dynamic Programming.",
+    "edgeCases": [
+      "Amount A = 0 (0 coins)",
+      "Greedy-fails case {1,3,4} A=6",
+      "Impossible amount (-1)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 61,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, A = d[0], d[1]\ncoins = d[2:2 + n]\nINF = A + 1\ndp = [INF] * (A + 1)\ndp[0] = 0\nfor c in coins:\n    for a in range(c, A + 1):\n        if dp[a - c] + 1 < dp[a]:\n            dp[a] = dp[a - c] + 1\nprint(-1 if dp[A] > A else dp[A])\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, A = d[0], d[1]\ncoins = d[2:2 + n]\nINF = A + 1\ndp = [INF] * (A + 1)\ndp[0] = 0\nfor c in coins:\n    for a in range(c, A + 1):\n        if dp[a - c] + 1 < dp[a]:\n            dp[a] = dp[a - c] + 1\nprint(-1 if dp[A] > A else dp[A])\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 11\n1 2 5",
+        "expectedOutput": "3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 6\n1 3 4",
+        "expectedOutput": "2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 3\n2",
+        "expectedOutput": "-1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 0\n5 10",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 1\n1",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 100\n7 11 13",
+        "expectedOutput": "8",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 7\n2 4",
+        "expectedOutput": "-1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-044",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-dp-lis-nlogn",
+    "title": "Longest Increasing Subsequence Length (O(n log n))",
+    "subjectSlug": "dsa",
+    "topicSlug": "arrays",
+    "topicLabel": "Dynamic Programming & Binary Search",
+    "subtopic": "Patience Sorting LIS",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (LIS O(n log n))",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Dynamic Programming",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Patience Sorting LIS",
+    "interviewPatterns": [
+      "Dynamic Programming",
+      "Binary Search"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Maintain tails[k] = minimum possible tail of any strictly increasing subsequence of length k+1; use bisect_left (strict!) to replace or append.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: GATE Concept Practice (LIS O(n log n))\n\nGiven n integers, find the length of the longest STRICTLY increasing subsequence in O(n log n) time using patience sorting tails + binary search.",
+    "constraintsText": "1 <= n <= 2 * 10^5; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n integers.",
+    "outputFormat": "Integer length of LIS.",
+    "sampleInput": "8\n10 9 2 5 3 7 101 18",
+    "sampleOutput": "4",
+    "sampleExplanations": [
+      "Subsequence [2, 3, 7, 101] (or [2, 3, 7, 18]) has length 4.",
+      "Strict increasing forbids equal elements -> length 1."
+    ],
+    "explanation": "Using bisect_left enforces strict inequality; switching to bisect_right computes longest non-decreasing subsequence instead.",
+    "edgeCases": [
+      "All equal values (length 1)",
+      "Strictly decreasing (length 1)",
+      "Negative values",
+      "Singleton"
+    ],
+    "xpReward": 20,
+    "displayOrder": 62,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, bisect\nd = list(map(int, sys.stdin.read().split()))\ntails = []\nfor x in d[1:1 + d[0]]:\n    pos = bisect.bisect_left(tails, x)\n    if pos == len(tails): tails.append(x)\n    else: tails[pos] = x\nprint(len(tails))\n",
+    "referenceSolutions": {
+      "python": "import sys, bisect\nd = list(map(int, sys.stdin.read().split()))\ntails = []\nfor x in d[1:1 + d[0]]:\n    pos = bisect.bisect_left(tails, x)\n    if pos == len(tails): tails.append(x)\n    else: tails[pos] = x\nprint(len(tails))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "8\n10 9 2 5 3 7 101 18",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\n7 7 7 7 7",
+        "expectedOutput": "1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n-5",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n5 4 3 2 1",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\n1 2 3 4 5",
+        "expectedOutput": "5",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\n0 1 0 3 2 3",
+        "expectedOutput": "4",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "6\n-10 -5 -6 -2 0 -1",
+        "expectedOutput": "4",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-045",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-dp-matrix-chain-mult",
+    "title": "Matrix Chain Multiplication Minimum Cost",
+    "subjectSlug": "dsa",
+    "topicSlug": "arrays",
+    "topicLabel": "Dynamic Programming",
+    "subtopic": "Interval DP (MCM)",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Matrix Chain Multiplication)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Dynamic Programming",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Interval DP (MCM)",
+    "interviewPatterns": [
+      "Dynamic Programming"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n^3)",
+    "spaceComplexity": "O(n^2)",
+    "approachSummary": "Interval DP over chain length L = 2..n: dp[i][j] = min over k in [i, j-1] of dp[i][k] + dp[k+1][j] + p[i]*p[k+1]*p[j+1].",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Matrix Chain Multiplication)\n\nGiven n matrices A_1..A_n where matrix A_i has dimensions p[i-1] x p[i] (described by n + 1 integers p[0..n]), compute the MINIMUM number of scalar multiplications needed to compute the chain product A_1 * A_2 * ... * A_n.",
+    "constraintsText": "1 <= n <= 200; 1 <= p[i] <= 10^4.",
+    "inputFormat": "Line 1: n (number of matrices). Line 2: n + 1 positive dimension integers p[0..n].",
+    "outputFormat": "Minimum scalar multiplications.",
+    "sampleInput": "3\n10 30 5 60",
+    "sampleOutput": "4500",
+    "sampleExplanations": [
+      "(A1*A2)*A3 = 10*30*5 + 10*5*60 = 4500 vs A1*(A2*A3) = 27000 -> 4500.",
+      "Optimal parenthesization costs 26000 scalar multiplications."
+    ],
+    "explanation": "MCM is a flagship GATE Algorithms & BEU DAA problem illustrating optimal substructure over contiguous intervals.",
+    "edgeCases": [
+      "Single matrix (cost 0)",
+      "Two matrices (single product)",
+      "Large 10^4^3 = 10^12 cost requiring 64-bit integer"
+    ],
+    "xpReward": 35,
+    "displayOrder": 63,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\np = d[1:2 + n]\ndp = [[0] * n for _ in range(n)]\nfor length in range(2, n + 1):\n    for i in range(n - length + 1):\n        j = i + length - 1\n        best = 10**30\n        pi = p[i] * p[j + 1]\n        for k in range(i, j):\n            cost = dp[i][k] + dp[k + 1][j] + pi * p[k + 1]\n            if cost < best: best = cost\n        dp[i][j] = best\nprint(dp[0][n - 1])\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\np = d[1:2 + n]\ndp = [[0] * n for _ in range(n)]\nfor length in range(2, n + 1):\n    for i in range(n - length + 1):\n        j = i + length - 1\n        best = 10**30\n        pi = p[i] * p[j + 1]\n        for k in range(i, j):\n            cost = dp[i][k] + dp[k + 1][j] + pi * p[k + 1]\n            if cost < best: best = cost\n        dp[i][j] = best\nprint(dp[0][n - 1])\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n10 30 5 60",
+        "expectedOutput": "4500",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n40 20 30 10 30",
+        "expectedOutput": "26000",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n10 20",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\n10 20 30",
+        "expectedOutput": "6000",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\n10 20 30 40",
+        "expectedOutput": "18000",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\n10 20 30 40 30",
+        "expectedOutput": "30000",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n10000 10000 10000 10000",
+        "expectedOutput": "2000000000000",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-046",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-bt-subsets-sum-k",
+    "title": "Count Subsets Equal to Target Sum (mod 10^9+7)",
+    "subjectSlug": "dsa",
+    "topicSlug": "recursion",
+    "topicLabel": "Backtracking & DP",
+    "subtopic": "Subset Counting With Zeroes",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Subset Sum DP)",
+    "sourceName": "https://gate2026.iitg.ac.in/",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Dynamic Programming",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Subset Counting With Zeroes",
+    "interviewPatterns": [
+      "Dynamic Programming",
+      "Recursion & Backtracking"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n * T)",
+    "spaceComplexity": "O(T)",
+    "approachSummary": "Initialize dp[0] = 1; for each x iterate s DOWN from T to x updating dp[s] = (dp[s] + dp[s - x]) % MOD. Iterating downward automatically doubles dp[s] when x == 0!",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Subset Sum DP)\n\nGiven n NON-NEGATIVE integers (note: zeros MAY appear!) and target sum T, count the number of index subsets summing strictly to T, modulo 10^9 + 7.",
+    "constraintsText": "1 <= n <= 200; 0 <= T <= 10^4; 0 <= a[i] <= 10^4.",
+    "inputFormat": "Line 1: n T. Line 2: n non-negative integers.",
+    "outputFormat": "Subset count modulo 10^9 + 7.",
+    "sampleInput": "4 10\n2 3 5 6",
+    "sampleOutput": "1",
+    "sampleExplanations": [
+      "Only {2,3,5} sums to 10 -> 1.",
+      "Subsets summing to 0: {}, {0_a}, {0_b}, {0_a,0_b} -> 4 (2^2!)."
+    ],
+    "explanation": "Skipping zeroes or assuming dp[0] always stays 1 is a classic bug: every zero doubles the count of subsets for every reachable sum.",
+    "edgeCases": [
+      "Multiple zeros in array",
+      "Target T = 0",
+      "No subsets match",
+      "Modulo 10^9+7"
+    ],
+    "xpReward": 20,
+    "displayOrder": 64,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nMOD = 10**9 + 7\nd = list(map(int, sys.stdin.read().split()))\nn, T = d[0], d[1]\ndp = [0] * (T + 1)\ndp[0] = 1\nfor x in d[2:2 + n]:\n    if x > T: continue\n    for s in range(T, x - 1, -1):\n        dp[s] = (dp[s] + dp[s - x]) % MOD\nprint(dp[T])\n",
+    "referenceSolutions": {
+      "python": "import sys\nMOD = 10**9 + 7\nd = list(map(int, sys.stdin.read().split()))\nn, T = d[0], d[1]\ndp = [0] * (T + 1)\ndp[0] = 1\nfor x in d[2:2 + n]:\n    if x > T: continue\n    for s in range(T, x - 1, -1):\n        dp[s] = (dp[s] + dp[s - x]) % MOD\nprint(dp[T])\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 10\n2 3 5 6",
+        "expectedOutput": "1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 0\n0 0 1",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 1\n0 0 1 0",
+        "expectedOutput": "8",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 5\n1 2 3 4 5",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 10\n1 2 3",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 0\n0",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 0\n5",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DSA-047",
+    "packId": "stage21-master-bank",
+    "slug": "dsa-bt-sudoku-solver-check",
+    "title": "Solve 9x9 Sudoku Grid (Backtracking)",
+    "subjectSlug": "dsa",
+    "topicSlug": "recursion",
+    "topicLabel": "Backtracking",
+    "subtopic": "Constraint Bitmask Search",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Backtracking)",
+    "sourceName": "BEU Connect — Data Structure & Algorithms (105302) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Constraint Bitmask Search",
+    "interviewPatterns": [
+      "Recursion & Backtracking",
+      "Bit Manipulation"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(9^empty) with aggressive MRV + bitmask pruning",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Track 9-bit availability masks for each row, column, and 3x3 box; always branch on the empty cell with the fewest legal candidates (MRV heuristic).",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common interview pattern (Backtracking)\n\nGiven a valid 9x9 Sudoku puzzle with digits '1'..'9' and '0' denoting empty cells (guaranteed unique solution), solve it using backtracking with row/column/box bitmasks and print the completed 9x9 grid as 9 rows of 9 space-separated digits.",
+    "constraintsText": "Standard 9x9 Sudoku with a unique solution.",
+    "inputFormat": "9 lines, each containing 9 space-separated integers in 0..9.",
+    "outputFormat": "9 lines of 9 space-separated solved digits in 1..9.",
+    "sampleInput": "5 3 0 0 7 0 0 0 0\n6 0 0 1 9 5 0 0 0\n0 9 8 0 0 0 0 6 0\n8 0 0 0 6 0 0 0 3\n4 0 0 8 0 3 0 0 1\n7 0 0 0 2 0 0 0 6\n0 6 0 0 0 0 2 8 0\n0 0 0 4 1 9 0 0 5\n0 0 0 0 8 0 0 7 9",
+    "sampleOutput": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9",
+    "sampleExplanations": [
+      "Each row, column, and 3x3 subgrid contains digits 1..9 exactly once.",
+      "MRV (minimum remaining values) + bitmasks solves the second puzzle instantly."
+    ],
+    "explanation": "Combining bitmask constraint checks with Minimum Remaining Values shrinks backtracking search trees by orders of magnitude even on hard puzzles.",
+    "edgeCases": [
+      "Already solved grid",
+      "Single blank cell",
+      "Very sparse hard puzzles"
+    ],
+    "xpReward": 35,
+    "displayOrder": 65,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp",
+      "c",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nnums = list(map(int, sys.stdin.read().split()))\ng = [nums[i*9:(i+1)*9] for i in range(9)]\nrm = [0] * 9; cm = [0] * 9; bm = [0] * 9\nempties = []\nfor r in range(9):\n    for c in range(9):\n        v = g[r][c]\n        if v == 0: empties.append((r, c))\n        else:\n            b = 1 << v\n            rm[r] |= b; cm[c] |= b; bm[(r // 3) * 3 + c // 3] |= b\nALL = 0x3FE\ndef dfs():\n    best_idx = -1; best_cnt = 10; best_mask = 0\n    for idx, (r, c) in enumerate(empties):\n        if g[r][c] != 0: continue\n        bi = (r // 3) * 3 + c // 3\n        avail = ALL & ~(rm[r] | cm[c] | bm[bi])\n        cnt = avail.bit_count()\n        if cnt == 0: return False\n        if cnt < best_cnt:\n            best_cnt = cnt; best_idx = idx; best_mask = avail\n            if cnt == 1: break\n    if best_idx == -1: return True\n    r, c = empties[best_idx]\n    bi = (r // 3) * 3 + c // 3\n    m = best_mask\n    while m:\n        bit = m & -m\n        m -= bit\n        v = bit.bit_length() - 1\n        g[r][c] = v; rm[r] |= bit; cm[c] |= bit; bm[bi] |= bit\n        if dfs(): return True\n        g[r][c] = 0; rm[r] ^= bit; cm[c] ^= bit; bm[bi] ^= bit\n    return False\ndfs()\nfor row in g:\n    print(\" \".join(map(str, row)))\n",
+    "referenceSolutions": {
+      "python": "import sys\nnums = list(map(int, sys.stdin.read().split()))\ng = [nums[i*9:(i+1)*9] for i in range(9)]\nrm = [0] * 9; cm = [0] * 9; bm = [0] * 9\nempties = []\nfor r in range(9):\n    for c in range(9):\n        v = g[r][c]\n        if v == 0: empties.append((r, c))\n        else:\n            b = 1 << v\n            rm[r] |= b; cm[c] |= b; bm[(r // 3) * 3 + c // 3] |= b\nALL = 0x3FE\ndef dfs():\n    best_idx = -1; best_cnt = 10; best_mask = 0\n    for idx, (r, c) in enumerate(empties):\n        if g[r][c] != 0: continue\n        bi = (r // 3) * 3 + c // 3\n        avail = ALL & ~(rm[r] | cm[c] | bm[bi])\n        cnt = avail.bit_count()\n        if cnt == 0: return False\n        if cnt < best_cnt:\n            best_cnt = cnt; best_idx = idx; best_mask = avail\n            if cnt == 1: break\n    if best_idx == -1: return True\n    r, c = empties[best_idx]\n    bi = (r // 3) * 3 + c // 3\n    m = best_mask\n    while m:\n        bit = m & -m\n        m -= bit\n        v = bit.bit_length() - 1\n        g[r][c] = v; rm[r] |= bit; cm[c] |= bit; bm[bi] |= bit\n        if dfs(): return True\n        g[r][c] = 0; rm[r] ^= bit; cm[c] ^= bit; bm[bi] ^= bit\n    return False\ndfs()\nfor row in g:\n    print(\" \".join(map(str, row)))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 3 0 0 7 0 0 0 0\n6 0 0 1 9 5 0 0 0\n0 9 8 0 0 0 0 6 0\n8 0 0 0 6 0 0 0 3\n4 0 0 8 0 3 0 0 1\n7 0 0 0 2 0 0 0 6\n0 6 0 0 0 0 2 8 0\n0 0 0 4 1 9 0 0 5\n0 0 0 0 8 0 0 7 9",
+        "expectedOutput": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 0 3 0 2 0 6 0 0\n9 0 0 3 0 5 0 0 1\n0 0 1 8 0 6 4 0 0\n0 0 8 1 0 2 9 0 0\n7 0 0 0 0 0 0 0 8\n0 0 6 7 0 8 2 0 0\n0 0 2 6 0 9 5 0 0\n8 0 0 2 0 3 0 0 9\n0 0 5 0 1 0 3 0 0",
+        "expectedOutput": "4 8 3 9 2 1 6 5 7\n9 6 7 3 4 5 8 2 1\n2 5 1 8 7 6 4 9 3\n5 4 8 1 3 2 9 7 6\n7 2 9 5 6 4 1 3 8\n1 3 6 7 9 8 2 4 5\n3 7 2 6 8 9 5 1 4\n8 1 4 2 5 3 7 6 9\n6 9 5 4 1 7 3 8 2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9",
+        "expectedOutput": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 0",
+        "expectedOutput": "5 3 4 6 7 8 9 1 2\n6 7 2 1 9 5 3 4 8\n1 9 8 3 4 2 5 6 7\n8 5 9 7 6 1 4 2 3\n4 2 6 8 5 3 7 9 1\n7 1 3 9 2 4 8 5 6\n9 6 1 5 3 7 2 8 4\n2 8 7 4 1 9 6 3 5\n3 4 5 2 8 6 1 7 9",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 0 0 0 8 0 3 0 0\n0 6 0 0 7 0 0 8 4\n0 3 0 5 0 0 2 0 9\n0 0 0 1 0 5 4 0 8\n0 0 0 0 0 0 0 0 0\n4 0 2 7 0 6 0 0 0\n3 0 1 0 0 7 0 4 0\n7 2 0 0 4 0 0 6 0\n0 0 4 0 1 0 0 0 3",
+        "expectedOutput": "2 4 5 9 8 1 3 7 6\n1 6 9 2 7 3 5 8 4\n8 3 7 5 6 4 2 1 9\n9 7 6 1 2 5 4 3 8\n5 1 3 4 9 8 6 2 7\n4 8 2 7 3 6 9 5 1\n3 9 1 6 5 7 8 4 2\n7 2 8 3 4 9 1 6 5\n6 5 4 8 1 2 7 9 3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "0 0 0 0 0 0 9 0 7\n0 0 0 4 2 0 1 8 0\n0 0 0 7 0 5 0 2 6\n1 0 0 9 0 4 0 0 0\n0 5 0 0 0 0 0 4 0\n0 0 0 5 0 7 0 0 9\n9 2 0 1 0 8 0 0 0\n0 3 4 0 5 9 0 0 0\n5 0 7 0 0 0 0 0 0",
+        "expectedOutput": "4 6 2 8 3 1 9 5 7\n7 9 5 4 2 6 1 8 3\n3 8 1 7 9 5 4 2 6\n1 7 3 9 8 4 2 6 5\n6 5 9 3 1 2 7 4 8\n2 4 8 5 6 7 3 1 9\n9 2 6 1 7 8 5 3 4\n8 3 4 2 5 9 6 7 1\n5 1 7 6 4 3 8 9 2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "0 2 0 6 0 8 0 0 0\n5 8 0 0 0 9 7 0 0\n0 0 0 0 4 0 0 0 0\n3 7 0 0 0 0 5 0 0\n6 0 0 0 0 0 0 0 4\n0 0 8 0 0 0 0 1 3\n0 0 0 0 2 0 0 0 0\n0 0 9 8 0 0 0 3 6\n0 0 0 3 0 6 0 9 0",
+        "expectedOutput": "1 2 3 6 7 8 9 4 5\n5 8 4 2 3 9 7 6 1\n9 6 7 1 4 5 3 2 8\n3 7 2 4 6 1 5 8 9\n6 9 1 5 8 3 2 7 4\n4 5 8 7 9 2 6 1 3\n8 3 6 9 2 4 1 5 7\n2 1 9 8 5 7 4 3 6\n7 4 5 3 1 6 8 9 2",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  }
+]

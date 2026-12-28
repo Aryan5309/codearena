@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -10,12 +10,23 @@ import {
   RefreshCw,
   Zap,
 } from 'lucide-react';
+import { fetchExecutionCapabilities } from '../services/executionService';
 import {
   fetchSqlChallengeDetail,
   fetchSqlChallengeSubmissions,
   runSqlQuery,
   submitSqlQuery,
 } from '../services/sqlService';
+import {
+  DEFAULT_EXECUTION_CAPABILITIES,
+  clearDraft,
+  isWalkthroughDismissed,
+  loadDraft,
+  loadEditorPrefs,
+  saveDraft,
+  saveEditorPrefs,
+  setWalkthroughDismissed,
+} from '../utils/editorConfig';
 import {
   SQL_UNAVAILABLE_MESSAGE,
   getDifficultyBadgeClass,
@@ -24,6 +35,7 @@ import {
 import SqlEditorPane from '../components/sql/SqlEditorPane';
 import SqlResultPanel from '../components/sql/SqlResultPanel';
 import SqlSampleTablesPanel from '../components/sql/SqlSampleTablesPanel';
+import EditorWalkthrough from '../components/editor/EditorWalkthrough';
 
 const MOBILE_TABS = [
   { id: 'description', label: 'Description' },
@@ -48,9 +60,15 @@ function formatDate(iso) {
 
 export default function SqlWorkspacePage() {
   const { slug = 'dbms', challengeId = '' } = useParams();
+  const [capabilities, setCapabilities] = useState(DEFAULT_EXECUTION_CAPABILITIES);
+  const [prefs, setPrefs] = useState(() => loadEditorPrefs());
+  const [walkthroughOpen, setWalkthroughOpen] = useState(() => !isWalkthroughDismissed());
+
   const [challenge, setChallenge] = useState(null);
   const [submissions, setSubmissions] = useState([]);
   const [query, setQuery] = useState('');
+  const [savedQuery, setSavedQuery] = useState('');
+  const [lastSavedAt, setLastSavedAt] = useState(null);
   const [fetchedSlug, setFetchedSlug] = useState('');
   const [retryToken, setRetryToken] = useState(0);
   const [errorMessage, setErrorMessage] = useState('');
@@ -61,14 +79,44 @@ export default function SqlWorkspacePage() {
   const [resultState, setResultState] = useState({ status: 'empty' });
   const [historyError, setHistoryError] = useState('');
 
+  const sqlScopeKey = `sql:${challengeId}`;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetchExecutionCapabilities({ signal: controller.signal })
+      .then((data) => {
+        if (!controller.signal.aborted) {
+          setCapabilities(data);
+        }
+      })
+      .catch(() => {
+        // Fails closed to disabled SQL execution
+      });
+    return () => controller.abort();
+  }, []);
+
+  const handlePrefsChange = useCallback((nextPrefs) => {
+    setPrefs(nextPrefs);
+    saveEditorPrefs(nextPrefs);
+  }, []);
+
+  const handleCloseWalkthrough = useCallback(() => {
+    setWalkthroughDismissed(true);
+    setWalkthroughOpen(false);
+  }, []);
+
   useEffect(() => {
     if (!challengeId) return;
     let active = true;
     fetchSqlChallengeDetail(challengeId)
       .then((detail) => {
         if (!active) return;
+        const starter = detail?.starterQuery || '';
+        const draft = loadDraft(`sql:${challengeId}`, starter);
         setChallenge(detail);
-        setQuery(detail?.starterQuery || '');
+        setQuery(draft.code);
+        setSavedQuery(draft.code);
+        setLastSavedAt(draft.savedAt);
         setErrorMessage('');
         setFetchedSlug(`${challengeId}:${retryToken}`);
       })
@@ -99,9 +147,51 @@ export default function SqlWorkspacePage() {
   }, [challengeId, retryToken]);
 
   const loading = fetchedSlug !== `${challengeId}:${retryToken}`;
+  const isDirty = query !== savedQuery;
+
+  // Debounced localStorage draft persistence per SQL challenge
+  useEffect(() => {
+    if (!challenge || loading || query === savedQuery) return undefined;
+    const starter = challenge.starterQuery || '';
+    const timer = window.setTimeout(() => {
+      const res = saveDraft(sqlScopeKey, query, starter);
+      if (res.saved) {
+        setSavedQuery(query);
+        setLastSavedAt(res.savedAt);
+      }
+    }, 650);
+    return () => window.clearTimeout(timer);
+  }, [challenge, loading, query, savedQuery, sqlScopeKey]);
+
+  const handleSaveDraft = useCallback(() => {
+    if (!challenge) return false;
+    const res = saveDraft(sqlScopeKey, query, challenge.starterQuery || '');
+    if (res.saved) {
+      setSavedQuery(query);
+      setLastSavedAt(res.savedAt);
+    }
+    return res.saved;
+  }, [challenge, query, sqlScopeKey]);
+
+  const handleResetQuery = useCallback(() => {
+    const starter = challenge?.starterQuery || '';
+    clearDraft(sqlScopeKey);
+    setQuery(starter);
+    setSavedQuery(starter);
+    setLastSavedAt(null);
+  }, [challenge?.starterQuery, sqlScopeKey]);
+
+  const handleClearQuery = useCallback(() => {
+    setQuery('');
+  }, []);
 
   const handleExecute = async (action) => {
     if (!challenge || busyAction) return;
+    if (!capabilities.sqlExecutionEnabled) {
+      setResultState({ status: 'unavailable', message: SQL_UNAVAILABLE_MESSAGE });
+      setMobileTab('results');
+      return;
+    }
     if (!query.trim()) {
       setResultState({ status: 'error', message: 'Please enter a SQL query before running or submitting.' });
       setMobileTab('results');
@@ -278,8 +368,12 @@ export default function SqlWorkspacePage() {
           </span>
         </div>
 
-        <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide text-amber-800">
-          Sandbox Disabled
+        <span className={`rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wide ${
+          capabilities.sqlExecutionEnabled
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+            : 'border-amber-200 bg-amber-50 text-amber-800'
+        }`}>
+          {capabilities.sqlExecutionEnabled ? 'Sandbox Ready' : 'Sandbox Disabled'}
         </span>
       </div>
 
@@ -319,10 +413,18 @@ export default function SqlWorkspacePage() {
           <SqlEditorPane
             query={query}
             onQueryChange={setQuery}
-            onResetQuery={() => setQuery(challenge.starterQuery || '')}
+            onResetQuery={handleResetQuery}
+            onClearQuery={handleClearQuery}
+            onSaveDraft={handleSaveDraft}
             onRun={() => void handleExecute('run')}
             onSubmit={() => void handleExecute('submit')}
             busyAction={busyAction}
+            executionEnabled={capabilities.sqlExecutionEnabled}
+            isDirty={isDirty}
+            lastSavedAt={lastSavedAt}
+            prefs={prefs}
+            onPrefsChange={handlePrefsChange}
+            onOpenWalkthrough={() => setWalkthroughOpen(true)}
           />
         )}
         {mobileTab === 'tables' && (
@@ -386,14 +488,30 @@ export default function SqlWorkspacePage() {
           <SqlEditorPane
             query={query}
             onQueryChange={setQuery}
-            onResetQuery={() => setQuery(challenge.starterQuery || '')}
+            onResetQuery={handleResetQuery}
+            onClearQuery={handleClearQuery}
+            onSaveDraft={handleSaveDraft}
             onRun={() => void handleExecute('run')}
             onSubmit={() => void handleExecute('submit')}
             busyAction={busyAction}
+            executionEnabled={capabilities.sqlExecutionEnabled}
+            isDirty={isDirty}
+            lastSavedAt={lastSavedAt}
+            prefs={prefs}
+            onPrefsChange={handlePrefsChange}
+            onOpenWalkthrough={() => setWalkthroughOpen(true)}
           />
           <SqlResultPanel resultState={resultState} />
         </div>
       </div>
+
+      <EditorWalkthrough
+        isOpen={walkthroughOpen}
+        mode="sql"
+        runSupported={capabilities.sqlExecutionEnabled}
+        submitSupported={capabilities.sqlExecutionEnabled}
+        onClose={handleCloseWalkthrough}
+      />
     </div>
   );
 }

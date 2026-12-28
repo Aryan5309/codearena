@@ -211,6 +211,29 @@ async function installApiMocks(page, overrides = {}) {
       return;
     }
 
+    if (pathname === '/api/execution/capabilities') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          codeExecutionEnabled: true,
+          submissionQueueEnabled: true,
+          sqlExecutionEnabled: false,
+          runSupported: true,
+          submitSupported: true,
+          supportedLanguages: [
+            { key: 'java', label: 'Java 21', fileName: 'Main.java', extension: '.java', executionMode: 'STDIN_STDOUT' },
+            { key: 'c', label: 'C', fileName: 'main.c', extension: '.c', executionMode: 'STDIN_STDOUT' },
+            { key: 'cpp', label: 'C++', fileName: 'main.cpp', extension: '.cpp', executionMode: 'STDIN_STDOUT' },
+            { key: 'python', label: 'Python 3', fileName: 'solution.py', extension: '.py', executionMode: 'STDIN_STDOUT' },
+            { key: 'javascript', label: 'JavaScript (Node.js)', fileName: 'solution.js', extension: '.js', executionMode: 'STDIN_STDOUT' },
+          ],
+          unavailableReason: null,
+        }),
+      });
+      return;
+    }
+
     if (pathname === '/api/announcements') {
       await route.fulfill({
         status: 200,
@@ -639,6 +662,13 @@ test('Task 3B, 3E, 3F: Auth flow, Forgot Password notice, Workspace stale-result
   page,
 }) => {
   const errors = trackBrowserErrors(page);
+  await page.addInitScript(() => {
+    try {
+      if (window.top === window) localStorage.setItem('codearena:walkthrough:v1:dismissed', '1');
+    } catch {
+      // ignore inside sandboxed iframes
+    }
+  });
   const net = await installApiMocks(page);
 
   // Unauthenticated /profile redirects to /auth
@@ -714,6 +744,13 @@ test('Task 3B, 3E, 3F: Auth flow, Forgot Password notice, Workspace stale-result
 test('Task 4: Responsive layout verification across 360px-1440px and screenshots', async ({ page }) => {
   test.setTimeout(90000);
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+  await page.addInitScript(() => {
+    try {
+      if (window.top === window) localStorage.setItem('codearena:walkthrough:v1:dismissed', '1');
+    } catch {
+      // ignore inside sandboxed iframes
+    }
+  });
   await installApiMocks(page);
 
   // Authenticate quickly for protected pages (/profile)
@@ -839,6 +876,13 @@ test('Task 3D, 3E, 3F, 5: API error states, empty leaderboard, and failed Run ne
   page,
 }) => {
   const errors = trackBrowserErrors(page);
+  await page.addInitScript(() => {
+    try {
+      if (window.top === window) localStorage.setItem('codearena:walkthrough:v1:dismissed', '1');
+    } catch {
+      // ignore inside sandboxed iframes
+    }
+  });
   let submitCallsOnErrorTest = 0;
 
   await page.route('**/*', async (route) => {
@@ -857,6 +901,28 @@ test('Task 3D, 3E, 3F, 5: API error states, empty leaderboard, and failed Run ne
     const pathname = new URL(reqUrl).pathname;
     if (pathname === '/api/health') {
       await route.fulfill({ status: 200, contentType: 'application/json', body: '{"status":"UP"}' });
+      return;
+    }
+    if (pathname === '/api/execution/capabilities') {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          codeExecutionEnabled: true,
+          submissionQueueEnabled: true,
+          sqlExecutionEnabled: false,
+          runSupported: true,
+          submitSupported: true,
+          supportedLanguages: [
+            { key: 'java', label: 'Java 21', fileName: 'Main.java', extension: '.java', executionMode: 'STDIN_STDOUT' },
+            { key: 'c', label: 'C', fileName: 'main.c', extension: '.c', executionMode: 'STDIN_STDOUT' },
+            { key: 'cpp', label: 'C++', fileName: 'main.cpp', extension: '.cpp', executionMode: 'STDIN_STDOUT' },
+            { key: 'python', label: 'Python 3', fileName: 'solution.py', extension: '.py', executionMode: 'STDIN_STDOUT' },
+            { key: 'javascript', label: 'JavaScript (Node.js)', fileName: 'solution.js', extension: '.js', executionMode: 'STDIN_STDOUT' },
+          ],
+          unavailableReason: null,
+        }),
+      });
       return;
     }
     if (pathname === '/api/subjects') {
@@ -1187,6 +1253,15 @@ test('Stage 14: Student Notification Centre, Admin RBAC Guard, and Admin Dashboa
               updatedAt: '2026-12-01T10:00:00Z',
             })),
           ),
+        });
+        return true;
+      }
+
+      if (pathname.startsWith('/api/admin/subjects/') && pathname.endsWith('/topics') && method === 'GET') {
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: '[]',
         });
         return true;
       }

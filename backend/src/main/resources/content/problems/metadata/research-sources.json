@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "1.0",
+  "compiledDate": "2026-12-28",
+  "integrityPolicy": "No fabricated exam years, paper codes, question numbers, or company attributions. Original PDF transcripts that could not be inspected verbatim are cited only for verified syllabus codes and concept coverage, and derived coding problems are classified honestly as BEU_SYLLABUS_PRACTICE, BEU_PYQ_INSPIRED, GATE_CONCEPT_PRACTICE, INTERVIEW_PATTERN, or ORIGINAL_INTERVIEW_PRACTICE.",
+  "sources": [
+    {
+      "id": "beu-official",
+      "category": "BEU",
+      "name": "Bihar Engineering University (BEU) Patna — Official Website & Syllabus",
+      "url": "https://beu-bih.ac.in/",
+      "verifiedFacts": [
+        "105403: Operating Systems (Sem 4 CSE)",
+        "105502: Database Management Systems (Sem 5 CSE; legacy batch code 105404)",
+        "105501: Computer Networks (Sem 5 CSE, regulation variants exist)"
+      ],
+      "licenseNote": "Public university curriculum reference; problems written as original educational practice."
+    },
+    {
+      "id": "beu-connect",
+      "category": "BEU",
+      "name": "BEU Connect — B.Tech CSE PYQ & Syllabus Portal",
+      "url": "https://www.beuconnect.in/pyq/",
+      "verifiedFacts": [
+        "100203: Programming for Problem Solving (PPS / C Programming, Sem 1/2 Common First Year)",
+        "100218 / 100218P: Python Programming (Sem 2 Group B / CSE)",
+        "100219 / 100219P: Web Technology / Introduction to Web Design (Sem 2 HTML, CSS, JavaScript)",
+        "100313 / 100313P: Object-Oriented Programming using C++ (Sem 3)",
+        "105302 / 105302P: Data Structure and Algorithms (Sem 3 CSE Core; past sessions span 2019-2025)",
+        "105303: Object-Oriented Programming using Java (Sem 3 CSE Core; past sessions include 2025)"
+      ],
+      "licenseNote": "Educational topic and subject-code reference only; no copyrighted PDF text copied verbatim."
+    },
+    {
+      "id": "beu-medium",
+      "category": "BEU",
+      "name": "BEU Medium — Semester-wise BEU Papers Archive",
+      "url": "https://beumedium.in/papers/",
+      "verifiedFacts": [
+        "Provides semester-wise B.Tech CSE question paper index covering PPS, DSA, OOP, OS, DBMS, and Computer Networks."
+      ],
+      "licenseNote": "Public paper index reference; CodeArena authors original problem statements and test suites."
+    },
+    {
+      "id": "gate-2026-iitg",
+      "category": "GATE",
+      "name": "GATE 2026 Official Portal — IIT Guwahati",
+      "url": "https://gate2026.iitg.ac.in/",
+      "verifiedFacts": [
+        "Section 4: Programming and Data Structures (C, recursion, arrays, stacks, queues, linked lists, trees, BST, binary heaps, graphs)",
+        "Section 5: Algorithms (searching, sorting, hashing, asymptotic complexity, greedy, DP, divide-and-conquer, graph traversals, MST, shortest paths)",
+        "Section 8: Operating System (processes, threads, synchronization, deadlocks, CPU/I/O scheduling, memory & virtual memory, file systems)",
+        "Section 9: Databases (ER model, relational model, relational algebra, SQL, FDs, normalization, indexing, B/B+ trees, transactions, concurrency)",
+        "Section 10: Computer Networks (layering, switching, framing, error detection, MAC, routing, IPv4/CIDR, TCP/UDP, congestion/flow control, DNS/HTTP/SMTP)"
+      ],
+      "licenseNote": "Official public syllabus taxonomy; conceptual MCQ/NAT items remain separate from executable coding problems."
+    },
+    {
+      "id": "gate-2026-downloads",
+      "category": "GATE",
+      "name": "GATE 2026 Master Question Papers & Downloads — IIT Guwahati",
+      "url": "https://gate2026.iitg.ac.in/download.html",
+      "verifiedFacts": [
+        "Central download portal for GATE CS master question papers and answer keys (including CS1 and CS2 shifts)."
+      ],
+      "licenseNote": "Link reference for students verifying original examination papers."
+    },
+    {
+      "id": "gate-2025-iitr",
+      "category": "GATE",
+      "name": "GATE 2025 Archive — IIT Roorkee",
+      "url": "https://gate2025.iitr.ac.in/",
+      "verifiedFacts": [
+        "GATE 2025 CS conducted across two shifts (CS1 and CS2) on February 1, 2025; 65 questions (15 GA + 85 CS/Math)."
+      ],
+      "licenseNote": "Official archival metadata only; no exact question numbers fabricated."
+    },
+    {
+      "id": "gate-2024-iisc",
+      "category": "GATE",
+      "name": "GATE 2024 Archive — IISc Bangalore",
+      "url": "https://gate2024.iisc.ac.in/",
+      "verifiedFacts": [
+        "GATE 2024 CS conducted across two multi-session sets (CS1 and CS2) in February 2024."
+      ],
+      "licenseNote": "Official archival metadata only; no exact question numbers fabricated."
+    },
+    {
+      "id": "interview-patterns-taxonomy",
+      "category": "INTERVIEW",
+      "name": "Standard Technical Coding Interview Pattern Taxonomy (Original CodeArena Problems)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web",
+      "verifiedFacts": [
+        "Covers canonical algorithmic interview patterns: Arrays & Strings, Hashing, Two Pointers, Sliding Window, Binary Search, Recursion & Backtracking, Linked Lists, Stacks & Queues, Trees & BST, Heaps, Graphs, Greedy, Dynamic Programming, Tries, Bit Manipulation.",
+        "Web standards problems reference MDN HTML/CSS accessibility and layout specifications."
+      ],
+      "licenseNote": "Original problem statements, test suites, and editorials. Company names are intentionally NOT attached unless independently verifiable."
+    }
+  ]
+}

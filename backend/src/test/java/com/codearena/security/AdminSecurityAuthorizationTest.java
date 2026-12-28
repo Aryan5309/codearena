@@ -28,6 +28,7 @@ import com.codearena.service.AdminSubmissionService;
 import com.codearena.service.AdminUserService;
 import com.codearena.service.NotificationService;
 import com.codearena.service.Stage20ProblemBankImportService;
+import com.codearena.service.Stage21ProblemBankImportService;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import java.nio.charset.StandardCharsets;
@@ -108,6 +109,9 @@ class AdminSecurityAuthorizationTest {
 	private Stage20ProblemBankImportService stage20ProblemBankImportService;
 
 	@MockitoBean
+	private Stage21ProblemBankImportService stage21ProblemBankImportService;
+
+	@MockitoBean
 	private AdminUserService userService;
 
 	@MockitoBean
@@ -132,6 +136,8 @@ class AdminSecurityAuthorizationTest {
 				.andExpect(status().isUnauthorized());
 		mockMvc.perform(post("/api/admin/problems/import-stage20"))
 				.andExpect(status().isUnauthorized());
+		mockMvc.perform(post("/api/admin/problems/import-stage21"))
+				.andExpect(status().isUnauthorized());
 		mockMvc.perform(get("/api/notifications")).andExpect(status().isUnauthorized());
 	}
 
@@ -150,6 +156,8 @@ class AdminSecurityAuthorizationTest {
 		mockMvc.perform(get("/api/admin/audit-logs").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
 				.andExpect(status().isForbidden());
 		mockMvc.perform(post("/api/admin/problems/import-stage20").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
+				.andExpect(status().isForbidden());
+		mockMvc.perform(post("/api/admin/problems/import-stage21").header(HttpHeaders.AUTHORIZATION, "Bearer " + token))
 				.andExpect(status().isForbidden());
 		mockMvc.perform(post("/api/admin/subjects")
 						.header(HttpHeaders.AUTHORIZATION, "Bearer " + token)

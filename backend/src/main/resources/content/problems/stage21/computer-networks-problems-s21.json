@@ -1,0 +1,243 @@
+[
+  {
+    "stableKey": "CA-S21-CN-001",
+    "packId": "stage21-master-bank",
+    "slug": "cn-cidr-route-aggregation",
+    "title": "CIDR Supernetting and Minimal Prefix Aggregation",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "network-layer",
+    "topicLabel": "Network Layer",
+    "subtopic": "CIDR Aggregation",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (CIDR Supernetting)",
+    "sourceName": "BEU Official CN Syllabus (105501) / GATE 2026 CS",
+    "sourceUrl": "https://beu-bih.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105501",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "IPv4, CIDR & Fragmentation",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "CIDR Aggregation",
+    "interviewPatterns": [
+      "Bit Manipulation"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Compute network start = ip & mask and broadcast end = start | (~mask & 0xFFFFFFFF) for each block; track global min_start and max_end; count leading zeros of (min_start ^ max_end) over 32 bits!",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (CIDR Supernetting)\n\nGiven n IPv4 addresses or CIDR blocks, find the smallest single covering CIDR supernet prefix ('a.b.c.d/p') that encompasses all given networks. Normalize each input address to its 32-bit network base and find the longest common bit prefix across all blocks.",
+    "constraintsText": "1 <= n <= 10^4; valid IPv4 CIDRs.",
+    "inputFormat": "Line 1: n. Next n lines: IPv4/prefix (e.g. 192.168.10.0/24).",
+    "outputFormat": "Single covering CIDR prefix 'a.b.c.d/p'.",
+    "sampleInput": "2\n192.168.10.0/24\n192.168.11.0/24",
+    "sampleOutput": "192.168.10.0/23",
+    "sampleExplanations": [
+      "10 (00001010) and 11 (00001011) share the top 23 bits -> 192.168.10.0/23.",
+      "10.x and 192.x differ in bit 31 (0 vs 1), sharing 0 prefix bits -> 0.0.0.0/0."
+    ],
+    "explanation": "The longest common prefix of the global minimum and maximum covered IP equals the exact tightest CIDR supernet covering all input blocks.",
+    "edgeCases": [
+      "Disjoint top bit yields 0.0.0.0/0",
+      "Host bits set in input CIDR masked cleanly",
+      "One block contained inside another",
+      "Single /32 or /24"
+    ],
+    "xpReward": 20,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "c",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nn = int(lines[0])\nlo, hi = (1 << 32) - 1, 0\nfor ln in lines[1:1 + n]:\n    ip_s, p_s = ln.split('/')\n    p = int(p_s)\n    o = list(map(int, ip_s.split('.')))\n    ip = (o[0] << 24) | (o[1] << 16) | (o[2] << 8) | o[3]\n    mask = 0 if p == 0 else ((0xFFFFFFFF << (32 - p)) & 0xFFFFFFFF)\n    start = ip & mask\n    end = start | (~mask & 0xFFFFFFFF)\n    if start < lo: lo = start\n    if end > hi: hi = end\ndiff = lo ^ hi\npref = 32 - diff.bit_length()\nbase = lo & (0 if pref == 0 else ((0xFFFFFFFF << (32 - pref)) & 0xFFFFFFFF))\nprint(f\"{(base >> 24) & 255}.{(base >> 16) & 255}.{(base >> 8) & 255}.{base & 255}/{pref}\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nn = int(lines[0])\nlo, hi = (1 << 32) - 1, 0\nfor ln in lines[1:1 + n]:\n    ip_s, p_s = ln.split('/')\n    p = int(p_s)\n    o = list(map(int, ip_s.split('.')))\n    ip = (o[0] << 24) | (o[1] << 16) | (o[2] << 8) | o[3]\n    mask = 0 if p == 0 else ((0xFFFFFFFF << (32 - p)) & 0xFFFFFFFF)\n    start = ip & mask\n    end = start | (~mask & 0xFFFFFFFF)\n    if start < lo: lo = start\n    if end > hi: hi = end\ndiff = lo ^ hi\npref = 32 - diff.bit_length()\nbase = lo & (0 if pref == 0 else ((0xFFFFFFFF << (32 - pref)) & 0xFFFFFFFF))\nprint(f\"{(base >> 24) & 255}.{(base >> 16) & 255}.{(base >> 8) & 255}.{base & 255}/{pref}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\n192.168.10.0/24\n192.168.11.0/24",
+        "expectedOutput": "192.168.10.0/23",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n10.0.0.0/8\n192.168.0.0/16",
+        "expectedOutput": "0.0.0.0/0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n172.16.5.9/24",
+        "expectedOutput": "172.16.5.0/24",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\n192.168.0.0/24\n192.168.1.0/24\n192.168.2.0/24\n192.168.3.0/24",
+        "expectedOutput": "192.168.0.0/22",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\n10.1.2.1/32\n10.1.2.2/32",
+        "expectedOutput": "10.1.2.0/30",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\n10.1.0.0/16\n10.1.5.0/24",
+        "expectedOutput": "10.1.0.0/16",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n192.168.16.0/24\n192.168.20.0/24\n192.168.31.0/24",
+        "expectedOutput": "192.168.16.0/20",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CN-002",
+    "packId": "stage21-master-bank",
+    "slug": "cn-hamming-syndrome-correct",
+    "title": "Hamming Single-Bit Error Syndrome Corrector",
+    "subjectSlug": "computer-networks",
+    "topicSlug": "data-link-layer",
+    "topicLabel": "Data Link Layer",
+    "subtopic": "Hamming Even-Parity Decoding",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Hamming Error Correction)",
+    "sourceName": "BEU Official CN Syllabus (105501) / GATE 2026 CS",
+    "sourceUrl": "https://beu-bih.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105501",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Error Detection & Correction",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Hamming Even-Parity Decoding",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(N log N)",
+    "spaceComplexity": "O(N)",
+    "approachSummary": "For each parity bit p = 1, 2, 4, ... <= N, XOR all bits whose 1-based index has bit p set; add p to syndrome S if XOR == 1. Flip bit at 1-based position S when 1 <= S <= N.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Hamming Error Correction)\n\nGiven a 1-indexed binary Hamming codeword of length N (parity bits at powers of 2: 1, 2, 4, 8, ... using EVEN parity), compute the error syndrome position S (0 if error-free; otherwise the 1-based bit index to flip). Print S on line 1 and the corrected codeword string on line 2.",
+    "constraintsText": "3 <= N <= 1023.",
+    "inputFormat": "Single binary string of length N (positions numbered 1..N left to right).",
+    "outputFormat": "Line 1: integer syndrome position S. Line 2: corrected binary codeword.",
+    "sampleInput": "0011001",
+    "sampleOutput": "0\n0011001",
+    "sampleExplanations": [
+      "Parity checks across positions 1..7 yield syndrome S=0; corrected codeword is 0011001.",
+      "Parity checks across positions 1..7 yield syndrome S=0; corrected codeword is 0110011."
+    ],
+    "explanation": "In Hamming codes every position's binary index encodes which parity checks cover it, so the parity-check syndrome vector equals the exact binary index of the corrupted bit.",
+    "edgeCases": [
+      "Valid codeword (syndrome 0)",
+      "Error inside a parity bit itself",
+      "Error inside a data bit",
+      "11-bit Hamming(11,7) codeword"
+    ],
+    "xpReward": 35,
+    "displayOrder": 16,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "c",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nbits = list(sys.stdin.read().strip())\nN = len(bits)\nsyn = 0\np = 1\nwhile p <= N:\n    parity = 0\n    for i in range(1, N + 1):\n        if i & p:\n            parity ^= int(bits[i - 1])\n    if parity:\n        syn |= p\n    p <<= 1\nif 1 <= syn <= N:\n    bits[syn - 1] = '1' if bits[syn - 1] == '0' else '0'\nprint(syn)\nprint(\"\".join(bits))\n",
+    "referenceSolutions": {
+      "python": "import sys\nbits = list(sys.stdin.read().strip())\nN = len(bits)\nsyn = 0\np = 1\nwhile p <= N:\n    parity = 0\n    for i in range(1, N + 1):\n        if i & p:\n            parity ^= int(bits[i - 1])\n    if parity:\n        syn |= p\n    p <<= 1\nif 1 <= syn <= N:\n    bits[syn - 1] = '1' if bits[syn - 1] == '0' else '0'\nprint(syn)\nprint(\"\".join(bits))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "0011001",
+        "expectedOutput": "0\n0011001",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0110011",
+        "expectedOutput": "0\n0110011",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0000000",
+        "expectedOutput": "0\n0000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1111111",
+        "expectedOutput": "0\n1111111",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1010101",
+        "expectedOutput": "0\n1010101",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1100110",
+        "expectedOutput": "0\n1100110",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "01110010110",
+        "expectedOutput": "1\n11110010110",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "10011001010",
+        "expectedOutput": "2\n11011001010",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  }
+]

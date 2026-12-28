@@ -45,7 +45,8 @@ class ProblemServiceTest {
 	@Test
 	void getPublishedProblemsReturnsAllPublishedWhenDifficultyOmitted() {
 		Subject javaSubject = buildSubject(2L, "java", "Java", true);
-		Problem bankAccount = buildProblem(104L, javaSubject, "bank-account-class", "Implement BankAccount Class", Difficulty.EASY, 10, true);
+		Problem bankAccount = buildProblem(104L, javaSubject, "bank-account-class", "Implement BankAccount Class",
+				Difficulty.EASY, 10, true);
 
 		when(subjectRepository.findBySlugAndActiveTrue("java")).thenReturn(Optional.of(javaSubject));
 		when(problemRepository.findBySubjectSlugAndPublishedTrueOrderByIdAsc("java"))
@@ -55,14 +56,15 @@ class ProblemServiceTest {
 
 		verify(problemRepository).findBySubjectSlugAndPublishedTrueOrderByIdAsc("java");
 		assertThat(result).containsExactly(
-				new ProblemResponse(104L, "bank-account-class", "Implement BankAccount Class", Difficulty.EASY, 10, "java", "Java")
-		);
+				new ProblemResponse(104L, "bank-account-class", "Implement BankAccount Class", Difficulty.EASY, 10,
+						"java", "Java"));
 	}
 
 	@Test
 	void getPublishedProblemsFiltersCaseInsensitivelyByDifficulty() {
 		Subject dsaSubject = buildSubject(1L, "dsa", "Data Structures & Algorithms", true);
-		Problem linkedList = buildProblem(201L, dsaSubject, "reverse-linked-list", "Reverse Linked List", Difficulty.MEDIUM, 20, true);
+		Problem linkedList = buildProblem(201L, dsaSubject, "reverse-linked-list", "Reverse Linked List",
+				Difficulty.MEDIUM, 20, true);
 
 		when(subjectRepository.findBySlugAndActiveTrue("dsa")).thenReturn(Optional.of(dsaSubject));
 		when(problemRepository.findBySubjectSlugAndDifficultyAndPublishedTrueOrderByIdAsc("dsa", Difficulty.MEDIUM))
@@ -134,8 +136,7 @@ class ProblemServiceTest {
 				"i j",
 				"4 9\n2 7 11 15",
 				"0 1",
-				List.of(new SampleTestCaseResponse(11L, "4 9\n2 7 11 15", "0 1", 1))
-		));
+				List.of(new SampleTestCaseResponse(11L, "4 9\n2 7 11 15", "0 1", 1))));
 	}
 
 	@Test
@@ -152,7 +153,8 @@ class ProblemServiceTest {
 	@Test
 	void getPublishedProblemBySlugThrowsNotFoundWhenSubjectInactive() {
 		Subject inactiveSubject = buildSubject(9L, "legacy", "Legacy", false);
-		Problem orphanProblem = buildProblem(55L, inactiveSubject, "legacy-task", "Legacy Task", Difficulty.EASY, 10, true);
+		Problem orphanProblem = buildProblem(55L, inactiveSubject, "legacy-task", "Legacy Task", Difficulty.EASY, 10,
+				true);
 
 		when(problemRepository.findBySlugAndPublishedTrue("legacy-task")).thenReturn(Optional.of(orphanProblem));
 
@@ -167,7 +169,8 @@ class ProblemServiceTest {
 	void getPublishedProblemBySlugThrowsNotFoundWhenSubjectUnpublishedOrComingSoon() {
 		Subject unpublishedSubject = buildSubject(10L, "draft-sub", "Draft Subject", true);
 		unpublishedSubject.setPublished(false);
-		Problem underUnpublished = buildProblem(60L, unpublishedSubject, "draft-sub-prob", "Draft Sub Prob", Difficulty.EASY, 10, true);
+		Problem underUnpublished = buildProblem(60L, unpublishedSubject, "draft-sub-prob", "Draft Sub Prob",
+				Difficulty.EASY, 10, true);
 		when(problemRepository.findBySlugAndPublishedTrue("draft-sub-prob")).thenReturn(Optional.of(underUnpublished));
 
 		assertThatThrownBy(() -> problemService.getPublishedProblemBySlug("draft-sub-prob"))
@@ -175,7 +178,8 @@ class ProblemServiceTest {
 
 		Subject comingSoonSubject = buildSubject(11L, "soon-sub", "Soon Subject", true);
 		comingSoonSubject.setComingSoon(true);
-		Problem underComingSoon = buildProblem(61L, comingSoonSubject, "soon-sub-prob", "Soon Sub Prob", Difficulty.EASY, 10, true);
+		Problem underComingSoon = buildProblem(61L, comingSoonSubject, "soon-sub-prob", "Soon Sub Prob",
+				Difficulty.EASY, 10, true);
 		when(problemRepository.findBySlugAndPublishedTrue("soon-sub-prob")).thenReturn(Optional.of(underComingSoon));
 
 		assertThatThrownBy(() -> problemService.getPublishedProblemBySlug("soon-sub-prob"))
@@ -201,8 +205,7 @@ class ProblemServiceTest {
 			String title,
 			Difficulty difficulty,
 			Integer xpReward,
-			boolean published
-	) {
+			boolean published) {
 		Problem problem = new Problem();
 		ReflectionTestUtils.setField(problem, "id", id);
 		problem.setSubject(subject);
@@ -221,8 +224,7 @@ class ProblemServiceTest {
 			String inputData,
 			String expectedOutput,
 			boolean sample,
-			Integer orderIndex
-	) {
+			Integer orderIndex) {
 		TestCase tc = new TestCase();
 		ReflectionTestUtils.setField(tc, "id", id);
 		tc.setProblem(problem);

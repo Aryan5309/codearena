@@ -1,0 +1,1249 @@
+[
+  {
+    "stableKey": "CA-S21-JS-001",
+    "packId": "stage21-master-bank",
+    "slug": "js-array-chunk-paginate",
+    "title": "Paginate Array into Pages With Metadata",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Arrays",
+    "subtopic": "Chunking & Pagination",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Pagination Utility)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Chunking & Pagination",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(pageSize)",
+    "approachSummary": "Compute totalPages = Math.ceil(n / pageSize), start = (page - 1) * pageSize, slice(start, start + pageSize).",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Pagination Utility)\n\nGiven a JSON array of items, a 1-based page number, and pageSize, return a JSON object with keys totalItems, totalPages, page, hasPrev, hasNext, and items (clamped to [] if page > totalPages or totalItems == 0). Print compact JSON with keys in that order.",
+    "constraintsText": "0 <= items.length <= 10^4; 1 <= page, pageSize <= 10^4.",
+    "inputFormat": "Line 1: JSON array. Line 2: page pageSize.",
+    "outputFormat": "Single-line compact JSON pagination object.",
+    "sampleInput": "[1,2,3,4,5]\n2 2",
+    "sampleOutput": "{\"totalItems\":5,\"totalPages\":3,\"page\":2,\"hasPrev\":true,\"hasNext\":true,\"items\":[3,4]}",
+    "sampleExplanations": [
+      "Page 2 of size 2 yields [3,4] out of 3 total pages (hasPrev=true, hasNext=true).",
+      "Page 3 exceeds totalPages=1 -> items=[], hasPrev=true, hasNext=false."
+    ],
+    "explanation": "Guard empty arrays where totalPages is 0 and ensure hasPrev/hasNext derive cleanly from page vs totalPages.",
+    "edgeCases": [
+      "Empty input array",
+      "Page past end",
+      "Single exact page",
+      "Last partial page"
+    ],
+    "xpReward": 10,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript",
+      "python"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst arr = JSON.parse(lines[0]);\nconst [page, pageSize] = lines[1].trim().split(/\\s+/).map(Number);\nconst totalItems = arr.length;\nconst totalPages = Math.ceil(totalItems / pageSize);\nconst start = (page - 1) * pageSize;\nconst items = (page >= 1 && start < totalItems) ? arr.slice(start, start + pageSize) : [];\nconst hasPrev = page > 1 && totalPages > 0;\nconst hasNext = page < totalPages;\nconsole.log(JSON.stringify({ totalItems, totalPages, page, hasPrev, hasNext, items }));\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst arr = JSON.parse(lines[0]);\nconst [page, pageSize] = lines[1].trim().split(/\\s+/).map(Number);\nconst totalItems = arr.length;\nconst totalPages = Math.ceil(totalItems / pageSize);\nconst start = (page - 1) * pageSize;\nconst items = (page >= 1 && start < totalItems) ? arr.slice(start, start + pageSize) : [];\nconst hasPrev = page > 1 && totalPages > 0;\nconst hasNext = page < totalPages;\nconsole.log(JSON.stringify({ totalItems, totalPages, page, hasPrev, hasNext, items }));\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "[1,2,3,4,5]\n2 2",
+        "expectedOutput": "{\"totalItems\":5,\"totalPages\":3,\"page\":2,\"hasPrev\":true,\"hasNext\":true,\"items\":[3,4]}",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "[10,20]\n3 2",
+        "expectedOutput": "{\"totalItems\":2,\"totalPages\":1,\"page\":3,\"hasPrev\":true,\"hasNext\":false,\"items\":[]}",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "[]\n1 5",
+        "expectedOutput": "{\"totalItems\":0,\"totalPages\":0,\"page\":1,\"hasPrev\":false,\"hasNext\":false,\"items\":[]}",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "[1,2,3,4]\n1 4",
+        "expectedOutput": "{\"totalItems\":4,\"totalPages\":1,\"page\":1,\"hasPrev\":false,\"hasNext\":false,\"items\":[1,2,3,4]}",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "[1,2,3,4,5]\n1 2",
+        "expectedOutput": "{\"totalItems\":5,\"totalPages\":3,\"page\":1,\"hasPrev\":false,\"hasNext\":true,\"items\":[1,2]}",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "[\"a\",\"b\",\"c\"]\n2 2",
+        "expectedOutput": "{\"totalItems\":3,\"totalPages\":2,\"page\":2,\"hasPrev\":true,\"hasNext\":false,\"items\":[\"c\"]}",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "[1]\n1 1",
+        "expectedOutput": "{\"totalItems\":1,\"totalPages\":1,\"page\":1,\"hasPrev\":false,\"hasNext\":false,\"items\":[1]}",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-002",
+    "packId": "stage21-master-bank",
+    "slug": "js-string-mask-sensitive",
+    "title": "Mask Email and Phone Strings Safely",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Strings",
+    "subtopic": "PII Redaction",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (String Masking)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "PII Redaction",
+    "interviewPatterns": [
+      "Strings"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Split email on '@' and use String.prototype.repeat('*'); extract digits with /\\D/g replacement for phone numbers.",
+    "statement": "Preparation: Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Original interview-style practice (String Masking)\n\nRead a string tagged as 'EMAIL <addr>' or 'PHONE <num>'. For EMAIL, keep the first char of the local part, replace the remaining local chars with '*' (if local length == 1 keep it as '*'), and keep '@domain' intact. For PHONE, strip non-digits, replace all digits except the last 4 with '*' (if <= 4 digits mask all as '*').",
+    "constraintsText": "Valid non-empty value.",
+    "inputFormat": "Single line: 'EMAIL <value>' or 'PHONE <value>'.",
+    "outputFormat": "Masked string.",
+    "sampleInput": "EMAIL aryan@codearena.dev",
+    "sampleOutput": "a****@codearena.dev",
+    "sampleExplanations": [
+      "'aryan' becomes 'a****' + '@codearena.dev'.",
+      "12 digits stripped -> first 8 masked, last 4 visible: '********3210'."
+    ],
+    "explanation": "Defensive redaction helpers ensure PII is never leaked in UI logs or analytics payloads.",
+    "edgeCases": [
+      "1-char email local part",
+      "2-char email local part",
+      "Phone <= 4 digits",
+      "Formatted phone with symbols"
+    ],
+    "xpReward": 10,
+    "displayOrder": 16,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript",
+      "python",
+      "java"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst parts = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);\nconst [kind, val] = parts;\nif (kind === 'EMAIL') {\n  const [local, dom] = val.split('@');\n  const masked = local.length <= 1 ? '*' : local[0] + '*'.repeat(local.length - 1);\n  console.log(`${masked}@${dom}`);\n} else {\n  const digits = val.replace(/\\D/g, '');\n  const masked = digits.length <= 4 ? '*'.repeat(digits.length) : '*'.repeat(digits.length - 4) + digits.slice(-4);\n  console.log(masked);\n}\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst parts = fs.readFileSync(0, 'utf8').trim().split(/\\s+/);\nconst [kind, val] = parts;\nif (kind === 'EMAIL') {\n  const [local, dom] = val.split('@');\n  const masked = local.length <= 1 ? '*' : local[0] + '*'.repeat(local.length - 1);\n  console.log(`${masked}@${dom}`);\n} else {\n  const digits = val.replace(/\\D/g, '');\n  const masked = digits.length <= 4 ? '*'.repeat(digits.length) : '*'.repeat(digits.length - 4) + digits.slice(-4);\n  console.log(masked);\n}\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "EMAIL aryan@codearena.dev",
+        "expectedOutput": "a****@codearena.dev",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PHONE +91-98765-43210",
+        "expectedOutput": "********3210",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "EMAIL a@b.in",
+        "expectedOutput": "*@b.in",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "EMAIL xy@site.org",
+        "expectedOutput": "x*@site.org",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "PHONE 1234",
+        "expectedOutput": "****",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "PHONE 999-888-7777",
+        "expectedOutput": "******7777",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "PHONE 12",
+        "expectedOutput": "**",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-003",
+    "packId": "stage21-master-bank",
+    "slug": "js-object-pick-omit-keys",
+    "title": "Implement pick and omit Object Utilities",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Objects",
+    "subtopic": "Immutable Property Projection",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Object Utilities)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Immutable Property Projection",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n + k log k)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use Object.prototype.hasOwnProperty.call(obj, k) so inherited prototype keys like 'toString' are NEVER accidentally copied.",
+    "statement": "Preparation: Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Object Utilities)\n\nGiven a JSON object, an operation ('PICK' or 'OMIT'), and a JSON array of key names, construct a new object containing only picked keys (present as own properties) or excluding omitted keys. Print the resulting object with keys sorted alphabetically as compact JSON.",
+    "constraintsText": "Keys are strings; nested values preserved verbatim.",
+    "inputFormat": "Line 1: JSON object. Line 2: PICK or OMIT. Line 3: JSON array of key strings.",
+    "outputFormat": "Compact sorted-key JSON object.",
+    "sampleInput": "{\"b\":2,\"a\":1,\"c\":3}\nPICK\n[\"c\",\"a\",\"missing\"]",
+    "sampleOutput": "{\"a\":1,\"c\":3}",
+    "sampleExplanations": [
+      "Only own present keys 'a' and 'c' are picked -> {\"a\":1,\"c\":3}.",
+      "Omitting 'a' preserves null and false -> {\"b\":null,\"c\":false}."
+    ],
+    "explanation": "Using Object.hasOwn / hasOwnProperty.call defends against prototype-chain surprises and handles falsy values like null, 0, false, and ''.",
+    "edgeCases": [
+      "Prototype property names like toString",
+      "Falsy values preserved",
+      "Empty input/output object",
+      "Missing requested keys"
+    ],
+    "xpReward": 10,
+    "displayOrder": 17,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst obj = JSON.parse(lines[0]);\nconst mode = lines[1].trim();\nconst keys = new Set(JSON.parse(lines[2]));\nconst out = {};\nfor (const k of Object.keys(obj).sort()) {\n  if (mode === 'PICK' ? keys.has(k) : !keys.has(k)) {\n    out[k] = obj[k];\n  }\n}\nconsole.log(JSON.stringify(out));\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst obj = JSON.parse(lines[0]);\nconst mode = lines[1].trim();\nconst keys = new Set(JSON.parse(lines[2]));\nconst out = {};\nfor (const k of Object.keys(obj).sort()) {\n  if (mode === 'PICK' ? keys.has(k) : !keys.has(k)) {\n    out[k] = obj[k];\n  }\n}\nconsole.log(JSON.stringify(out));\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "{\"b\":2,\"a\":1,\"c\":3}\nPICK\n[\"c\",\"a\",\"missing\"]",
+        "expectedOutput": "{\"a\":1,\"c\":3}",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "{\"a\":1,\"b\":null,\"c\":false}\nOMIT\n[\"a\"]",
+        "expectedOutput": "{\"b\":null,\"c\":false}",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "{\"z\":1,\"a\":2}\nPICK\n[]",
+        "expectedOutput": "{}",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "{\"z\":1,\"a\":2}\nOMIT\n[\"z\",\"a\"]",
+        "expectedOutput": "{}",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "{\"constructor\":1,\"x\":2}\nPICK\n[\"toString\",\"x\"]",
+        "expectedOutput": "{\"x\":2}",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "{\"k\":0,\"m\":\"\"}\nOMIT\n[\"missing\"]",
+        "expectedOutput": "{\"k\":0,\"m\":\"\"}",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "{}\nPICK\n[\"a\"]",
+        "expectedOutput": "{}",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-004",
+    "packId": "stage21-master-bank",
+    "slug": "js-throttle-event-log",
+    "title": "Leading-Edge Throttle Timestamp Simulator",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Functions & Async",
+    "subtopic": "Rate-Limiting Throttle",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Frontend Throttle)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Rate-Limiting Throttle",
+    "interviewPatterns": [
+      "Sliding Window"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Initialize lastExec = -Infinity and append t whenever t - lastExec >= cooldown.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common interview pattern (Frontend Throttle)\n\nSimulate a leading-edge throttle(fn, cooldownMs): the first event always executes immediately at timestamp t_0; every subsequent event at timestamp t executes ONLY if t - lastExecuted >= cooldownMs (and updates lastExecuted = t). Print the executed timestamps space-separated.",
+    "constraintsText": "1 <= n <= 10^5; 0 <= cooldownMs <= 10^6; 0 <= t[i] <= 10^9.",
+    "inputFormat": "Line 1: n cooldownMs. Line 2: n non-decreasing integer timestamps.",
+    "outputFormat": "Space-separated executed timestamps.",
+    "sampleInput": "6 100\n0 50 99 100 150 250",
+    "sampleOutput": "0 100 250",
+    "sampleExplanations": [
+      "0 executes; 50,99 skipped (<100); 100 executes (100-0>=100); 150 skipped; 250 executes.",
+      "Cooldown 0 executes every event immediately."
+    ],
+    "explanation": "Contrast throttle (guaranteed periodic execution) with debounce (resets timer until quiet period ends).",
+    "edgeCases": [
+      "Exact boundary t - last == cooldown",
+      "Cooldown = 0",
+      "Duplicate identical timestamps",
+      "Single event"
+    ],
+    "xpReward": 20,
+    "displayOrder": 18,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript",
+      "python"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = nums[0], cd = nums[1];\nlet last = -Infinity;\nconst out = [];\nfor (let i = 0; i < n; i++) {\n  const t = nums[2 + i];\n  if (t - last >= cd) {\n    out.push(t);\n    last = t;\n  }\n}\nconsole.log(out.join(' '));\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = nums[0], cd = nums[1];\nlet last = -Infinity;\nconst out = [];\nfor (let i = 0; i < n; i++) {\n  const t = nums[2 + i];\n  if (t - last >= cd) {\n    out.push(t);\n    last = t;\n  }\n}\nconsole.log(out.join(' '));\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 100\n0 50 99 100 150 250",
+        "expectedOutput": "0 100 250",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 0\n5 5 5 10",
+        "expectedOutput": "5 5 5 10",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 500\n10",
+        "expectedOutput": "10",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 10\n0 1 2 3 4",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 10\n0 10 20 30 40",
+        "expectedOutput": "0 10 20 30 40",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 100\n1000 1099 1100 1200",
+        "expectedOutput": "1000 1100 1200",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 5\n100 100 105",
+        "expectedOutput": "100 105",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-005",
+    "packId": "stage21-master-bank",
+    "slug": "js-flatten-object-dotkeys",
+    "title": "Flatten Nested Object to Dot-Notation Keys",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Objects & Recursion",
+    "subtopic": "Recursive Flattening",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Recursion)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Recursive Flattening",
+    "interviewPatterns": [
+      "Recursion & Backtracking",
+      "Hashing"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(total nodes)",
+    "spaceComplexity": "O(total nodes)",
+    "approachSummary": "Check plain object via val !== null && typeof val === 'object' && !Array.isArray(val) && Object.keys(val).length > 0.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common interview pattern (Recursion)\n\nFlatten a nested JSON object into a single-level object using '.'-joined keys. Plain objects recurse (an empty object {} stays as value {}), while arrays, null, strings, numbers, and booleans are treated as leaf values. Print keys sorted alphabetically as compact JSON.",
+    "constraintsText": "Valid JSON object without circular references.",
+    "inputFormat": "Single-line JSON object.",
+    "outputFormat": "Compact sorted-key flattened JSON object.",
+    "sampleInput": "{\"a\":{\"b\":1,\"c\":{\"d\":2}},\"e\":[3,4]}",
+    "sampleOutput": "{\"a.b\":1,\"a.c.d\":2,\"e\":[3,4]}",
+    "sampleExplanations": [
+      "Nested objects flatten to a.b and a.c.d while array [3,4] remains a leaf at key e.",
+      "null, empty object {}, and boolean false are preserved cleanly."
+    ],
+    "explanation": "In JavaScript typeof null === 'object' and typeof [] === 'object', so explicitly guarding both prevents classic flattening bugs.",
+    "edgeCases": [
+      "typeof null === 'object'",
+      "Arrays treated as leaves",
+      "Empty nested object {}",
+      "Root empty object {}"
+    ],
+    "xpReward": 20,
+    "displayOrder": 19,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript",
+      "python"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst root = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nconst res = {};\nfunction walk(obj, prefix) {\n  for (const k of Object.keys(obj)) {\n    const val = obj[k];\n    const nk = prefix ? `${prefix}.${k}` : k;\n    if (val !== null && typeof val === 'object' && !Array.isArray(val) && Object.keys(val).length > 0) {\n      walk(val, nk);\n    } else {\n      res[nk] = val;\n    }\n  }\n}\nwalk(root, '');\nconst sorted = {};\nfor (const k of Object.keys(res).sort()) sorted[k] = res[k];\nconsole.log(JSON.stringify(sorted));\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst root = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nconst res = {};\nfunction walk(obj, prefix) {\n  for (const k of Object.keys(obj)) {\n    const val = obj[k];\n    const nk = prefix ? `${prefix}.${k}` : k;\n    if (val !== null && typeof val === 'object' && !Array.isArray(val) && Object.keys(val).length > 0) {\n      walk(val, nk);\n    } else {\n      res[nk] = val;\n    }\n  }\n}\nwalk(root, '');\nconst sorted = {};\nfor (const k of Object.keys(res).sort()) sorted[k] = res[k];\nconsole.log(JSON.stringify(sorted));\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "{\"a\":{\"b\":1,\"c\":{\"d\":2}},\"e\":[3,4]}",
+        "expectedOutput": "{\"a.b\":1,\"a.c.d\":2,\"e\":[3,4]}",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "{\"x\":null,\"y\":{},\"z\":false}",
+        "expectedOutput": "{\"x\":null,\"y\":{},\"z\":false}",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "{}",
+        "expectedOutput": "{}",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "{\"b\":1,\"a\":2}",
+        "expectedOutput": "{\"a\":2,\"b\":1}",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "{\"u\":{\"v\":{\"w\":{\"x\":42}}}}",
+        "expectedOutput": "{\"u.v.w.x\":42}",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "{\"flag\":0,\"str\":\"\"}",
+        "expectedOutput": "{\"flag\":0,\"str\":\"\"}",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "{\"a\":{\"b\":{},\"c\":{\"d\":1}}}",
+        "expectedOutput": "{\"a.b\":{},\"a.c.d\":1}",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-006",
+    "packId": "stage21-master-bank",
+    "slug": "js-unflatten-dotkeys-object",
+    "title": "Unflatten Dot-Notation Keys into Nested Object",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Objects & Recursion",
+    "subtopic": "Nested Object Construction",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Unflatten)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Nested Object Construction",
+    "interviewPatterns": [
+      "Recursion & Backtracking",
+      "Hashing"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(total key segments)",
+    "spaceComplexity": "O(total nodes)",
+    "approachSummary": "Validate every segment against a forbidden set {'__proto__','constructor','prototype'}, then walk/create plain intermediate objects using Object.create(null) or clean objects.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Original interview-style practice (Unflatten)\n\nGiven a flat JSON object whose keys are dot-separated paths (rejecting unsafe prototype keys '__proto__', 'constructor', 'prototype' by printing UNSAFE_KEY), reconstruct the nested object and print compact JSON with object keys sorted recursively.",
+    "constraintsText": "No conflicting scalar/object paths.",
+    "inputFormat": "Single-line flat JSON object.",
+    "outputFormat": "Compact sorted nested JSON, or UNSAFE_KEY.",
+    "sampleInput": "{\"a.b\":1,\"a.c.d\":2,\"e\":3}",
+    "sampleOutput": "{\"a\":{\"b\":1,\"c\":{\"d\":2}},\"e\":3}",
+    "sampleExplanations": [
+      "Paths expand into nested objects with keys sorted at every level.",
+      "'__proto__' triggers prototype-pollution defense -> UNSAFE_KEY."
+    ],
+    "explanation": "Defending against prototype pollution is a critical JavaScript security interview topic whenever constructing objects from dynamic keys.",
+    "edgeCases": [
+      "Prototype pollution keys rejected",
+      "Empty input {}",
+      "Falsy leaf values",
+      "Deeply nested paths"
+    ],
+    "xpReward": 20,
+    "displayOrder": 20,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst flat = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nconst FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);\nconst root = Object.create(null);\nfor (const key of Object.keys(flat)) {\n  const segs = key.split('.');\n  for (const s of segs) {\n    if (FORBIDDEN.has(s)) { console.log('UNSAFE_KEY'); process.exit(0); }\n  }\n  let cur = root;\n  for (let i = 0; i < segs.length - 1; i++) {\n    if (!(segs[i] in cur)) cur[segs[i]] = Object.create(null);\n    cur = cur[segs[i]];\n  }\n  cur[segs[segs.length - 1]] = flat[key];\n}\nfunction canonical(v) {\n  if (v === null || typeof v !== 'object' || Array.isArray(v)) return v;\n  const o = {};\n  for (const k of Object.keys(v).sort()) o[k] = canonical(v[k]);\n  return o;\n}\nconsole.log(JSON.stringify(canonical(root)));\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst flat = JSON.parse(fs.readFileSync(0, 'utf8').trim());\nconst FORBIDDEN = new Set(['__proto__', 'constructor', 'prototype']);\nconst root = Object.create(null);\nfor (const key of Object.keys(flat)) {\n  const segs = key.split('.');\n  for (const s of segs) {\n    if (FORBIDDEN.has(s)) { console.log('UNSAFE_KEY'); process.exit(0); }\n  }\n  let cur = root;\n  for (let i = 0; i < segs.length - 1; i++) {\n    if (!(segs[i] in cur)) cur[segs[i]] = Object.create(null);\n    cur = cur[segs[i]];\n  }\n  cur[segs[segs.length - 1]] = flat[key];\n}\nfunction canonical(v) {\n  if (v === null || typeof v !== 'object' || Array.isArray(v)) return v;\n  const o = {};\n  for (const k of Object.keys(v).sort()) o[k] = canonical(v[k]);\n  return o;\n}\nconsole.log(JSON.stringify(canonical(root)));\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "{\"a.b\":1,\"a.c.d\":2,\"e\":3}",
+        "expectedOutput": "{\"a\":{\"b\":1,\"c\":{\"d\":2}},\"e\":3}",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "{\"__proto__.polluted\":true}",
+        "expectedOutput": "UNSAFE_KEY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "{}",
+        "expectedOutput": "{}",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "{\"user.profile.name\":\"Asha\",\"user.age\":21}",
+        "expectedOutput": "{\"user\":{\"age\":21,\"profile\":{\"name\":\"Asha\"}}}",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "{\"constructor.x\":1}",
+        "expectedOutput": "UNSAFE_KEY",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "{\"prototype\":1}",
+        "expectedOutput": "UNSAFE_KEY",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "{\"x.y\":false,\"x.z\":null,\"a\":0}",
+        "expectedOutput": "{\"a\":0,\"x\":{\"y\":false,\"z\":null}}",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-007",
+    "packId": "stage21-master-bank",
+    "slug": "js-promise-race-any-sim",
+    "title": "Simulate Promise.any First Fulfillment",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Promises & Async",
+    "subtopic": "Promise.any Semantics",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Async Promises)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Promise.any Semantics",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Track the minimum (delay, index) among FULFILL rows; collect rejection values in input order in case zero fulfillments occur.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common interview pattern (Async Promises)\n\nGiven n simulated promises, each formatted as '<delayMs> <FULFILL|REJECT> <value>', determine the outcome of Promise.any(): print 'RESOLVED <value>' for the fulfillment with smallest delayMs (ties break by smaller input index), OR if every promise rejects (or n == 0), print 'AGGREGATE_ERROR <e1>,<e2>,...' with rejection values in ORIGINAL input order.",
+    "constraintsText": "0 <= n <= 10000; 0 <= delayMs <= 10^9.",
+    "inputFormat": "Line 1: n. Next n lines: delayMs status value.",
+    "outputFormat": "Single line result.",
+    "sampleInput": "3\n50 REJECT err1\n30 FULFILL fast\n10 REJECT err0",
+    "sampleOutput": "RESOLVED fast",
+    "sampleExplanations": [
+      "Promise.any ignores rejections if at least one fulfills -> RESOLVED fast.",
+      "All rejected -> AGGREGATE_ERROR e1,e2 (original index order, NOT completion order!)."
+    ],
+    "explanation": "Unlike Promise.race (settles on the first settled promise even if rejected), Promise.any resolves on the first fulfillment and preserves error order in AggregateError.errors.",
+    "edgeCases": [
+      "Empty list n=0",
+      "Rejection finishes before fulfillment",
+      "Tie on fulfillment delay",
+      "Rejection order matches input order"
+    ],
+    "xpReward": 20,
+    "displayOrder": 21,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript",
+      "python"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst n = Number(lines[0]);\nlet bestDelay = Infinity, bestVal = null;\nconst errs = [];\nfor (let i = 0; i < n; i++) {\n  const [dStr, status, val] = lines[1 + i].trim().split(/\\s+/);\n  const d = Number(dStr);\n  if (status === 'FULFILL') {\n    if (d < bestDelay) { bestDelay = d; bestVal = val; }\n  } else {\n    errs.push(val);\n  }\n}\nif (bestVal !== null) console.log(`RESOLVED ${bestVal}`);\nelse console.log(errs.length ? `AGGREGATE_ERROR ${errs.join(',')}` : 'AGGREGATE_ERROR');\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst n = Number(lines[0]);\nlet bestDelay = Infinity, bestVal = null;\nconst errs = [];\nfor (let i = 0; i < n; i++) {\n  const [dStr, status, val] = lines[1 + i].trim().split(/\\s+/);\n  const d = Number(dStr);\n  if (status === 'FULFILL') {\n    if (d < bestDelay) { bestDelay = d; bestVal = val; }\n  } else {\n    errs.push(val);\n  }\n}\nif (bestVal !== null) console.log(`RESOLVED ${bestVal}`);\nelse console.log(errs.length ? `AGGREGATE_ERROR ${errs.join(',')}` : 'AGGREGATE_ERROR');\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n50 REJECT err1\n30 FULFILL fast\n10 REJECT err0",
+        "expectedOutput": "RESOLVED fast",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n20 REJECT e1\n5 REJECT e2",
+        "expectedOutput": "AGGREGATE_ERROR e1,e2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0",
+        "expectedOutput": "AGGREGATE_ERROR",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n10 FULFILL first\n10 FULFILL second\n5 FULFILL fastest",
+        "expectedOutput": "RESOLVED fastest",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\n20 FULFILL a\n20 FULFILL b\n20 FULFILL c",
+        "expectedOutput": "RESOLVED a",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\n0 REJECT boom",
+        "expectedOutput": "AGGREGATE_ERROR boom",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n100 REJECT late\n1 FULFILL ok",
+        "expectedOutput": "RESOLVED ok",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-008",
+    "packId": "stage21-master-bank",
+    "slug": "js-curry-variadic-sum",
+    "title": "Fixed-Arity Curry Function Evaluator",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Functions & Closures",
+    "subtopic": "Currying & Closures",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Currying)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Currying & Closures",
+    "interviewPatterns": [
+      "Recursion & Backtracking"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(total args)",
+    "spaceComplexity": "O(k)",
+    "approachSummary": "Return a closure capturing collected args; when collected.length >= fn.length invoke fn(...collected.slice(0, fn.length)).",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common interview pattern (Currying)\n\nImplement a generic curry(fn) helper for an arity-k summing function. Given k and m call groups (each line holds 1 or more space-separated numbers applied as curried(...args)), apply each group successively. Once at least k arguments have accumulated, compute the sum of the first k arguments and print it; otherwise print PENDING <remaining>.",
+    "constraintsText": "1 <= k <= 100; 1 <= m <= 100.",
+    "inputFormat": "Line 1: k m. Next m lines: space-separated numeric arguments in one call.",
+    "outputFormat": "Integer sum once arity k is reached, else PENDING <remaining>.",
+    "sampleInput": "3 2\n10 20\n30",
+    "sampleOutput": "60",
+    "sampleExplanations": [
+      "First call supplies 2 args, second supplies 1 (total 3 == k) -> sum = 60.",
+      "Total 3 < k (4) -> PENDING 1."
+    ],
+    "explanation": "Currying decomposes multi-argument functions into partial applications via lexical closures — a staple JavaScript interview challenge.",
+    "edgeCases": [
+      "Extra args beyond arity k ignored",
+      "Single-arg currying",
+      "Negative numbers",
+      "Incomplete application"
+    ],
+    "xpReward": 20,
+    "displayOrder": 22,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst [k, m] = lines[0].trim().split(/\\s+/).map(Number);\nfunction makeCurry(arity, fn) {\n  return function curried(...args) {\n    if (args.length >= arity) return { done: true, value: fn(args.slice(0, arity)) };\n    const next = (...more) => curried(...args, ...more);\n    next.remaining = arity - args.length;\n    next.done = false;\n    return next;\n  };\n}\nlet cur = makeCurry(k, xs => xs.reduce((a, b) => a + b, 0));\nfor (let i = 0; i < m; i++) {\n  if (cur.done) break;\n  const grp = lines[1 + i].trim().split(/\\s+/).map(Number);\n  cur = cur(...grp);\n}\nconsole.log(cur.done ? String(cur.value) : `PENDING ${cur.remaining}`);\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst [k, m] = lines[0].trim().split(/\\s+/).map(Number);\nfunction makeCurry(arity, fn) {\n  return function curried(...args) {\n    if (args.length >= arity) return { done: true, value: fn(args.slice(0, arity)) };\n    const next = (...more) => curried(...args, ...more);\n    next.remaining = arity - args.length;\n    next.done = false;\n    return next;\n  };\n}\nlet cur = makeCurry(k, xs => xs.reduce((a, b) => a + b, 0));\nfor (let i = 0; i < m; i++) {\n  if (cur.done) break;\n  const grp = lines[1 + i].trim().split(/\\s+/).map(Number);\n  cur = cur(...grp);\n}\nconsole.log(cur.done ? String(cur.value) : `PENDING ${cur.remaining}`);\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 2\n10 20\n30",
+        "expectedOutput": "60",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 2\n1\n2 3",
+        "expectedOutput": "PENDING 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 3\n1\n2\n3",
+        "expectedOutput": "6",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 1\n5 7 99",
+        "expectedOutput": "12",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 2\n1 2\n3",
+        "expectedOutput": "PENDING 2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 1\n-42",
+        "expectedOutput": "-42",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 2\n-5 -10\n20",
+        "expectedOutput": "5",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-009",
+    "packId": "stage21-master-bank",
+    "slug": "js-json-diff-shallow-deep",
+    "title": "Compute Object Diff (Added, Removed, Changed)",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Objects",
+    "subtopic": "Structural Diff",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (JSON Diff)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Structural Diff",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(size(A) + size(B))",
+    "spaceComplexity": "O(size(A) + size(B))",
+    "approachSummary": "Write a recursive canonicalStringify(val) helper that sorts object keys at every depth, then classify keys in A union B.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Original interview-style practice (JSON Diff)\n\nGiven two JSON objects A (before) and B (after), compare their top-level own keys using canonical deep equality (key-order independent for nested objects) and print compact JSON with sorted key arrays: {\"added\":[...],\"changed\":[...],\"removed\":[...]}.",
+    "constraintsText": "Valid JSON objects.",
+    "inputFormat": "Line 1: JSON object A. Line 2: JSON object B.",
+    "outputFormat": "Single-line compact JSON diff summary.",
+    "sampleInput": "{\"a\":1,\"b\":2,\"c\":{\"x\":1,\"y\":2}}\n{\"b\":9,\"c\":{\"y\":2,\"x\":1},\"d\":4}",
+    "sampleOutput": "{\"added\":[\"d\"],\"changed\":[\"b\"],\"removed\":[\"a\"]}",
+    "sampleExplanations": [
+      "d added, a removed, b changed; c matches deeply despite reordered nested keys.",
+      "Identical objects produce empty arrays."
+    ],
+    "explanation": "Naive JSON.stringify(a) === JSON.stringify(b) falsely reports diffs when object key order differs.",
+    "edgeCases": [
+      "Nested key reordering",
+      "null vs false",
+      "Array order sensitivity",
+      "Empty objects"
+    ],
+    "xpReward": 20,
+    "displayOrder": 23,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript",
+      "python"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst A = JSON.parse(lines[0]), B = JSON.parse(lines[1]);\nfunction canon(v) {\n  if (v === null || typeof v !== 'object') return JSON.stringify(v);\n  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';\n  return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';\n}\nconst keys = Array.from(new Set([...Object.keys(A), ...Object.keys(B)])).sort();\nconst added = [], changed = [], removed = [];\nfor (const k of keys) {\n  const inA = Object.prototype.hasOwnProperty.call(A, k);\n  const inB = Object.prototype.hasOwnProperty.call(B, k);\n  if (!inA && inB) added.push(k);\n  else if (inA && !inB) removed.push(k);\n  else if (canon(A[k]) !== canon(B[k])) changed.push(k);\n}\nconsole.log(JSON.stringify({ added, changed, removed }));\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst A = JSON.parse(lines[0]), B = JSON.parse(lines[1]);\nfunction canon(v) {\n  if (v === null || typeof v !== 'object') return JSON.stringify(v);\n  if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';\n  return '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canon(v[k])).join(',') + '}';\n}\nconst keys = Array.from(new Set([...Object.keys(A), ...Object.keys(B)])).sort();\nconst added = [], changed = [], removed = [];\nfor (const k of keys) {\n  const inA = Object.prototype.hasOwnProperty.call(A, k);\n  const inB = Object.prototype.hasOwnProperty.call(B, k);\n  if (!inA && inB) added.push(k);\n  else if (inA && !inB) removed.push(k);\n  else if (canon(A[k]) !== canon(B[k])) changed.push(k);\n}\nconsole.log(JSON.stringify({ added, changed, removed }));\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "{\"a\":1,\"b\":2,\"c\":{\"x\":1,\"y\":2}}\n{\"b\":9,\"c\":{\"y\":2,\"x\":1},\"d\":4}",
+        "expectedOutput": "{\"added\":[\"d\"],\"changed\":[\"b\"],\"removed\":[\"a\"]}",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "{\"a\":1}\n{\"a\":1}",
+        "expectedOutput": "{\"added\":[],\"changed\":[],\"removed\":[]}",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "{}\n{\"x\":null}",
+        "expectedOutput": "{\"added\":[\"x\"],\"changed\":[],\"removed\":[]}",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "{\"x\":null}\n{\"x\":false}",
+        "expectedOutput": "{\"added\":[],\"changed\":[\"x\"],\"removed\":[]}",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "{\"arr\":[1,2]}\n{\"arr\":[1,3]}",
+        "expectedOutput": "{\"added\":[],\"changed\":[\"arr\"],\"removed\":[]}",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "{\"a\":1,\"b\":2}\n{}",
+        "expectedOutput": "{\"added\":[],\"changed\":[],\"removed\":[\"a\",\"b\"]}",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "{\"n\":0,\"s\":\"\"}\n{\"n\":0,\"s\":\"\"}",
+        "expectedOutput": "{\"added\":[],\"changed\":[],\"removed\":[]}",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-010",
+    "packId": "stage21-master-bank",
+    "slug": "js-lru-ttl-cache-sim",
+    "title": "LRU Cache With TTL Expiration",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Design & Data Structures",
+    "subtopic": "Map LRU + TTL",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Cache Design)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Map LRU + TTL",
+    "interviewPatterns": [
+      "Hashing",
+      "Linked Lists"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(q) amortized",
+    "spaceComplexity": "O(C)",
+    "approachSummary": "Purge expired keys before checking capacity on SET so expired entries free space instead of falsely evicting live keys! Use Map delete+set to refresh LRU recency.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Original interview-style practice (Cache Design)\n\nBuild a cache using JS Map (insertion-ordered) with capacity C and per-entry expiration timestamp (now + ttl). Entry expires when currentTime >= expiresAt. Process q commands: SET t key val ttl, GET t key (purge expired entries first; print val and refresh recency if live, else MISS), SIZE t (purge expired first and print live count).",
+    "constraintsText": "1 <= C <= 10^4; 1 <= q <= 20000; non-decreasing t; ttl >= 1.",
+    "inputFormat": "Line 1: C q. Next q lines: SET t k v ttl, GET t k, or SIZE t.",
+    "outputFormat": "One line per GET or SIZE.",
+    "sampleInput": "2 6\nSET 0 a 1 10\nSET 1 b 2 5\nGET 5 b\nGET 5 a\nSET 6 c 3 10\nSIZE 6",
+    "sampleOutput": "2\n1\n2",
+    "sampleExplanations": [
+      "At t=5, b has expiresAt=1+5=6 so b is still live (prints 2) and promoted; a is still live (prints 1) and promoted; at t=6, b expires so SET 6 c replaces only expired state leaving a and c (SIZE 2).",
+      "Capacity 1 evicts x when y is set at t=1."
+    ],
+    "explanation": "Evicting expired items BEFORE checking capacity avoids losing still-valid entries when stale items occupy cache slots.",
+    "edgeCases": [
+      "Exact expiry boundary t == expiresAt",
+      "Purge before eviction on SET",
+      "Updating existing key refreshes both TTL and recency"
+    ],
+    "xpReward": 35,
+    "displayOrder": 24,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript",
+      "python"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst [cap, q] = lines[0].trim().split(/\\s+/).map(Number);\nconst map = new Map();\nfunction purge(now) {\n  for (const [k, entry] of map) {\n    if (now >= entry.exp) map.delete(k);\n  }\n}\nconst out = [];\nfor (let i = 0; i < q; i++) {\n  const p = lines[1 + i].trim().split(/\\s+/);\n  const op = p[0], t = Number(p[1]);\n  purge(t);\n  if (op === 'SET') {\n    const k = p[2], v = p[3], ttl = Number(p[4]);\n    if (map.has(k)) map.delete(k);\n    else if (map.size >= cap) {\n      const oldest = map.keys().next().value;\n      map.delete(oldest);\n    }\n    map.set(k, { v, exp: t + ttl });\n  } else if (op === 'GET') {\n    const k = p[2];\n    if (!map.has(k)) out.push('MISS');\n    else {\n      const entry = map.get(k);\n      map.delete(k); map.set(k, entry);\n      out.push(entry.v);\n    }\n  } else if (op === 'SIZE') {\n    out.push(String(map.size));\n  }\n}\nconsole.log(out.join('\\n'));\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst lines = fs.readFileSync(0, 'utf8').trim().split(/\\r?\\n/);\nconst [cap, q] = lines[0].trim().split(/\\s+/).map(Number);\nconst map = new Map();\nfunction purge(now) {\n  for (const [k, entry] of map) {\n    if (now >= entry.exp) map.delete(k);\n  }\n}\nconst out = [];\nfor (let i = 0; i < q; i++) {\n  const p = lines[1 + i].trim().split(/\\s+/);\n  const op = p[0], t = Number(p[1]);\n  purge(t);\n  if (op === 'SET') {\n    const k = p[2], v = p[3], ttl = Number(p[4]);\n    if (map.has(k)) map.delete(k);\n    else if (map.size >= cap) {\n      const oldest = map.keys().next().value;\n      map.delete(oldest);\n    }\n    map.set(k, { v, exp: t + ttl });\n  } else if (op === 'GET') {\n    const k = p[2];\n    if (!map.has(k)) out.push('MISS');\n    else {\n      const entry = map.get(k);\n      map.delete(k); map.set(k, entry);\n      out.push(entry.v);\n    }\n  } else if (op === 'SIZE') {\n    out.push(String(map.size));\n  }\n}\nconsole.log(out.join('\\n'));\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 6\nSET 0 a 1 10\nSET 1 b 2 5\nGET 5 b\nGET 5 a\nSET 6 c 3 10\nSIZE 6",
+        "expectedOutput": "2\n1\n2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 4\nSET 0 x 9 100\nSET 1 y 8 100\nGET 2 x\nGET 2 y",
+        "expectedOutput": "MISS\n8",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 5\nSET 0 a 1 5\nSET 0 b 2 100\nSET 5 c 3 10\nGET 5 a\nGET 5 b",
+        "expectedOutput": "MISS\n2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 4\nSET 0 k 10 2\nSET 1 k 20 10\nGET 5 k\nSIZE 5",
+        "expectedOutput": "20\n1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 3\nGET 0 missing\nSET 1 a 5 1\nGET 2 a",
+        "expectedOutput": "MISS\nMISS",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 5\nSET 0 a 1 5\nSET 0 b 2 5\nSET 0 c 3 5\nSIZE 4\nSIZE 5",
+        "expectedOutput": "3\n0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 5\nSET 0 a 1 100\nSET 0 b 2 100\nGET 1 a\nSET 2 c 3 100\nGET 3 b",
+        "expectedOutput": "1\nMISS",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-JS-011",
+    "packId": "stage21-master-bank",
+    "slug": "js-reactive-dep-graph-order",
+    "title": "Reactive Computed Signal Update Order",
+    "subjectSlug": "javascript",
+    "topicSlug": null,
+    "topicLabel": "Graphs & Reactivity",
+    "subtopic": "Topological Signal Propagation",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Reactive Graph)",
+    "sourceName": "BEU Connect — Web Technology (100219) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Topological Signal Propagation",
+    "interviewPatterns": [
+      "Graphs"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O((V + E) log V)",
+    "spaceComplexity": "O(V + E)",
+    "approachSummary": "First find all nodes reachable from s via BFS/DFS (ignoring unrelated cycles elsewhere in the graph!), then run Kahn's algorithm with a min-heap over strictly that induced subgraph.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Original interview-style practice (Reactive Graph)\n\nModel a diamond-safe reactive DAG of n nodes (0..n-1). Each directed edge u -> v means computed signal v depends on u. Given changed root node s, determine all reachable affected signals (including s) and print their glitch-free evaluation order using Kahn's topological sort breaking ties by smallest node ID. If a cycle exists among affected nodes, print CYCLE.",
+    "constraintsText": "1 <= n <= 10^4; 0 <= m <= 5 * 10^4; 0 <= s < n.",
+    "inputFormat": "Line 1: n m s. Next m lines: u v (directed dependency u -> v).",
+    "outputFormat": "Space-separated topological recomputation order, or CYCLE.",
+    "sampleInput": "4 4 0\n0 1\n0 2\n1 3\n2 3",
+    "sampleOutput": "0 1 2 3",
+    "sampleExplanations": [
+      "Changing 0 updates 0, then 1 and 2 (tie -> 1 before 2), and updates 3 strictly ONCE after both parents.",
+      "Directed cycle 0->1->2->0 detected -> CYCLE."
+    ],
+    "explanation": "Scoping in-degrees to reachable nodes prevents unrelated cycles from failing and eliminates 'glitch' double evaluations in diamond dependency graphs.",
+    "edgeCases": [
+      "Cycle outside reachable subgraph ignored",
+      "Diamond DAG single evaluation",
+      "Isolated node",
+      "Lexicographical min-ID tie-break"
+    ],
+    "xpReward": 35,
+    "displayOrder": 25,
+    "published": true,
+    "acceptedLanguages": [
+      "javascript",
+      "python",
+      "cpp"
+    ],
+    "referenceLanguage": "javascript",
+    "referenceSolution": "'use strict';\nconst fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = nums[0], m = nums[1], s = nums[2];\nconst adj = Array.from({ length: n }, () => []);\nlet p = 3;\nfor (let i = 0; i < m; i++) {\n  const u = nums[p++], v = nums[p++];\n  adj[u].push(v);\n}\nconst reach = new Uint8Array(n);\nconst q = [s]; reach[s] = 1;\nfor (let i = 0; i < q.length; i++) {\n  for (const v of adj[q[i]]) {\n    if (!reach[v]) { reach[v] = 1; q.push(v); }\n  }\n}\nconst indeg = new Int32Array(n);\nfor (const u of q) for (const v of adj[u]) if (reach[v]) indeg[v]++;\nconst heap = [];\nconst push = x => {\n  heap.push(x); let i = heap.length - 1;\n  while (i > 0) {\n    const par = (i - 1) >> 1;\n    if (heap[par] <= heap[i]) break;\n    [heap[par], heap[i]] = [heap[i], heap[par]]; i = par;\n  }\n};\nconst pop = () => {\n  const top = heap[0], last = heap.pop();\n  if (heap.length) {\n    heap[0] = last; let i = 0;\n    while (true) {\n      let l = 2 * i + 1, r = 2 * i + 2, sm = i;\n      if (l < heap.length && heap[l] < heap[sm]) sm = l;\n      if (r < heap.length && heap[r] < heap[sm]) sm = r;\n      if (sm === i) break;\n      [heap[i], heap[sm]] = [heap[sm], heap[i]]; i = sm;\n    }\n  }\n  return top;\n};\nfor (const u of q) if (indeg[u] === 0) push(u);\nconst order = [];\nwhile (heap.length) {\n  const u = pop(); order.push(u);\n  for (const v of adj[u]) {\n    if (reach[v] && --indeg[v] === 0) push(v);\n  }\n}\nconsole.log(order.length === q.length ? order.join(' ') : 'CYCLE');\n",
+    "referenceSolutions": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst nums = fs.readFileSync(0, 'utf8').trim().split(/\\s+/).map(Number);\nconst n = nums[0], m = nums[1], s = nums[2];\nconst adj = Array.from({ length: n }, () => []);\nlet p = 3;\nfor (let i = 0; i < m; i++) {\n  const u = nums[p++], v = nums[p++];\n  adj[u].push(v);\n}\nconst reach = new Uint8Array(n);\nconst q = [s]; reach[s] = 1;\nfor (let i = 0; i < q.length; i++) {\n  for (const v of adj[q[i]]) {\n    if (!reach[v]) { reach[v] = 1; q.push(v); }\n  }\n}\nconst indeg = new Int32Array(n);\nfor (const u of q) for (const v of adj[u]) if (reach[v]) indeg[v]++;\nconst heap = [];\nconst push = x => {\n  heap.push(x); let i = heap.length - 1;\n  while (i > 0) {\n    const par = (i - 1) >> 1;\n    if (heap[par] <= heap[i]) break;\n    [heap[par], heap[i]] = [heap[i], heap[par]]; i = par;\n  }\n};\nconst pop = () => {\n  const top = heap[0], last = heap.pop();\n  if (heap.length) {\n    heap[0] = last; let i = 0;\n    while (true) {\n      let l = 2 * i + 1, r = 2 * i + 2, sm = i;\n      if (l < heap.length && heap[l] < heap[sm]) sm = l;\n      if (r < heap.length && heap[r] < heap[sm]) sm = r;\n      if (sm === i) break;\n      [heap[i], heap[sm]] = [heap[sm], heap[i]]; i = sm;\n    }\n  }\n  return top;\n};\nfor (const u of q) if (indeg[u] === 0) push(u);\nconst order = [];\nwhile (heap.length) {\n  const u = pop(); order.push(u);\n  for (const v of adj[u]) {\n    if (reach[v] && --indeg[v] === 0) push(v);\n  }\n}\nconsole.log(order.length === q.length ? order.join(' ') : 'CYCLE');\n"
+    },
+    "starterTemplates": {
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 4 0\n0 1\n0 2\n1 3\n2 3",
+        "expectedOutput": "0 1 2 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3 0\n0 1\n1 2\n2 0",
+        "expectedOutput": "CYCLE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 0 1",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 4 2\n0 1\n1 0\n2 3\n3 4",
+        "expectedOutput": "2 3 4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 5 0\n0 2\n0 1\n2 4\n1 4\n4 3",
+        "expectedOutput": "0 1 2 4 3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 3 0\n0 1\n1 2\n2 3",
+        "expectedOutput": "0 1 2 3",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4 4 1\n0 1\n1 2\n2 3\n3 2",
+        "expectedOutput": "CYCLE",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  }
+]

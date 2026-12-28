@@ -1,0 +1,2508 @@
+[
+  {
+    "stableKey": "CA-S21-C-001",
+    "packId": "stage21-master-bank",
+    "slug": "c-armstrong-range-finder",
+    "title": "Armstrong Numbers in Range",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Control Flow & Loops",
+    "subtopic": "Digit Manipulation",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Digit Manipulation",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O((R - L + 1) * log10(R))",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Count digits d of each integer x using integer division (avoiding floating-point pow errors), sum digit^d using exact integer multiplication, and compare with x.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nGiven two non-negative integers L and R (L <= R), print all Armstrong (narcissistic) numbers in the inclusive range [L, R] separated by single spaces. A d-digit number is an Armstrong number if the sum of its digits each raised to the power d equals the number itself. If none exist in the range, print NONE.",
+    "constraintsText": "0 <= L <= R <= 10^6.",
+    "inputFormat": "A single line containing two integers L and R.",
+    "outputFormat": "Space-separated Armstrong numbers in ascending order, or NONE.",
+    "sampleInput": "100 500",
+    "sampleOutput": "153 370 371 407",
+    "sampleExplanations": [
+      "Between 100 and 500: 153 = 1^3+5^3+3^3, 370 = 3^3+7^3+0^3, 371 = 3^3+7^3+1^3, and 407 = 4^3+0^3+7^3.",
+      "No integer in [200, 300] satisfies the Armstrong digit-power sum condition, so output is NONE."
+    ],
+    "explanation": "Using floating-point pow() in C can introduce rounding inaccuracies (e.g., 5^3 = 124.99999). Computing integer powers via a short loop is both faster and exact. Note that 0 is treated as a 1-digit number (0^1 = 0).",
+    "edgeCases": [
+      "L = 0 included",
+      "Single-element range L == R",
+      "No Armstrong numbers in 2-digit range",
+      "5-digit and 6-digit Armstrong numbers"
+    ],
+    "xpReward": 10,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nstatic long long ipow(int base, int exp) {\n    long long r = 1;\n    for (int i = 0; i < exp; i++) r *= base;\n    return r;\n}\nstatic int is_arm(long long x) {\n    if (x == 0) return 1;\n    long long t = x; int d = 0;\n    while (t > 0) { d++; t /= 10; }\n    t = x; long long s = 0;\n    while (t > 0) { s += ipow((int)(t % 10), d); t /= 10; }\n    return s == x;\n}\nint main(void) {\n    long long L, R;\n    if (scanf(\"%lld %lld\", &L, &R) != 2) return 0;\n    int first = 1;\n    for (long long x = L; x <= R; x++) {\n        if (is_arm(x)) {\n            if (!first) putchar(' ');\n            printf(\"%lld\", x);\n            first = 0;\n        }\n    }\n    if (first) printf(\"NONE\");\n    putchar('\\n');\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nstatic long long ipow(int base, int exp) {\n    long long r = 1;\n    for (int i = 0; i < exp; i++) r *= base;\n    return r;\n}\nstatic int is_arm(long long x) {\n    if (x == 0) return 1;\n    long long t = x; int d = 0;\n    while (t > 0) { d++; t /= 10; }\n    t = x; long long s = 0;\n    while (t > 0) { s += ipow((int)(t % 10), d); t /= 10; }\n    return s == x;\n}\nint main(void) {\n    long long L, R;\n    if (scanf(\"%lld %lld\", &L, &R) != 2) return 0;\n    int first = 1;\n    for (long long x = L; x <= R; x++) {\n        if (is_arm(x)) {\n            if (!first) putchar(' ');\n            printf(\"%lld\", x);\n            first = 0;\n        }\n    }\n    if (first) printf(\"NONE\");\n    putchar('\\n');\n    return 0;\n}\n",
+      "python": "import sys\nL, R = map(int, sys.stdin.read().split())\nres = []\nfor x in range(L, R + 1):\n    s = str(x)\n    d = len(s)\n    if sum(int(ch) ** d for ch in s) == x:\n        res.append(str(x))\nprint(\" \".join(res) if res else \"NONE\")\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "100 500",
+        "expectedOutput": "153 370 371 407",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "200 300",
+        "expectedOutput": "NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0 10",
+        "expectedOutput": "0 1 2 3 4 5 6 7 8 9",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1000 10000",
+        "expectedOutput": "1634 8208 9474",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "9474 9474",
+        "expectedOutput": "9474",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "54748 548835",
+        "expectedOutput": "54748 92727 93084 548834",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "10 99",
+        "expectedOutput": "NONE",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-002",
+    "packId": "stage21-master-bank",
+    "slug": "c-prime-factors-sorted",
+    "title": "Prime Factorization in Sorted Order",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Loops & Number Theory",
+    "subtopic": "Trial Division",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Trial Division",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(sqrt(n))",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Strip factors of 2 first, then test odd divisors d from 3 up to d * d <= n. If n > 1 remains at the end, it is prime.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nGiven an integer n >= 2, print its prime factors with multiplicity in non-decreasing order separated by single spaces.",
+    "constraintsText": "2 <= n <= 10^12.",
+    "inputFormat": "A single integer n.",
+    "outputFormat": "Space-separated prime factors of n in non-decreasing order.",
+    "sampleInput": "36",
+    "sampleOutput": "2 2 3 3",
+    "sampleExplanations": [
+      "36 = 2 * 2 * 3 * 3, so output is 2 2 3 3.",
+      "97 is prime, so its only prime factor is 97."
+    ],
+    "explanation": "By iterating only up to sqrt(n) and stepping by 2 after handling factor 2, even 12-digit inputs factor in well under a millisecond. Remember to use 64-bit long long to avoid overflow on d * d and n.",
+    "edgeCases": [
+      "Smallest prime 2",
+      "Pure power of 2",
+      "Large 64-bit prime",
+      "Composite with large prime factor"
+    ],
+    "xpReward": 10,
+    "displayOrder": 16,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 0;\n    int first = 1;\n    while (n % 2 == 0) {\n        if (!first) putchar(' ');\n        printf(\"2\"); first = 0;\n        n /= 2;\n    }\n    for (long long d = 3; d * d <= n; d += 2) {\n        while (n % d == 0) {\n            if (!first) putchar(' ');\n            printf(\"%lld\", d); first = 0;\n            n /= d;\n        }\n    }\n    if (n > 1) {\n        if (!first) putchar(' ');\n        printf(\"%lld\", n);\n    }\n    putchar('\\n');\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 0;\n    int first = 1;\n    while (n % 2 == 0) {\n        if (!first) putchar(' ');\n        printf(\"2\"); first = 0;\n        n /= 2;\n    }\n    for (long long d = 3; d * d <= n; d += 2) {\n        while (n % d == 0) {\n            if (!first) putchar(' ');\n            printf(\"%lld\", d); first = 0;\n            n /= d;\n        }\n    }\n    if (n > 1) {\n        if (!first) putchar(' ');\n        printf(\"%lld\", n);\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "36",
+        "expectedOutput": "2 2 3 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "97",
+        "expectedOutput": "97",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1024",
+        "expectedOutput": "2 2 2 2 2 2 2 2 2 2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1000000007",
+        "expectedOutput": "1000000007",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "999999999989",
+        "expectedOutput": "999999999989",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "315",
+        "expectedOutput": "3 3 5 7",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "600851475143",
+        "expectedOutput": "71 839 1471 6857",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-003",
+    "packId": "stage21-master-bank",
+    "slug": "c-number-base-converter",
+    "title": "Decimal to Binary, Octal and Hexadecimal",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Number Systems",
+    "subtopic": "Base Conversion",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Base Conversion",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(log n)",
+    "spaceComplexity": "O(log n)",
+    "approachSummary": "Repeatedly divide n by base b (2, 8, 16), storing remainders mapped through '0123456789ABCDEF', then print in reverse order.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nGiven a non-negative integer n, convert it manually (without relying on %x/%o format shortcuts) to binary, octal, and uppercase hexadecimal representations, printed on three separate lines.",
+    "constraintsText": "0 <= n <= 10^15.",
+    "inputFormat": "A single non-negative integer n.",
+    "outputFormat": "Line 1: binary representation. Line 2: octal representation. Line 3: uppercase hexadecimal representation.",
+    "sampleInput": "255",
+    "sampleOutput": "11111111\n377\nFF",
+    "sampleExplanations": [
+      "255 in base 2 is 11111111, base 8 is 377, and base 16 is FF.",
+      "0 in every base is represented as a single 0."
+    ],
+    "explanation": "Handling n == 0 as an explicit base case prevents empty output. Collecting remainders in a 65-byte char buffer comfortably fits any 64-bit unsigned binary string.",
+    "edgeCases": [
+      "Zero input",
+      "Exact powers of 2 and 16",
+      "Numbers needing hex digits A-F",
+      "10^12+ 64-bit values"
+    ],
+    "xpReward": 10,
+    "displayOrder": 17,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nstatic void print_base(long long n, int base) {\n    const char *digits = \"0123456789ABCDEF\";\n    char buf[70];\n    int len = 0;\n    if (n == 0) { puts(\"0\"); return; }\n    while (n > 0) {\n        buf[len++] = digits[n % base];\n        n /= base;\n    }\n    for (int i = len - 1; i >= 0; i--) putchar(buf[i]);\n    putchar('\\n');\n}\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 0;\n    print_base(n, 2);\n    print_base(n, 8);\n    print_base(n, 16);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nstatic void print_base(long long n, int base) {\n    const char *digits = \"0123456789ABCDEF\";\n    char buf[70];\n    int len = 0;\n    if (n == 0) { puts(\"0\"); return; }\n    while (n > 0) {\n        buf[len++] = digits[n % base];\n        n /= base;\n    }\n    for (int i = len - 1; i >= 0; i--) putchar(buf[i]);\n    putchar('\\n');\n}\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 0;\n    print_base(n, 2);\n    print_base(n, 8);\n    print_base(n, 16);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "255",
+        "expectedOutput": "11111111\n377\nFF",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0",
+        "expectedOutput": "0\n0\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1",
+        "expectedOutput": "1\n1\n1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10",
+        "expectedOutput": "1010\n12\nA",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "16",
+        "expectedOutput": "10000\n20\n10",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4095",
+        "expectedOutput": "111111111111\n7777\nFFF",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1000000000000",
+        "expectedOutput": "1110100011010100101001010001000000000000\n16432451210000\nE8D4A51000",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "9876543210",
+        "expectedOutput": "1001001100101100000001011011101010\n111454013352\n24CB016EA",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-004",
+    "packId": "stage21-master-bank",
+    "slug": "c-pointer-string-reverse",
+    "title": "Reverse String In-Place Using Pointers",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Pointers & Strings",
+    "subtopic": "Two-Pointer Char Swap",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Programming in C",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Two-Pointer Char Swap",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1) auxiliary",
+    "approachSummary": "Strip trailing newline, advance pointer right to the last valid character, and swap *left and *right while left < right.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nRead a single line of text (which may include spaces) and reverse it in-place using two char pointers moving from the start and end of the buffer toward the center. Do not allocate a second string buffer.",
+    "constraintsText": "1 <= len(s) <= 10000.",
+    "inputFormat": "A single line string s (printable ASCII, length 1 to 10000).",
+    "outputFormat": "The reversed string on a single line.",
+    "sampleInput": "CodeArena C",
+    "sampleOutput": "C anerAedoC",
+    "sampleExplanations": [
+      "Reversing characters from both ends swaps 'C' with 'C', 'o' with ' ', etc., producing 'C anerAedoC'.",
+      "A palindrome reads identically when reversed."
+    ],
+    "explanation": "In-place pointer reversal avoids extra heap allocation and directly demonstrates pointer arithmetic and dereferencing in C. Always strip both '\\n' and '\\r' to handle Windows and Unix line endings cleanly.",
+    "edgeCases": [
+      "Single character",
+      "Even-length string",
+      "Leading/multiple internal spaces",
+      "Punctuation and digits"
+    ],
+    "xpReward": 10,
+    "displayOrder": 18,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    static char s[10005];\n    if (!fgets(s, sizeof(s), stdin)) return 0;\n    char *r = s;\n    while (*r && *r != '\\n' && *r != '\\r') r++;\n    *r = '\\0';\n    if (r > s) {\n        char *l = s;\n        r--;\n        while (l < r) {\n            char tmp = *l;\n            *l = *r;\n            *r = tmp;\n            l++;\n            r--;\n        }\n    }\n    puts(s);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    static char s[10005];\n    if (!fgets(s, sizeof(s), stdin)) return 0;\n    char *r = s;\n    while (*r && *r != '\\n' && *r != '\\r') r++;\n    *r = '\\0';\n    if (r > s) {\n        char *l = s;\n        r--;\n        while (l < r) {\n            char tmp = *l;\n            *l = *r;\n            *r = tmp;\n            l++;\n            r--;\n        }\n    }\n    puts(s);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "CodeArena C",
+        "expectedOutput": "C anerAedoC",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "racecar",
+        "expectedOutput": "racecar",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "A",
+        "expectedOutput": "A",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "ab",
+        "expectedOutput": "ba",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "12345 67890",
+        "expectedOutput": "09876 54321",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "Hello, World!",
+        "expectedOutput": "!dlroW ,olleH",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "a  b  c",
+        "expectedOutput": "c  b  a",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "   x",
+        "expectedOutput": "x",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-005",
+    "packId": "stage21-master-bank",
+    "slug": "c-manual-strcmp-concat",
+    "title": "Custom String Compare and Concatenate",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Strings",
+    "subtopic": "Manual String Library",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Manual String Library",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(|a| + |b|)",
+    "spaceComplexity": "O(|a| + |b|)",
+    "approachSummary": "Walk both strings with indices until mismatch or null terminator, casting chars to unsigned char for standard comparison; then copy a and b sequentially into result buffer while counting length.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nWithout calling <string.h> functions (strcmp, strcat, strlen), read two whitespace-free strings a and b. Print their lexicographical comparison sign (-1 if a < b, 0 if a == b, 1 if a > b) on line 1, and their concatenation a+b followed by its length separated by a space on line 2.",
+    "constraintsText": "1 <= len(a), len(b) <= 5000; printable non-whitespace ASCII.",
+    "inputFormat": "Line 1: string a. Line 2: string b.",
+    "outputFormat": "Line 1: -1, 0, or 1. Line 2: concatenated string and total length separated by a single space.",
+    "sampleInput": "apple\nbanana",
+    "sampleOutput": "-1\napplebanana 11",
+    "sampleExplanations": [
+      "'a' < 'b' so comparison yields -1; concatenation is 'applebanana' of length 11.",
+      "Both strings match identically so comparison yields 0; concatenation is 'codecode' of length 8."
+    ],
+    "explanation": "Casting characters to unsigned char mirrors ISO C strcmp semantics so comparisons never behave oddly on extended ASCII bytes.",
+    "edgeCases": [
+      "One string is a prefix of the other",
+      "Case sensitivity ('Z' < 'a' in ASCII)",
+      "Equal strings",
+      "Single-character strings"
+    ],
+    "xpReward": 10,
+    "displayOrder": 19,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nstatic int my_cmp(const char *a, const char *b) {\n    while (*a && *a == *b) { a++; b++; }\n    unsigned char ca = (unsigned char)*a, cb = (unsigned char)*b;\n    return (ca < cb) ? -1 : (ca > cb ? 1 : 0);\n}\nint main(void) {\n    static char a[5005], b[5005], c[10010];\n    if (scanf(\"%5000s %5000s\", a, b) != 2) return 0;\n    printf(\"%d\\n\", my_cmp(a, b));\n    int k = 0;\n    for (int i = 0; a[i]; i++) c[k++] = a[i];\n    for (int i = 0; b[i]; i++) c[k++] = b[i];\n    c[k] = '\\0';\n    printf(\"%s %d\\n\", c, k);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nstatic int my_cmp(const char *a, const char *b) {\n    while (*a && *a == *b) { a++; b++; }\n    unsigned char ca = (unsigned char)*a, cb = (unsigned char)*b;\n    return (ca < cb) ? -1 : (ca > cb ? 1 : 0);\n}\nint main(void) {\n    static char a[5005], b[5005], c[10010];\n    if (scanf(\"%5000s %5000s\", a, b) != 2) return 0;\n    printf(\"%d\\n\", my_cmp(a, b));\n    int k = 0;\n    for (int i = 0; a[i]; i++) c[k++] = a[i];\n    for (int i = 0; b[i]; i++) c[k++] = b[i];\n    c[k] = '\\0';\n    printf(\"%s %d\\n\", c, k);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "apple\nbanana",
+        "expectedOutput": "-1\napplebanana 11",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "code\ncode",
+        "expectedOutput": "0\ncodecode 8",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "abc\nab",
+        "expectedOutput": "1\nabcab 5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "ab\nabc",
+        "expectedOutput": "-1\nababc 5",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "Z\na",
+        "expectedOutput": "-1\nZa 2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "a\nZ",
+        "expectedOutput": "1\naZ 2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "hello\nworld",
+        "expectedOutput": "-1\nhelloworld 10",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "x\ny",
+        "expectedOutput": "-1\nxy 2",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-006",
+    "packId": "stage21-master-bank",
+    "slug": "c-palindrome-number-sum",
+    "title": "Reverse Digits, Sum and Palindrome Check",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Loops & Arithmetic",
+    "subtopic": "Integer Reversal",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Integer Reversal",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(log10(n))",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Extract last digit with n % 10, accumulate rev = rev * 10 + d and sum += d while dividing n by 10.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nGiven a non-negative integer n, compute its digit-reversed integer (without leading zeros), the sum of its digits, and whether n is a palindrome (YES or NO). Print all three values separated by single spaces.",
+    "constraintsText": "0 <= n <= 10^15.",
+    "inputFormat": "A single non-negative integer n.",
+    "outputFormat": "<reversed_n> <digit_sum> <YES|NO>",
+    "sampleInput": "12321",
+    "sampleOutput": "12321 9 YES",
+    "sampleExplanations": [
+      "12321 reversed is 12321, digit sum is 1+2+3+2+1 = 9, palindrome is YES.",
+      "1200 reversed (as integer) is 21, digit sum is 3, palindrome is NO."
+    ],
+    "explanation": "Integer reversal naturally discards trailing zeros of the original number (1200 becomes 21). Using 64-bit long long handles up to 16-digit palindromes safely.",
+    "edgeCases": [
+      "n = 0",
+      "Single digit",
+      "Trailing zeros",
+      "16-digit palindrome"
+    ],
+    "xpReward": 10,
+    "displayOrder": 20,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 0;\n    long long orig = n, rev = 0, sum = 0;\n    while (n > 0) {\n        long long d = n % 10;\n        rev = rev * 10 + d;\n        sum += d;\n        n /= 10;\n    }\n    printf(\"%lld %lld %s\\n\", rev, sum, (rev == orig) ? \"YES\" : \"NO\");\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    long long n;\n    if (scanf(\"%lld\", &n) != 1) return 0;\n    long long orig = n, rev = 0, sum = 0;\n    while (n > 0) {\n        long long d = n % 10;\n        rev = rev * 10 + d;\n        sum += d;\n        n /= 10;\n    }\n    printf(\"%lld %lld %s\\n\", rev, sum, (rev == orig) ? \"YES\" : \"NO\");\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "12321",
+        "expectedOutput": "12321 9 YES",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1200",
+        "expectedOutput": "21 3 NO",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0",
+        "expectedOutput": "0 0 YES",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "7",
+        "expectedOutput": "7 7 YES",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "10",
+        "expectedOutput": "1 1 NO",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1000000000000001",
+        "expectedOutput": "1000000000000001 2 YES",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "987654321",
+        "expectedOutput": "123456789 45 NO",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "1221",
+        "expectedOutput": "1221 6 YES",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-007",
+    "packId": "stage21-master-bank",
+    "slug": "c-matrix-diagonal-trace",
+    "title": "Matrix Diagonal Sums and Symmetry Check",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "2D Arrays",
+    "subtopic": "Square Matrix Properties",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Square Matrix Properties",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n^2)",
+    "spaceComplexity": "O(n^2)",
+    "approachSummary": "Accumulate A[i][i] and A[i][n-1-i] while reading; check upper triangle i < j against A[j][i].",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU syllabus practice (PPS 100203)\n\nGiven an n x n integer matrix A, print the main diagonal sum (trace), the secondary diagonal sum, and whether A is symmetric (A[i][j] == A[j][i] for all i, j) as SYMMETRIC or ASYMMETRIC.",
+    "constraintsText": "1 <= n <= 100; -10^6 <= A[i][j] <= 10^6.",
+    "inputFormat": "Line 1: integer n. Next n lines: n space-separated integers each.",
+    "outputFormat": "<main_sum> <secondary_sum> <SYMMETRIC|ASYMMETRIC>",
+    "sampleInput": "3\n1 2 3\n2 5 6\n3 6 9",
+    "sampleOutput": "15 11 SYMMETRIC",
+    "sampleExplanations": [
+      "Main diagonal: 1+5+9 = 15; secondary diagonal: 3+5+3 = 11; A[i][j] == A[j][i] for every pair so SYMMETRIC.",
+      "Main diagonal: 1+3 = 4; secondary: 4+2 = 6; A[0][1] != A[1][0] so ASYMMETRIC."
+    ],
+    "explanation": "Checking only j > i halves the symmetry comparisons. Note that for odd n the center cell A[n/2][n/2] legitimately contributes to both the main and secondary diagonals.",
+    "edgeCases": [
+      "1x1 matrix",
+      "All zeros",
+      "Negative values",
+      "Odd vs even dimension center cell"
+    ],
+    "xpReward": 10,
+    "displayOrder": 21,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    int n;\n    static long long a[105][105];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    long long d1 = 0, d2 = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            scanf(\"%lld\", &a[i][j]);\n            if (i == j) d1 += a[i][j];\n            if (i + j == n - 1) d2 += a[i][j];\n        }\n    }\n    int sym = 1;\n    for (int i = 0; i < n && sym; i++)\n        for (int j = i + 1; j < n; j++)\n            if (a[i][j] != a[j][i]) { sym = 0; break; }\n    printf(\"%lld %lld %s\\n\", d1, d2, sym ? \"SYMMETRIC\" : \"ASYMMETRIC\");\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    int n;\n    static long long a[105][105];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    long long d1 = 0, d2 = 0;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            scanf(\"%lld\", &a[i][j]);\n            if (i == j) d1 += a[i][j];\n            if (i + j == n - 1) d2 += a[i][j];\n        }\n    }\n    int sym = 1;\n    for (int i = 0; i < n && sym; i++)\n        for (int j = i + 1; j < n; j++)\n            if (a[i][j] != a[j][i]) { sym = 0; break; }\n    printf(\"%lld %lld %s\\n\", d1, d2, sym ? \"SYMMETRIC\" : \"ASYMMETRIC\");\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n1 2 3\n2 5 6\n3 6 9",
+        "expectedOutput": "15 11 SYMMETRIC",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n1 4\n2 3",
+        "expectedOutput": "4 6 ASYMMETRIC",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n-42",
+        "expectedOutput": "-42 -42 SYMMETRIC",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n0 0 0\n0 0 0\n0 0 0",
+        "expectedOutput": "0 0 SYMMETRIC",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\n1 -2 3 -4\n-2 5 -6 7\n3 -6 8 -9\n-4 7 -9 10",
+        "expectedOutput": "24 -20 SYMMETRIC",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\n1000000 0\n0 -1000000",
+        "expectedOutput": "0 0 SYMMETRIC",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n1 2 3\n4 5 6\n7 8 9",
+        "expectedOutput": "15 15 ASYMMETRIC",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-008",
+    "packId": "stage21-master-bank",
+    "slug": "c-selection-sort-passes",
+    "title": "Selection Sort With Swap Count",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Sorting",
+    "subtopic": "Selection Sort Instrumentation",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Searching and Sorting",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Selection Sort Instrumentation",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n^2)",
+    "spaceComplexity": "O(1) auxiliary",
+    "approachSummary": "Maintain strict '<' when selecting min_idx so ties keep the earliest index, and guard swaps with if (min_idx != i).",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nSort an integer array of length n in non-decreasing order using standard Selection Sort (in each pass i from 0 to n-2, select the first minimum index min_idx in [i, n-1]; swap a[i] and a[min_idx] ONLY when min_idx != i). Print the sorted array on line 1 and the total number of swaps performed on line 2.",
+    "constraintsText": "1 <= n <= 5000; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "Line 1: sorted array. Line 2: integer swap count.",
+    "sampleInput": "5\n64 25 12 22 11",
+    "sampleOutput": "11 12 22 25 64\n3",
+    "sampleExplanations": [
+      "Pass 0 swaps 64↔11, Pass 1 swaps 25↔12, Pass 2 swaps 25↔22, Pass 3 swaps 64↔25 (4 swaps).",
+      "Already sorted array performs 0 swaps."
+    ],
+    "explanation": "Selection Sort performs at most n - 1 swaps regardless of input order, making it useful when write operations are expensive, even though it always executes n(n-1)/2 comparisons.",
+    "edgeCases": [
+      "Already sorted",
+      "Reverse sorted",
+      "Singleton",
+      "Duplicates with strict '<' rule"
+    ],
+    "xpReward": 10,
+    "displayOrder": 22,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    int n;\n    static long long a[5005];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long swaps = 0;\n    for (int i = 0; i < n - 1; i++) {\n        int m = i;\n        for (int j = i + 1; j < n; j++)\n            if (a[j] < a[m]) m = j;\n        if (m != i) {\n            long long t = a[i]; a[i] = a[m]; a[m] = t;\n            swaps++;\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) putchar(' ');\n        printf(\"%lld\", a[i]);\n    }\n    printf(\"\\n%lld\\n\", swaps);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    int n;\n    static long long a[5005];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long swaps = 0;\n    for (int i = 0; i < n - 1; i++) {\n        int m = i;\n        for (int j = i + 1; j < n; j++)\n            if (a[j] < a[m]) m = j;\n        if (m != i) {\n            long long t = a[i]; a[i] = a[m]; a[m] = t;\n            swaps++;\n        }\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) putchar(' ');\n        printf(\"%lld\", a[i]);\n    }\n    printf(\"\\n%lld\\n\", swaps);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n64 25 12 22 11",
+        "expectedOutput": "11 12 22 25 64\n3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n1 2 3 4",
+        "expectedOutput": "1 2 3 4\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n99",
+        "expectedOutput": "99\n0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n5 4 3 2 1",
+        "expectedOutput": "1 2 3 4 5\n2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\n3 1 3 1 2 2",
+        "expectedOutput": "1 1 2 2 3 3\n4",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\n-5 -10 0 5",
+        "expectedOutput": "-10 -5 0 5\n1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\n7 7 7 7 7",
+        "expectedOutput": "7 7 7 7 7\n0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-009",
+    "packId": "stage21-master-bank",
+    "slug": "c-bubble-sort-optimized",
+    "title": "Early-Exit Bubble Sort Pass Counter",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Sorting",
+    "subtopic": "Optimized Bubble Sort",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Searching and Sorting",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Optimized Bubble Sort",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n) best, O(n^2) worst",
+    "spaceComplexity": "O(1) auxiliary",
+    "approachSummary": "Track a boolean swapped flag per outer pass; increment passes before scanning, increment swaps on each exchange, and break if !swapped.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nRun optimized Bubble Sort (stopping immediately after any pass with zero adjacent swaps) on n integers. Print the sorted array on line 1, and '<passes> <swaps>' on line 2 (if n == 1, 0 passes and 0 swaps).",
+    "constraintsText": "1 <= n <= 5000; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "Line 1: sorted integers. Line 2: passes and swaps separated by a space.",
+    "sampleInput": "5\n1 2 3 4 5",
+    "sampleOutput": "1 2 3 4 5\n1 0",
+    "sampleExplanations": [
+      "Pass 1 sees zero swaps and terminates early: 1 pass, 0 swaps.",
+      "Reverse-sorted array of size 4 needs 3 passes and 6 adjacent swaps."
+    ],
+    "explanation": "The early-exit flag improves best-case time complexity on sorted inputs from O(n^2) to O(n). Total adjacent swaps always equal the array's inversion count.",
+    "edgeCases": [
+      "Already sorted (1 pass, 0 swaps)",
+      "n = 1 (0 passes, 0 swaps)",
+      "Nearly sorted",
+      "Reverse sorted"
+    ],
+    "xpReward": 10,
+    "displayOrder": 23,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    int n;\n    static long long a[5005];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long passes = 0, swaps = 0;\n    for (int i = 0; i < n - 1; i++) {\n        int swapped = 0;\n        passes++;\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (a[j] > a[j + 1]) {\n                long long t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n                swaps++;\n                swapped = 1;\n            }\n        }\n        if (!swapped) break;\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) putchar(' ');\n        printf(\"%lld\", a[i]);\n    }\n    printf(\"\\n%lld %lld\\n\", passes, swaps);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    int n;\n    static long long a[5005];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long passes = 0, swaps = 0;\n    for (int i = 0; i < n - 1; i++) {\n        int swapped = 0;\n        passes++;\n        for (int j = 0; j < n - 1 - i; j++) {\n            if (a[j] > a[j + 1]) {\n                long long t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;\n                swaps++;\n                swapped = 1;\n            }\n        }\n        if (!swapped) break;\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) putchar(' ');\n        printf(\"%lld\", a[i]);\n    }\n    printf(\"\\n%lld %lld\\n\", passes, swaps);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n1 2 3 4 5",
+        "expectedOutput": "1 2 3 4 5\n1 0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n4 3 2 1",
+        "expectedOutput": "1 2 3 4\n3 6",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n5",
+        "expectedOutput": "5\n0 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\n2 1",
+        "expectedOutput": "1 2\n1 1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\n2 1 3 4 5",
+        "expectedOutput": "1 2 3 4 5\n2 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\n5 1 4 2 8 0",
+        "expectedOutput": "0 1 2 4 5 8\n5 9",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\n-1 -3 -2 -5 -4",
+        "expectedOutput": "-5 -4 -3 -2 -1\n4 8",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-010",
+    "packId": "stage21-master-bank",
+    "slug": "c-call-by-ref-minmax",
+    "title": "Array Stats via Output Pointers",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Functions & Pointers",
+    "subtopic": "Call by Reference",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Call by Reference",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1) auxiliary",
+    "approachSummary": "Initialize min and max to arr[0] and sum in 64-bit long long (avoiding 32-bit overflow). Write results through dereferenced pointers.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nWrite a helper function compute_stats(const long long *arr, int n, long long *out_min, long long *out_max, double *out_avg) that uses output pointers (call by address) to return the minimum, maximum, and arithmetic mean formatted to 2 decimal places.",
+    "constraintsText": "1 <= n <= 10^5; -10^9 <= arr[i] <= 10^9.",
+    "inputFormat": "Line 1: integer n. Line 2: n space-separated integers.",
+    "outputFormat": "<min> <max> <avg_2dp>",
+    "sampleInput": "5\n10 20 30 40 50",
+    "sampleOutput": "10 50 30.00",
+    "sampleExplanations": [
+      "min=10, max=50, average=150/5=30.00.",
+      "min=-5, max=2, average=-3/3=-1.00."
+    ],
+    "explanation": "C supports only one return value directly; output pointer parameters are the idiomatic C pattern for returning multiple computed statistics without heap allocation or global variables.",
+    "edgeCases": [
+      "Single negative element",
+      "All large values summing past 32-bit int",
+      "Rounding negative/positive averages"
+    ],
+    "xpReward": 10,
+    "displayOrder": 24,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\nstatic void compute_stats(const long long *arr, int n, long long *mn, long long *mx, double *avg) {\n    *mn = arr[0]; *mx = arr[0];\n    long long s = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] < *mn) *mn = arr[i];\n        if (arr[i] > *mx) *mx = arr[i];\n        s += arr[i];\n    }\n    *avg = (double)s / (double)n;\n}\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    long long *a = (long long *)malloc((size_t)n * sizeof(long long));\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long mn, mx; double avg;\n    compute_stats(a, n, &mn, &mx, &avg);\n    printf(\"%lld %lld %.2f\\n\", mn, mx, avg);\n    free(a);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\nstatic void compute_stats(const long long *arr, int n, long long *mn, long long *mx, double *avg) {\n    *mn = arr[0]; *mx = arr[0];\n    long long s = arr[0];\n    for (int i = 1; i < n; i++) {\n        if (arr[i] < *mn) *mn = arr[i];\n        if (arr[i] > *mx) *mx = arr[i];\n        s += arr[i];\n    }\n    *avg = (double)s / (double)n;\n}\nint main(void) {\n    int n;\n    if (scanf(\"%d\", &n) != 1 || n <= 0) return 0;\n    long long *a = (long long *)malloc((size_t)n * sizeof(long long));\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long mn, mx; double avg;\n    compute_stats(a, n, &mn, &mx, &avg);\n    printf(\"%lld %lld %.2f\\n\", mn, mx, avg);\n    free(a);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n10 20 30 40 50",
+        "expectedOutput": "10 50 30.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n-5 0 2",
+        "expectedOutput": "-5 2 -1.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n-1000000000",
+        "expectedOutput": "-1000000000 -1000000000 -1000000000.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\n1000000000 1000000000 1000000000 1000000000",
+        "expectedOutput": "1000000000 1000000000 1000000000.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\n1 1 2",
+        "expectedOutput": "1 2 1.33",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\n-10 -20 -30 -5 -15 -25",
+        "expectedOutput": "-30 -5 -17.50",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n1 2",
+        "expectedOutput": "1 2 1.50",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-011",
+    "packId": "stage21-master-bank",
+    "slug": "c-matrix-multiplication",
+    "title": "Matrix Multiplication With Dimension Check",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "2D Arrays",
+    "subtopic": "Matrix Product",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Matrix Product",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(r1 * c1 * c2)",
+    "spaceComplexity": "O(r1 * c2)",
+    "approachSummary": "Validate c1 == r2 first, then iterate i, k, j order for cache-friendly row-major accumulation using 64-bit long long.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nRead matrix A (r1 x c1) and matrix B (r2 x c2). If c1 != r2, print INVALID. Otherwise compute and print the product matrix C = A * B (r1 x c2).",
+    "constraintsText": "1 <= r1, c1, r2, c2 <= 80; -1000 <= elements <= 1000.",
+    "inputFormat": "Line 1: r1 c1, followed by r1 lines of c1 integers. Next line: r2 c2, followed by r2 lines of c2 integers.",
+    "outputFormat": "Either INVALID, or r1 lines each containing c2 space-separated integers of A * B.",
+    "sampleInput": "2 3\n1 2 3\n4 5 6\n3 2\n7 8\n9 10\n11 12",
+    "sampleOutput": "58 64\n139 154",
+    "sampleExplanations": [
+      "Row 0 · Col 0 = 1*7+2*9+3*11 = 58; Row 0 · Col 1 = 64; Row 1 · Col 0 = 139; Row 1 · Col 1 = 154.",
+      "c1 (2) != r2 (3), so the matrices cannot be multiplied -> INVALID."
+    ],
+    "explanation": "Using i-k-j loop order accesses B[k][j] sequentially across cache lines and avoids recomputing A[i][k]. Always use long long for products summing large integers.",
+    "edgeCases": [
+      "Incompatible dimensions",
+      "1x1 product",
+      "Row vector times column vector",
+      "Identity and zero matrices",
+      "Negative large products"
+    ],
+    "xpReward": 20,
+    "displayOrder": 25,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    int r1, c1, r2, c2;\n    static long long A[85][85], B[85][85], C[85][85];\n    if (scanf(\"%d %d\", &r1, &c1) != 2) return 0;\n    for (int i = 0; i < r1; i++)\n        for (int j = 0; j < c1; j++) scanf(\"%lld\", &A[i][j]);\n    if (scanf(\"%d %d\", &r2, &c2) != 2) return 0;\n    for (int i = 0; i < r2; i++)\n        for (int j = 0; j < c2; j++) scanf(\"%lld\", &B[i][j]);\n    if (c1 != r2) { puts(\"INVALID\"); return 0; }\n    for (int i = 0; i < r1; i++)\n        for (int k = 0; k < c1; k++)\n            for (int j = 0; j < c2; j++)\n                C[i][j] += A[i][k] * B[k][j];\n    for (int i = 0; i < r1; i++) {\n        for (int j = 0; j < c2; j++) {\n            if (j) putchar(' ');\n            printf(\"%lld\", C[i][j]);\n        }\n        putchar('\\n');\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    int r1, c1, r2, c2;\n    static long long A[85][85], B[85][85], C[85][85];\n    if (scanf(\"%d %d\", &r1, &c1) != 2) return 0;\n    for (int i = 0; i < r1; i++)\n        for (int j = 0; j < c1; j++) scanf(\"%lld\", &A[i][j]);\n    if (scanf(\"%d %d\", &r2, &c2) != 2) return 0;\n    for (int i = 0; i < r2; i++)\n        for (int j = 0; j < c2; j++) scanf(\"%lld\", &B[i][j]);\n    if (c1 != r2) { puts(\"INVALID\"); return 0; }\n    for (int i = 0; i < r1; i++)\n        for (int k = 0; k < c1; k++)\n            for (int j = 0; j < c2; j++)\n                C[i][j] += A[i][k] * B[k][j];\n    for (int i = 0; i < r1; i++) {\n        for (int j = 0; j < c2; j++) {\n            if (j) putchar(' ');\n            printf(\"%lld\", C[i][j]);\n        }\n        putchar('\\n');\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 3\n1 2 3\n4 5 6\n3 2\n7 8\n9 10\n11 12",
+        "expectedOutput": "58 64\n139 154",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\n1 2\n3 4\n3 2\n1 2\n3 4\n5 6",
+        "expectedOutput": "INVALID",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n-7\n1 1\n8",
+        "expectedOutput": "-56",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 3\n2 -3 4\n3 1\n5\n6\n7",
+        "expectedOutput": "20",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 3\n1 0 0\n0 1 0\n0 0 1\n3 3\n9 -2 5\n0 4 -1\n3 7 8",
+        "expectedOutput": "9 -2 5\n0 4 -1\n3 7 8",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 2\n0 0\n0 0\n2 2\n99 88\n77 66",
+        "expectedOutput": "0 0\n0 0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 3\n-1000 1000 -1000\n1000 -1000 1000\n3 2\n1000 -1000\n-1000 1000\n1000 -1000",
+        "expectedOutput": "-3000000 3000000\n3000000 -3000000",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-012",
+    "packId": "stage21-master-bank",
+    "slug": "c-struct-employee-payroll",
+    "title": "Employee Payroll Ranking Using Struct Array",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Structures",
+    "subtopic": "Array of Structs & Sorting",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Array of Structs & Sorting",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Store records in a typedef struct Employee array, compute gross = basic_pay * 1.25 (or basic_pay * 125 / 100.0 for exact integer arithmetic), and sort using qsort.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nRead n employee records (id, name, basic_pay). Compute gross = basic_pay + 0.20*basic_pay (HRA) + 0.10*basic_pay (DA) - 0.05*basic_pay (PF), i.e. 1.25 * basic_pay (computed in integer paise or double rounded to 2 dp). Sort employees by gross descending, breaking ties by id ascending, and print '<id> <name> <gross_2dp>' per line.",
+    "constraintsText": "1 <= n <= 500; 1 <= id <= 10^6; 0 <= basic_pay <= 10^7.",
+    "inputFormat": "Line 1: n. Next n lines: integer id, single-token name, integer basic_pay.",
+    "outputFormat": "n lines sorted by gross salary descending, then id ascending.",
+    "sampleInput": "3\n102 Asha 40000\n101 Ravi 50000\n103 Neha 50000",
+    "sampleOutput": "101 Ravi 62500.00\n103 Neha 62500.00\n102 Asha 50000.00",
+    "sampleExplanations": [
+      "Ravi and Neha both have gross 62500.00; Ravi (id 101) comes before Neha (103), followed by Asha (50000.00).",
+      "10000 * 1.25 = 12500.00."
+    ],
+    "explanation": "Computing exact hundredths via basic * 125 avoids binary floating-point representation drift when comparing ties.",
+    "edgeCases": [
+      "Equal basic pay tie-break by id",
+      "Zero basic pay",
+      "Odd basic pay yielding .25/.50/.75",
+      "Large salaries"
+    ],
+    "xpReward": 20,
+    "displayOrder": 26,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct {\n    int id;\n    char name[64];\n    long long basic;\n    long long gross_cents;\n} Emp;\nstatic int cmp_emp(const void *p, const void *q) {\n    const Emp *a = (const Emp *)p, *b = (const Emp *)q;\n    if (a->gross_cents != b->gross_cents) return (a->gross_cents < b->gross_cents) ? 1 : -1;\n    return (a->id > b->id) - (a->id < b->id);\n}\nint main(void) {\n    int n;\n    static Emp e[505];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d %63s %lld\", &e[i].id, e[i].name, &e[i].basic);\n        e[i].gross_cents = e[i].basic * 125LL;\n    }\n    qsort(e, (size_t)n, sizeof(Emp), cmp_emp);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d %s %lld.%02lld\\n\", e[i].id, e[i].name, e[i].gross_cents / 100, e[i].gross_cents % 100);\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct {\n    int id;\n    char name[64];\n    long long basic;\n    long long gross_cents;\n} Emp;\nstatic int cmp_emp(const void *p, const void *q) {\n    const Emp *a = (const Emp *)p, *b = (const Emp *)q;\n    if (a->gross_cents != b->gross_cents) return (a->gross_cents < b->gross_cents) ? 1 : -1;\n    return (a->id > b->id) - (a->id < b->id);\n}\nint main(void) {\n    int n;\n    static Emp e[505];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d %63s %lld\", &e[i].id, e[i].name, &e[i].basic);\n        e[i].gross_cents = e[i].basic * 125LL;\n    }\n    qsort(e, (size_t)n, sizeof(Emp), cmp_emp);\n    for (int i = 0; i < n; i++) {\n        printf(\"%d %s %lld.%02lld\\n\", e[i].id, e[i].name, e[i].gross_cents / 100, e[i].gross_cents % 100);\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n102 Asha 40000\n101 Ravi 50000\n103 Neha 50000",
+        "expectedOutput": "101 Ravi 62500.00\n103 Neha 62500.00\n102 Asha 50000.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\n7 Kabir 10000",
+        "expectedOutput": "7 Kabir 12500.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n5 Z 0\n2 A 0",
+        "expectedOutput": "2 A 0.00\n5 Z 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\n40 D 12345\n10 A 12345\n30 C 9999\n20 B 25000",
+        "expectedOutput": "20 B 31250.00\n10 A 15431.25\n40 D 15431.25\n30 C 12498.75",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\n1 X 1\n2 Y 2\n3 Z 3",
+        "expectedOutput": "3 Z 3.75\n2 Y 2.50\n1 X 1.25",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\n90 P 100\n50 Q 100\n10 R 100",
+        "expectedOutput": "10 R 125.00\n50 Q 125.00\n90 P 125.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n100 Big 10000000\n1 Small 1",
+        "expectedOutput": "100 Big 12500000.00\n1 Small 1.25",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-013",
+    "packId": "stage21-master-bank",
+    "slug": "c-struct-nested-date-sort",
+    "title": "Sort Students by Nested Birth Date Struct",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Structures",
+    "subtopic": "Nested Structs",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Nested Structs",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Compare year, month, day in order, falling back to strcmp(name). Format output with %02d-%02d-%04d.",
+    "statement": "Preparation: BEU Semester Practice\nProvenance: BEU syllabus practice (PPS 100203)\n\nDefine a Date struct (day, month, year) nested inside a Student struct (name, dob). Given n students, sort them from oldest to youngest (earliest year, then month, then day), breaking identical-date ties lexicographically by name, and print '<name> DD-MM-YYYY' per line.",
+    "constraintsText": "1 <= n <= 500; 1950 <= year <= 2026; valid calendar dates.",
+    "inputFormat": "Line 1: n. Next n lines: name DD MM YYYY.",
+    "outputFormat": "n lines formatted as '<name> DD-MM-YYYY' (zero-padded day/month/4-digit year).",
+    "sampleInput": "3\nRiya 15 08 2004\nAman 03 01 2004\nKaran 22 12 2003",
+    "sampleOutput": "Karan 22-12-2003\nAman 03-01-2004\nRiya 15-08-2004",
+    "sampleExplanations": [
+      "Karan (2003) is oldest, then Aman (Jan 2004), then Riya (Aug 2004).",
+      "Same date of birth -> sorted lexicographically: Anil before Zara."
+    ],
+    "explanation": "Nested structs model real-world hierarchical entities cleanly in C while keeping comparisons concise and readable.",
+    "edgeCases": [
+      "Same year different months",
+      "Same month different days",
+      "Exact DOB tie-break by name",
+      "Zero-padded single-digit day/month"
+    ],
+    "xpReward": 20,
+    "displayOrder": 27,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct { int d, m, y; } Date;\ntypedef struct { char name[64]; Date dob; } Student;\nstatic int cmp_s(const void *p, const void *q) {\n    const Student *a = (const Student *)p, *b = (const Student *)q;\n    if (a->dob.y != b->dob.y) return a->dob.y - b->dob.y;\n    if (a->dob.m != b->dob.m) return a->dob.m - b->dob.m;\n    if (a->dob.d != b->dob.d) return a->dob.d - b->dob.d;\n    return strcmp(a->name, b->name);\n}\nint main(void) {\n    int n;\n    static Student s[505];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++)\n        scanf(\"%63s %d %d %d\", s[i].name, &s[i].dob.d, &s[i].dob.m, &s[i].dob.y);\n    qsort(s, (size_t)n, sizeof(Student), cmp_s);\n    for (int i = 0; i < n; i++)\n        printf(\"%s %02d-%02d-%04d\\n\", s[i].name, s[i].dob.d, s[i].dob.m, s[i].dob.y);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\ntypedef struct { int d, m, y; } Date;\ntypedef struct { char name[64]; Date dob; } Student;\nstatic int cmp_s(const void *p, const void *q) {\n    const Student *a = (const Student *)p, *b = (const Student *)q;\n    if (a->dob.y != b->dob.y) return a->dob.y - b->dob.y;\n    if (a->dob.m != b->dob.m) return a->dob.m - b->dob.m;\n    if (a->dob.d != b->dob.d) return a->dob.d - b->dob.d;\n    return strcmp(a->name, b->name);\n}\nint main(void) {\n    int n;\n    static Student s[505];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++)\n        scanf(\"%63s %d %d %d\", s[i].name, &s[i].dob.d, &s[i].dob.m, &s[i].dob.y);\n    qsort(s, (size_t)n, sizeof(Student), cmp_s);\n    for (int i = 0; i < n; i++)\n        printf(\"%s %02d-%02d-%04d\\n\", s[i].name, s[i].dob.d, s[i].dob.m, s[i].dob.y);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nRiya 15 08 2004\nAman 03 01 2004\nKaran 22 12 2003",
+        "expectedOutput": "Karan 22-12-2003\nAman 03-01-2004\nRiya 15-08-2004",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nZara 05 05 2005\nAnil 05 05 2005",
+        "expectedOutput": "Anil 05-05-2005\nZara 05-05-2005",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\nSolo 01 01 2000",
+        "expectedOutput": "Solo 01-01-2000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nD 09 02 2001\nB 01 02 2001\nC 09 02 2001\nA 29 02 2000",
+        "expectedOutput": "A 29-02-2000\nB 01-02-2001\nC 09-02-2001\nD 09-02-2001",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nM 31 12 1999\nN 01 01 2000\nO 30 12 1999",
+        "expectedOutput": "O 30-12-1999\nM 31-12-1999\nN 01-01-2000",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nAlpha 10 10 2002\nBeta 10 10 2002",
+        "expectedOutput": "Alpha 10-10-2002\nBeta 10-10-2002",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nX 01 09 2010\nY 01 10 2010\nZ 01 01 2010",
+        "expectedOutput": "Z 01-01-2010\nX 01-09-2010\nY 01-10-2010",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-014",
+    "packId": "stage21-master-bank",
+    "slug": "c-pointer-2d-saddle-point",
+    "title": "Matrix Saddle Point via Pointer Arithmetic",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Pointers & 2D Arrays",
+    "subtopic": "Row-Min Col-Max",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Row-Min Col-Max",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(r * c)",
+    "spaceComplexity": "O(r + c)",
+    "approachSummary": "Precompute row_min[i] and col_max[j] in one pass via pointer indexing *(*(A + i) + j), then print every (i, j) where A[i][j] == row_min[i] == col_max[j].",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (PPS 100203)\n\nA saddle point of an r x c matrix is an element A[i][j] that is a minimum in its row i (<= all elements in row i) AND a maximum in its column j (>= all elements in column j). Find all saddle points in row-major order and print each as '<row> <col> <value>' (0-based), or print NONE if none exist.",
+    "constraintsText": "1 <= r, c <= 100; -10^6 <= A[i][j] <= 10^6.",
+    "inputFormat": "Line 1: r c. Next r lines: c space-separated integers.",
+    "outputFormat": "Each saddle point on its own line as 'row col value', or NONE.",
+    "sampleInput": "3 3\n1 2 3\n4 5 6\n7 8 9",
+    "sampleOutput": "2 0 7",
+    "sampleExplanations": [
+      "7 is the minimum in row 2 and maximum in column 0 -> (2, 0, 7).",
+      "Row 0 min is 1 (not max of col 0 since 3>1); row 1 min is 0 (not max of col 1 since 2>0) -> NONE."
+    ],
+    "explanation": "Precomputing row minima and column maxima reduces naive O(r*c*(r+c)) checking to optimal O(r*c) time and gracefully handles duplicate values.",
+    "edgeCases": [
+      "1x1 matrix is always a saddle point",
+      "All equal entries (every cell is a saddle point)",
+      "Multiple saddle points",
+      "Negative matrices"
+    ],
+    "xpReward": 20,
+    "displayOrder": 28,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    int r, c;\n    static long long A[105][105], rmin[105], cmax[105];\n    if (scanf(\"%d %d\", &r, &c) != 2) return 0;\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            scanf(\"%lld\", &A[i][j]);\n            if (j == 0 || A[i][j] < rmin[i]) rmin[i] = A[i][j];\n            if (i == 0 || A[i][j] > cmax[j]) cmax[j] = A[i][j];\n        }\n    }\n    int found = 0;\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            if (A[i][j] == rmin[i] && A[i][j] == cmax[j]) {\n                printf(\"%d %d %lld\\n\", i, j, A[i][j]);\n                found = 1;\n            }\n        }\n    }\n    if (!found) puts(\"NONE\");\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    int r, c;\n    static long long A[105][105], rmin[105], cmax[105];\n    if (scanf(\"%d %d\", &r, &c) != 2) return 0;\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            scanf(\"%lld\", &A[i][j]);\n            if (j == 0 || A[i][j] < rmin[i]) rmin[i] = A[i][j];\n            if (i == 0 || A[i][j] > cmax[j]) cmax[j] = A[i][j];\n        }\n    }\n    int found = 0;\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) {\n            if (A[i][j] == rmin[i] && A[i][j] == cmax[j]) {\n                printf(\"%d %d %lld\\n\", i, j, A[i][j]);\n                found = 1;\n            }\n        }\n    }\n    if (!found) puts(\"NONE\");\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 3\n1 2 3\n4 5 6\n7 8 9",
+        "expectedOutput": "2 0 7",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\n1 2\n3 0",
+        "expectedOutput": "NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n5",
+        "expectedOutput": "0 0 5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 2\n3 3\n3 3",
+        "expectedOutput": "0 0 3\n0 1 3\n1 0 3\n1 1 3",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 3\n9 8 7\n6 5 4\n3 2 1",
+        "expectedOutput": "0 2 7",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 3\n10 5 10\n20 5 20",
+        "expectedOutput": "0 1 5\n1 1 5",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 4\n-1 -2 -3 -4\n10 20 30 40\n5 5 5 5",
+        "expectedOutput": "1 0 10",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-015",
+    "packId": "stage21-master-bank",
+    "slug": "c-bitwise-set-clear-toggle",
+    "title": "Bitwise Register Set, Clear, Toggle and Count",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Bit Manipulation",
+    "subtopic": "Unsigned 32-Bit Masks",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (C Bitwise Operators)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Programming in C",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Unsigned 32-Bit Masks",
+    "interviewPatterns": [
+      "Bit Manipulation"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Use uint32_t with (1U << k) shifts — never signed (1 << 31) which is undefined behavior in C! Use Brian Kernighan's loop (x &= x - 1) for popcount.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (C Bitwise Operators)\n\nSimulate a 32-bit unsigned hardware register initialized to X. Process q operations: SET k (set bit k to 1), CLEAR k (clear bit k to 0), TOGGLE k (flip bit k), GET k (print 0 or 1), and POPCOUNT (print number of 1-bits). At the end print the final unsigned decimal value of the register.",
+    "constraintsText": "0 <= X < 2^32; 1 <= q <= 10^5; 0 <= k <= 31.",
+    "inputFormat": "Line 1: unsigned integer X and integer q. Next q lines: operation command.",
+    "outputFormat": "One line per GET/POPCOUNT query, followed by the final register value on the last line.",
+    "sampleInput": "5 5\nGET 0\nSET 3\nTOGGLE 2\nPOPCOUNT\nGET 2",
+    "sampleOutput": "1\n2\n0\n9",
+    "sampleExplanations": [
+      "X=5 (0101): GET 0 -> 1; SET 3 -> 1101 (13); TOGGLE 2 -> 1001 (9); POPCOUNT -> 2; GET 2 -> 0; final -> 9.",
+      "Setting bit 31 gives 2147483648 (popcount 1); clearing bit 31 returns 0."
+    ],
+    "explanation": "Shifting signed 1 left by 31 bits causes UB in C11. Using unsigned 1U << k guarantees well-defined behavior across all 32 bit positions.",
+    "edgeCases": [
+      "Bit 31 (MSB) with unsigned shift",
+      "All bits set (UINT32_MAX)",
+      "Double toggle returning original bit",
+      "Repeated SET/CLEAR on same bit"
+    ],
+    "xpReward": 20,
+    "displayOrder": 29,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdint.h>\n#include <string.h>\nstatic int popcnt(uint32_t v) {\n    int c = 0;\n    while (v) { v &= (v - 1U); c++; }\n    return c;\n}\nint main(void) {\n    uint32_t x; int q;\n    if (scanf(\"%u %d\", &x, &q) != 2) return 0;\n    char op[16]; int k;\n    for (int i = 0; i < q; i++) {\n        scanf(\"%15s\", op);\n        if (strcmp(op, \"SET\") == 0) { scanf(\"%d\", &k); x |= (1U << k); }\n        else if (strcmp(op, \"CLEAR\") == 0) { scanf(\"%d\", &k); x &= ~(1U << k); }\n        else if (strcmp(op, \"TOGGLE\") == 0) { scanf(\"%d\", &k); x ^= (1U << k); }\n        else if (strcmp(op, \"GET\") == 0) { scanf(\"%d\", &k); printf(\"%u\\n\", (x >> k) & 1U); }\n        else if (strcmp(op, \"POPCOUNT\") == 0) { printf(\"%d\\n\", popcnt(x)); }\n    }\n    printf(\"%u\\n\", x);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\n#include <stdint.h>\n#include <string.h>\nstatic int popcnt(uint32_t v) {\n    int c = 0;\n    while (v) { v &= (v - 1U); c++; }\n    return c;\n}\nint main(void) {\n    uint32_t x; int q;\n    if (scanf(\"%u %d\", &x, &q) != 2) return 0;\n    char op[16]; int k;\n    for (int i = 0; i < q; i++) {\n        scanf(\"%15s\", op);\n        if (strcmp(op, \"SET\") == 0) { scanf(\"%d\", &k); x |= (1U << k); }\n        else if (strcmp(op, \"CLEAR\") == 0) { scanf(\"%d\", &k); x &= ~(1U << k); }\n        else if (strcmp(op, \"TOGGLE\") == 0) { scanf(\"%d\", &k); x ^= (1U << k); }\n        else if (strcmp(op, \"GET\") == 0) { scanf(\"%d\", &k); printf(\"%u\\n\", (x >> k) & 1U); }\n        else if (strcmp(op, \"POPCOUNT\") == 0) { printf(\"%d\\n\", popcnt(x)); }\n    }\n    printf(\"%u\\n\", x);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 5\nGET 0\nSET 3\nTOGGLE 2\nPOPCOUNT\nGET 2",
+        "expectedOutput": "1\n2\n0\n9",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 3\nSET 31\nPOPCOUNT\nCLEAR 31",
+        "expectedOutput": "1\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4294967295 3\nPOPCOUNT\nCLEAR 0\nPOPCOUNT",
+        "expectedOutput": "32\n31\n4294967294",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 4\nTOGGLE 0\nTOGGLE 0\nSET 5\nGET 5",
+        "expectedOutput": "1\n32",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1024 4\nGET 10\nCLEAR 10\nGET 10\nPOPCOUNT",
+        "expectedOutput": "1\n0\n0\n0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 6\nSET 1\nSET 2\nSET 3\nCLEAR 1\nPOPCOUNT\nGET 1",
+        "expectedOutput": "3\n0\n13",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2147483648 3\nTOGGLE 31\nSET 0\nPOPCOUNT",
+        "expectedOutput": "1\n1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-016",
+    "packId": "stage21-master-bank",
+    "slug": "c-dynamic-realloc-vector",
+    "title": "Dynamic Resizable Array Using malloc and realloc",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Dynamic Memory",
+    "subtopic": "Amortized Growth Buffer",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Programming in C",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Amortized Growth Buffer",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(1) amortized per PUSH, O(q) total",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Assign realloc result to a temporary pointer first so an allocation failure would never leak the original block; double capacity only when size == capacity.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: BEU PYQ-inspired practice (PPS 100203)\n\nSimulate a dynamic array starting with capacity 2 (allocated via malloc). Process q commands: PUSH v (append v; when size == capacity, double capacity via realloc), POP (remove last element if non-empty), GET i (print element at 0-based index i or OOB), STATS (print '<size> <capacity>'). Free allocated memory before exit.",
+    "constraintsText": "1 <= q <= 50000; -10^9 <= v <= 10^9.",
+    "inputFormat": "Line 1: integer q. Next q lines: PUSH v, POP, GET i, or STATS.",
+    "outputFormat": "One line per GET or STATS command.",
+    "sampleInput": "7\nPUSH 10\nPUSH 20\nSTATS\nPUSH 30\nSTATS\nGET 2\nGET 5",
+    "sampleOutput": "2 2\n3 4\n30\nOOB",
+    "sampleExplanations": [
+      "After 2 pushes size=2 cap=2; pushing 30 doubles capacity to 4 -> STATS 3 4; GET 2 -> 30; GET 5 -> OOB.",
+      "POP on empty buffer is a safe no-op; size=0 cap=2; then pushing -5 stores it at index 0."
+    ],
+    "explanation": "Geometric doubling guarantees that across n pushes, total elements copied is < 2n, achieving O(1) amortized push cost — the exact strategy behind C++ std::vector and Python list.",
+    "edgeCases": [
+      "POP when empty",
+      "Negative or out-of-bounds index",
+      "Capacity does not shrink on POP",
+      "Exact doubling thresholds (2->4->8)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 30,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(void) {\n    int q;\n    if (scanf(\"%d\", &q) != 1) return 0;\n    int cap = 2, sz = 0;\n    long long *a = (long long *)malloc((size_t)cap * sizeof(long long));\n    if (!a) return 1;\n    char op[16];\n    for (int i = 0; i < q; i++) {\n        scanf(\"%15s\", op);\n        if (strcmp(op, \"PUSH\") == 0) {\n            long long v; scanf(\"%lld\", &v);\n            if (sz == cap) {\n                int ncap = cap * 2;\n                long long *tmp = (long long *)realloc(a, (size_t)ncap * sizeof(long long));\n                if (!tmp) { free(a); return 1; }\n                a = tmp; cap = ncap;\n            }\n            a[sz++] = v;\n        } else if (strcmp(op, \"POP\") == 0) {\n            if (sz > 0) sz--;\n        } else if (strcmp(op, \"GET\") == 0) {\n            int idx; scanf(\"%d\", &idx);\n            if (idx < 0 || idx >= sz) puts(\"OOB\");\n            else printf(\"%lld\\n\", a[idx]);\n        } else if (strcmp(op, \"STATS\") == 0) {\n            printf(\"%d %d\\n\", sz, cap);\n        }\n    }\n    free(a);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\nint main(void) {\n    int q;\n    if (scanf(\"%d\", &q) != 1) return 0;\n    int cap = 2, sz = 0;\n    long long *a = (long long *)malloc((size_t)cap * sizeof(long long));\n    if (!a) return 1;\n    char op[16];\n    for (int i = 0; i < q; i++) {\n        scanf(\"%15s\", op);\n        if (strcmp(op, \"PUSH\") == 0) {\n            long long v; scanf(\"%lld\", &v);\n            if (sz == cap) {\n                int ncap = cap * 2;\n                long long *tmp = (long long *)realloc(a, (size_t)ncap * sizeof(long long));\n                if (!tmp) { free(a); return 1; }\n                a = tmp; cap = ncap;\n            }\n            a[sz++] = v;\n        } else if (strcmp(op, \"POP\") == 0) {\n            if (sz > 0) sz--;\n        } else if (strcmp(op, \"GET\") == 0) {\n            int idx; scanf(\"%d\", &idx);\n            if (idx < 0 || idx >= sz) puts(\"OOB\");\n            else printf(\"%lld\\n\", a[idx]);\n        } else if (strcmp(op, \"STATS\") == 0) {\n            printf(\"%d %d\\n\", sz, cap);\n        }\n    }\n    free(a);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nPUSH 10\nPUSH 20\nSTATS\nPUSH 30\nSTATS\nGET 2\nGET 5",
+        "expectedOutput": "2 2\n3 4\n30\nOOB",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nPOP\nSTATS\nPUSH -5\nGET 0",
+        "expectedOutput": "0 2\n-5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "6\nPUSH 1\nPUSH 2\nPUSH 3\nPUSH 4\nPUSH 5\nSTATS",
+        "expectedOutput": "5 8",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nPUSH 7\nPOP\nGET 0\nPUSH 9\nGET 0",
+        "expectedOutput": "OOB\n9",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nGET -1\nGET 0\nPUSH 1000000000\nGET 0",
+        "expectedOutput": "OOB\nOOB\n1000000000",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "10\nPUSH 1\nPUSH 2\nPUSH 3\nPUSH 4\nPOP\nPOP\nPOP\nPOP\nSTATS\nGET 0",
+        "expectedOutput": "0 4\nOOB",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nSTATS\nPUSH 0\nSTATS",
+        "expectedOutput": "0 2\n1 2",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-017",
+    "packId": "stage21-master-bank",
+    "slug": "c-sparse-matrix-triplet",
+    "title": "Sparse Matrix Triplet Representation and Transpose",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Arrays & Matrices",
+    "subtopic": "Sparse Matrix Fast Transpose",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (DSA 105302 / PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Arrays and Pointers",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Sparse Matrix Fast Transpose",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(r * c + nnz)",
+    "spaceComplexity": "O(c + nnz)",
+    "approachSummary": "Count non-zeros per original column, compute prefix start positions, and place each triplet directly into its transposed slot (col, row, val) in O(c + nnz).",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: BEU PYQ-inspired practice (DSA 105302 / PPS 100203)\n\nGiven an r x c matrix, store its non-zero entries in triplet form (row, col, val) and compute the Fast Transpose of the sparse triplet table so the transposed triplets are ordered by (new_row, new_col) ascending. Print header '<c> <r> <nnz>' on line 1, followed by nnz lines of '<row> <col> <val>'.",
+    "constraintsText": "1 <= r, c <= 100; -10^6 <= val <= 10^6.",
+    "inputFormat": "Line 1: r c. Next r lines: c space-separated integers.",
+    "outputFormat": "Line 1: c r nnz. Next nnz lines: transposed triplet entries sorted by (row, col).",
+    "sampleInput": "3 4\n0 0 5 0\n0 2 0 0\n8 0 0 0",
+    "sampleOutput": "4 3 3\n0 2 8\n1 1 2\n2 0 5",
+    "sampleExplanations": [
+      "Non-zeros: (0,2,5), (1,1,2), (2,0,8). Transposed sorted by row: (0,2,8), (1,1,2), (2,0,5).",
+      "All zero matrix has nnz = 0, so only the header '2 2 0' is printed."
+    ],
+    "explanation": "Fast Transpose avoids scanning the entire triplet list once per column (O(c * nnz)) by using bucket prefix offsets, preserving relative row order within each column automatically.",
+    "edgeCases": [
+      "All-zero sparse matrix",
+      "1xN row matrix",
+      "Nx1 column matrix",
+      "Negative entries"
+    ],
+    "xpReward": 20,
+    "displayOrder": 31,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\ntypedef struct { int r, c; long long v; } Trip;\nint main(void) {\n    int R, C;\n    if (scanf(\"%d %d\", &R, &C) != 2) return 0;\n    static Trip src[10005], dst[10005];\n    static int cnt[105], pos[105];\n    int nnz = 0;\n    for (int i = 0; i < R; i++) {\n        for (int j = 0; j < C; j++) {\n            long long x; scanf(\"%lld\", &x);\n            if (x != 0) {\n                src[nnz].r = i; src[nnz].c = j; src[nnz].v = x;\n                cnt[j]++; nnz++;\n            }\n        }\n    }\n    pos[0] = 0;\n    for (int j = 1; j < C; j++) pos[j] = pos[j - 1] + cnt[j - 1];\n    for (int k = 0; k < nnz; k++) {\n        int idx = pos[src[k].c]++;\n        dst[idx].r = src[k].c;\n        dst[idx].c = src[k].r;\n        dst[idx].v = src[k].v;\n    }\n    printf(\"%d %d %d\\n\", C, R, nnz);\n    for (int k = 0; k < nnz; k++)\n        printf(\"%d %d %lld\\n\", dst[k].r, dst[k].c, dst[k].v);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\ntypedef struct { int r, c; long long v; } Trip;\nint main(void) {\n    int R, C;\n    if (scanf(\"%d %d\", &R, &C) != 2) return 0;\n    static Trip src[10005], dst[10005];\n    static int cnt[105], pos[105];\n    int nnz = 0;\n    for (int i = 0; i < R; i++) {\n        for (int j = 0; j < C; j++) {\n            long long x; scanf(\"%lld\", &x);\n            if (x != 0) {\n                src[nnz].r = i; src[nnz].c = j; src[nnz].v = x;\n                cnt[j]++; nnz++;\n            }\n        }\n    }\n    pos[0] = 0;\n    for (int j = 1; j < C; j++) pos[j] = pos[j - 1] + cnt[j - 1];\n    for (int k = 0; k < nnz; k++) {\n        int idx = pos[src[k].c]++;\n        dst[idx].r = src[k].c;\n        dst[idx].c = src[k].r;\n        dst[idx].v = src[k].v;\n    }\n    printf(\"%d %d %d\\n\", C, R, nnz);\n    for (int k = 0; k < nnz; k++)\n        printf(\"%d %d %lld\\n\", dst[k].r, dst[k].c, dst[k].v);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 4\n0 0 5 0\n0 2 0 0\n8 0 0 0",
+        "expectedOutput": "4 3 3\n0 2 8\n1 1 2\n2 0 5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 2\n0 0\n0 0",
+        "expectedOutput": "2 2 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n-9",
+        "expectedOutput": "1 1 1\n0 0 -9",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 3\n1 0 2\n0 3 4",
+        "expectedOutput": "3 2 4\n0 0 1\n1 1 3\n2 0 2\n2 1 4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 3\n0 0 1\n0 1 0\n1 0 0",
+        "expectedOutput": "3 3 3\n0 2 1\n1 1 1\n2 0 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 4\n0 -5 0 7",
+        "expectedOutput": "4 1 2\n1 0 -5\n3 0 7",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4 1\n9\n0\n-3\n0",
+        "expectedOutput": "1 4 2\n0 0 9\n0 2 -3",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-018",
+    "packId": "stage21-master-bank",
+    "slug": "c-insertion-sort-shifts",
+    "title": "Insertion Sort Element Shift Counter",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Sorting",
+    "subtopic": "Insertion Sort Analysis",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Insertion Sort)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Searching and Sorting",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Insertion Sort Analysis",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n) best, O(n^2) worst",
+    "spaceComplexity": "O(1) auxiliary",
+    "approachSummary": "Use strict '>' comparison (a[j] > key) so insertion sort remains stable and equal elements are never shifted unnecessarily. Store shift count in 64-bit long long.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Programming Fundamentals\nProvenance: GATE Concept Practice (Insertion Sort)\n\nSort n integers in non-decreasing order using Insertion Sort. Count how many rightward element shifts (a[j+1] = a[j]) occur during sorting. Print the sorted array on line 1 and the exact shift count on line 2.",
+    "constraintsText": "1 <= n <= 50000; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated integers.",
+    "outputFormat": "Line 1: sorted integers. Line 2: total shift count.",
+    "sampleInput": "5\n2 1 3 1 2",
+    "sampleOutput": "1 1 2 2 3\n4",
+    "sampleExplanations": [
+      "1 shifts past 2 (1); 1 shifts past 3,2 (2); 2 shifts past 3 (1) -> total 4 shifts.",
+      "Sorted array performs 0 shifts."
+    ],
+    "explanation": "The number of shifts equals the exact number of inversions (i < j with a[i] > a[j]). For n=50000 reverse-sorted arrays, shifts can reach n(n-1)/2 ~ 1.25e9.",
+    "edgeCases": [
+      "Already sorted (0 shifts)",
+      "All equal (0 shifts due to stability)",
+      "Reverse sorted",
+      "Negative values"
+    ],
+    "xpReward": 20,
+    "displayOrder": 32,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\nint main(void) {\n    int n;\n    static long long a[50005];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long shifts = 0;\n    for (int i = 1; i < n; i++) {\n        long long key = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > key) {\n            a[j + 1] = a[j];\n            j--;\n            shifts++;\n        }\n        a[j + 1] = key;\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) putchar(' ');\n        printf(\"%lld\", a[i]);\n    }\n    printf(\"\\n%lld\\n\", shifts);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\nint main(void) {\n    int n;\n    static long long a[50005];\n    if (scanf(\"%d\", &n) != 1) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    long long shifts = 0;\n    for (int i = 1; i < n; i++) {\n        long long key = a[i];\n        int j = i - 1;\n        while (j >= 0 && a[j] > key) {\n            a[j + 1] = a[j];\n            j--;\n            shifts++;\n        }\n        a[j + 1] = key;\n    }\n    for (int i = 0; i < n; i++) {\n        if (i) putchar(' ');\n        printf(\"%lld\", a[i]);\n    }\n    printf(\"\\n%lld\\n\", shifts);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n2 1 3 1 2",
+        "expectedOutput": "1 1 2 2 3\n4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n10 20 30 40",
+        "expectedOutput": "10 20 30 40\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n7",
+        "expectedOutput": "7\n0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n5 4 3 2 1",
+        "expectedOutput": "1 2 3 4 5\n10",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\n3 3 3 3 3 3",
+        "expectedOutput": "3 3 3 3 3 3\n0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\n-1 -5 0 -3",
+        "expectedOutput": "-5 -3 -1 0\n3",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "8\n8 7 6 5 4 3 2 1",
+        "expectedOutput": "1 2 3 4 5 6 7 8\n28",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-019",
+    "packId": "stage21-master-bank",
+    "slug": "c-linked-list-merge-sorted",
+    "title": "Merge Two Sorted Singly Linked Lists in C",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Linked Lists",
+    "subtopic": "Pointer Relinking Merge",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (DSA 105302)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Linked Lists",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Pointer Relinking Merge",
+    "interviewPatterns": [
+      "Linked Lists",
+      "Two Pointers"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n + m)",
+    "spaceComplexity": "O(1) auxiliary",
+    "approachSummary": "Use a stack-allocated dummy Node and tail pointer; advance tail by attaching the smaller head node, then attach whichever list remains non-null. Free all nodes cleanly.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: BEU PYQ-inspired practice (DSA 105302)\n\nBuild two singly linked lists from sorted input sequences of lengths n and m (either may be 0). Merge them into a single sorted linked list in O(n + m) time by relinking existing nodes using a dummy head node (without creating new nodes or sorting an array). Print the merged list or EMPTY if both lists are empty.",
+    "constraintsText": "0 <= n, m <= 10^5; -10^9 <= node values <= 10^9.",
+    "inputFormat": "Line 1: n m. Line 2: n sorted integers (omitted/empty if n=0). Line 3: m sorted integers (omitted/empty if m=0).",
+    "outputFormat": "Space-separated values of merged list, or EMPTY.",
+    "sampleInput": "3 3\n1 3 5\n2 4 6",
+    "sampleOutput": "1 2 3 4 5 6",
+    "sampleExplanations": [
+      "Alternating picks relink nodes into 1 -> 2 -> 3 -> 4 -> 5 -> 6.",
+      "Both input lists are empty, so output is EMPTY."
+    ],
+    "explanation": "The dummy-head idiom eliminates special-case initialization for the first output node and keeps pointer updates completely uniform.",
+    "edgeCases": [
+      "Both lists empty",
+      "One list empty",
+      "All duplicates",
+      "Disjoint ranges",
+      "Extreme 32-bit integers"
+    ],
+    "xpReward": 35,
+    "displayOrder": 33,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {\n    long long val;\n    struct Node *next;\n} Node;\nstatic Node *read_list(int k) {\n    Node dummy = {0, NULL}, *tail = &dummy;\n    for (int i = 0; i < k; i++) {\n        long long x; scanf(\"%lld\", &x);\n        Node *nd = (Node *)malloc(sizeof(Node));\n        nd->val = x; nd->next = NULL;\n        tail->next = nd; tail = nd;\n    }\n    return dummy.next;\n}\nint main(void) {\n    int n, m;\n    if (scanf(\"%d %d\", &n, &m) != 2) return 0;\n    Node *a = read_list(n), *b = read_list(m);\n    Node dummy = {0, NULL}, *tail = &dummy;\n    while (a && b) {\n        if (a->val <= b->val) { tail->next = a; a = a->next; }\n        else { tail->next = b; b = b->next; }\n        tail = tail->next;\n    }\n    tail->next = a ? a : b;\n    Node *cur = dummy.next;\n    if (!cur) { puts(\"EMPTY\"); return 0; }\n    int first = 1;\n    while (cur) {\n        if (!first) putchar(' ');\n        printf(\"%lld\", cur->val); first = 0;\n        Node *nxt = cur->next; free(cur); cur = nxt;\n    }\n    putchar('\\n');\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\n#include <stdlib.h>\ntypedef struct Node {\n    long long val;\n    struct Node *next;\n} Node;\nstatic Node *read_list(int k) {\n    Node dummy = {0, NULL}, *tail = &dummy;\n    for (int i = 0; i < k; i++) {\n        long long x; scanf(\"%lld\", &x);\n        Node *nd = (Node *)malloc(sizeof(Node));\n        nd->val = x; nd->next = NULL;\n        tail->next = nd; tail = nd;\n    }\n    return dummy.next;\n}\nint main(void) {\n    int n, m;\n    if (scanf(\"%d %d\", &n, &m) != 2) return 0;\n    Node *a = read_list(n), *b = read_list(m);\n    Node dummy = {0, NULL}, *tail = &dummy;\n    while (a && b) {\n        if (a->val <= b->val) { tail->next = a; a = a->next; }\n        else { tail->next = b; b = b->next; }\n        tail = tail->next;\n    }\n    tail->next = a ? a : b;\n    Node *cur = dummy.next;\n    if (!cur) { puts(\"EMPTY\"); return 0; }\n    int first = 1;\n    while (cur) {\n        if (!first) putchar(' ');\n        printf(\"%lld\", cur->val); first = 0;\n        Node *nxt = cur->next; free(cur); cur = nxt;\n    }\n    putchar('\\n');\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 3\n1 3 5\n2 4 6",
+        "expectedOutput": "1 2 3 4 5 6",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 0",
+        "expectedOutput": "EMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0 3\n-5 0 5",
+        "expectedOutput": "-5 0 5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 0\n10 20 30",
+        "expectedOutput": "10 20 30",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4 4\n1 1 2 2\n1 2 2 3",
+        "expectedOutput": "1 1 1 2 2 2 2 3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 3\n100 200\n1 2 3",
+        "expectedOutput": "1 2 3 100 200",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 1\n-1000000000\n1000000000",
+        "expectedOutput": "-1000000000 1000000000",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-020",
+    "packId": "stage21-master-bank",
+    "slug": "c-infix-to-postfix-stack",
+    "title": "Infix to Postfix Conversion Using Stack",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Stacks",
+    "subtopic": "Shunting-Yard Algorithm",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_PYQ_INSPIRED",
+    "provenanceLabel": "BEU PYQ-inspired practice (DSA 105302 / PPS 100203)",
+    "sourceName": "BEU Connect — PPS (100203) PYQ & Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105302",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Stacks and Queues",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Shunting-Yard Algorithm",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Implement Dijkstra's shunting-yard stack rule: emit operands immediately; push '('; pop until '(' on ')'; for operator op pop while top has higher precedence or equal precedence if op is left-associative.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: BEU PYQ-inspired practice (DSA 105302 / PPS 100203)\n\nConvert a single-token infix expression (no spaces) containing single-letter/digit operands, parentheses '(' and ')', and binary operators +, -, *, /, ^ into postfix (Reverse Polish Notation). Precedence: ^ (3, right-associative), */ (2, left-associative), +- (1, left-associative). Print the postfix string.",
+    "constraintsText": "1 <= len(expr) <= 10000.",
+    "inputFormat": "Single line containing the valid infix expression.",
+    "outputFormat": "Postfix expression string with no spaces.",
+    "sampleInput": "(A+B)*C",
+    "sampleOutput": "AB+C*",
+    "sampleExplanations": [
+      "Parentheses force A+B first -> AB+, then multiplied by C -> AB+C*.",
+      "Right-associativity of ^ groups C^(D^E), then B*..., then A+... -> ABCDE^^*+."
+    ],
+    "explanation": "The classic exam trap is right-associativity of exponentiation '^': A^B^C must yield ABC^^ (not AB^C^), so when op == '^' we only pop strictly higher precedence operators.",
+    "edgeCases": [
+      "Right-associative chained ^",
+      "Left-associative chained -",
+      "Deeply nested parentheses",
+      "Single operand",
+      "Alphanumeric operands"
+    ],
+    "xpReward": 35,
+    "displayOrder": 34,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <ctype.h>\nstatic int prec(char op) {\n    if (op == '^') return 3;\n    if (op == '*' || op == '/') return 2;\n    if (op == '+' || op == '-') return 1;\n    return 0;\n}\nstatic int right_assoc(char op) { return op == '^'; }\nint main(void) {\n    static char s[10005], st[10005], out[10005];\n    if (scanf(\"%10000s\", s) != 1) return 0;\n    int top = -1, k = 0;\n    for (int i = 0; s[i]; i++) {\n        char ch = s[i];\n        if (isalnum((unsigned char)ch)) {\n            out[k++] = ch;\n        } else if (ch == '(') {\n            st[++top] = ch;\n        } else if (ch == ')') {\n            while (top >= 0 && st[top] != '(') out[k++] = st[top--];\n            if (top >= 0) top--;\n        } else {\n            while (top >= 0 && st[top] != '(' &&\n                   (prec(st[top]) > prec(ch) || (prec(st[top]) == prec(ch) && !right_assoc(ch)))) {\n                out[k++] = st[top--];\n            }\n            st[++top] = ch;\n        }\n    }\n    while (top >= 0) out[k++] = st[top--];\n    out[k] = '\\0';\n    puts(out);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\n#include <ctype.h>\nstatic int prec(char op) {\n    if (op == '^') return 3;\n    if (op == '*' || op == '/') return 2;\n    if (op == '+' || op == '-') return 1;\n    return 0;\n}\nstatic int right_assoc(char op) { return op == '^'; }\nint main(void) {\n    static char s[10005], st[10005], out[10005];\n    if (scanf(\"%10000s\", s) != 1) return 0;\n    int top = -1, k = 0;\n    for (int i = 0; s[i]; i++) {\n        char ch = s[i];\n        if (isalnum((unsigned char)ch)) {\n            out[k++] = ch;\n        } else if (ch == '(') {\n            st[++top] = ch;\n        } else if (ch == ')') {\n            while (top >= 0 && st[top] != '(') out[k++] = st[top--];\n            if (top >= 0) top--;\n        } else {\n            while (top >= 0 && st[top] != '(' &&\n                   (prec(st[top]) > prec(ch) || (prec(st[top]) == prec(ch) && !right_assoc(ch)))) {\n                out[k++] = st[top--];\n            }\n            st[++top] = ch;\n        }\n    }\n    while (top >= 0) out[k++] = st[top--];\n    out[k] = '\\0';\n    puts(out);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "(A+B)*C",
+        "expectedOutput": "AB+C*",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "A+B*C^D^E",
+        "expectedOutput": "ABCDE^^*+",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "A+B+C",
+        "expectedOutput": "AB+C+",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "A-B-C",
+        "expectedOutput": "AB-C-",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "((A+B)*(C-D))/E",
+        "expectedOutput": "AB+CD-*E/",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "A^B^C",
+        "expectedOutput": "ABC^^",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "a+b*(c^d-e)^(f+g*h)-i",
+        "expectedOutput": "abcd^e-fgh*+^*+i-",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "X",
+        "expectedOutput": "X",
+        "sample": false,
+        "orderIndex": 8
+      },
+      {
+        "inputData": "1+2*3-4/2",
+        "expectedOutput": "123*+42/-",
+        "sample": false,
+        "orderIndex": 9
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-C-021",
+    "packId": "stage21-master-bank",
+    "slug": "c-function-pointer-dispatch",
+    "title": "Array Reducer via Function Pointer Dispatch",
+    "subjectSlug": "c",
+    "topicSlug": null,
+    "topicLabel": "Pointers & Functions",
+    "subtopic": "Function Pointer Table",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (C Function Pointers)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 1,
+    "beuSubjectCode": "100203",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Programming in C",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Function Pointer Table",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(q * n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Define typedef long long (*OpFn)(long long, long long); store {op_sum, op_max, op_min, op_gcd} in a table and invoke reduce(a, l, r, ops[idx]).",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (C Function Pointers)\n\nBuild a dispatch table of C function pointers supporting four reduction operations over a slice [l, r] (0-based inclusive) of an integer array: SUM, MAX, MIN, and GCD (absolute values). Process q queries by indexing the matching function pointer without a long if-else calculation chain.",
+    "constraintsText": "1 <= n <= 2000; 1 <= q <= 2000; -10^6 <= a[i] <= 10^6.",
+    "inputFormat": "Line 1: n q. Line 2: n integers. Next q lines: OP l r (OP in SUM, MAX, MIN, GCD).",
+    "outputFormat": "One integer result per query.",
+    "sampleInput": "5 4\n12 -6 18 24 0\nSUM 0 4\nMAX 0 3\nMIN 0 2\nGCD 0 3",
+    "sampleOutput": "48\n24\n-6\n6",
+    "sampleExplanations": [
+      "SUM(0..4)=48; MAX(0..3)=24; MIN(0..2)=-6; GCD(12,6,18,24)=6.",
+      "GCD(7,14,21)=7; singleton SUM(1..1)=14; singleton MIN(2..2)=21."
+    ],
+    "explanation": "Function pointer dispatch tables are foundational in C systems code (callbacks, VFS ops, qsort comparators). Notice GCD takes |x| so negative inputs always yield non-negative GCD.",
+    "edgeCases": [
+      "All-zero GCD = 0",
+      "All-negative array GCD/MAX/MIN",
+      "Singleton slice l == r",
+      "Large SUM values"
+    ],
+    "xpReward": 35,
+    "displayOrder": 35,
+    "published": true,
+    "acceptedLanguages": [
+      "c",
+      "cpp"
+    ],
+    "referenceLanguage": "c",
+    "referenceSolution": "#include <stdio.h>\n#include <string.h>\ntypedef long long (*BinOp)(long long, long long);\nstatic long long llabs_v(long long x) { return x < 0 ? -x : x; }\nstatic long long op_sum(long long a, long long b) { return a + b; }\nstatic long long op_max(long long a, long long b) { return a > b ? a : b; }\nstatic long long op_min(long long a, long long b) { return a < b ? a : b; }\nstatic long long op_gcd(long long a, long long b) {\n    a = llabs_v(a); b = llabs_v(b);\n    while (b) { long long t = a % b; a = b; b = t; }\n    return a;\n}\nstatic long long reduce(const long long *arr, int l, int r, BinOp fn, int abs_init) {\n    long long acc = abs_init ? llabs_v(arr[l]) : arr[l];\n    for (int i = l + 1; i <= r; i++) acc = fn(acc, arr[i]);\n    return acc;\n}\nint main(void) {\n    int n, q;\n    static long long a[2005];\n    if (scanf(\"%d %d\", &n, &q) != 2) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    BinOp table[4] = {op_sum, op_max, op_min, op_gcd};\n    char cmd[16]; int l, r;\n    for (int i = 0; i < q; i++) {\n        scanf(\"%15s %d %d\", cmd, &l, &r);\n        int idx = 0;\n        if (strcmp(cmd, \"MAX\") == 0) idx = 1;\n        else if (strcmp(cmd, \"MIN\") == 0) idx = 2;\n        else if (strcmp(cmd, \"GCD\") == 0) idx = 3;\n        printf(\"%lld\\n\", reduce(a, l, r, table[idx], idx == 3));\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "c": "#include <stdio.h>\n#include <string.h>\ntypedef long long (*BinOp)(long long, long long);\nstatic long long llabs_v(long long x) { return x < 0 ? -x : x; }\nstatic long long op_sum(long long a, long long b) { return a + b; }\nstatic long long op_max(long long a, long long b) { return a > b ? a : b; }\nstatic long long op_min(long long a, long long b) { return a < b ? a : b; }\nstatic long long op_gcd(long long a, long long b) {\n    a = llabs_v(a); b = llabs_v(b);\n    while (b) { long long t = a % b; a = b; b = t; }\n    return a;\n}\nstatic long long reduce(const long long *arr, int l, int r, BinOp fn, int abs_init) {\n    long long acc = abs_init ? llabs_v(arr[l]) : arr[l];\n    for (int i = l + 1; i <= r; i++) acc = fn(acc, arr[i]);\n    return acc;\n}\nint main(void) {\n    int n, q;\n    static long long a[2005];\n    if (scanf(\"%d %d\", &n, &q) != 2) return 0;\n    for (int i = 0; i < n; i++) scanf(\"%lld\", &a[i]);\n    BinOp table[4] = {op_sum, op_max, op_min, op_gcd};\n    char cmd[16]; int l, r;\n    for (int i = 0; i < q; i++) {\n        scanf(\"%15s %d %d\", cmd, &l, &r);\n        int idx = 0;\n        if (strcmp(cmd, \"MAX\") == 0) idx = 1;\n        else if (strcmp(cmd, \"MIN\") == 0) idx = 2;\n        else if (strcmp(cmd, \"GCD\") == 0) idx = 3;\n        printf(\"%lld\\n\", reduce(a, l, r, table[idx], idx == 3));\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 4\n12 -6 18 24 0\nSUM 0 4\nMAX 0 3\nMIN 0 2\nGCD 0 3",
+        "expectedOutput": "48\n24\n-6\n6",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3\n7 14 21\nGCD 0 2\nSUM 1 1\nMIN 2 2",
+        "expectedOutput": "7\n14\n21",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 4\n0 0 0 0\nGCD 0 3\nSUM 0 3\nMAX 0 3\nMIN 0 3",
+        "expectedOutput": "0\n0\n0\n0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 3\n-12 -18 -30\nGCD 0 2\nMAX 0 2\nMIN 0 2",
+        "expectedOutput": "6\n-12\n-30",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 4\n-42\nSUM 0 0\nMAX 0 0\nMIN 0 0\nGCD 0 0",
+        "expectedOutput": "-42\n-42\n-42\n42",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5 4\n1000000 1000000 1000000 1000000 1000000\nSUM 0 4\nGCD 0 4\nMAX 0 4\nMIN 0 4",
+        "expectedOutput": "5000000\n1000000\n1000000\n1000000",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 3\n13 17 19 23 29\nGCD 0 4\nSUM 1 3\nMAX 2 4",
+        "expectedOutput": "1\n59\n29",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  }
+]

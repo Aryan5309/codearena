@@ -1,0 +1,410 @@
+[
+  {
+    "stableKey": "CA-S21-HTML-001",
+    "packId": "stage21-master-bank",
+    "slug": "html-responsive-pricing-table",
+    "title": "Accessible Plan Comparison Matrix Table",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "topicLabel": "Tables & Accessibility",
+    "subtopic": "Semantic Data Tables",
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Web Tech 100219)",
+    "sourceName": "BEU Connect — Web Technology (100219) / MDN Web Docs",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Semantic Data Tables",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant HTML satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (Web Tech 100219)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nBuild an accessible HTML5 plan comparison table comparing Free, Student, and Pro tiers across features using proper table semantics.\n\nAcceptance Checklist:\n- Includes <caption> describing the comparison table\n- Uses <thead>, <tbody>, and <tfoot> sections\n- Uses <th scope='col'> for tier headers and <th scope='row'> for feature labels\n- Marks unavailable features with clear text (e.g., 'Not included') instead of color or symbols alone",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Includes <caption> describing the comparison table; Uses <thead>, <tbody>, and <tfoot> sections; Uses <th scope='col'> for tier headers and <th scope='row'> for feature labels; Marks unavailable features with clear text (e.g., 'Not included') instead of color or symbols alone",
+    "sampleExplanations": [
+      "Verify all structural requirements: Includes <caption> describing the comparison table and Uses <thead>, <tbody>, and <tfoot> sections.",
+      "Verify complete compliance including: Marks unavailable features with clear text (e.g., 'Not included') instead of color or symbols alone."
+    ],
+    "explanation": "Explicit scope attributes and captions allow screen readers to announce both the column tier and row feature for every focused cell.",
+    "edgeCases": [
+      "Includes <caption> describing the comparison table",
+      "Uses <thead>, <tbody>, and <tfoot> sections",
+      "Uses <th scope='col'> for tier headers and <th scope='row'> for feature labels",
+      "Marks unavailable features with clear text (e.g., 'Not included') instead of color or symbols alone"
+    ],
+    "xpReward": 10,
+    "displayOrder": 11,
+    "published": true,
+    "acceptedLanguages": [
+      "html"
+    ],
+    "referenceLanguage": "html",
+    "referenceSolution": "<table><caption>CodeArena Plan Comparison</caption><thead><tr><th scope='col'>Feature</th><th scope='col'>Free</th><th scope='col'>Student</th><th scope='col'>Pro</th></tr></thead><tbody><tr><th scope='row'>BEU Tracks</th><td>Included</td><td>Included</td><td>Included</td></tr><tr><th scope='row'>Timed Mock Sets</th><td>Not included</td><td>Included</td><td>Included</td></tr></tbody><tfoot><tr><th scope='row'>Price</th><td>Free</td><td>Discounted</td><td>Monthly</td></tr></tfoot></table>",
+    "referenceSolutions": {
+      "html": "<table><caption>CodeArena Plan Comparison</caption><thead><tr><th scope='col'>Feature</th><th scope='col'>Free</th><th scope='col'>Student</th><th scope='col'>Pro</th></tr></thead><tbody><tr><th scope='row'>BEU Tracks</th><td>Included</td><td>Included</td><td>Included</td></tr><tr><th scope='row'>Timed Mock Sets</th><td>Not included</td><td>Included</td><td>Included</td></tr></tbody><tfoot><tr><th scope='row'>Price</th><td>Free</td><td>Discounted</td><td>Monthly</td></tr></tfoot></table>"
+    },
+    "starterTemplates": {
+      "html": "<table>\n  <!-- Add caption, thead, tbody, tfoot, and scope attributes -->\n</table>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Includes <caption> describing the comparison table; Uses <thead>, <tbody>, and <tfoot> sections",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Includes <caption> describing the comparison table; Uses <thead>, <tbody>, and <tfoot> sections; Uses <th scope='col'> for tier headers and <th scope='row'> for feature labels; Marks unavailable features with clear text (e.g., 'Not included') instead of color or symbols alone",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-HTML-002",
+    "packId": "stage21-master-bank",
+    "slug": "html-media-audio-captions",
+    "title": "Accessible Video Lecture Player With Captions",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "topicLabel": "Multimedia",
+    "subtopic": "HTML5 Media & Captions",
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Web Tech 100219)",
+    "sourceName": "BEU Connect — Web Technology (100219) / MDN Web Docs",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "HTML5 Media & Captions",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant HTML satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (Web Tech 100219)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nAuthor a lecture media component containing a native HTML5 <video> element with fallback sources, WebVTT caption tracks, and a downloadable transcript link.\n\nAcceptance Checklist:\n- Uses <figure> and <figcaption> wrapping the player\n- Includes <video controls preload='metadata'> with at least two <source> MIME types\n- Includes <track kind='captions' srclang='en' label='English' default>\n- Provides a visible text transcript link below the player",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses <figure> and <figcaption> wrapping the player; Includes <video controls preload='metadata'> with at least two <source> MIME types; Includes <track kind='captions' srclang='en' label='English' default>; Provides a visible text transcript link below the player",
+    "sampleExplanations": [
+      "Verify all structural requirements: Uses <figure> and <figcaption> wrapping the player and Includes <video controls preload='metadata'> with at least two <source> MIME types.",
+      "Verify complete compliance including: Provides a visible text transcript link below the player."
+    ],
+    "explanation": "Captions and transcripts ensure technical lectures remain accessible to deaf/hard-of-hearing learners and usable in low-bandwidth environments.",
+    "edgeCases": [
+      "Uses <figure> and <figcaption> wrapping the player",
+      "Includes <video controls preload='metadata'> with at least two <source> MIME types",
+      "Includes <track kind='captions' srclang='en' label='English' default>",
+      "Provides a visible text transcript link below the player"
+    ],
+    "xpReward": 10,
+    "displayOrder": 12,
+    "published": true,
+    "acceptedLanguages": [
+      "html"
+    ],
+    "referenceLanguage": "html",
+    "referenceSolution": "<figure><video controls preload='metadata' poster='thumb.jpg'><source src='lecture.webm' type='video/webm'><source src='lecture.mp4' type='video/mp4'><track kind='captions' src='lecture-en.vtt' srclang='en' label='English' default>Your browser does not support video playback.</video><figcaption>Binary Search Walkthrough — <a href='transcript.txt'>Read transcript</a></figcaption></figure>",
+    "referenceSolutions": {
+      "html": "<figure><video controls preload='metadata' poster='thumb.jpg'><source src='lecture.webm' type='video/webm'><source src='lecture.mp4' type='video/mp4'><track kind='captions' src='lecture-en.vtt' srclang='en' label='English' default>Your browser does not support video playback.</video><figcaption>Binary Search Walkthrough — <a href='transcript.txt'>Read transcript</a></figcaption></figure>"
+    },
+    "starterTemplates": {
+      "html": "<figure>\n  <!-- Add accessible video player with captions and transcript -->\n</figure>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses <figure> and <figcaption> wrapping the player; Includes <video controls preload='metadata'> with at least two <source> MIME types",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses <figure> and <figcaption> wrapping the player; Includes <video controls preload='metadata'> with at least two <source> MIME types; Includes <track kind='captions' srclang='en' label='English' default>; Provides a visible text transcript link below the player",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-HTML-003",
+    "packId": "stage21-master-bank",
+    "slug": "html-landmarks-dashboard-shell",
+    "title": "Dashboard Landmark Shell With Live Status Region",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "topicLabel": "Landmarks & ARIA",
+    "subtopic": "App Shell Architecture",
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common frontend interview pattern (Landmarks & ARIA)",
+    "sourceName": "MDN Web Docs",
+    "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "App Shell Architecture",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant HTML satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common frontend interview pattern (Landmarks & ARIA)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nCreate a multi-region student dashboard layout using labeled HTML5 landmarks and an ARIA polite live region for status announcements.\n\nAcceptance Checklist:\n- Provides distinct labeled <nav aria-label='...'> regions for primary navigation and sidebar filters\n- Uses a single <main> landmark containing one <h1> heading\n- Includes a <section aria-live='polite' aria-atomic='true'> region announcing filter updates\n- Uses semantic <footer> outside <main>",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Provides distinct labeled <nav aria-label='...'> regions for primary navigation and sidebar filters; Uses a single <main> landmark containing one <h1> heading; Includes a <section aria-live='polite' aria-atomic='true'> region announcing filter updates; Uses semantic <footer> outside <main>",
+    "sampleExplanations": [
+      "Verify all structural requirements: Provides distinct labeled <nav aria-label='...'> regions for primary navigation and sidebar filters and Uses a single <main> landmark containing one <h1> heading.",
+      "Verify complete compliance including: Uses semantic <footer> outside <main>."
+    ],
+    "explanation": "Multiple navigation landmarks require unique aria-label values so assistive tech users can distinguish them in the rotor/landmark list.",
+    "edgeCases": [
+      "Provides distinct labeled <nav aria-label='...'> regions for primary navigation and sidebar filters",
+      "Uses a single <main> landmark containing one <h1> heading",
+      "Includes a <section aria-live='polite' aria-atomic='true'> region announcing filter updates",
+      "Uses semantic <footer> outside <main>"
+    ],
+    "xpReward": 20,
+    "displayOrder": 13,
+    "published": true,
+    "acceptedLanguages": [
+      "html"
+    ],
+    "referenceLanguage": "html",
+    "referenceSolution": "<header><nav aria-label='Primary'><a href='/home'>Catalogue</a></nav></header><aside><nav aria-label='Tracks'><a href='/subjects/dsa'>DSA</a></nav></aside><main><h1>Practice Dashboard</h1><section aria-live='polite' aria-atomic='true'>Showing 65 DSA problems</section></main><footer>CodeArena</footer>",
+    "referenceSolutions": {
+      "html": "<header><nav aria-label='Primary'><a href='/home'>Catalogue</a></nav></header><aside><nav aria-label='Tracks'><a href='/subjects/dsa'>DSA</a></nav></aside><main><h1>Practice Dashboard</h1><section aria-live='polite' aria-atomic='true'>Showing 65 DSA problems</section></main><footer>CodeArena</footer>"
+    },
+    "starterTemplates": {
+      "html": "<!-- Build labeled navigation, single main landmark, and aria-live region -->\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Provides distinct labeled <nav aria-label='...'> regions for primary navigation and sidebar filters; Uses a single <main> landmark containing one <h1> heading",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Provides distinct labeled <nav aria-label='...'> regions for primary navigation and sidebar filters; Uses a single <main> landmark containing one <h1> heading; Includes a <section aria-live='polite' aria-atomic='true'> region announcing filter updates; Uses semantic <footer> outside <main>",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-HTML-004",
+    "packId": "stage21-master-bank",
+    "slug": "html-datalist-combobox-search",
+    "title": "Native Search Form Using datalist and output",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "topicLabel": "Forms",
+    "subtopic": "Native HTML5 Form Controls",
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Web Tech 100219)",
+    "sourceName": "BEU Connect — Web Technology (100219) / MDN Web Docs",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Native HTML5 Form Controls",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant HTML satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (Web Tech 100219)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nBuild a zero-JS subject search bar with native autocomplete suggestions via <datalist>, proper search role semantics, and a result summary <output>.\n\nAcceptance Checklist:\n- Wraps form in <search> or <form role='search'>\n- Connects <label for='subject-q'> to <input id='subject-q' type='search' list='subjects-list'>\n- Defines <datalist id='subjects-list'> with <option> entries\n- Includes an <output for='subject-q'> element for result count",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Wraps form in <search> or <form role='search'>; Connects <label for='subject-q'> to <input id='subject-q' type='search' list='subjects-list'>; Defines <datalist id='subjects-list'> with <option> entries; Includes an <output for='subject-q'> element for result count",
+    "sampleExplanations": [
+      "Verify all structural requirements: Wraps form in <search> or <form role='search'> and Connects <label for='subject-q'> to <input id='subject-q' type='search' list='subjects-list'>.",
+      "Verify complete compliance including: Includes an <output for='subject-q'> element for result count."
+    ],
+    "explanation": "Using native HTML5 <search>, <datalist>, and <output> delivers accessible autocomplete and live form semantics before loading any JavaScript.",
+    "edgeCases": [
+      "Wraps form in <search> or <form role='search'>",
+      "Connects <label for='subject-q'> to <input id='subject-q' type='search' list='subjects-list'>",
+      "Defines <datalist id='subjects-list'> with <option> entries",
+      "Includes an <output for='subject-q'> element for result count"
+    ],
+    "xpReward": 20,
+    "displayOrder": 14,
+    "published": true,
+    "acceptedLanguages": [
+      "html"
+    ],
+    "referenceLanguage": "html",
+    "referenceSolution": "<search><form role='search'><label for='subject-q'>Find subject</label><input id='subject-q' name='q' type='search' list='subjects-list' placeholder='Search DSA, C, DBMS...'><datalist id='subjects-list'><option value='Data Structures'><option value='DBMS'><option value='Operating Systems'></datalist><button type='submit'>Search</button><output for='subject-q'>11 subjects available</output></form></search>",
+    "referenceSolutions": {
+      "html": "<search><form role='search'><label for='subject-q'>Find subject</label><input id='subject-q' name='q' type='search' list='subjects-list' placeholder='Search DSA, C, DBMS...'><datalist id='subjects-list'><option value='Data Structures'><option value='DBMS'><option value='Operating Systems'></datalist><button type='submit'>Search</button><output for='subject-q'>11 subjects available</output></form></search>"
+    },
+    "starterTemplates": {
+      "html": "<form role='search'>\n  <!-- Add label, search input, datalist, and output -->\n</form>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Wraps form in <search> or <form role='search'>; Connects <label for='subject-q'> to <input id='subject-q' type='search' list='subjects-list'>",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Wraps form in <search> or <form role='search'>; Connects <label for='subject-q'> to <input id='subject-q' type='search' list='subjects-list'>; Defines <datalist id='subjects-list'> with <option> entries; Includes an <output for='subject-q'> element for result count",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-HTML-005",
+    "packId": "stage21-master-bank",
+    "slug": "html-accessible-tabs-tablist",
+    "title": "Semantic ARIA Tablist and Tabpanel Markup",
+    "subjectSlug": "html",
+    "topicSlug": null,
+    "topicLabel": "ARIA Widgets",
+    "subtopic": "Tabs Pattern",
+    "difficulty": "HARD",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common frontend interview pattern (ARIA Tabs)",
+    "sourceName": "MDN Web Docs",
+    "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Tabs Pattern",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant HTML satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common frontend interview pattern (ARIA Tabs)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nStructure an accessible tabbed interface (Description / Editorial / Submissions) adhering strictly to the WAI-ARIA Authoring Practices tab pattern markup.\n\nAcceptance Checklist:\n- Uses container with role='tablist' and descriptive aria-label\n- Uses <button type='button' role='tab'> with unique id, aria-controls, and aria-selected\n- Only the active tab uses tabindex='0'; inactive tabs use tabindex='-1' (roving tabindex)\n- Each panel has role='tabpanel', aria-labelledby pointing to its tab, and inactive panels carry hidden",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Uses container with role='tablist' and descriptive aria-label; Uses <button type='button' role='tab'> with unique id, aria-controls, and aria-selected; Only the active tab uses tabindex='0'; inactive tabs use tabindex='-1' (roving tabindex); Each panel has role='tabpanel', aria-labelledby pointing to its tab, and inactive panels carry hidden",
+    "sampleExplanations": [
+      "Verify all structural requirements: Uses container with role='tablist' and descriptive aria-label and Uses <button type='button' role='tab'> with unique id, aria-controls, and aria-selected.",
+      "Verify complete compliance including: Each panel has role='tabpanel', aria-labelledby pointing to its tab, and inactive panels carry hidden."
+    ],
+    "explanation": "ARIA tab patterns pair aria-selected, aria-controls, aria-labelledby, and roving tabindex so keyboard users navigate between tabs with Arrow keys and enter the active panel with Tab.",
+    "edgeCases": [
+      "Uses container with role='tablist' and descriptive aria-label",
+      "Uses <button type='button' role='tab'> with unique id, aria-controls, and aria-selected",
+      "Only the active tab uses tabindex='0'; inactive tabs use tabindex='-1' (roving tabindex)",
+      "Each panel has role='tabpanel', aria-labelledby pointing to its tab, and inactive panels carry hidden"
+    ],
+    "xpReward": 35,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "html"
+    ],
+    "referenceLanguage": "html",
+    "referenceSolution": "<div class='tabs'><div role='tablist' aria-label='Problem views'><button id='t-desc' type='button' role='tab' aria-selected='true' aria-controls='p-desc' tabindex='0'>Description</button><button id='t-ed' type='button' role='tab' aria-selected='false' aria-controls='p-ed' tabindex='-1'>Editorial</button></div><div id='p-desc' role='tabpanel' aria-labelledby='t-desc'><p>Statement content</p></div><div id='p-ed' role='tabpanel' aria-labelledby='t-ed' hidden><p>Editorial content</p></div></div>",
+    "referenceSolutions": {
+      "html": "<div class='tabs'><div role='tablist' aria-label='Problem views'><button id='t-desc' type='button' role='tab' aria-selected='true' aria-controls='p-desc' tabindex='0'>Description</button><button id='t-ed' type='button' role='tab' aria-selected='false' aria-controls='p-ed' tabindex='-1'>Editorial</button></div><div id='p-desc' role='tabpanel' aria-labelledby='t-desc'><p>Statement content</p></div><div id='p-ed' role='tabpanel' aria-labelledby='t-ed' hidden><p>Editorial content</p></div></div>"
+    },
+    "starterTemplates": {
+      "html": "<div role='tablist' aria-label='Problem views'>\n  <!-- Add buttons and matching tabpanels -->\n</div>\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Uses container with role='tablist' and descriptive aria-label; Uses <button type='button' role='tab'> with unique id, aria-controls, and aria-selected",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Uses container with role='tablist' and descriptive aria-label; Uses <button type='button' role='tab'> with unique id, aria-controls, and aria-selected; Only the active tab uses tabindex='0'; inactive tabs use tabindex='-1' (roving tabindex); Each panel has role='tabpanel', aria-labelledby pointing to its tab, and inactive panels carry hidden",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  }
+]

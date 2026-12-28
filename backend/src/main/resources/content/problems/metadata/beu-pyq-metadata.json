@@ -1,0 +1,160 @@
+{
+  "university": "Bihar Engineering University (BEU), Patna",
+  "degree": "B.Tech Computer Science & Engineering (CSE)",
+  "verificationStatus": "Subject codes and core recurring exam topics verified via BEU official/student portals (beu-bih.ac.in, beuconnect.in/pyq/, beumedium.in/papers/). Exact verbatim question numbers are omitted where the original scanned PDF was not inspected line-by-line, and corresponding CodeArena problems are honestly labeled BEU_PYQ_INSPIRED or BEU_SYLLABUS_PRACTICE.",
+  "subjects": [
+    {
+      "code": "100203",
+      "codeArenaSubjectSlug": "c",
+      "title": "Programming for Problem Solving",
+      "semester": 1,
+      "alternateSemesters": [2],
+      "labCode": null,
+      "sourceUrl": "https://www.beuconnect.in/pyq/",
+      "verifiedRecurringTopics": [
+        "Flowcharts, algorithms, and number system conversions",
+        "Operators, precedence, bitwise operations, increment/decrement dry-runs",
+        "Branching (if-else, switch-case) and entry/exit-controlled loops",
+        "Prime numbers, Armstrong numbers, palindrome numbers, Fibonacci, GCD/LCM",
+        "1D/2D arrays, matrix addition/multiplication/transpose, linear & binary search, bubble/selection sort",
+        "Manual string handling (strlen, strcpy, strcmp, reverse, palindrome without library helpers)",
+        "Functions, call by value vs call by reference, recursion (factorial, Fibonacci, Tower of Hanoi, GCD)",
+        "Pointers, pointer arithmetic, void pointers, dynamic memory (malloc, calloc, realloc, free)",
+        "Structures, nested structures, arrays of structures, unions vs structures",
+        "File handling concepts and command-line argument parsing"
+      ]
+    },
+    {
+      "code": "100218",
+      "codeArenaSubjectSlug": "python",
+      "title": "Python Programming",
+      "semester": 2,
+      "labCode": "100218P",
+      "sourceUrl": "https://www.beuconnect.in/pyq/",
+      "verifiedRecurringTopics": [
+        "Data types, operators, type conversion, and I/O formatting",
+        "Conditionals, loops, break/continue, iterators",
+        "Functions, default/keyword arguments, recursion, lambda functions, modules",
+        "Strings, indexing, slicing, list operations, list comprehensions",
+        "Tuples, dictionaries, sets, frozensets, zip()",
+        "File/CSV parsing logic and exception handling"
+      ]
+    },
+    {
+      "code": "100219",
+      "codeArenaSubjectSlug": "html",
+      "title": "Web Technology (Introduction to Web Design)",
+      "semester": 2,
+      "labCode": "100219P",
+      "sourceUrl": "https://www.beuconnect.in/pyq/",
+      "verifiedRecurringTopics": [
+        "HTML document structure, headings, lists, links, images, tables, forms",
+        "HTML5 semantic elements, audio/video/canvas, validation",
+        "CSS box model, selectors, positioning, Flexbox/Grid, responsive styling",
+        "Client-side JavaScript basics, validation, arrays, strings, objects, DOM logic"
+      ]
+    },
+    {
+      "code": "100313",
+      "codeArenaSubjectSlug": "cpp",
+      "title": "Object-Oriented Programming using C++",
+      "semester": 3,
+      "labCode": "100313P",
+      "sourceUrl": "https://www.beuconnect.in/pyq/",
+      "verifiedRecurringTopics": [
+        "Classes, objects, access specifiers, static data/member functions",
+        "Constructors (default, parameterized, copy) and destructors",
+        "Function overloading and operator overloading (unary & binary)",
+        "Single, multilevel, multiple, hybrid inheritance and virtual base classes",
+        "Pointers to objects, this pointer, virtual and pure virtual functions",
+        "Exception handling, function templates, and class templates"
+      ]
+    },
+    {
+      "code": "105302",
+      "codeArenaSubjectSlug": "dsa",
+      "title": "Data Structure and Algorithms",
+      "semester": 3,
+      "labCode": "105302P",
+      "knownPastSessions": [2019, 2020, 2022, 2023, 2024, 2025],
+      "sourceUrl": "https://www.beuconnect.in/pyq/",
+      "verifiedRecurringTopics": [
+        "Asymptotic notations (Big-O, Omega, Theta) and complexity analysis",
+        "Arrays, sparse matrices, polynomial representation",
+        "Stacks, infix-to-postfix conversion, postfix evaluation",
+        "Linear queues, circular queues, priority queues, deques",
+        "Singly, doubly, and circular linked lists",
+        "Binary trees, traversals (inorder, preorder, postorder, level-order), BST, AVL trees, heaps",
+        "Graphs (BFS, DFS, MST, Dijkstra shortest paths)",
+        "Searching, sorting (bubble, insertion, selection, merge, quick, heap, radix), hashing & collision resolution"
+      ]
+    },
+    {
+      "code": "105303",
+      "codeArenaSubjectSlug": "java",
+      "title": "Object-Oriented Programming using Java",
+      "semester": 3,
+      "knownPastSessions": [2025],
+      "labCode": null,
+      "sourceUrl": "https://www.beuconnect.in/pyq/",
+      "verifiedRecurringTopics": [
+        "JDK/JRE/JVM fundamentals, data types, operators, control flow",
+        "Classes, objects, constructors, this, static, access modifiers",
+        "Method overloading vs overriding, inheritance, super, dynamic dispatch",
+        "Abstract classes, interfaces, packages",
+        "String handling and immutability",
+        "Exception handling (try/catch/finally, throw/throws, custom exceptions)",
+        "Multithreading, synchronization, I/O streams, generics, and collections"
+      ]
+    },
+    {
+      "code": "105403",
+      "codeArenaSubjectSlug": "os",
+      "title": "Operating Systems",
+      "semester": 4,
+      "labCode": null,
+      "sourceUrl": "https://beu-bih.ac.in/",
+      "verifiedRecurringTopics": [
+        "Processes, threads, PCB, context switching",
+        "CPU scheduling (FCFS, SJF, SRTF, Round Robin, Priority, MLQ)",
+        "Synchronization (mutexes, semaphores, classic problems)",
+        "Deadlocks (Coffman conditions, Banker's algorithm, detection)",
+        "Memory management, paging, segmentation, virtual memory, page replacement (FIFO/LRU/Optimal/Clock)",
+        "Disk scheduling (FCFS, SSTF, SCAN, C-SCAN, LOOK)"
+      ]
+    },
+    {
+      "code": "105502",
+      "codeArenaSubjectSlug": "dbms",
+      "title": "Database Management Systems",
+      "semester": 5,
+      "legacyCodes": ["105404"],
+      "labCode": "105502P",
+      "sourceUrl": "https://beu-bih.ac.in/",
+      "verifiedRecurringTopics": [
+        "ER model, relational algebra, integrity constraints",
+        "SQL queries, joins, subqueries, aggregates",
+        "Functional dependencies, attribute closure, minimal cover, candidate keys",
+        "Normalization (1NF, 2NF, 3NF, BCNF, lossless join, dependency preservation)",
+        "Indexing, B-trees, B+ trees, blocking factor",
+        "Transactions, ACID, serializability, recoverability, concurrency control (2PL, timestamp ordering)"
+      ]
+    },
+    {
+      "code": "105501",
+      "codeArenaSubjectSlug": "computer-networks",
+      "title": "Computer Networks",
+      "semester": 5,
+      "labCode": null,
+      "sourceUrl": "https://beu-bih.ac.in/",
+      "verifiedRecurringTopics": [
+        "OSI and TCP/IP models, packet/circuit switching",
+        "Error detection & correction (CRC, checksum, Hamming code)",
+        "Flow control & ARQ (Stop-and-Wait, Go-Back-N, Selective Repeat)",
+        "IPv4 addressing, CIDR subnetting, supernetting/aggregation, fragmentation",
+        "Routing algorithms (Dijkstra link-state, Bellman-Ford distance-vector)",
+        "TCP congestion control (slow start, AIMD)"
+      ]
+    }
+  ]
+}

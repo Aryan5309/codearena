@@ -5,20 +5,28 @@ import com.codearena.dto.ProblemResponse;
 import com.codearena.dto.SampleTestCaseResponse;
 import com.codearena.entity.Difficulty;
 import com.codearena.entity.Problem;
+import com.codearena.entity.ProblemMetadata;
 import com.codearena.entity.Subject;
 import com.codearena.entity.TestCase;
 import com.codearena.exception.ResourceNotFoundException;
+import com.codearena.repository.ProblemMetadataRepository;
 import com.codearena.repository.ProblemRepository;
 import com.codearena.repository.SubjectRepository;
 import com.codearena.repository.TestCaseRepository;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Service layer for read-only problem listing and detail operations.
+ * Service layer for read-only problem listing, multi-facet filtering, and detail operations.
  */
 @Service
 public class ProblemService {
@@ -26,20 +34,50 @@ public class ProblemService {
 	private final SubjectRepository subjectRepository;
 	private final ProblemRepository problemRepository;
 	private final TestCaseRepository testCaseRepository;
+	private final ProblemMetadataRepository problemMetadataRepository;
+	private final ObjectMapper objectMapper;
+	private ProblemEditorMetadataService editorMetadataService;
 
 	public ProblemService(
 			SubjectRepository subjectRepository,
 			ProblemRepository problemRepository,
 			TestCaseRepository testCaseRepository
 	) {
+		this(subjectRepository, problemRepository, testCaseRepository, null, null);
+	}
+
+	@Autowired
+	public ProblemService(
+			SubjectRepository subjectRepository,
+			ProblemRepository problemRepository,
+			TestCaseRepository testCaseRepository,
+			ProblemMetadataRepository problemMetadataRepository
+	) {
+		this(subjectRepository, problemRepository, testCaseRepository, problemMetadataRepository, new ObjectMapper());
+	}
+
+	public ProblemService(
+			SubjectRepository subjectRepository,
+			ProblemRepository problemRepository,
+			TestCaseRepository testCaseRepository,
+			ProblemMetadataRepository problemMetadataRepository,
+			ObjectMapper objectMapper
+	) {
 		this.subjectRepository = subjectRepository;
 		this.problemRepository = problemRepository;
 		this.testCaseRepository = testCaseRepository;
+		this.problemMetadataRepository = problemMetadataRepository;
+		this.objectMapper = objectMapper != null ? objectMapper : new ObjectMapper();
+	}
+
+	@Autowired(required = false)
+	public void setEditorMetadataService(ProblemEditorMetadataService editorMetadataService) {
+		this.editorMetadataService = editorMetadataService;
 	}
 
 	@Transactional(readOnly = true)
 	public List<ProblemResponse> getPublishedProblemsBySubject(String subjectSlug, String difficultyParam) {
-		return getPublishedProblemsBySubject(subjectSlug, difficultyParam, null);
+		return getPublishedProblemsBySubject(subjectSlug, difficultyParam, null, null, null, null, null);
 	}
 
 	@Transactional(readOnly = true)
@@ -48,7 +86,7 @@ public class ProblemService {
 			String difficultyParam,
 			String topicSlugParam
 	) {
-		return getPublishedProblemsBySubject(subjectSlug, difficultyParam, topicSlugParam, null);
+		return getPublishedProblemsBySubject(subjectSlug, difficultyParam, topicSlugParam, null, null, null, null);
 	}
 
 	@Transactional(readOnly = true)
@@ -58,6 +96,19 @@ public class ProblemService {
 			String topicSlugParam,
 			String prepParam
 	) {
+		return getPublishedProblemsBySubject(subjectSlug, difficultyParam, topicSlugParam, prepParam, null, null, null);
+	}
+
+	@Transactional(readOnly = true)
+	public List<ProblemResponse> getPublishedProblemsBySubject(
+			String subjectSlug,
+			String difficultyParam,
+			String topicSlugParam,
+			String prepParam,
+			String patternParam,
+			Integer semesterParam,
+			String subjectCodeParam
+	) {
 		Subject subject = subjectRepository.findBySlugAndActiveTrue(subjectSlug)
 				.orElseThrow(() -> new ResourceNotFoundException("Subject not found: " + subjectSlug));
 
@@ -65,10 +116,12 @@ public class ProblemService {
 			throw new ResourceNotFoundException("Subject not found: " + subjectSlug);
 		}
 		Difficulty difficulty = parseDifficulty(difficultyParam);
-		String normalizedTopicSlug = (topicSlugParam != null && !topicSlugParam.isBlank())
-				? topicSlugParam.trim().toLowerCase(Locale.ROOT)
-				: null;
-		String prepMarker = resolvePrepMarker(prepParam);
+		String normalizedTopicSlug = normalizeOptional(topicSlugParam);
+		String normalizedPrep = normalizePrep(prepParam);
+		String prepMarker = resolvePrepMarker(normalizedPrep);
+		String normalizedPattern = normalizeOptional(patternParam);
+		String normalizedSubjectCode = normalizeOptional(subjectCodeParam);
+
 		if (Boolean.TRUE.equals(subject.getComingSoon())) {
 			return List.of();
 		}
@@ -80,27 +133,22 @@ public class ProblemService {
 						difficulty
 				);
 
-		return problems.stream()
+		List<Problem> visible = problems.stream()
 				.filter(this::isTopicVisibleToStudents)
+				.toList();
+
+		Map<Long, ProblemMetadata> metadataMap = loadMetadataMap(visible);
+
+		return visible.stream()
 				.filter(p -> normalizedTopicSlug == null
 						|| (p.getTopic() != null && p.getTopic().getSlug().equalsIgnoreCase(normalizedTopicSlug)))
-				.filter(p -> prepMarker == null
-						|| (p.getStatement() != null && p.getStatement().contains(prepMarker)))
+				.filter(p -> matchesPrep(p, metadataMap.get(p.getId()), normalizedPrep, prepMarker))
+				.filter(p -> matchesPattern(metadataMap.get(p.getId()), normalizedPattern))
+				.filter(p -> matchesBeuSemester(metadataMap.get(p.getId()), semesterParam))
+				.filter(p -> matchesBeuSubjectCode(metadataMap.get(p.getId()), normalizedSubjectCode))
 				.sorted(Comparator.comparingInt(p -> p.getDisplayOrder() != null ? p.getDisplayOrder() : 0))
-				.map(problem -> toResponse(problem, subject))
+				.map(problem -> toResponse(problem, subject, metadataMap.get(problem.getId())))
 				.toList();
-	}
-
-	private String resolvePrepMarker(String prepParam) {
-		if (prepParam == null || prepParam.isBlank() || prepParam.equalsIgnoreCase("ALL")) {
-			return null;
-		}
-		return switch (prepParam.trim().toUpperCase(Locale.ROOT)) {
-			case "BEU" -> "BEU Semester Practice";
-			case "GATE" -> "GATE Concept Practice";
-			case "INTERVIEW" -> "Interview Frequently Tested Concept";
-			default -> throw new IllegalArgumentException("Invalid prep category '" + prepParam + "'. Must be BEU, GATE, or INTERVIEW.");
-		};
 	}
 
 	@Transactional(readOnly = true)
@@ -120,7 +168,97 @@ public class ProblemService {
 				.map(this::toSampleTestCaseResponse)
 				.toList();
 
-		return toDetailResponse(problem, subject, sampleTestCases);
+		ProblemMetadata meta = (problemMetadataRepository != null && problem.getId() != null)
+				? problemMetadataRepository.findByProblemId(problem.getId()).orElse(null)
+				: null;
+
+		return toDetailResponse(problem, subject, sampleTestCases, meta);
+	}
+
+	private Map<Long, ProblemMetadata> loadMetadataMap(List<Problem> problems) {
+		if (problemMetadataRepository == null || problems.isEmpty()) {
+			return Map.of();
+		}
+		List<Long> ids = problems.stream().map(Problem::getId).filter(id -> id != null).toList();
+		if (ids.isEmpty()) {
+			return Map.of();
+		}
+		Map<Long, ProblemMetadata> map = new HashMap<>();
+		for (ProblemMetadata pm : problemMetadataRepository.findByProblemIdIn(ids)) {
+			if (pm.getProblem() != null && pm.getProblem().getId() != null) {
+				map.put(pm.getProblem().getId(), pm);
+			}
+		}
+		return map;
+	}
+
+	private boolean matchesPrep(Problem p, ProblemMetadata meta, String normalizedPrep, String prepMarker) {
+		if (normalizedPrep == null) {
+			return true;
+		}
+		if (meta != null && meta.getPrepTags() != null && !meta.getPrepTags().isBlank()) {
+			if (splitCsv(meta.getPrepTags()).stream().anyMatch(tag -> tag.equalsIgnoreCase(normalizedPrep))) {
+				return true;
+			}
+		}
+		return prepMarker != null && p.getStatement() != null && p.getStatement().contains(prepMarker);
+	}
+
+	private boolean matchesPattern(ProblemMetadata meta, String normalizedPattern) {
+		if (normalizedPattern == null) {
+			return true;
+		}
+		if (meta == null || meta.getInterviewPatterns() == null || meta.getInterviewPatterns().isBlank()) {
+			return false;
+		}
+		return splitCsv(meta.getInterviewPatterns()).stream()
+				.anyMatch(tag -> tag.equalsIgnoreCase(normalizedPattern));
+	}
+
+	private boolean matchesBeuSemester(ProblemMetadata meta, Integer semester) {
+		if (semester == null) {
+			return true;
+		}
+		return meta != null && semester.equals(meta.getBeuSemester());
+	}
+
+	private boolean matchesBeuSubjectCode(ProblemMetadata meta, String normalizedCode) {
+		if (normalizedCode == null) {
+			return true;
+		}
+		return meta != null && meta.getBeuSubjectCode() != null
+				&& meta.getBeuSubjectCode().equalsIgnoreCase(normalizedCode);
+	}
+
+	private String normalizePrep(String prepParam) {
+		if (prepParam == null || prepParam.isBlank() || prepParam.equalsIgnoreCase("ALL")) {
+			return null;
+		}
+		String upper = prepParam.trim().toUpperCase(Locale.ROOT);
+		return switch (upper) {
+			case "BEU", "GATE", "INTERVIEW", "FUNDAMENTALS" -> upper;
+			default -> throw new IllegalArgumentException(
+					"Invalid prep category '" + prepParam + "'. Must be BEU, GATE, INTERVIEW, or FUNDAMENTALS."
+			);
+		};
+	}
+
+	private String resolvePrepMarker(String normalizedPrep) {
+		if (normalizedPrep == null) {
+			return null;
+		}
+		return switch (normalizedPrep) {
+			case "BEU" -> "BEU Semester Practice";
+			case "GATE" -> "GATE Concept Practice";
+			case "INTERVIEW" -> "Interview Frequently Tested Concept";
+			case "FUNDAMENTALS" -> "Programming Fundamentals";
+			default -> null;
+		};
+	}
+
+	private String normalizeOptional(String raw) {
+		if (raw == null || raw.isBlank()) return null;
+		return raw.trim().toLowerCase(Locale.ROOT);
 	}
 
 	private boolean isTopicVisibleToStudents(Problem problem) {
@@ -141,7 +279,24 @@ public class ProblemService {
 		}
 	}
 
-	private ProblemResponse toResponse(Problem problem, Subject subject) {
+	private List<String> splitCsv(String csv) {
+		if (csv == null || csv.isBlank()) return List.of();
+		return Arrays.stream(csv.split(","))
+				.map(String::trim)
+				.filter(s -> !s.isEmpty())
+				.toList();
+	}
+
+	private List<String> parseJsonStringList(String json) {
+		if (json == null || json.isBlank() || objectMapper == null) return List.of();
+		try {
+			return objectMapper.readValue(json, new TypeReference<List<String>>() {});
+		} catch (Exception ex) {
+			return List.of();
+		}
+	}
+
+	private ProblemResponse toResponse(Problem problem, Subject subject, ProblemMetadata meta) {
 		var topic = problem.getTopic();
 		return new ProblemResponse(
 				problem.getId(),
@@ -153,7 +308,19 @@ public class ProblemService {
 				subject.getName(),
 				topic != null ? topic.getId() : null,
 				topic != null ? topic.getSlug() : null,
-				topic != null ? topic.getName() : null
+				topic != null ? topic.getName() : null,
+				meta != null ? meta.getChallengeType() : null,
+				meta != null ? meta.getTopicLabel() : null,
+				meta != null ? meta.getSubtopic() : null,
+				meta != null ? splitCsv(meta.getPrepTags()) : List.of(),
+				meta != null ? meta.getProvenanceType() : null,
+				meta != null ? meta.getProvenanceLabel() : null,
+				meta != null ? meta.getBeuSemester() : null,
+				meta != null ? meta.getBeuSubjectCode() : null,
+				meta != null ? meta.getGateTopic() : null,
+				meta != null ? splitCsv(meta.getInterviewPatterns()) : List.of(),
+				meta != null ? meta.getTimeComplexity() : null,
+				meta != null ? meta.getSpaceComplexity() : null
 		);
 	}
 
@@ -169,8 +336,16 @@ public class ProblemService {
 	private ProblemDetailResponse toDetailResponse(
 			Problem problem,
 			Subject subject,
-			List<SampleTestCaseResponse> sampleTestCases
+			List<SampleTestCaseResponse> sampleTestCases,
+			ProblemMetadata meta
 	) {
+		List<String> dbAccepted = meta != null ? splitCsv(meta.getAcceptedLanguages()) : List.of();
+		String dbChallengeType = meta != null ? meta.getChallengeType() : null;
+		ProblemEditorMetadataService.EditorMetadata editorMeta = editorMetadataService != null
+				? editorMetadataService.resolve(problem.getSlug(), subject.getSlug(), dbChallengeType, dbAccepted)
+				: ProblemEditorMetadataService.EditorMetadata.EMPTY;
+		List<String> effectiveAccepted = !dbAccepted.isEmpty() ? dbAccepted : editorMeta.acceptedLanguages();
+
 		return new ProblemDetailResponse(
 				problem.getId(),
 				problem.getSlug(),
@@ -186,7 +361,43 @@ public class ProblemService {
 				problem.getSampleInput(),
 				problem.getSampleOutput(),
 				sampleTestCases,
-				problem.getExplanation()
+				problem.getExplanation(),
+				dbChallengeType != null ? dbChallengeType : editorMeta.problemType(),
+				meta != null ? meta.getTopicLabel() : null,
+				meta != null ? meta.getSubtopic() : null,
+				meta != null ? splitCsv(meta.getPrepTags()) : List.of(),
+				meta != null ? meta.getProvenanceType() : null,
+				meta != null ? meta.getProvenanceLabel() : null,
+				meta != null ? meta.getSourceName() : null,
+				meta != null ? meta.getSourceUrl() : null,
+				meta != null ? meta.getBeuSemester() : null,
+				meta != null ? meta.getBeuSubjectCode() : null,
+				meta != null ? meta.getBeuExamYear() : null,
+				meta != null ? meta.getBeuQuestionNo() : null,
+				meta != null ? meta.getGateTopic() : null,
+				meta != null ? meta.getGateExamYear() : null,
+				meta != null ? meta.getGateQuestionNo() : null,
+				meta != null ? meta.getGateClassification() : null,
+				meta != null ? meta.getAlgorithmicConcept() : null,
+				meta != null ? splitCsv(meta.getInterviewPatterns()) : List.of(),
+				meta != null ? meta.getCompanyTagStatus() : null,
+				meta != null ? meta.getTimeComplexity() : null,
+				meta != null ? meta.getSpaceComplexity() : null,
+				meta != null ? meta.getApproachSummary() : null,
+				effectiveAccepted,
+				meta != null ? parseJsonStringList(meta.getSampleExplanationsJson()) : List.of(),
+				editorMeta.problemType(),
+				editorMeta.executionMode(),
+				editorMeta.defaultLanguage(),
+				editorMeta.entryPoint(),
+				editorMeta.requiredClass(),
+				editorMeta.requiredMethod(),
+				editorMeta.inputMode(),
+				editorMeta.outputMode(),
+				editorMeta.starterTemplates(),
+				editorMeta.starterExplanation(),
+				editorMeta.previewHtml(),
+				editorMeta.templateVersion()
 		);
 	}
 }

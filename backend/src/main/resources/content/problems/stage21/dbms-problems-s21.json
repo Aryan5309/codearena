@@ -1,0 +1,1357 @@
+[
+  {
+    "stableKey": "CA-S21-DBMS-001",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-lossless-join-chase",
+    "title": "Lossless Join Decomposition Check (Chase Test)",
+    "subjectSlug": "dbms",
+    "topicSlug": "normalization",
+    "topicLabel": "Normalization",
+    "subtopic": "Chase Algorithm",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Lossless Join Chase)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Functional Dependencies & Normalization",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Chase Algorithm",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(f * k^2 * |R|)",
+    "spaceComplexity": "O(k * |R|)",
+    "approachSummary": "Initialize matrix T[i][j] = 'a' if attr j in Ri else ('b', i, j). Repeat applying each FD X->Y: group rows matching identically on X; if any row in the group has 'a' on attr y in Y, set all rows in that group to 'a', otherwise unify their 'b' symbols.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Lossless Join Chase)\n\nGiven relational schema attributes R, functional dependencies F (formatted 'AB->C'), and k decomposed sub-relations R1..Rk, apply the standard tableau Chase algorithm. Print LOSSLESS if some row becomes all 'a' symbols after chasing FDs to a fixed point, else LOSSY.",
+    "constraintsText": "2 <= |R| <= 12; 1 <= f <= 30; 2 <= k <= 10.",
+    "inputFormat": "Line 1: attribute string (e.g. ABCD). Line 2: f (count of FDs). Next f lines: LHS->RHS. Next line: k. Next k lines: sub-relation attribute strings.",
+    "outputFormat": "LOSSLESS or LOSSY.",
+    "sampleInput": "ABCD\n2\nA->B\nB->C\n2\nAB\nACD",
+    "sampleOutput": "LOSSLESS",
+    "sampleExplanations": [
+      "Row ACD learns B via A->B, turning row ACD into all 'a' symbols (LOSSLESS).",
+      "Row AB and AC disagree on B->C determinant B; neither row becomes all 'a' -> LOSSY."
+    ],
+    "explanation": "The Chase test handles arbitrary k-way decompositions (where the simple 2-relation R1∩R2->R1/R2 shortcut does not apply directly).",
+    "edgeCases": [
+      "3-way decomposition",
+      "Multi-attribute determinant",
+      "Chained FD unification via b-symbols",
+      "Already contains full relation"
+    ],
+    "xpReward": 20,
+    "displayOrder": 14,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nattrs = list(lines[0])\nidx = {ch: i for i, ch in enumerate(attrs)}\nm = len(attrs)\nf = int(lines[1])\nfds = []\nfor i in range(f):\n    lhs, rhs = lines[2 + i].split('->')\n    fds.append(([idx[c] for c in lhs], [idx[c] for c in rhs]))\nk = int(lines[2 + f])\nrels = lines[3 + f:3 + f + k]\nT = [[('a', 0, j) if attrs[j] in r else ('b', i, j) for j in range(m)] for i, r in enumerate(rels)]\nchanged = True\nwhile changed:\n    changed = False\n    for lhs, rhs in fds:\n        groups = {}\n        for i in range(k):\n            key = tuple(T[i][c] for c in lhs)\n            groups.setdefault(key, []).append(i)\n        for rows in groups.values():\n            if len(rows) < 2: continue\n            for y in rhs:\n                vals = [T[r][y] for r in rows]\n                target = ('a', 0, y) if any(v[0] == 'a' for v in vals) else min(vals)\n                for r in rows:\n                    if T[r][y] != target:\n                        old = T[r][y]\n                        for rr in range(k):\n                            for cc in range(m):\n                                if T[rr][cc] == old:\n                                    T[rr][cc] = target\n                        changed = True\nprint(\"LOSSLESS\" if any(all(cell[0] == 'a' for cell in row) for row in T) else \"LOSSY\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nattrs = list(lines[0])\nidx = {ch: i for i, ch in enumerate(attrs)}\nm = len(attrs)\nf = int(lines[1])\nfds = []\nfor i in range(f):\n    lhs, rhs = lines[2 + i].split('->')\n    fds.append(([idx[c] for c in lhs], [idx[c] for c in rhs]))\nk = int(lines[2 + f])\nrels = lines[3 + f:3 + f + k]\nT = [[('a', 0, j) if attrs[j] in r else ('b', i, j) for j in range(m)] for i, r in enumerate(rels)]\nchanged = True\nwhile changed:\n    changed = False\n    for lhs, rhs in fds:\n        groups = {}\n        for i in range(k):\n            key = tuple(T[i][c] for c in lhs)\n            groups.setdefault(key, []).append(i)\n        for rows in groups.values():\n            if len(rows) < 2: continue\n            for y in rhs:\n                vals = [T[r][y] for r in rows]\n                target = ('a', 0, y) if any(v[0] == 'a' for v in vals) else min(vals)\n                for r in rows:\n                    if T[r][y] != target:\n                        old = T[r][y]\n                        for rr in range(k):\n                            for cc in range(m):\n                                if T[rr][cc] == old:\n                                    T[rr][cc] = target\n                        changed = True\nprint(\"LOSSLESS\" if any(all(cell[0] == 'a' for cell in row) for row in T) else \"LOSSY\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "ABCD\n2\nA->B\nB->C\n2\nAB\nACD",
+        "expectedOutput": "LOSSLESS",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "ABC\n1\nB->C\n2\nAB\nAC",
+        "expectedOutput": "LOSSY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "ABC\n1\nA->B\n2\nAB\nAC",
+        "expectedOutput": "LOSSLESS",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "ABCDE\n3\nA->BC\nCD->E\nB->D\n2\nABC\nADE",
+        "expectedOutput": "LOSSLESS",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "ABCD\n2\nAB->C\nC->D\n3\nAB\nBC\nCD",
+        "expectedOutput": "LOSSY",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "ABCD\n1\nA->B\n2\nAC\nBD",
+        "expectedOutput": "LOSSY",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "ABC\n2\nA->B\nB->A\n2\nAB\nBC",
+        "expectedOutput": "LOSSLESS",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-002",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-dependency-preservation",
+    "title": "Check Dependency-Preserving Decomposition",
+    "subjectSlug": "dbms",
+    "topicSlug": "functional-dependencies",
+    "topicLabel": "Normalization",
+    "subtopic": "Dependency Preservation",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Dependency Preservation)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Functional Dependencies & Normalization",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Dependency Preservation",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(f * k * |R|^2)",
+    "spaceComplexity": "O(f + |R|)",
+    "approachSummary": "For each FD X->Y, run result = X; repeat intersecting result with Ri, computing closure under F, intersecting back with Ri, and unioning into result until fixed point. Check Y <= result.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Dependency Preservation)\n\nGiven schema R, functional dependencies F, and k decomposed tables R1..Rk, determine whether the decomposition preserves every FD in F without joining tables (using the polynomial-time fixed-point projection test). Print PRESERVED or NOT_PRESERVED.",
+    "constraintsText": "2 <= |R| <= 12; 1 <= f <= 30; 1 <= k <= 10.",
+    "inputFormat": "Line 1: attrs. Line 2: f. Next f lines: LHS->RHS. Next line: k. Next k lines: sub-relation attrs.",
+    "outputFormat": "PRESERVED or NOT_PRESERVED.",
+    "sampleInput": "ABCD\n3\nA->B\nB->C\nC->D\n3\nAB\nBC\nCD",
+    "sampleOutput": "PRESERVED",
+    "sampleExplanations": [
+      "Every FD lies completely inside one sub-relation (AB, BC, CD) -> PRESERVED.",
+      "C->A is preserved? Check: C+ using projections AB and BC yields {C, B, A}, so C->A IS actually preserved!"
+    ],
+    "explanation": "This classic polynomial-time test avoids computing the exponential full closure F+ and properly detects implied cross-relation dependencies such as C->A via B.",
+    "edgeCases": [
+      "Implied FD preserved across tables (ABC example)",
+      "FD broken across split determinant",
+      "Single relation always preserved"
+    ],
+    "xpReward": 35,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "python"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nf = int(lines[1])\nfds = []\nfor i in range(f):\n    lhs, rhs = lines[2 + i].split('->')\n    fds.append((set(lhs), set(rhs)))\nk = int(lines[2 + f])\nrels = [set(r) for r in lines[3 + f:3 + f + k]]\ndef closure(X):\n    c = set(X)\n    ch = True\n    while ch:\n        ch = False\n        for l, r in fds:\n            if l.issubset(c) and not r.issubset(c):\n                c |= r; ch = True\n    return c\nok = True\nfor lhs, rhs in fds:\n    res = set(lhs)\n    ch = True\n    while ch:\n        ch = False\n        for ri in rels:\n            t = closure(res & ri) & ri\n            if not t.issubset(res):\n                res |= t; ch = True\n    if not rhs.issubset(res):\n        ok = False; break\nprint(\"PRESERVED\" if ok else \"NOT_PRESERVED\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nf = int(lines[1])\nfds = []\nfor i in range(f):\n    lhs, rhs = lines[2 + i].split('->')\n    fds.append((set(lhs), set(rhs)))\nk = int(lines[2 + f])\nrels = [set(r) for r in lines[3 + f:3 + f + k]]\ndef closure(X):\n    c = set(X)\n    ch = True\n    while ch:\n        ch = False\n        for l, r in fds:\n            if l.issubset(c) and not r.issubset(c):\n                c |= r; ch = True\n    return c\nok = True\nfor lhs, rhs in fds:\n    res = set(lhs)\n    ch = True\n    while ch:\n        ch = False\n        for ri in rels:\n            t = closure(res & ri) & ri\n            if not t.issubset(res):\n                res |= t; ch = True\n    if not rhs.issubset(res):\n        ok = False; break\nprint(\"PRESERVED\" if ok else \"NOT_PRESERVED\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "ABCD\n3\nA->B\nB->C\nC->D\n3\nAB\nBC\nCD",
+        "expectedOutput": "PRESERVED",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "ABC\n3\nA->B\nB->C\nC->A\n2\nAB\nBC",
+        "expectedOutput": "PRESERVED",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "ABCD\n3\nA->B\nB->C\nC->D\n2\nAB\nACD",
+        "expectedOutput": "NOT_PRESERVED",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "ABCD\n2\nAB->C\nC->A\n2\nAC\nBCD",
+        "expectedOutput": "NOT_PRESERVED",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "ABCDE\n3\nA->B\nBC->D\nD->E\n2\nAB\nCDE",
+        "expectedOutput": "NOT_PRESERVED",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "ABC\n1\nAB->C\n2\nAB\nAC",
+        "expectedOutput": "NOT_PRESERVED",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "ABCD\n3\nA->B\nB->C\nD->A\n2\nAB\nCD",
+        "expectedOutput": "NOT_PRESERVED",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-003",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-highest-normal-form",
+    "title": "Identify Highest Normal Form (1NF, 2NF, 3NF, BCNF)",
+    "subjectSlug": "dbms",
+    "topicSlug": "normalization",
+    "topicLabel": "Normalization",
+    "subtopic": "Normal Form Classifier",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (1NF/2NF/3NF/BCNF)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Functional Dependencies & Normalization",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Normal Form Classifier",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(2^|R| * f)",
+    "spaceComplexity": "O(2^|R|)",
+    "approachSummary": "Enumerate subsets by size to collect all minimal candidate keys, compute prime attributes (union of keys), then check BCNF, 3NF, and 2NF strictly on non-trivial atomic FDs X->a.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (1NF/2NF/3NF/BCNF)\n\nAssuming relation R is already in 1NF, given its attribute letters and functional dependencies F, compute all minimal candidate keys and determine the highest normal form satisfied by R: BCNF, 3NF, 2NF, or 1NF.",
+    "constraintsText": "2 <= |R| <= 10; 0 <= f <= 25.",
+    "inputFormat": "Line 1: attrs (distinct uppercase letters, length <= 10). Line 2: f. Next f lines: LHS->RHS.",
+    "outputFormat": "One of: BCNF, 3NF, 2NF, 1NF.",
+    "sampleInput": "ABC\n2\nAB->C\nC->B",
+    "sampleOutput": "3NF",
+    "sampleExplanations": [
+      "Candidate keys: {AB, AC}. Prime attrs: {A,B,C}. C->B violates BCNF (C not superkey) but B is prime -> 3NF.",
+      "Candidate key: {AB}. B->D is a partial dependency on proper subset B of key AB -> fails 2NF -> 1NF."
+    ],
+    "explanation": "Decomposing multi-attribute RHS X->YZ into atomic FDs X->Y, X->Z before checking 2NF/3NF/BCNF prevents false positives when one RHS attribute is prime and another is non-prime.",
+    "edgeCases": [
+      "Empty FD set (all attrs form key -> BCNF)",
+      "Partial dependency fails 2NF (1NF)",
+      "Transitive non-prime dependency gives 2NF",
+      "Prime RHS exception gives 3NF"
+    ],
+    "xpReward": 35,
+    "displayOrder": 16,
+    "published": true,
+    "acceptedLanguages": [
+      "python"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom itertools import combinations\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nattrs = sorted(set(lines[0]))\nn = len(attrs)\nfull = set(attrs)\nf = int(lines[1])\nfds = []\nfor i in range(f):\n    lhs, rhs = lines[2 + i].split('->')\n    fds.append((set(lhs), set(rhs)))\ndef closure(X):\n    c = set(X)\n    ch = True\n    while ch:\n        ch = False\n        for l, r in fds:\n            if l.issubset(c) and not r.issubset(c):\n                c |= r; ch = True\n    return c\nckeys = []\nfor sz in range(1, n + 1):\n    for comb in combinations(attrs, sz):\n        s = set(comb)\n        if any(k.issubset(s) for k in ckeys): continue\n        if closure(s) == full:\n            ckeys.append(s)\nprime = set().union(*ckeys) if ckeys else set()\nis_bcnf = is_3nf = is_2nf = True\nfor l, r in fds:\n    for a in r:\n        if a in l: continue\n        if closure(l) != full:\n            is_bcnf = False\n            if a not in prime:\n                is_3nf = False\n                if any(l < k for k in ckeys):\n                    is_2nf = False\nif is_bcnf: print(\"BCNF\")\nelif is_3nf: print(\"3NF\")\nelif is_2nf: print(\"2NF\")\nelse: print(\"1NF\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom itertools import combinations\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nattrs = sorted(set(lines[0]))\nn = len(attrs)\nfull = set(attrs)\nf = int(lines[1])\nfds = []\nfor i in range(f):\n    lhs, rhs = lines[2 + i].split('->')\n    fds.append((set(lhs), set(rhs)))\ndef closure(X):\n    c = set(X)\n    ch = True\n    while ch:\n        ch = False\n        for l, r in fds:\n            if l.issubset(c) and not r.issubset(c):\n                c |= r; ch = True\n    return c\nckeys = []\nfor sz in range(1, n + 1):\n    for comb in combinations(attrs, sz):\n        s = set(comb)\n        if any(k.issubset(s) for k in ckeys): continue\n        if closure(s) == full:\n            ckeys.append(s)\nprime = set().union(*ckeys) if ckeys else set()\nis_bcnf = is_3nf = is_2nf = True\nfor l, r in fds:\n    for a in r:\n        if a in l: continue\n        if closure(l) != full:\n            is_bcnf = False\n            if a not in prime:\n                is_3nf = False\n                if any(l < k for k in ckeys):\n                    is_2nf = False\nif is_bcnf: print(\"BCNF\")\nelif is_3nf: print(\"3NF\")\nelif is_2nf: print(\"2NF\")\nelse: print(\"1NF\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "ABC\n2\nAB->C\nC->B",
+        "expectedOutput": "3NF",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "ABCD\n2\nAB->C\nB->D",
+        "expectedOutput": "1NF",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "ABC\n1\nA->BC",
+        "expectedOutput": "BCNF",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "ABC\n2\nA->B\nB->C",
+        "expectedOutput": "2NF",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "ABCD\n2\nA->B\nBC->D",
+        "expectedOutput": "1NF",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "ABC\n0",
+        "expectedOutput": "BCNF",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "ABCD\n3\nAB->C\nBC->D\nD->A",
+        "expectedOutput": "3NF",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-004",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-view-serializable-check",
+    "title": "Schedule View Serializability Checker",
+    "subjectSlug": "dbms",
+    "topicSlug": "transactions",
+    "topicLabel": "Transactions",
+    "subtopic": "View Equivalence",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (View Serializability)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Transactions & Serializability",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "View Equivalence",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(T! * n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Extract the reads-from map (each read -> writer tx or 'INIT') and final-write map (each item -> last writer tx). Test all serial permutations of transactions for exact match.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (View Serializability)\n\nGiven a schedule of n operations formatted as 'R1(X)' or 'W2(X)' across up to 6 transactions, determine whether the schedule is VIEW_SERIALIZABLE (view-equivalent to some serial permutation of its transactions) or NOT_VIEW_SERIALIZABLE.",
+    "constraintsText": "1 <= n <= 50; distinct transactions <= 6.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated operations (e.g. R1(A) W2(A) W1(A) W3(A)).",
+    "outputFormat": "VIEW_SERIALIZABLE or NOT_VIEW_SERIALIZABLE.",
+    "sampleInput": "4\nR1(A) W2(A) W1(A) W3(A)",
+    "sampleOutput": "VIEW_SERIALIZABLE",
+    "sampleExplanations": [
+      "Classic blind-write schedule: NOT conflict-serializable, yet view-equivalent to T1 -> T2 -> T3 -> VIEW_SERIALIZABLE.",
+      "T1 reads initial A while T2 writes A before T1 writes A; neither serial order matches reads-from -> NOT_VIEW_SERIALIZABLE."
+    ],
+    "explanation": "Two schedules are view-equivalent iff they share identical initial reads, reads-from pairs, and final writes on every data item.",
+    "edgeCases": [
+      "Blind write view-serializable schedule",
+      "Single operation",
+      "Multiple items",
+      "Two transactions writing same item"
+    ],
+    "xpReward": 20,
+    "displayOrder": 17,
+    "published": true,
+    "acceptedLanguages": [
+      "python"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, re\nfrom itertools import permutations\ntoks = sys.stdin.read().split()\nn = int(toks[0])\nops = []\ntxs = set()\nfor tok in toks[1:1 + n]:\n    m = re.match(r'^([RW])(\\d+)\\(([^)]+)\\)$', tok)\n    act, tid, item = m.group(1), int(m.group(2)), m.group(3)\n    ops.append((act, tid, item))\n    txs.add(tid)\ndef signature(seq):\n    last_w = {}\n    reads_from = []\n    for act, tid, item in seq:\n        if act == 'R':\n            reads_from.append((tid, item, last_w.get(item, 'INIT')))\n        else:\n            last_w[item] = tid\n    return (tuple(sorted(reads_from)), tuple(sorted(last_w.items())))\ntarget = signature(ops)\ntx_list = sorted(txs)\nby_tx = {t: [o for o in ops if o[1] == t] for t in tx_list}\nok = False\nfor perm in permutations(tx_list):\n    serial = []\n    for t in perm: serial.extend(by_tx[t])\n    if signature(serial) == target:\n        ok = True; break\nprint(\"VIEW_SERIALIZABLE\" if ok else \"NOT_VIEW_SERIALIZABLE\")\n",
+    "referenceSolutions": {
+      "python": "import sys, re\nfrom itertools import permutations\ntoks = sys.stdin.read().split()\nn = int(toks[0])\nops = []\ntxs = set()\nfor tok in toks[1:1 + n]:\n    m = re.match(r'^([RW])(\\d+)\\(([^)]+)\\)$', tok)\n    act, tid, item = m.group(1), int(m.group(2)), m.group(3)\n    ops.append((act, tid, item))\n    txs.add(tid)\ndef signature(seq):\n    last_w = {}\n    reads_from = []\n    for act, tid, item in seq:\n        if act == 'R':\n            reads_from.append((tid, item, last_w.get(item, 'INIT')))\n        else:\n            last_w[item] = tid\n    return (tuple(sorted(reads_from)), tuple(sorted(last_w.items())))\ntarget = signature(ops)\ntx_list = sorted(txs)\nby_tx = {t: [o for o in ops if o[1] == t] for t in tx_list}\nok = False\nfor perm in permutations(tx_list):\n    serial = []\n    for t in perm: serial.extend(by_tx[t])\n    if signature(serial) == target:\n        ok = True; break\nprint(\"VIEW_SERIALIZABLE\" if ok else \"NOT_VIEW_SERIALIZABLE\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nR1(A) W2(A) W1(A) W3(A)",
+        "expectedOutput": "VIEW_SERIALIZABLE",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nR1(A) W2(A) R2(A) W1(A)",
+        "expectedOutput": "NOT_VIEW_SERIALIZABLE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nR1(A) W1(A) W2(A)",
+        "expectedOutput": "VIEW_SERIALIZABLE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nR1(A) W1(A) R2(A) W2(A)",
+        "expectedOutput": "VIEW_SERIALIZABLE",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nR1(A) W2(A) W1(A) R3(A) W3(A)",
+        "expectedOutput": "NOT_VIEW_SERIALIZABLE",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\nR1(X)",
+        "expectedOutput": "VIEW_SERIALIZABLE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nW1(A) R2(A) W2(A) W1(A)",
+        "expectedOutput": "NOT_VIEW_SERIALIZABLE",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-005",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-timestamp-ordering-sim",
+    "title": "Basic Timestamp Ordering Protocol Simulator",
+    "subjectSlug": "dbms",
+    "topicSlug": "concurrency-control",
+    "topicLabel": "Concurrency Control",
+    "subtopic": "Timestamp Ordering",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Timestamp Ordering)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Concurrency Control",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Timestamp Ordering",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(q)",
+    "spaceComplexity": "O(items)",
+    "approachSummary": "Maintain dicts rts and wts defaulting to 0 and apply the exact BTO read/write rules.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Timestamp Ordering)\n\nSimulate the Basic Timestamp Ordering (BTO) protocol. Each transaction Ti has fixed timestamp ts(Ti) = i. Data items start with RTS = 0, WTS = 0. For R(Ti, X): if ts < WTS(X) print ABORT_Ti, else update RTS = max(RTS, ts) and print OK. For W(Ti, X): if ts < RTS(X) or ts < WTS(X) print ABORT_Ti, else update WTS = ts and print OK.",
+    "constraintsText": "1 <= q <= 5000; tid >= 1.",
+    "inputFormat": "Line 1: q. Next q lines: 'R <tid> <item>' or 'W <tid> <item>'.",
+    "outputFormat": "One line per operation: OK or ABORT_T<tid>.",
+    "sampleInput": "4\nR 2 A\nW 1 A\nW 2 A\nR 1 A",
+    "sampleOutput": "OK\nABORT_T1\nOK\nABORT_T1",
+    "sampleExplanations": [
+      "R(T2,A) sets RTS(A)=2; W(T1,A) has ts=1 < RTS=2 -> ABORT_T1; W(T2,A) sets WTS(A)=2; R(T1,A) has ts=1 < WTS=2 -> ABORT_T1.",
+      "W(T2,X) sets WTS=2; R(T1,X) aborted (1<2); W(T3,X) succeeds (3>=2)."
+    ],
+    "explanation": "Timestamp Ordering enforces conflict serializability equivalent to timestamp order without locks or deadlocks, at the cost of cascading/frequent aborts.",
+    "edgeCases": [
+      "Equal timestamp R then W by same tx allowed",
+      "Multiple items independent",
+      "W fails if ts < RTS even when WTS=0"
+    ],
+    "xpReward": 20,
+    "displayOrder": 18,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = sys.stdin.read().splitlines()\nq = int(lines[0])\nrts, wts = {}, {}\nout = []\nfor ln in lines[1:1 + q]:\n    act, tid_s, item = ln.split()\n    ts = int(tid_s)\n    rt, wt = rts.get(item, 0), wts.get(item, 0)\n    if act == 'R':\n        if ts < wt: out.append(f\"ABORT_T{ts}\")\n        else: rts[item] = max(rt, ts); out.append(\"OK\")\n    else:\n        if ts < rt or ts < wt: out.append(f\"ABORT_T{ts}\")\n        else: wts[item] = ts; out.append(\"OK\")\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = sys.stdin.read().splitlines()\nq = int(lines[0])\nrts, wts = {}, {}\nout = []\nfor ln in lines[1:1 + q]:\n    act, tid_s, item = ln.split()\n    ts = int(tid_s)\n    rt, wt = rts.get(item, 0), wts.get(item, 0)\n    if act == 'R':\n        if ts < wt: out.append(f\"ABORT_T{ts}\")\n        else: rts[item] = max(rt, ts); out.append(\"OK\")\n    else:\n        if ts < rt or ts < wt: out.append(f\"ABORT_T{ts}\")\n        else: wts[item] = ts; out.append(\"OK\")\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nR 2 A\nW 1 A\nW 2 A\nR 1 A",
+        "expectedOutput": "OK\nABORT_T1\nOK\nABORT_T1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nW 2 X\nR 1 X\nW 3 X",
+        "expectedOutput": "OK\nABORT_T1\nOK",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nR 1 A\nW 1 A\nR 1 A",
+        "expectedOutput": "OK\nOK\nOK",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nW 5 A\nW 3 A\nR 4 A",
+        "expectedOutput": "OK\nABORT_T3\nABORT_T4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nR 10 X\nR 5 X\nW 6 X\nW 10 X",
+        "expectedOutput": "OK\nOK\nABORT_T6\nOK",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nR 1 A\nW 2 B",
+        "expectedOutput": "OK\nOK",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nW 1 A\nW 2 A\nW 1 A",
+        "expectedOutput": "OK\nOK\nABORT_T1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-006",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-wound-wait-deadlock-sim",
+    "title": "Wait-Die vs Wound-Wait Deadlock Prevention",
+    "subjectSlug": "dbms",
+    "topicSlug": "concurrency-control",
+    "topicLabel": "Concurrency Control",
+    "subtopic": "Wait-Die & Wound-Wait",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Deadlock Prevention)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Concurrency Control",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Wait-Die & Wound-Wait",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Remember the mnemonic: Wait-Die favors OLDER waiting ('older waits, younger dies'); Wound-Wait favors OLDER preempting ('older wounds, younger waits').",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Deadlock Prevention)\n\nWhen requesting transaction Tr (timestamp ts_r) collides with holding transaction Th (timestamp ts_h), output the action under BOTH Wait-Die (non-preemptive) and Wound-Wait (preemptive) schemes: '<wait_die> <wound_wait>'. Smaller timestamp means OLDER. Possible outcomes: WAIT, DIE_REQUESTER, WOUND_HOLDER.",
+    "constraintsText": "1 <= q <= 10^4; ts_r != ts_h.",
+    "inputFormat": "Line 1: q. Next q lines: ts_r ts_h (distinct positive timestamps).",
+    "outputFormat": "Per line: '<wait_die_action> <wound_wait_action>'.",
+    "sampleInput": "2\n5 10\n10 5",
+    "sampleOutput": "WAIT WOUND_HOLDER\nDIE_REQUESTER WAIT",
+    "sampleExplanations": [
+      "Older (5) requesting from younger (10): Wait-Die -> WAIT; Wound-Wait -> WOUND_HOLDER. Younger (10) from older (5): Wait-Die -> DIE_REQUESTER; Wound-Wait -> WAIT.",
+      "Older requester wounds holder in Wound-Wait and waits in Wait-Die."
+    ],
+    "explanation": "Both schemes prevent cycles in the wait-for graph strictly because wait edges only ever point in one monotonic timestamp direction.",
+    "edgeCases": [
+      "Older requesting from younger",
+      "Younger requesting from older",
+      "Large timestamp gaps"
+    ],
+    "xpReward": 20,
+    "displayOrder": 19,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "c",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nq = d[0]\nout = []\nfor i in range(q):\n    tr, th = d[1 + 2*i], d[2 + 2*i]\n    if tr < th:\n        out.append(\"WAIT WOUND_HOLDER\")\n    else:\n        out.append(\"DIE_REQUESTER WAIT\")\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nq = d[0]\nout = []\nfor i in range(q):\n    tr, th = d[1 + 2*i], d[2 + 2*i]\n    if tr < th:\n        out.append(\"WAIT WOUND_HOLDER\")\n    else:\n        out.append(\"DIE_REQUESTER WAIT\")\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\n5 10\n10 5",
+        "expectedOutput": "WAIT WOUND_HOLDER\nDIE_REQUESTER WAIT",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\n1 99",
+        "expectedOutput": "WAIT WOUND_HOLDER",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n100 50\n50 100",
+        "expectedOutput": "DIE_REQUESTER WAIT\nWAIT WOUND_HOLDER",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n2 3\n3 2\n1 2",
+        "expectedOutput": "WAIT WOUND_HOLDER\nDIE_REQUESTER WAIT\nWAIT WOUND_HOLDER",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1\n999999 1",
+        "expectedOutput": "DIE_REQUESTER WAIT",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\n10 20",
+        "expectedOutput": "WAIT WOUND_HOLDER",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n7 8\n8 7",
+        "expectedOutput": "WAIT WOUND_HOLDER\nDIE_REQUESTER WAIT",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-007",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-bplus-tree-height-blocks",
+    "title": "B+ Tree Minimum Internal Order and Levels",
+    "subjectSlug": "dbms",
+    "topicSlug": "indexing",
+    "topicLabel": "Indexing",
+    "subtopic": "B+ Tree Fanout",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (B+ Tree Height)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Indexing, B-Trees & B+ Trees",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "B+ Tree Fanout",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(log_p(N))",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "leaves = ceil(N / L); starting at nodes = leaves and levels = 1, repeatedly set nodes = ceil(nodes / p) and levels += 1 while nodes > 1.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (B+ Tree Height)\n\nGiven N distinct keys stored in leaf blocks where each leaf holds at most L keys and each internal node has maximum fanout p (at most p child pointers), compute the MINIMUM number of leaf blocks needed and the MINIMUM number of tree levels (root = level 1, leaves = last level) using ceil division.",
+    "constraintsText": "1 <= N <= 10^12; 1 <= L <= 10^6; 2 <= p <= 10^6.",
+    "inputFormat": "Single line: N L p.",
+    "outputFormat": "<leaf_blocks> <tree_levels>",
+    "sampleInput": "1000 100 50",
+    "sampleOutput": "10 2",
+    "sampleExplanations": [
+      "1000 keys need ceil(1000/100)=10 leaf blocks, which all fit under 1 root internal node -> 2 levels.",
+      "50 keys fit inside a single leaf block -> 1 leaf block, 1 level."
+    ],
+    "explanation": "Integer ceiling division (a + b - 1) // b avoids floating-point inaccuracy on 10^12-scale key counts.",
+    "edgeCases": [
+      "Single-block tree (N <= L)",
+      "Binary fanout p=2",
+      "Exact multiples of L and p",
+      "10^12 keys"
+    ],
+    "xpReward": 10,
+    "displayOrder": 20,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "c",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nN, L, p = map(int, sys.stdin.read().split())\nleaves = (N + L - 1) // L\nnodes = leaves\nlevels = 1\nwhile nodes > 1:\n    nodes = (nodes + p - 1) // p\n    levels += 1\nprint(f\"{leaves} {levels}\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nN, L, p = map(int, sys.stdin.read().split())\nleaves = (N + L - 1) // L\nnodes = leaves\nlevels = 1\nwhile nodes > 1:\n    nodes = (nodes + p - 1) // p\n    levels += 1\nprint(f\"{leaves} {levels}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1000 100 50",
+        "expectedOutput": "10 2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "50 100 10",
+        "expectedOutput": "1 1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1 2",
+        "expectedOutput": "1 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1000000 100 10",
+        "expectedOutput": "10000 5",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "101 100 2",
+        "expectedOutput": "2 2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "10000 50 50",
+        "expectedOutput": "200 3",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1000000000 100 100",
+        "expectedOutput": "10000000 5",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-008",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-hash-linear-probing-trace",
+    "title": "Static Hash Table Linear Probing Map",
+    "subjectSlug": "dbms",
+    "topicSlug": "indexing",
+    "topicLabel": "Hashing & Indexing",
+    "subtopic": "Linear Probing Collisions",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Linear Probing)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Hashing",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Linear Probing Collisions",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n * M) worst",
+    "spaceComplexity": "O(M)",
+    "approachSummary": "Normalize negative keys modulo M cleanly via ((k % M) + M) % M; increment collisions on each occupied slot stepped past.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Linear Probing)\n\nInsert n integer keys into a hash table of size M using h(k) = ((k % M) + M) % M and linear probing (+1 mod M). Print the final bucket array on line 1 (empty slots as 'E') and total probe collisions on line 2.",
+    "constraintsText": "1 <= n <= M <= 10000; -10^9 <= k <= 10^9.",
+    "inputFormat": "Line 1: M n. Line 2: n space-separated integer keys (n <= M).",
+    "outputFormat": "Line 1: M space-separated bucket entries (key or E). Line 2: total collisions.",
+    "sampleInput": "7 5\n50 700 76 85 92",
+    "sampleOutput": "700 50 85 92 E E 76\n3",
+    "sampleExplanations": [
+      "50->1, 700->0, 76->6, 85->1(collision->2), 92->1(collisions->2,3) -> 3 total collisions.",
+      "1->1, 6->1(+1->2), 11->1(+2->3) -> 3 collisions."
+    ],
+    "explanation": "Linear probing exhibits primary clustering as contiguous occupied runs increase average probe counts.",
+    "edgeCases": [
+      "Negative keys",
+      "Duplicate keys",
+      "Table completely full (n == M)",
+      "Zero collisions"
+    ],
+    "xpReward": 10,
+    "displayOrder": 21,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "c",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nM, n = d[0], d[1]\ntable = ['E'] * M\ncol = 0\nfor k in d[2:2 + n]:\n    idx = k % M\n    while table[idx] != 'E':\n        col += 1\n        idx = (idx + 1) % M\n    table[idx] = str(k)\nprint(\" \".join(table))\nprint(col)\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nM, n = d[0], d[1]\ntable = ['E'] * M\ncol = 0\nfor k in d[2:2 + n]:\n    idx = k % M\n    while table[idx] != 'E':\n        col += 1\n        idx = (idx + 1) % M\n    table[idx] = str(k)\nprint(\" \".join(table))\nprint(col)\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7 5\n50 700 76 85 92",
+        "expectedOutput": "700 50 85 92 E E 76\n3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 3\n1 6 11",
+        "expectedOutput": "E 1 6 11 E\n3",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n99",
+        "expectedOutput": "99\n0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 5\n0 1 2 3 4",
+        "expectedOutput": "0 1 2 3 4\n0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6 4\n-1 -7 5 11",
+        "expectedOutput": "-7 5 11 E E -1\n6",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 4\n4 4 4 4",
+        "expectedOutput": "4 4 4 4\n6",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "7 3\n10 20 30",
+        "expectedOutput": "E E 30 10 E E 20\n0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-009",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-sql-cost-nested-loop-join",
+    "title": "Nested-Loop vs Block Nested-Loop Join I/O Cost",
+    "subjectSlug": "dbms",
+    "topicSlug": "joins",
+    "topicLabel": "Query Optimization",
+    "subtopic": "Join Disk I/O Estimation",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Join I/O Cost)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Indexing, B-Trees & B+ Trees",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Join Disk I/O Estimation",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Evaluate both orders using exact integer ceiling division (b + (M - 3)) // (M - 2) and pick minimum cost.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Join I/O Cost)\n\nGiven outer relation R with bR disk blocks, inner relation S with bS disk blocks, and buffer pool size M >= 3 blocks, compute the minimum Block Nested-Loop Join I/O cost when choosing the smaller relation as outer: b_outer + ceil(b_outer / (M - 2)) * b_inner. Also print which relation ('R' or 'S', tie -> 'R') should be the outer relation.",
+    "constraintsText": "1 <= bR, bS <= 10^9; 3 <= M <= 10^6.",
+    "inputFormat": "Single line: bR bS M.",
+    "outputFormat": "<outer_rel> <min_io_cost>",
+    "sampleInput": "1000 500 52",
+    "sampleOutput": "S 10500",
+    "sampleExplanations": [
+      "Choosing S as outer: 500 + ceil(500/50)*1000 = 10500 vs R outer 20000 -> S 10500.",
+      "Tie on cost -> R outer: 100 + ceil(100/8)*100 = 1400."
+    ],
+    "explanation": "In BNLJ, 1 buffer holds an inner block, 1 holds output, and M - 2 buffer frames hold outer blocks per scan pass.",
+    "edgeCases": [
+      "Minimum M = 3 (1 outer buffer)",
+      "Entire smaller table fits in M - 2 frames",
+      "Tie selects R"
+    ],
+    "xpReward": 10,
+    "displayOrder": 22,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "c",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nbR, bS, M = map(int, sys.stdin.read().split())\navail = M - 2\ncostR = bR + ((bR + avail - 1) // avail) * bS\ncostS = bS + ((bS + avail - 1) // avail) * bR\nif costR <= costS:\n    print(f\"R {costR}\")\nelse:\n    print(f\"S {costS}\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nbR, bS, M = map(int, sys.stdin.read().split())\navail = M - 2\ncostR = bR + ((bR + avail - 1) // avail) * bS\ncostS = bS + ((bS + avail - 1) // avail) * bR\nif costR <= costS:\n    print(f\"R {costR}\")\nelse:\n    print(f\"S {costS}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1000 500 52",
+        "expectedOutput": "S 10500",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "100 100 10",
+        "expectedOutput": "R 1400",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "50 1000 52",
+        "expectedOutput": "R 1050",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10 20 3",
+        "expectedOutput": "R 210",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1000 200 202",
+        "expectedOutput": "S 1200",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5 5 100",
+        "expectedOutput": "R 10",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "100000 50000 102",
+        "expectedOutput": "S 50050000",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-010",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-undo-redo-recovery-log",
+    "title": "WAL Undo/Redo Crash Recovery Analyzer",
+    "subjectSlug": "dbms",
+    "topicSlug": "transactions",
+    "topicLabel": "Recovery",
+    "subtopic": "Write-Ahead Logging (WAL)",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (WAL Undo/Redo)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Transactions & Serializability",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Write-Ahead Logging (WAL)",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(T)",
+    "approachSummary": "Scan backwards from crash or forward from last CKPT: seed active set with CKPT's active transactions, track START/COMMIT/ABORT/WRITE events since CKPT, and classify remaining active transactions into UNDO and post-CKPT committed into REDO.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (WAL Undo/Redo)\n\nGiven n sequential WAL log records before a crash ('START T', 'COMMIT T', 'ABORT T', 'WRITE T item old new', 'CKPT T1,T2,...' or 'CKPT NONE'), determine which transactions must be in the REDO list (started/active or committed after latest checkpoint and committed before crash) and UNDO list (never committed or explicitly aborted before crash). Print sorted space-separated IDs (or NONE) on two lines: 'UNDO: ...' then 'REDO: ...'.",
+    "constraintsText": "1 <= n <= 5000.",
+    "inputFormat": "Line 1: n. Next n lines: WAL records.",
+    "outputFormat": "Line 1: UNDO: <ids or NONE>. Line 2: REDO: <ids or NONE>.",
+    "sampleInput": "7\nSTART T1\nSTART T2\nWRITE T1 A 1 2\nCOMMIT T1\nCKPT T2\nWRITE T2 B 3 4\nSTART T3",
+    "sampleOutput": "UNDO: T2 T3\nREDO: NONE",
+    "sampleExplanations": [
+      "At checkpoint T1 already committed (not in active list, safe on disk); T2 and T3 remain uncommitted -> UNDO: T2 T3; REDO: NONE.",
+      "T1 was active at CKPT and later committed -> REDO: T1; UNDO: NONE."
+    ],
+    "explanation": "Checkpoints bound recovery scan length by flushing dirty pages of transactions already committed before CKPT.",
+    "edgeCases": [
+      "No checkpoint present",
+      "Transaction started before CKPT and committed after CKPT",
+      "Explicit ABORT requires undo",
+      "CKPT NONE"
+    ],
+    "xpReward": 20,
+    "displayOrder": 23,
+    "published": true,
+    "acceptedLanguages": [
+      "python"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nn = int(lines[0])\nrecs = lines[1:1 + n]\nlast_ckpt = -1\nfor i, r in enumerate(recs):\n    if r.startswith(\"CKPT \"): last_ckpt = i\nundo_set, redo_set = set(), set()\nif last_ckpt >= 0:\n    tok = recs[last_ckpt].split()[1]\n    if tok != \"NONE\":\n        undo_set.update(tok.split(','))\n    start_idx = last_ckpt + 1\nelse:\n    start_idx = 0\nfor r in recs[start_idx:]:\n    p = r.split()\n    op, tid = p[0], p[1]\n    if op == \"START\":\n        undo_set.add(tid)\n    elif op == \"COMMIT\":\n        undo_set.discard(tid)\n        redo_set.add(tid)\n    elif op == \"ABORT\":\n        undo_set.add(tid)\nprint(\"UNDO: \" + (\" \".join(sorted(undo_set)) if undo_set else \"NONE\"))\nprint(\"REDO: \" + (\" \".join(sorted(redo_set)) if redo_set else \"NONE\"))\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nn = int(lines[0])\nrecs = lines[1:1 + n]\nlast_ckpt = -1\nfor i, r in enumerate(recs):\n    if r.startswith(\"CKPT \"): last_ckpt = i\nundo_set, redo_set = set(), set()\nif last_ckpt >= 0:\n    tok = recs[last_ckpt].split()[1]\n    if tok != \"NONE\":\n        undo_set.update(tok.split(','))\n    start_idx = last_ckpt + 1\nelse:\n    start_idx = 0\nfor r in recs[start_idx:]:\n    p = r.split()\n    op, tid = p[0], p[1]\n    if op == \"START\":\n        undo_set.add(tid)\n    elif op == \"COMMIT\":\n        undo_set.discard(tid)\n        redo_set.add(tid)\n    elif op == \"ABORT\":\n        undo_set.add(tid)\nprint(\"UNDO: \" + (\" \".join(sorted(undo_set)) if undo_set else \"NONE\"))\nprint(\"REDO: \" + (\" \".join(sorted(redo_set)) if redo_set else \"NONE\"))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nSTART T1\nSTART T2\nWRITE T1 A 1 2\nCOMMIT T1\nCKPT T2\nWRITE T2 B 3 4\nSTART T3",
+        "expectedOutput": "UNDO: T2 T3\nREDO: NONE",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nSTART T1\nWRITE T1 X 0 5\nCKPT T1\nCOMMIT T1",
+        "expectedOutput": "UNDO: NONE\nREDO: T1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nSTART T1\nCOMMIT T1\nCKPT NONE",
+        "expectedOutput": "UNDO: NONE\nREDO: NONE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nSTART T1\nSTART T2\nCOMMIT T1\nWRITE T2 X 1 2\nABORT T2",
+        "expectedOutput": "UNDO: T2\nREDO: T1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\nSTART T1\nCKPT T1\nSTART T2\nCOMMIT T2\nSTART T3\nWRITE T3 Y 5 6",
+        "expectedOutput": "UNDO: T1 T3\nREDO: T2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\nSTART T1\nWRITE T1 A 1 2\nWRITE T1 B 3 4",
+        "expectedOutput": "UNDO: T1\nREDO: NONE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nSTART T1\nSTART T2\nCOMMIT T2\nCOMMIT T1",
+        "expectedOutput": "UNDO: NONE\nREDO: T1 T2",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-011",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-strict-cascadeless-check",
+    "title": "Strict and Cascadeless Schedule Verifier",
+    "subjectSlug": "dbms",
+    "topicSlug": "transactions",
+    "topicLabel": "Transactions",
+    "subtopic": "Recoverability Hierarchy",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Strict Schedules)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Transactions & Serializability",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Recoverability Hierarchy",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(items)",
+    "approachSummary": "Track uncommitted_writers[item] as a set of tx IDs; any read by a different tx marks non-cascadeless, and any write by a different tx marks non-strict. Clear tx from sets on Commit or Abort.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: GATE Concept Practice (Strict Schedules)\n\nGiven a schedule of operations ('R1(X)', 'W2(X)', 'C1' for commit, 'A1' for abort), classify its recoverability guarantee: print STRICT (no tx reads OR writes item X written by uncommitted Ti), else CASCADELESS (no tx reads uncommitted write), else NON_CASCADELESS.",
+    "constraintsText": "1 <= n <= 200.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated operations.",
+    "outputFormat": "One of: STRICT, CASCADELESS, NON_CASCADELESS.",
+    "sampleInput": "4\nW1(A) W2(A) C1 C2",
+    "sampleOutput": "CASCADELESS",
+    "sampleExplanations": [
+      "T2 overwrites A before T1 commits (violates Strict), yet reads no uncommitted data -> CASCADELESS.",
+      "T1 commits before T2 reads or writes A -> STRICT."
+    ],
+    "explanation": "Every Strict schedule is Cascadeless, and every Cascadeless schedule is Recoverable — Strict 2PL guarantees all three simultaneously.",
+    "edgeCases": [
+      "Self-read/write by same transaction allowed",
+      "Disjoint items remain STRICT",
+      "ABORT releases uncommitted write tracking"
+    ],
+    "xpReward": 20,
+    "displayOrder": 24,
+    "published": true,
+    "acceptedLanguages": [
+      "python"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, re\ntoks = sys.stdin.read().split()\nn = int(toks[0])\nuncomm = {}\nstrict = True\ncascadeless = True\nfor tok in toks[1:1 + n]:\n    m_end = re.match(r'^([CA])(\\d+)$', tok)\n    if m_end:\n        tid = int(m_end.group(2))\n        for s in uncomm.values(): s.discard(tid)\n        continue\n    m = re.match(r'^([RW])(\\d+)\\(([^)]+)\\)$', tok)\n    act, tid, item = m.group(1), int(m.group(2)), m.group(3)\n    others = {t for t in uncomm.get(item, set()) if t != tid}\n    if others:\n        strict = False\n        if act == 'R':\n            cascadeless = False\n    if act == 'W':\n        uncomm.setdefault(item, set()).add(tid)\nif strict: print(\"STRICT\")\nelif cascadeless: print(\"CASCADELESS\")\nelse: print(\"NON_CASCADELESS\")\n",
+    "referenceSolutions": {
+      "python": "import sys, re\ntoks = sys.stdin.read().split()\nn = int(toks[0])\nuncomm = {}\nstrict = True\ncascadeless = True\nfor tok in toks[1:1 + n]:\n    m_end = re.match(r'^([CA])(\\d+)$', tok)\n    if m_end:\n        tid = int(m_end.group(2))\n        for s in uncomm.values(): s.discard(tid)\n        continue\n    m = re.match(r'^([RW])(\\d+)\\(([^)]+)\\)$', tok)\n    act, tid, item = m.group(1), int(m.group(2)), m.group(3)\n    others = {t for t in uncomm.get(item, set()) if t != tid}\n    if others:\n        strict = False\n        if act == 'R':\n            cascadeless = False\n    if act == 'W':\n        uncomm.setdefault(item, set()).add(tid)\nif strict: print(\"STRICT\")\nelif cascadeless: print(\"CASCADELESS\")\nelse: print(\"NON_CASCADELESS\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nW1(A) W2(A) C1 C2",
+        "expectedOutput": "CASCADELESS",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nW1(A) C1 R2(A) C2",
+        "expectedOutput": "STRICT",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nW1(A) R2(A) C1 C2",
+        "expectedOutput": "NON_CASCADELESS",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nW1(A) A1 R2(A) C2",
+        "expectedOutput": "STRICT",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nW1(A) R1(A) C1 W2(A)",
+        "expectedOutput": "STRICT",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nW1(A) W2(B) C1 C2",
+        "expectedOutput": "STRICT",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nW1(A) W2(A) A1 R3(A) C3",
+        "expectedOutput": "NON_CASCADELESS",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-DBMS-012",
+    "packId": "stage21-master-bank",
+    "slug": "dbms-relational-division-match",
+    "title": "Relational Algebra Division Query Simulator",
+    "subjectSlug": "dbms",
+    "topicSlug": "relational-model",
+    "topicLabel": "Relational Algebra",
+    "subtopic": "Division Operator (R ÷ S)",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Relational Division)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": 5,
+    "beuSubjectCode": "105502",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Relational Algebra & Tuple Calculus",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Division Operator (R ÷ S)",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n + m + u log u)",
+    "spaceComplexity": "O(n + m)",
+    "approachSummary": "Map each student to a set of courses taken and check required.issubset(courses_taken).",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Relational Division)\n\nCompute the relational algebra division R(student, course) ÷ S(course): find every student enrolled in ALL courses listed in S. Print qualifying student IDs sorted alphabetically, space-separated, or NONE.",
+    "constraintsText": "1 <= n <= 10^4; 1 <= m <= 100.",
+    "inputFormat": "Line 1: n m. Next n lines: student course pairs in R. Last line: m course IDs in S.",
+    "outputFormat": "Sorted space-separated qualifying student IDs, or NONE.",
+    "sampleInput": "5 2\nS1 DBMS\nS1 OS\nS2 DBMS\nS3 DBMS\nS3 OS\nDBMS OS",
+    "sampleOutput": "S1 S3",
+    "sampleExplanations": [
+      "Only S1 and S3 have taken both DBMS and OS -> S1 S3.",
+      "No student has taken both C1 and C2 -> NONE."
+    ],
+    "explanation": "Relational division answers universal-quantifier ('for all') queries such as students who completed every required core course.",
+    "edgeCases": [
+      "Duplicate rows in R or S",
+      "Student took superset of S",
+      "Course in S nobody took"
+    ],
+    "xpReward": 10,
+    "displayOrder": 25,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nn, m = map(int, lines[0].split())\ntaken = {}\nfor ln in lines[1:1 + n]:\n    s, c = ln.split()\n    taken.setdefault(s, set()).add(c)\nreq = set(lines[1 + n].split())\nans = sorted(s for s, cs in taken.items() if req.issubset(cs))\nprint(\" \".join(ans) if ans else \"NONE\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = [ln.strip() for ln in sys.stdin.read().splitlines() if ln.strip()]\nn, m = map(int, lines[0].split())\ntaken = {}\nfor ln in lines[1:1 + n]:\n    s, c = ln.split()\n    taken.setdefault(s, set()).add(c)\nreq = set(lines[1 + n].split())\nans = sorted(s for s, cs in taken.items() if req.issubset(cs))\nprint(\" \".join(ans) if ans else \"NONE\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 2\nS1 DBMS\nS1 OS\nS2 DBMS\nS3 DBMS\nS3 OS\nDBMS OS",
+        "expectedOutput": "S1 S3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 2\nA C1\nB C2\nC C1\nC1 C2",
+        "expectedOutput": "NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 1\nA X\nA X\nB X\nC Y\nX",
+        "expectedOutput": "A B",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 2\nA C1\nA C2\nA C3\nC1 C2",
+        "expectedOutput": "A",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 2\nS1 P\nS1 Q\nP P",
+        "expectedOutput": "S1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 1\nZ T\nT",
+        "expectedOutput": "Z",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 3\nU A\nU B\nU C\nA B D",
+        "expectedOutput": "NONE",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  }
+]

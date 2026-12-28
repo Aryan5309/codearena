@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "companyAttributionPolicy": "CodeArena never claims a problem was asked by a specific company unless independently verifiable. All Stage 21 interview problems use companyTagStatus = COMMON_PATTERN or ORIGINAL_STYLE.",
+  "patterns": [
+    { "id": "Arrays", "description": "Prefix sums, Kadane's, rotations, in-place partitioning, matrix manipulation." },
+    { "id": "Strings", "description": "Palindromes, anagrams, pattern matching (KMP, Z), parsing, frequency counts." },
+    { "id": "Hashing", "description": "Hash maps, sets, canonical keys, subarray sum frequencies, grouping." },
+    { "id": "Two Pointers", "description": "Opposite-end scanning, fast/slow pointers, sorted pair/triplet search." },
+    { "id": "Sliding Window", "description": "Fixed and variable-size windows, monotonic deque, frequency tracking." },
+    { "id": "Binary Search", "description": "Lower/upper bound, rotated arrays, binary search on monotonic answer." },
+    { "id": "Recursion & Backtracking", "description": "Subsets, permutations, combinations, constraint pruning, grid search." },
+    { "id": "Linked Lists", "description": "Reversal, cycle detection, merge, fast-slow midpoint, LRU design." },
+    { "id": "Stacks & Queues", "description": "Monotonic stack, expression evaluation, deque, BFS queue, queue/stack simulation." },
+    { "id": "Trees & BST", "description": "DFS/BFS traversals, LCA, validation, serialization, views, diameter, path sums." },
+    { "id": "Heaps", "description": "Priority queues, top-k, k-way merge, running median, scheduling." },
+    { "id": "Graphs", "description": "BFS/DFS, topological sort, cycle detection, Union-Find, MST, shortest paths, bipartite." },
+    { "id": "Greedy", "description": "Interval scheduling, Huffman-style merging, jump game, fractional knapsack, gas station." },
+    { "id": "Dynamic Programming", "description": "1D/2D DP, knapsack, LCS/LIS, grids, intervals, bitmask/tree DP, coin change." },
+    { "id": "Tries", "description": "Prefix trees, autocomplete, word search, maximum XOR trie." },
+    { "id": "Bit Manipulation", "description": "Bitmasks, single number XOR, parity, Kernighan popcount, powers of two." },
+    { "id": "Divide & Conquer", "description": "Merge sort inversions, quickselect, modular exponentiation, matrix exponentiation." },
+    { "id": "Frontend & Accessibility", "description": "Semantic HTML5, ARIA patterns, CSS layout (Grid/Flexbox), responsive design tokens." }
+  ]
+}

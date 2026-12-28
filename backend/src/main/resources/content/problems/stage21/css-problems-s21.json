@@ -1,0 +1,410 @@
+[
+  {
+    "stableKey": "CA-S21-CSS-001",
+    "packId": "stage21-master-bank",
+    "slug": "css-box-model-sizing-reset",
+    "title": "Predictable Box-Sizing and Spacing Scale Reset",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "topicLabel": "Box Model",
+    "subtopic": "box-sizing & Custom Properties",
+    "difficulty": "EASY",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Web Tech 100219)",
+    "sourceName": "BEU Connect — Web Technology (100219) / MDN Web Docs",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "box-sizing & Custom Properties",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant CSS satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (Web Tech 100219)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nWrite a minimal CSS foundation establishing border-box inheritance, safe media scaling, and a consistent rem-based spacing scale on :root.\n\nAcceptance Checklist:\n- Sets box-sizing: border-box on html and inherits across *, *::before, *::after\n- Defines at least four custom property spacing tokens on :root using rem units\n- Ensures images/videos scale safely with max-width: 100% and display: block\n- Resets default body margin without stripping outline globally",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Sets box-sizing: border-box on html and inherits across *, *::before, *::after; Defines at least four custom property spacing tokens on :root using rem units; Ensures images/videos scale safely with max-width: 100% and display: block; Resets default body margin without stripping outline globally",
+    "sampleExplanations": [
+      "Verify all structural requirements: Sets box-sizing: border-box on html and inherits across *, *::before, *::after and Defines at least four custom property spacing tokens on :root using rem units.",
+      "Verify complete compliance including: Resets default body margin without stripping outline globally."
+    ],
+    "explanation": "Inheriting border-box makes width calculations include padding and borders predictably, eliminating classic overflow bugs in grid and form layouts.",
+    "edgeCases": [
+      "Sets box-sizing: border-box on html and inherits across *, *::before, *::after",
+      "Defines at least four custom property spacing tokens on :root using rem units",
+      "Ensures images/videos scale safely with max-width: 100% and display: block",
+      "Resets default body margin without stripping outline globally"
+    ],
+    "xpReward": 10,
+    "displayOrder": 11,
+    "published": true,
+    "acceptedLanguages": [
+      "css"
+    ],
+    "referenceLanguage": "css",
+    "referenceSolution": ":root { --space-1: 0.25rem; --space-2: 0.5rem; --space-4: 1rem; --space-6: 1.5rem; }\nhtml { box-sizing: border-box; }\n*, *::before, *::after { box-sizing: inherit; }\nbody { margin: 0; line-height: 1.6; }\nimg, video { display: block; max-width: 100%; height: auto; }",
+    "referenceSolutions": {
+      "css": ":root { --space-1: 0.25rem; --space-2: 0.5rem; --space-4: 1rem; --space-6: 1.5rem; }\nhtml { box-sizing: border-box; }\n*, *::before, *::after { box-sizing: inherit; }\nbody { margin: 0; line-height: 1.6; }\nimg, video { display: block; max-width: 100%; height: auto; }"
+    },
+    "starterTemplates": {
+      "css": "/* Define :root spacing tokens, border-box inheritance, and media rules */\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Sets box-sizing: border-box on html and inherits across *, *::before, *::after; Defines at least four custom property spacing tokens on :root using rem units",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Sets box-sizing: border-box on html and inherits across *, *::before, *::after; Defines at least four custom property spacing tokens on :root using rem units; Ensures images/videos scale safely with max-width: 100% and display: block; Resets default body margin without stripping outline globally",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CSS-002",
+    "packId": "stage21-master-bank",
+    "slug": "css-responsive-sidebar-layout",
+    "title": "Responsive Sidebar and Main Grid Layout",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "topicLabel": "Layout",
+    "subtopic": "CSS Grid Two-Column Shell",
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common frontend interview pattern (CSS Grid)",
+    "sourceName": "BEU Connect — Web Technology (100219) / MDN Web Docs",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "CSS Grid Two-Column Shell",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant CSS satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: Common frontend interview pattern (CSS Grid)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nCreate a mobile-first documentation layout that stacks vertically on narrow screens and switches to a fixed sidebar + fluid main reading column at 768px.\n\nAcceptance Checklist:\n- Default layout uses a single-column grid for mobile screens\n- Media query at min-width: 48rem activates grid-template-columns: 16rem minmax(0, 1fr)\n- Uses minmax(0, 1fr) so long code blocks never blow out the grid track\n- Makes sidebar sticky inside viewport with top offset and max-height scroll",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Default layout uses a single-column grid for mobile screens; Media query at min-width: 48rem activates grid-template-columns: 16rem minmax(0, 1fr); Uses minmax(0, 1fr) so long code blocks never blow out the grid track; Makes sidebar sticky inside viewport with top offset and max-height scroll",
+    "sampleExplanations": [
+      "Verify all structural requirements: Default layout uses a single-column grid for mobile screens and Media query at min-width: 48rem activates grid-template-columns: 16rem minmax(0, 1fr).",
+      "Verify complete compliance including: Makes sidebar sticky inside viewport with top offset and max-height scroll."
+    ],
+    "explanation": "Using minmax(0, 1fr) instead of plain 1fr lets wide <pre> or table elements scroll internally instead of forcing horizontal page overflow.",
+    "edgeCases": [
+      "Default layout uses a single-column grid for mobile screens",
+      "Media query at min-width: 48rem activates grid-template-columns: 16rem minmax(0, 1fr)",
+      "Uses minmax(0, 1fr) so long code blocks never blow out the grid track",
+      "Makes sidebar sticky inside viewport with top offset and max-height scroll"
+    ],
+    "xpReward": 20,
+    "displayOrder": 12,
+    "published": true,
+    "acceptedLanguages": [
+      "css"
+    ],
+    "referenceLanguage": "css",
+    "referenceSolution": ".doc-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }\n@media (min-width: 48rem) { .doc-shell { grid-template-columns: 16rem minmax(0, 1fr); align-items: start; } .doc-sidebar { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; } }",
+    "referenceSolutions": {
+      "css": ".doc-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }\n@media (min-width: 48rem) { .doc-shell { grid-template-columns: 16rem minmax(0, 1fr); align-items: start; } .doc-sidebar { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; } }"
+    },
+    "starterTemplates": {
+      "css": ".doc-shell {\n  /* Mobile-first stacked grid, then sidebar + minmax(0, 1fr) */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Default layout uses a single-column grid for mobile screens; Media query at min-width: 48rem activates grid-template-columns: 16rem minmax(0, 1fr)",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Default layout uses a single-column grid for mobile screens; Media query at min-width: 48rem activates grid-template-columns: 16rem minmax(0, 1fr); Uses minmax(0, 1fr) so long code blocks never blow out the grid track; Makes sidebar sticky inside viewport with top offset and max-height scroll",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CSS-003",
+    "packId": "stage21-master-bank",
+    "slug": "css-container-query-card",
+    "title": "Adaptive Card Using CSS Container Queries",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "topicLabel": "Modern CSS",
+    "subtopic": "@container Queries",
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common frontend interview pattern (Container Queries)",
+    "sourceName": "MDN Web Docs",
+    "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "@container Queries",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant CSS satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common frontend interview pattern (Container Queries)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nStyle a reusable problem card component that switches from stacked vertical layout to horizontal row layout based on its PARENT container width (>= 28rem), not the global viewport.\n\nAcceptance Checklist:\n- Declares container-type: inline-size (and optional container-name) on the wrapper\n- Uses @container (min-width: 28rem) to transition flex-direction from column to row\n- Maintains readable gap and prevents badge shrinking with flex-shrink: 0\n- Avoids hardcoded pixel heights that clip wrapped titles",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Declares container-type: inline-size (and optional container-name) on the wrapper; Uses @container (min-width: 28rem) to transition flex-direction from column to row; Maintains readable gap and prevents badge shrinking with flex-shrink: 0; Avoids hardcoded pixel heights that clip wrapped titles",
+    "sampleExplanations": [
+      "Verify all structural requirements: Declares container-type: inline-size (and optional container-name) on the wrapper and Uses @container (min-width: 28rem) to transition flex-direction from column to row.",
+      "Verify complete compliance including: Avoids hardcoded pixel heights that clip wrapped titles."
+    ],
+    "explanation": "Container queries let the exact same component render compactly in a sidebar and horizontally in a wide main feed without extra modifier classes.",
+    "edgeCases": [
+      "Declares container-type: inline-size (and optional container-name) on the wrapper",
+      "Uses @container (min-width: 28rem) to transition flex-direction from column to row",
+      "Maintains readable gap and prevents badge shrinking with flex-shrink: 0",
+      "Avoids hardcoded pixel heights that clip wrapped titles"
+    ],
+    "xpReward": 20,
+    "displayOrder": 13,
+    "published": true,
+    "acceptedLanguages": [
+      "css"
+    ],
+    "referenceLanguage": "css",
+    "referenceSolution": ".card-wrap { container-type: inline-size; container-name: problem-card; }\n.problem-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; border: 1px solid #e6e0d6; }\n.problem-card__cta { flex-shrink: 0; align-self: flex-start; }\n@container problem-card (min-width: 28rem) { .problem-card { flex-direction: row; align-items: center; justify-content: space-between; } .problem-card__cta { align-self: center; } }",
+    "referenceSolutions": {
+      "css": ".card-wrap { container-type: inline-size; container-name: problem-card; }\n.problem-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem; border: 1px solid #e6e0d6; }\n.problem-card__cta { flex-shrink: 0; align-self: flex-start; }\n@container problem-card (min-width: 28rem) { .problem-card { flex-direction: row; align-items: center; justify-content: space-between; } .problem-card__cta { align-self: center; } }"
+    },
+    "starterTemplates": {
+      "css": ".card-wrap {\n  /* Define container-type and @container breakpoint */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Declares container-type: inline-size (and optional container-name) on the wrapper; Uses @container (min-width: 28rem) to transition flex-direction from column to row",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Declares container-type: inline-size (and optional container-name) on the wrapper; Uses @container (min-width: 28rem) to transition flex-direction from column to row; Maintains readable gap and prevents badge shrinking with flex-shrink: 0; Avoids hardcoded pixel heights that clip wrapped titles",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CSS-004",
+    "packId": "stage21-master-bank",
+    "slug": "css-print-stylesheet-resume",
+    "title": "Clean Print Stylesheet With @media print",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "topicLabel": "Media Queries",
+    "subtopic": "Print Optimization",
+    "difficulty": "MEDIUM",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Web Tech 100219)",
+    "sourceName": "BEU Connect — Web Technology (100219) / MDN Web Docs",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100219",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Print Optimization",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant CSS satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (Web Tech 100219)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nAuthor a @media print stylesheet suitable for printing an exam cheat-sheet or student progress report cleanly on A4 paper without wasting ink.\n\nAcceptance Checklist:\n- Hides interactive chrome (.navbar, .footer-links, button) inside @media print\n- Forces high-contrast black text on white background and removes box shadows\n- Prevents awkward card splits across pages using break-inside: avoid\n- Appends external link URLs via a[href^='http']::after { content: ' (' attr(href) ')'; }",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Hides interactive chrome (.navbar, .footer-links, button) inside @media print; Forces high-contrast black text on white background and removes box shadows; Prevents awkward card splits across pages using break-inside: avoid; Appends external link URLs via a[href^='http']::after { content: ' (' attr(href) ')'; }",
+    "sampleExplanations": [
+      "Verify all structural requirements: Hides interactive chrome (.navbar, .footer-links, button) inside @media print and Forces high-contrast black text on white background and removes box shadows.",
+      "Verify complete compliance including: Appends external link URLs via a[href^='http']::after { content: ' (' attr(href) ')'; }."
+    ],
+    "explanation": "Good print styles remove navigation clutter, prevent orphaned section cards, and reveal link destinations on paper copies.",
+    "edgeCases": [
+      "Hides interactive chrome (.navbar, .footer-links, button) inside @media print",
+      "Forces high-contrast black text on white background and removes box shadows",
+      "Prevents awkward card splits across pages using break-inside: avoid",
+      "Appends external link URLs via a[href^='http']::after { content: ' (' attr(href) ')'; }"
+    ],
+    "xpReward": 20,
+    "displayOrder": 14,
+    "published": true,
+    "acceptedLanguages": [
+      "css"
+    ],
+    "referenceLanguage": "css",
+    "referenceSolution": "@media print { .navbar, .footer-links, button { display: none !important; } body { background: #fff; color: #000; } .problem-card { box-shadow: none; break-inside: avoid; border: 1px solid #ccc; } a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.85em; } }",
+    "referenceSolutions": {
+      "css": "@media print { .navbar, .footer-links, button { display: none !important; } body { background: #fff; color: #000; } .problem-card { box-shadow: none; break-inside: avoid; border: 1px solid #ccc; } a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.85em; } }"
+    },
+    "starterTemplates": {
+      "css": "@media print {\n  /* Hide navigation, adjust colors, prevent page breaks */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Hides interactive chrome (.navbar, .footer-links, button) inside @media print; Forces high-contrast black text on white background and removes box shadows",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Hides interactive chrome (.navbar, .footer-links, button) inside @media print; Forces high-contrast black text on white background and removes box shadows; Prevents awkward card splits across pages using break-inside: avoid; Appends external link URLs via a[href^='http']::after { content: ' (' attr(href) ')'; }",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CSS-005",
+    "packId": "stage21-master-bank",
+    "slug": "css-accessible-table-scroll",
+    "title": "Horizontally Scrollable Table With Sticky First Column",
+    "subjectSlug": "css",
+    "topicSlug": null,
+    "topicLabel": "Tables & Overflow",
+    "subtopic": "Sticky Positioning & Scroll UX",
+    "difficulty": "HARD",
+    "challengeType": "PRACTICAL_FRONTEND",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common frontend interview pattern (Responsive Tables)",
+    "sourceName": "MDN Web Docs",
+    "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Sticky Positioning & Scroll UX",
+    "interviewPatterns": [
+      "Frontend & Accessibility"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "N/A (Declarative UI)",
+    "spaceComplexity": "N/A (Declarative UI)",
+    "approachSummary": "Build standards-compliant CSS satisfying every accessibility and layout checklist item.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Common frontend interview pattern (Responsive Tables)\n[Practical Frontend Challenge — Review Checklist; NOT executed via stdin/stdout judge]\n\nStyle a wide benchmark/leaderboard table that scrolls smoothly inside its container on mobile while keeping both the header row and first identifier column pinned and opaque.\n\nAcceptance Checklist:\n- Wrapper uses overflow-x: auto with overscroll-behavior-x: contain\n- Table uses border-collapse: separate and border-spacing: 0 so sticky borders stay visible\n- First column cells use position: sticky; left: 0; background: #fff; z-index: 2\n- Corner header intersection cell raises z-index above both sticky header and sticky column",
+    "constraintsText": "Standards-compliant markup/styles; no inline event handlers; accessible semantics, keyboard focus, and responsive layout.",
+    "inputFormat": "Not applicable (HTML/CSS practical challenge — not stdin/stdout).",
+    "outputFormat": "Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist.",
+    "sampleInput": "PRACTICAL_FRONTEND_CHALLENGE",
+    "sampleOutput": "Wrapper uses overflow-x: auto with overscroll-behavior-x: contain; Table uses border-collapse: separate and border-spacing: 0 so sticky borders stay visible; First column cells use position: sticky; left: 0; background: #fff; z-index: 2; Corner header intersection cell raises z-index above both sticky header and sticky column",
+    "sampleExplanations": [
+      "Verify all structural requirements: Wrapper uses overflow-x: auto with overscroll-behavior-x: contain and Table uses border-collapse: separate and border-spacing: 0 so sticky borders stay visible.",
+      "Verify complete compliance including: Corner header intersection cell raises z-index above both sticky header and sticky column."
+    ],
+    "explanation": "Sticky borders disappear in Chromium/Firefox under border-collapse: collapse; switching to border-collapse: separate with explicit cell borders ensures crisp pinned edges.",
+    "edgeCases": [
+      "Wrapper uses overflow-x: auto with overscroll-behavior-x: contain",
+      "Table uses border-collapse: separate and border-spacing: 0 so sticky borders stay visible",
+      "First column cells use position: sticky; left: 0; background: #fff; z-index: 2",
+      "Corner header intersection cell raises z-index above both sticky header and sticky column"
+    ],
+    "xpReward": 35,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "css"
+    ],
+    "referenceLanguage": "css",
+    "referenceSolution": ".table-scroll { overflow-x: auto; overscroll-behavior-x: contain; max-width: 100%; }\n.data-table { width: 100%; border-collapse: separate; border-spacing: 0; }\n.data-table th, .data-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #e6e0d6; white-space: nowrap; }\n.data-table thead th { position: sticky; top: 0; background: #faf7f2; z-index: 2; }\n.data-table th:first-child, .data-table td:first-child { position: sticky; left: 0; background: #fff; z-index: 3; border-right: 1px solid #e6e0d6; }\n.data-table thead th:first-child { background: #faf7f2; z-index: 4; }",
+    "referenceSolutions": {
+      "css": ".table-scroll { overflow-x: auto; overscroll-behavior-x: contain; max-width: 100%; }\n.data-table { width: 100%; border-collapse: separate; border-spacing: 0; }\n.data-table th, .data-table td { padding: 0.75rem 1rem; border-bottom: 1px solid #e6e0d6; white-space: nowrap; }\n.data-table thead th { position: sticky; top: 0; background: #faf7f2; z-index: 2; }\n.data-table th:first-child, .data-table td:first-child { position: sticky; left: 0; background: #fff; z-index: 3; border-right: 1px solid #e6e0d6; }\n.data-table thead th:first-child { background: #faf7f2; z-index: 4; }"
+    },
+    "starterTemplates": {
+      "css": ".table-scroll {\n  /* Pin header row and first column without transparent overlap */\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "PRACTICAL_CHECKLIST_1",
+        "expectedOutput": "Wrapper uses overflow-x: auto with overscroll-behavior-x: contain; Table uses border-collapse: separate and border-spacing: 0 so sticky borders stay visible",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "PRACTICAL_CHECKLIST_2",
+        "expectedOutput": "Wrapper uses overflow-x: auto with overscroll-behavior-x: contain; Table uses border-collapse: separate and border-spacing: 0 so sticky borders stay visible; First column cells use position: sticky; left: 0; background: #fff; z-index: 2; Corner header intersection cell raises z-index above both sticky header and sticky column",
+        "sample": false,
+        "orderIndex": 2
+      }
+    ]
+  }
+]

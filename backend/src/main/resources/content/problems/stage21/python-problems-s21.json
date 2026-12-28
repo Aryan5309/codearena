@@ -1,0 +1,1890 @@
+[
+  {
+    "stableKey": "CA-S21-PY-001",
+    "packId": "stage21-master-bank",
+    "slug": "py-string-title-slugify",
+    "title": "Normalize Title String to URL Slug",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Strings & Regex",
+    "subtopic": "Text Normalization",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (String Processing)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Text Normalization",
+    "interviewPatterns": [
+      "Strings"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-') with fallback 'empty'.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (String Processing)\n\nConvert an input title line into a lowercase URL slug: replace any maximal run of non-alphanumeric characters with a single hyphen '-', strip leading and trailing hyphens, and if nothing alphanumeric remains print 'empty'.",
+    "constraintsText": "1 <= len(s) <= 10^4.",
+    "inputFormat": "Single line string s.",
+    "outputFormat": "Normalized URL slug.",
+    "sampleInput": "  Hello, World!  Java 21  ",
+    "sampleOutput": "hello-world-java-21",
+    "sampleExplanations": [
+      "Lowercased alphanumeric tokens joined by '-' -> 'hello-world-java-21'.",
+      "No alphanumeric characters exist -> 'empty'."
+    ],
+    "explanation": "Collapsing non-alphanumeric runs in one regex pass handles punctuation, underscores, spaces, and repeated hyphens uniformly.",
+    "edgeCases": [
+      "Only punctuation",
+      "Leading/trailing spaces",
+      "Underscores treated as separators",
+      "Digits preserved"
+    ],
+    "xpReward": 10,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, re\ns = sys.stdin.readline().rstrip('\\r\\n')\nslug = re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')\nprint(slug if slug else 'empty')\n",
+    "referenceSolutions": {
+      "python": "import sys, re\ns = sys.stdin.readline().rstrip('\\r\\n')\nslug = re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')\nprint(slug if slug else 'empty')\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "  Hello, World!  Java 21  ",
+        "expectedOutput": "hello-world-java-21",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "!!! --- ???",
+        "expectedOutput": "empty",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "CodeArena",
+        "expectedOutput": "codearena",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "a_b_c",
+        "expectedOutput": "a-b-c",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "123--456",
+        "expectedOutput": "123-456",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "  single  ",
+        "expectedOutput": "single",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "C++ & Python: 2026!",
+        "expectedOutput": "c-python-2026",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "foo---bar",
+        "expectedOutput": "foo-bar",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-002",
+    "packId": "stage21-master-bank",
+    "slug": "py-list-second-largest-distinct",
+    "title": "Second Largest Distinct Integer",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Lists & Conditionals",
+    "subtopic": "Single-Pass Tracking",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Python 100218)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Single-Pass Tracking",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1) auxiliary",
+    "approachSummary": "Maintain largest and second_largest initialized to None; skip duplicates equal to either variable.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: BEU syllabus practice (Python 100218)\n\nGiven n integers, find the second largest DISTINCT integer in a single O(n) pass without sorting. If fewer than 2 distinct integers exist, print NONE.",
+    "constraintsText": "1 <= n <= 10^5; -10^18 <= a[i] <= 10^18.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated integers.",
+    "outputFormat": "Second largest distinct integer, or NONE.",
+    "sampleInput": "5\n10 5 20 20 8",
+    "sampleOutput": "10",
+    "sampleExplanations": [
+      "Distinct sorted descending: 20, 10, 8, 5 -> second largest is 10.",
+      "Only one distinct value exists -> NONE."
+    ],
+    "explanation": "Initializing to None instead of 0 or -1 guarantees correctness for negative arrays and arbitrary-precision Python ints.",
+    "edgeCases": [
+      "Singleton list",
+      "All elements equal",
+      "All negatives",
+      "10^18 magnitudes"
+    ],
+    "xpReward": 10,
+    "displayOrder": 16,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java",
+      "cpp",
+      "c"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, arr = d[0], d[1:1 + d[0]]\nfirst = second = None\nfor x in arr:\n    if first is None or x > first:\n        if first != x:\n            second = first\n        first = x\n    elif x != first and (second is None or x > second):\n        second = x\nprint(\"NONE\" if second is None else second)\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, arr = d[0], d[1:1 + d[0]]\nfirst = second = None\nfor x in arr:\n    if first is None or x > first:\n        if first != x:\n            second = first\n        first = x\n    elif x != first and (second is None or x > second):\n        second = x\nprint(\"NONE\" if second is None else second)\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n10 5 20 20 8",
+        "expectedOutput": "10",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\n7 7 7 7",
+        "expectedOutput": "NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n42",
+        "expectedOutput": "NONE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n-10 -5 -20",
+        "expectedOutput": "-10",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\n-1000000000000000000 1000000000000000000",
+        "expectedOutput": "-1000000000000000000",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\n1 2 2 2 2",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\n0 -1 -1 -2",
+        "expectedOutput": "-1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-003",
+    "packId": "stage21-master-bank",
+    "slug": "py-dict-merge-sum-values",
+    "title": "Merge Two Inventory Dictionaries Summing Quantities",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Dictionaries",
+    "subtopic": "Key Aggregation",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Python 100218)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Key Aggregation",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O((n + m) log d)",
+    "spaceComplexity": "O(d)",
+    "approachSummary": "Use dict.get(k, 0) + v (or collections.Counter) and filter items with v > 0 before sorting keys.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU syllabus practice (Python 100218)\n\nRead two inventory maps (each with item name and integer delta/quantity). Merge them by summing matching keys, drop any item whose final net quantity is <= 0, and print remaining items sorted alphabetically as '<item> <qty>' (or EMPTY).",
+    "constraintsText": "0 <= n, m <= 10^4; -10^6 <= qty <= 10^6.",
+    "inputFormat": "Line 1: n m. Next n lines: item qty. Next m lines: item qty.",
+    "outputFormat": "Sorted '<item> <qty>' lines for final qty > 0, or EMPTY.",
+    "sampleInput": "2 2\napple 10\nbanana 5\napple -10\ncherry 3",
+    "sampleOutput": "banana 5\ncherry 3",
+    "sampleExplanations": [
+      "apple becomes 0 (dropped); banana=5, cherry=3 remain sorted.",
+      "Net pen=0 -> EMPTY."
+    ],
+    "explanation": "Filtering out zero and negative net quantities models real warehouse stock reconciliation cleanly.",
+    "edgeCases": [
+      "Both maps empty",
+      "Keys cancelling to zero or negative",
+      "Duplicate keys within one map"
+    ],
+    "xpReward": 10,
+    "displayOrder": 17,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = sys.stdin.read().splitlines()\nn, m = map(int, lines[0].split())\ninv = {}\nfor ln in lines[1:1 + n + m]:\n    k, v = ln.split()\n    inv[k] = inv.get(k, 0) + int(v)\nout = [f\"{k} {v}\" for k, v in sorted(inv.items()) if v > 0]\nprint(\"\\n\".join(out) if out else \"EMPTY\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = sys.stdin.read().splitlines()\nn, m = map(int, lines[0].split())\ninv = {}\nfor ln in lines[1:1 + n + m]:\n    k, v = ln.split()\n    inv[k] = inv.get(k, 0) + int(v)\nout = [f\"{k} {v}\" for k, v in sorted(inv.items()) if v > 0]\nprint(\"\\n\".join(out) if out else \"EMPTY\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 2\napple 10\nbanana 5\napple -10\ncherry 3",
+        "expectedOutput": "banana 5\ncherry 3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 1\npen 5\npen -5",
+        "expectedOutput": "EMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0 0",
+        "expectedOutput": "EMPTY",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 0\nb 4\na 2",
+        "expectedOutput": "a 2\nb 4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "0 2\nx 1\ny -3",
+        "expectedOutput": "x 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 2\nitem 5\nitem 7\nitem -2\nother 1",
+        "expectedOutput": "item 10\nother 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 2\na 10\na -15\nb 1",
+        "expectedOutput": "b 1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-004",
+    "packId": "stage21-master-bank",
+    "slug": "py-csv-grade-aggregator",
+    "title": "Parse CSV Student Marks and Rank",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "File & CSV Handling",
+    "subtopic": "csv Module Parsing",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Python 100218)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "csv Module Parsing",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use csv.DictReader on the input lines and sort tuples by (-total, roll).",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU syllabus practice (Python 100218)\n\nRead a CSV header followed by n student rows: 'roll,name,m1,m2,m3'. Compute total marks and percentage (total/3.0 rounded to 2 dp). Print rows sorted by total descending then roll ascending as '<roll> <name> <total> <pct_2dp>'.",
+    "constraintsText": "1 <= n <= 1000; 0 <= m1, m2, m3 <= 100.",
+    "inputFormat": "Line 1: n. Line 2: header 'roll,name,m1,m2,m3'. Next n lines: CSV records.",
+    "outputFormat": "n ranked lines '<roll> <name> <total> <pct_2dp>'.",
+    "sampleInput": "2\nroll,name,m1,m2,m3\n102,Riya,90,85,95\n101,Aman,90,90,90",
+    "sampleOutput": "101 Aman 270 90.00\n102 Riya 270 90.00",
+    "sampleExplanations": [
+      "Both total 270 (90.00%); roll 101 (Aman) ranks before roll 102 (Riya).",
+      "Single record totals 300 (100.00%)."
+    ],
+    "explanation": "Using Python's standard csv.DictReader decouples field access from column order and strips line endings safely.",
+    "edgeCases": [
+      "Exact total ties broken by integer roll (not string '10' < '2'!)",
+      "Zero marks",
+      "Repeating decimals like 100/3"
+    ],
+    "xpReward": 10,
+    "displayOrder": 18,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, csv\nlines = sys.stdin.read().splitlines()\nn = int(lines[0])\nreader = csv.DictReader(lines[1:2 + n])\nrows = []\nfor r in reader:\n    total = int(r['m1']) + int(r['m2']) + int(r['m3'])\n    rows.append((-total, int(r['roll']), r['name'], total))\nrows.sort()\nfor _, roll, name, total in rows:\n    print(f\"{roll} {name} {total} {total / 3.0:.2f}\")\n",
+    "referenceSolutions": {
+      "python": "import sys, csv\nlines = sys.stdin.read().splitlines()\nn = int(lines[0])\nreader = csv.DictReader(lines[1:2 + n])\nrows = []\nfor r in reader:\n    total = int(r['m1']) + int(r['m2']) + int(r['m3'])\n    rows.append((-total, int(r['roll']), r['name'], total))\nrows.sort()\nfor _, roll, name, total in rows:\n    print(f\"{roll} {name} {total} {total / 3.0:.2f}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\nroll,name,m1,m2,m3\n102,Riya,90,85,95\n101,Aman,90,90,90",
+        "expectedOutput": "101 Aman 270 90.00\n102 Riya 270 90.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nroll,name,m1,m2,m3\n1,Zed,100,100,100",
+        "expectedOutput": "1 Zed 300 100.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nroll,name,m1,m2,m3\n3,C,0,0,0\n1,A,10,20,30\n2,B,50,50,50",
+        "expectedOutput": "2 B 150 50.00\n1 A 60 20.00\n3 C 0 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nroll,name,m1,m2,m3\n10,X,33,33,34\n20,Y,34,33,33",
+        "expectedOutput": "10 X 100 33.33\n20 Y 100 33.33",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\nroll,name,m1,m2,m3\n5,P,1,1,0\n6,Q,1,0,0",
+        "expectedOutput": "5 P 2 0.67\n6 Q 1 0.33",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\nroll,name,m1,m2,m3\n99,Test,0,100,0",
+        "expectedOutput": "99 Test 100 33.33",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nroll,name,m1,m2,m3\n30,M,80,80,80\n20,N,80,80,81\n10,O,80,80,79",
+        "expectedOutput": "20 N 241 80.33\n30 M 240 80.00\n10 O 239 79.67",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-005",
+    "packId": "stage21-master-bank",
+    "slug": "py-slicing-rotate-chunks",
+    "title": "Split List into Fixed Chunks and Rotate",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Lists & Slicing",
+    "subtopic": "Chunking & Slice Rotation",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Python 100218)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Chunking & Slice Rotation",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Slice chunk = arr[i:i+c]; compute r = k % len(chunk); append chunk[-r:] + chunk[:-r] when r > 0.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: BEU syllabus practice (Python 100218)\n\nGiven n integers, chunk size c, and shift k, partition the list into consecutive chunks of size c (last chunk may be smaller), then rotate each chunk RIGHT by k positions (modulo that chunk's length) using slicing. Print the flattened list.",
+    "constraintsText": "1 <= c <= n <= 10^5; 0 <= k <= 10^9.",
+    "inputFormat": "Line 1: n c k. Line 2: n integers.",
+    "outputFormat": "Space-separated flattened list after per-chunk right rotation.",
+    "sampleInput": "7 3 1\n1 2 3 4 5 6 7",
+    "sampleOutput": "3 1 2 6 4 5 7",
+    "sampleExplanations": [
+      "Chunks [1,2,3]->[3,1,2], [4,5,6]->[6,4,5], [7]->[7].",
+      "k=5: len-2 chunks rotate right by 1 ([20,10],[40,30]); len-1 chunk stays [50]."
+    ],
+    "explanation": "Modulo per chunk handles partial trailing chunks cleanly and avoids Python's subtle chunk[-0:] trap when r == 0.",
+    "edgeCases": [
+      "r = 0 avoids chunk[-0:]",
+      "Partial last chunk",
+      "c == n",
+      "Huge k"
+    ],
+    "xpReward": 10,
+    "displayOrder": 19,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java",
+      "cpp",
+      "c"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, c, k = d[0], d[1], d[2]\narr = d[3:3 + n]\nres = []\nfor i in range(0, n, c):\n    ch = arr[i:i + c]\n    r = k % len(ch)\n    res.extend(ch[-r:] + ch[:-r] if r else ch)\nprint(\" \".join(map(str, res)))\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, c, k = d[0], d[1], d[2]\narr = d[3:3 + n]\nres = []\nfor i in range(0, n, c):\n    ch = arr[i:i + c]\n    r = k % len(ch)\n    res.extend(ch[-r:] + ch[:-r] if r else ch)\nprint(\" \".join(map(str, res)))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7 3 1\n1 2 3 4 5 6 7",
+        "expectedOutput": "3 1 2 6 4 5 7",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 2 5\n10 20 30 40 50",
+        "expectedOutput": "20 10 40 30 50",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 4 0\n1 2 3 4",
+        "expectedOutput": "1 2 3 4",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 4 1000000000\n1 2 3 4",
+        "expectedOutput": "1 2 3 4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 1 9\n99",
+        "expectedOutput": "99",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6 3 2\n1 2 3 4 5 6",
+        "expectedOutput": "2 3 1 5 6 4",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 3 2\n1 2 3 4 5",
+        "expectedOutput": "2 3 1 4 5",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-006",
+    "packId": "stage21-master-bank",
+    "slug": "py-set-missing-roll-numbers",
+    "title": "Find Missing and Duplicate Roll Numbers",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Sets & Hashing",
+    "subtopic": "Range Reconciliation",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Set Difference)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Range Reconciliation",
+    "interviewPatterns": [
+      "Hashing",
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(N + m)",
+    "spaceComplexity": "O(N)",
+    "approachSummary": "Use Counter/array frequency over 1..N to collect count==0 (missing) and count>1 (duplicate) already in sorted order without extra sorting.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Set Difference)\n\nA class has roll numbers 1..N. Given an attendance list of integers (which may contain duplicates and omit some valid rolls), print all missing rolls in ascending order on line 1 (or NONE), and all duplicate rolls in ascending order on line 2 (or NONE).",
+    "constraintsText": "1 <= N <= 10^5; 1 <= m <= 10^5.",
+    "inputFormat": "Line 1: N m. Line 2: m space-separated integers in [1, N].",
+    "outputFormat": "Line 1: missing rolls or NONE. Line 2: duplicate rolls or NONE.",
+    "sampleInput": "5 5\n1 2 2 4 4",
+    "sampleOutput": "3 5\n2 4",
+    "sampleExplanations": [
+      "Missing from {1..5}: 3 5. Repeated rolls: 2 4.",
+      "All rolls present exactly once -> NONE / NONE."
+    ],
+    "explanation": "Counting into a 1..N array achieves strict O(N + m) time and naturally emits both outputs sorted.",
+    "edgeCases": [
+      "Complete permutation",
+      "Every entry identical",
+      "N = 1",
+      "High multiplicity duplicates"
+    ],
+    "xpReward": 10,
+    "displayOrder": 20,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java",
+      "cpp",
+      "c"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nd = list(map(int, sys.stdin.read().split()))\nN, m = d[0], d[1]\ncnt = [0] * (N + 1)\nfor x in d[2:2 + m]:\n    cnt[x] += 1\nmissing = [str(i) for i in range(1, N + 1) if cnt[i] == 0]\ndups = [str(i) for i in range(1, N + 1) if cnt[i] > 1]\nprint(\" \".join(missing) if missing else \"NONE\")\nprint(\" \".join(dups) if dups else \"NONE\")\n",
+    "referenceSolutions": {
+      "python": "import sys\nd = list(map(int, sys.stdin.read().split()))\nN, m = d[0], d[1]\ncnt = [0] * (N + 1)\nfor x in d[2:2 + m]:\n    cnt[x] += 1\nmissing = [str(i) for i in range(1, N + 1) if cnt[i] == 0]\ndups = [str(i) for i in range(1, N + 1) if cnt[i] > 1]\nprint(\" \".join(missing) if missing else \"NONE\")\nprint(\" \".join(dups) if dups else \"NONE\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 5\n1 2 2 4 4",
+        "expectedOutput": "3 5\n2 4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 3\n3 1 2",
+        "expectedOutput": "NONE\nNONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n1",
+        "expectedOutput": "NONE\nNONE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 6\n2 2 2 2 2 2",
+        "expectedOutput": "1 3 4\n2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 1\n5",
+        "expectedOutput": "1 2 3 4\nNONE",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 4\n4 3 2 1",
+        "expectedOutput": "NONE\nNONE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "6 4\n1 1 6 6",
+        "expectedOutput": "2 3 4 5\n1 6",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-007",
+    "packId": "stage21-master-bank",
+    "slug": "py-counter-most-common-tie",
+    "title": "Top-K Frequent Tokens With Deterministic Tie-Break",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Collections",
+    "subtopic": "Counter Sorting",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Counter + Sorting)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Counter Sorting",
+    "interviewPatterns": [
+      "Hashing",
+      "Heaps"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n + d log d)",
+    "spaceComplexity": "O(d)",
+    "approachSummary": "Count using collections.Counter and sort items with key=lambda kv: (-kv[1], kv[0]).",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\nProvenance: Common interview pattern (Counter + Sorting)\n\nGiven n tokens and integer k, return the top k tokens by frequency descending, breaking frequency ties strictly by token ascending lexicographically. Print them space-separated on one line.",
+    "constraintsText": "1 <= n <= 10^5; 1 <= k <= n.",
+    "inputFormat": "Line 1: n k. Line 2: n space-separated tokens.",
+    "outputFormat": "Space-separated top min(k, distinct) tokens.",
+    "sampleInput": "6 2\nb a c b a d",
+    "sampleOutput": "a b",
+    "sampleExplanations": [
+      "a=2, b=2, c=1, d=1 -> tie between a and b broken alphabetically: 'a b'.",
+      "Sorted: apple(2), banana(1), pear(1)."
+    ],
+    "explanation": "Counter.most_common(k) breaks ties by insertion order, NOT alphabetically — sorting explicitly by (-count, word) avoids that subtle pitfall.",
+    "edgeCases": [
+      "Tie-break differing from insertion order",
+      "k > distinct tokens",
+      "Numeric-looking string tokens sorted lexicographically"
+    ],
+    "xpReward": 20,
+    "displayOrder": 21,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java",
+      "cpp",
+      "c"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import Counter\ntoks = sys.stdin.read().split()\nn, k = int(toks[0]), int(toks[1])\ncnt = Counter(toks[2:2 + n])\nranked = sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[:k]\nprint(\" \".join(w for w, _ in ranked))\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import Counter\ntoks = sys.stdin.read().split()\nn, k = int(toks[0]), int(toks[1])\ncnt = Counter(toks[2:2 + n])\nranked = sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[:k]\nprint(\" \".join(w for w, _ in ranked))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 2\nb a c b a d",
+        "expectedOutput": "a b",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 4\npear apple banana apple",
+        "expectedOutput": "apple banana pear",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\nz",
+        "expectedOutput": "z",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 2\n3 1 2 1 3",
+        "expectedOutput": "1 3",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4 1\nd c b a",
+        "expectedOutput": "a",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6 3\nx y x y x y",
+        "expectedOutput": "x y",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 10\nhi hey hello",
+        "expectedOutput": "hello hey hi",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-008",
+    "packId": "stage21-master-bank",
+    "slug": "py-bisect-insert-intervals",
+    "title": "Streaming Scoreboard Rank via bisect",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Searching & bisect",
+    "subtopic": "Sorted Insertion & Rank",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Binary Search)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Searching and Sorting",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Sorted Insertion & Rank",
+    "interviewPatterns": [
+      "Binary Search"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(log n) lookup, O(n) insert",
+    "spaceComplexity": "O(q)",
+    "approachSummary": "Keep an ascending sorted list via bisect.insort; count strictly greater elements as len(scores) - bisect_right(scores, s).",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Binary Search)\n\nMaintain a leaderboard of scores. Process q commands: ADD s (insert score s) and RANK s (print the 1-based rank of score s defined as 1 + count of currently stored scores STRICTLY GREATER than s, even if s itself is not in the board).",
+    "constraintsText": "1 <= q <= 5000; -10^9 <= s <= 10^9.",
+    "inputFormat": "Line 1: q. Next q lines: ADD s or RANK s.",
+    "outputFormat": "One line per RANK command.",
+    "sampleInput": "6\nADD 50\nADD 90\nADD 70\nRANK 70\nRANK 100\nRANK 10",
+    "sampleOutput": "2\n1\n4",
+    "sampleExplanations": [
+      "Scores [50,70,90]: strictly > 70 is {90} (rank 2); >100 none (rank 1); >10 all 3 (rank 4).",
+      "On empty board rank is 1; adding 0 leaves 0 scores strictly greater so rank remains 1."
+    ],
+    "explanation": "bisect_right gives the first index strictly greater than s, so subtracting from len(scores) yields exact standard competition ranking (1, 1, 3 style).",
+    "edgeCases": [
+      "Empty board",
+      "Duplicate top scores",
+      "Query score absent from board",
+      "Negative scores"
+    ],
+    "xpReward": 20,
+    "displayOrder": 22,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, bisect\nlines = sys.stdin.read().splitlines()\nq = int(lines[0])\narr = []\nout = []\nfor ln in lines[1:1 + q]:\n    op, val = ln.split()\n    s = int(val)\n    if op == \"ADD\":\n        bisect.insort(arr, s)\n    else:\n        out.append(str(1 + len(arr) - bisect.bisect_right(arr, s)))\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys, bisect\nlines = sys.stdin.read().splitlines()\nq = int(lines[0])\narr = []\nout = []\nfor ln in lines[1:1 + q]:\n    op, val = ln.split()\n    s = int(val)\n    if op == \"ADD\":\n        bisect.insort(arr, s)\n    else:\n        out.append(str(1 + len(arr) - bisect.bisect_right(arr, s)))\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\nADD 50\nADD 90\nADD 70\nRANK 70\nRANK 100\nRANK 10",
+        "expectedOutput": "2\n1\n4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nRANK 0\nADD 0\nRANK 0",
+        "expectedOutput": "1\n1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nADD 50\nADD 50\nADD 50\nRANK 50\nRANK 49",
+        "expectedOutput": "1\n4",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nADD -10\nADD -5\nADD 0\nRANK -5\nRANK -11",
+        "expectedOutput": "2\n4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nADD 10\nADD 20\nADD 30\nRANK 25",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\nADD 1000000000\nRANK 999999999\nRANK 1000000000",
+        "expectedOutput": "2\n1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nADD 1\nADD 2\nRANK 1\nRANK 2",
+        "expectedOutput": "2\n1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-009",
+    "packId": "stage21-master-bank",
+    "slug": "py-deque-moving-average",
+    "title": "Streaming Windowed Average With deque",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Sliding Window",
+    "subtopic": "collections.deque(maxlen=W)",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Sliding Window)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "collections.deque(maxlen=W)",
+    "interviewPatterns": [
+      "Sliding Window",
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(W)",
+    "approachSummary": "Use deque(maxlen=W) alongside an integer running sum; subtract dq[0] before appending when len(dq) == W.",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\nProvenance: Common interview pattern (Sliding Window)\n\nSimulate a streaming MovingAverage(W) object receiving n integer readings one by one. For each reading, emit the average of the last min(seen, W) readings formatted to 2 decimal places.",
+    "constraintsText": "1 <= W <= 10^5; 1 <= n <= 10^5; -10^6 <= x <= 10^6.",
+    "inputFormat": "Line 1: W n. Line 2: n space-separated integers.",
+    "outputFormat": "n space-separated averages formatted to 2 decimal places.",
+    "sampleInput": "3 4\n1 10 3 5",
+    "sampleOutput": "1.00 5.50 4.67 6.00",
+    "sampleExplanations": [
+      "Warm-up averages: 1/1=1.00, (1+10)/2=5.50, (1+10+3)/3=4.67, (10+3+5)/3=6.00.",
+      "Window size 1 echoes each element to 2 decimal places."
+    ],
+    "explanation": "Maintaining an exact integer sum avoids floating-point cancellation drift over long telemetry streams.",
+    "edgeCases": [
+      "n < W (warm-up only)",
+      "W = 1",
+      "Negative averages",
+      "All zeros"
+    ],
+    "xpReward": 20,
+    "displayOrder": 23,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java",
+      "cpp",
+      "c"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nW, n = d[0], d[1]\ndq = deque()\ns = 0\nout = []\nfor x in d[2:2 + n]:\n    if len(dq) == W:\n        s -= dq.popleft()\n    dq.append(x)\n    s += x\n    out.append(f\"{s / len(dq):.2f}\")\nprint(\" \".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import deque\nd = list(map(int, sys.stdin.read().split()))\nW, n = d[0], d[1]\ndq = deque()\ns = 0\nout = []\nfor x in d[2:2 + n]:\n    if len(dq) == W:\n        s -= dq.popleft()\n    dq.append(x)\n    s += x\n    out.append(f\"{s / len(dq):.2f}\")\nprint(\" \".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 4\n1 10 3 5",
+        "expectedOutput": "1.00 5.50 4.67 6.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 3\n4 -2 7",
+        "expectedOutput": "4.00 -2.00 7.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5 2\n10 20",
+        "expectedOutput": "10.00 15.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 5\n0 0 0 0 0",
+        "expectedOutput": "0.00 0.00 0.00 0.00 0.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 6\n-1 -2 -3 -4 -5 -6",
+        "expectedOutput": "-1.00 -1.50 -2.00 -3.00 -4.00 -5.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 4\n1 2 3 4",
+        "expectedOutput": "1.00 1.50 2.00 2.50",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 3\n1000000 -1000000 1000000",
+        "expectedOutput": "1000000.00 0.00 0.00",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-010",
+    "packId": "stage21-master-bank",
+    "slug": "py-itertools-combinations-target",
+    "title": "Count K-Element Combinations Summing to Target",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Recursion & Combinatorics",
+    "subtopic": "itertools.combinations",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Combinations)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "itertools.combinations",
+    "interviewPatterns": [
+      "Recursion & Backtracking"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(C(n, k) * k)",
+    "spaceComplexity": "O(k)",
+    "approachSummary": "Use itertools.combinations(arr, k) or pruned DFS tracking remaining count and sum.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: Common interview pattern (Combinations)\n\nGiven n integers (indices 0..n-1; duplicates allowed), count the number of index combinations of exact size k whose values sum to target T.",
+    "constraintsText": "1 <= k <= n <= 20; -10^6 <= a[i], T <= 10^6.",
+    "inputFormat": "Line 1: n k T. Line 2: n integers.",
+    "outputFormat": "Integer count of valid index combinations.",
+    "sampleInput": "5 3 6\n1 2 3 0 4",
+    "sampleOutput": "2",
+    "sampleExplanations": [
+      "Size-3 subsets summing to 6: (1,2,3) and (2,0,4) -> 2.",
+      "C(4,2) = 6 pairs of indices all sum to 2."
+    ],
+    "explanation": "With n <= 20, the maximum C(20, 10) = 184,756 is tiny in Python; counting index tuples correctly respects duplicate values.",
+    "edgeCases": [
+      "All duplicates",
+      "No matching combinations",
+      "Negative targets and elements",
+      "k == n and k == 1"
+    ],
+    "xpReward": 20,
+    "displayOrder": 24,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom itertools import combinations\nd = list(map(int, sys.stdin.read().split()))\nn, k, T = d[0], d[1], d[2]\narr = d[3:3 + n]\nprint(sum(1 for comb in combinations(arr, k) if sum(comb) == T))\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom itertools import combinations\nd = list(map(int, sys.stdin.read().split()))\nn, k, T = d[0], d[1], d[2]\narr = d[3:3 + n]\nprint(sum(1 for comb in combinations(arr, k) if sum(comb) == T))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 3 6\n1 2 3 0 4",
+        "expectedOutput": "2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 2 2\n1 1 1 1",
+        "expectedOutput": "6",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 3 0\n-1 0 1",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 1 5\n1 2 3 4",
+        "expectedOutput": "0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6 3 0\n-2 -1 0 1 2 3",
+        "expectedOutput": "3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5 2 10\n5 5 0 10 -5",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 1 7\n7",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-011",
+    "packId": "stage21-master-bank",
+    "slug": "py-oop-inheritance-bank-ledger",
+    "title": "Savings and Checking Account OOP Ledger",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "OOP",
+    "subtopic": "Inheritance & Method Overriding",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (Python 100218)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Inheritance & Method Overriding",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Override can_withdraw(amount) cleanly in SavingsAccount and CheckingAccount subclasses while sharing deposit() in base Account.",
+    "statement": "Preparation: BEU Semester Practice\nProvenance: BEU syllabus practice (Python 100218)\n\nModel Account base class with SavingsAccount (minimum balance 500 enforced on withdraw) and CheckingAccount (overdraft allowed down to -limit). Read initial account spec, then q operations (DEP x, WDR x, BAL). Print OK/DENIED per operation and balance on BAL.",
+    "constraintsText": "0 <= bal, limit <= 10^9; 1 <= q <= 10000.",
+    "inputFormat": "Line 1: 'SAVINGS bal' or 'CHECKING bal limit'. Line 2: q. Next q lines: DEP x, WDR x, or BAL.",
+    "outputFormat": "One line per command: OK, DENIED, or integer balance.",
+    "sampleInput": "SAVINGS 1000\n4\nWDR 600\nWDR 500\nDEP 200\nBAL",
+    "sampleOutput": "DENIED\nOK\nOK\n700",
+    "sampleExplanations": [
+      "Withdrawing 600 would leave 400 < 500 (DENIED); withdrawing 500 leaves 500 (OK); DEP 200 -> 700.",
+      "Checking allows balance down to -300: 100-350=-250 (OK), -250-100=-350 (DENIED), +50=-200."
+    ],
+    "explanation": "Polymorphic hooks isolate business rules per account type while keeping validation (amount > 0) centralized in the superclass.",
+    "edgeCases": [
+      "Exact minimum balance boundary 500",
+      "Exact overdraft limit boundary -limit",
+      "Zero/negative deposit denied"
+    ],
+    "xpReward": 20,
+    "displayOrder": 25,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = sys.stdin.read().splitlines()\nhdr = lines[0].split()\nq = int(lines[1])\nclass Account:\n    def __init__(self, bal): self.bal = bal\n    def deposit(self, x):\n        if x <= 0: return \"DENIED\"\n        self.bal += x; return \"OK\"\n    def withdraw(self, x):\n        if x <= 0 or not self._allow(x): return \"DENIED\"\n        self.bal -= x; return \"OK\"\n    def _allow(self, x): return self.bal >= x\nclass Savings(Account):\n    def _allow(self, x): return self.bal - x >= 500\nclass Checking(Account):\n    def __init__(self, bal, lim): super().__init__(bal); self.lim = lim\n    def _allow(self, x): return self.bal - x >= -self.lim\nacc = Savings(int(hdr[1])) if hdr[0] == \"SAVINGS\" else Checking(int(hdr[1]), int(hdr[2]))\nout = []\nfor ln in lines[2:2 + q]:\n    p = ln.split()\n    if p[0] == \"DEP\": out.append(acc.deposit(int(p[1])))\n    elif p[0] == \"WDR\": out.append(acc.withdraw(int(p[1])))\n    else: out.append(str(acc.bal))\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = sys.stdin.read().splitlines()\nhdr = lines[0].split()\nq = int(lines[1])\nclass Account:\n    def __init__(self, bal): self.bal = bal\n    def deposit(self, x):\n        if x <= 0: return \"DENIED\"\n        self.bal += x; return \"OK\"\n    def withdraw(self, x):\n        if x <= 0 or not self._allow(x): return \"DENIED\"\n        self.bal -= x; return \"OK\"\n    def _allow(self, x): return self.bal >= x\nclass Savings(Account):\n    def _allow(self, x): return self.bal - x >= 500\nclass Checking(Account):\n    def __init__(self, bal, lim): super().__init__(bal); self.lim = lim\n    def _allow(self, x): return self.bal - x >= -self.lim\nacc = Savings(int(hdr[1])) if hdr[0] == \"SAVINGS\" else Checking(int(hdr[1]), int(hdr[2]))\nout = []\nfor ln in lines[2:2 + q]:\n    p = ln.split()\n    if p[0] == \"DEP\": out.append(acc.deposit(int(p[1])))\n    elif p[0] == \"WDR\": out.append(acc.withdraw(int(p[1])))\n    else: out.append(str(acc.bal))\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "SAVINGS 1000\n4\nWDR 600\nWDR 500\nDEP 200\nBAL",
+        "expectedOutput": "DENIED\nOK\nOK\n700",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "CHECKING 100 300\n4\nWDR 350\nWDR 100\nDEP 50\nBAL",
+        "expectedOutput": "OK\nDENIED\nOK\n-200",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "SAVINGS 500\n3\nWDR 1\nDEP 0\nBAL",
+        "expectedOutput": "DENIED\nDENIED\n500",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "CHECKING 0 0\n3\nWDR 1\nDEP 10\nBAL",
+        "expectedOutput": "DENIED\nOK\n10",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "SAVINGS 2000\n3\nWDR 1500\nDEP 500\nBAL",
+        "expectedOutput": "OK\nOK\n1000",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "CHECKING 50 500\n3\nWDR 550\nWDR 1\nBAL",
+        "expectedOutput": "OK\nDENIED\n-500",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "SAVINGS 1000\n2\nDEP -10\nBAL",
+        "expectedOutput": "DENIED\n1000",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-012",
+    "packId": "stage21-master-bank",
+    "slug": "py-json-path-lookup",
+    "title": "Safe Dot-Path Lookup on JSON Documents",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "JSON & Nested Data",
+    "subtopic": "Recursive Traversal",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (JSON Traversal)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Recursive Traversal",
+    "interviewPatterns": [
+      "Recursion & Backtracking",
+      "Hashing"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(sum(path depth))",
+    "spaceComplexity": "O(json size)",
+    "approachSummary": "Use a unique sentinel object _MISSING so legitimate JSON null/false/0/'' values never falsely trigger NOT_FOUND.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Original interview-style practice (JSON Traversal)\n\nRead a single-line JSON document and q dot-separated lookup paths (segments index dict keys or non-negative integer list indices). Print the canonical JSON value (json.dumps with sort_keys=True, compact separators) or 'NOT_FOUND' if any segment is missing, out of bounds, or applied to a scalar.",
+    "constraintsText": "1 <= q <= 1000; nested dicts/lists/scalars.",
+    "inputFormat": "Line 1: JSON string. Line 2: q. Next q lines: dot-path strings.",
+    "outputFormat": "One line per query.",
+    "sampleInput": "{\"user\":{\"name\":\"Asha\",\"scores\":[90,85]}}\n3\nuser.name\nuser.scores.1\nuser.scores.5",
+    "sampleOutput": "\"Asha\"\n85\nNOT_FOUND",
+    "sampleExplanations": [
+      "user.name -> \"Asha\", user.scores.1 -> 85, index 5 out of bounds -> NOT_FOUND.",
+      "Explicit null and false values MUST be distinguished from missing keys."
+    ],
+    "explanation": "Checking 'if cur is None' is a classic bug on JSON payloads because null is a valid stored value distinct from key absence.",
+    "edgeCases": [
+      "Distinguishing JSON null/false/0/'' from missing",
+      "Negative list index rejected",
+      "Root scalar or array"
+    ],
+    "xpReward": 20,
+    "displayOrder": 26,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, json\nlines = sys.stdin.read().splitlines()\nroot = json.loads(lines[0])\nq = int(lines[1])\nMISSING = object()\ndef lookup(obj, path):\n    cur = obj\n    for seg in path.split('.'):\n        if isinstance(cur, dict):\n            if seg not in cur: return MISSING\n            cur = cur[seg]\n        elif isinstance(cur, list):\n            if not seg.isdigit(): return MISSING\n            idx = int(seg)\n            if idx < 0 or idx >= len(cur): return MISSING\n            cur = cur[idx]\n        else:\n            return MISSING\n    return cur\nout = []\nfor p in lines[2:2 + q]:\n    v = lookup(root, p.strip())\n    out.append(\"NOT_FOUND\" if v is MISSING else json.dumps(v, sort_keys=True, separators=(',', ':')))\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys, json\nlines = sys.stdin.read().splitlines()\nroot = json.loads(lines[0])\nq = int(lines[1])\nMISSING = object()\ndef lookup(obj, path):\n    cur = obj\n    for seg in path.split('.'):\n        if isinstance(cur, dict):\n            if seg not in cur: return MISSING\n            cur = cur[seg]\n        elif isinstance(cur, list):\n            if not seg.isdigit(): return MISSING\n            idx = int(seg)\n            if idx < 0 or idx >= len(cur): return MISSING\n            cur = cur[idx]\n        else:\n            return MISSING\n    return cur\nout = []\nfor p in lines[2:2 + q]:\n    v = lookup(root, p.strip())\n    out.append(\"NOT_FOUND\" if v is MISSING else json.dumps(v, sort_keys=True, separators=(',', ':')))\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "{\"user\":{\"name\":\"Asha\",\"scores\":[90,85]}}\n3\nuser.name\nuser.scores.1\nuser.scores.5",
+        "expectedOutput": "\"Asha\"\n85\nNOT_FOUND",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "{\"a\":{\"b\":null,\"c\":false}}\n2\na.b\na.c",
+        "expectedOutput": "null\nfalse",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "{\"x\":[1,{\"k\":\"v\"}]}\n2\nx.1.k\nx.-1",
+        "expectedOutput": "\"v\"\nNOT_FOUND",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "[10,20,30]\n3\n0\n2\n3",
+        "expectedOutput": "10\n30\nNOT_FOUND",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "{\"k\":{\"\":1}}\n2\nk.foo\nk.0",
+        "expectedOutput": "NOT_FOUND\nNOT_FOUND",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "42\n2\n0\na",
+        "expectedOutput": "NOT_FOUND\nNOT_FOUND",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "{\"flag\":0,\"empty\":\"\"}\n2\nflag\nempty",
+        "expectedOutput": "0\n\"\"",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-013",
+    "packId": "stage21-master-bank",
+    "slug": "py-regex-email-domain-stats",
+    "title": "Validate Emails and Rank Top Domains",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Regex & Hashing",
+    "subtopic": "Input Validation",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "BEU"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Validation & Aggregation)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Input Validation",
+    "interviewPatterns": [
+      "Strings",
+      "Hashing"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(total chars)",
+    "spaceComplexity": "O(domains)",
+    "approachSummary": "Validate local and domain parts cleanly using compiled regexes and double-dot/edge-dot checks, ensuring domain labels never start or end with hyphens.",
+    "statement": "Preparation: Interview Frequently Tested Concept · BEU Semester Practice\nProvenance: Common interview pattern (Validation & Aggregation)\n\nGiven n candidate email lines, validate each against the simplified rule: local@domain where local matches [A-Za-z0-9._-]+ (no leading/trailing dot, no '..'), and domain consists of >=2 labels matching [A-Za-z0-9-]+ separated by dots with final TLD alphabetic of length >= 2. Case-fold valid domains to lowercase. Print valid count on line 1, followed by '<domain> <count>' sorted by count desc then domain asc (or NONE).",
+    "constraintsText": "1 <= n <= 10^4.",
+    "inputFormat": "Line 1: n. Next n lines: candidate email strings.",
+    "outputFormat": "Line 1: integer valid count. Following lines: '<domain> <count>' or NONE.",
+    "sampleInput": "5\nasha@BEU.ac.in\nbad..user@mail.com\nravi.k@beu.ac.in\nnodot@localhost\nhello@site.12",
+    "sampleOutput": "2\nbeu.ac.in 2",
+    "sampleExplanations": [
+      "Only asha@beu.ac.in and ravi.k@beu.ac.in pass -> valid=2, beu.ac.in 2.",
+      "Leading or trailing dot in local part is invalid -> 0 and NONE."
+    ],
+    "explanation": "Splitting validation into explicit local and domain checks avoids catastrophic regex backtracking (ReDoS).",
+    "edgeCases": [
+      "Case-insensitive domain folding",
+      "Double dots in local part",
+      "Single-char TLD rejected",
+      "Hyphenated subdomain"
+    ],
+    "xpReward": 20,
+    "displayOrder": 27,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, re\nfrom collections import Counter\nLOCAL_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]*[A-Za-z0-9]$|^[A-Za-z0-9]$')\nLABEL_RE = re.compile(r'^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$')\nTLD_RE = re.compile(r'^[A-Za-z]{2,}$')\nlines = sys.stdin.read().splitlines()\nn = int(lines[0])\ncnt = Counter()\nvalid = 0\nfor s in lines[1:1 + n]:\n    s = s.strip()\n    if s.count('@') != 1: continue\n    local, dom = s.split('@')\n    if '..' in local or not LOCAL_RE.match(local): continue\n    labels = dom.split('.')\n    if len(labels) < 2 or not TLD_RE.match(labels[-1]): continue\n    if not all(LABEL_RE.match(lb) for lb in labels): continue\n    valid += 1\n    cnt[dom.lower()] += 1\nprint(valid)\nif not cnt: print(\"NONE\")\nelse:\n    for d, c in sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0])):\n        print(f\"{d} {c}\")\n",
+    "referenceSolutions": {
+      "python": "import sys, re\nfrom collections import Counter\nLOCAL_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]*[A-Za-z0-9]$|^[A-Za-z0-9]$')\nLABEL_RE = re.compile(r'^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$')\nTLD_RE = re.compile(r'^[A-Za-z]{2,}$')\nlines = sys.stdin.read().splitlines()\nn = int(lines[0])\ncnt = Counter()\nvalid = 0\nfor s in lines[1:1 + n]:\n    s = s.strip()\n    if s.count('@') != 1: continue\n    local, dom = s.split('@')\n    if '..' in local or not LOCAL_RE.match(local): continue\n    labels = dom.split('.')\n    if len(labels) < 2 or not TLD_RE.match(labels[-1]): continue\n    if not all(LABEL_RE.match(lb) for lb in labels): continue\n    valid += 1\n    cnt[dom.lower()] += 1\nprint(valid)\nif not cnt: print(\"NONE\")\nelse:\n    for d, c in sorted(cnt.items(), key=lambda kv: (-kv[1], kv[0])):\n        print(f\"{d} {c}\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nasha@BEU.ac.in\nbad..user@mail.com\nravi.k@beu.ac.in\nnodot@localhost\nhello@site.12",
+        "expectedOutput": "2\nbeu.ac.in 2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n.lead@a.com\ntrail.@a.com",
+        "expectedOutput": "0\nNONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\na@b.co\nA@B.CO\nc@d.org",
+        "expectedOutput": "3\nb.co 2\nd.org 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nuser_1@sub-1.example.edu\nuser@-bad.com",
+        "expectedOutput": "1\nsub-1.example.edu 1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1\nplainaddress",
+        "expectedOutput": "0\nNONE",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\na@x.com\nb@y.com\nc@z.com",
+        "expectedOutput": "3\nx.com 1\ny.com 1\nz.com 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\na@b.c\na@b.cc",
+        "expectedOutput": "1\nb.cc 1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-014",
+    "packId": "stage21-master-bank",
+    "slug": "py-heapq-merge-k-sorted",
+    "title": "Merge K Sorted Streams Using Min-Heap",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Heaps",
+    "subtopic": "K-Way Merge",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (K-Way Heap Merge)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Binary Heaps",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "K-Way Merge",
+    "interviewPatterns": [
+      "Heaps",
+      "Linked Lists",
+      "Divide & Conquer"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(N log k)",
+    "spaceComplexity": "O(k + N)",
+    "approachSummary": "Push (value, list_idx, elem_idx) tuples into a min-heap; pop minimum and push the next item from the same stream.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: GATE Concept Practice (K-Way Heap Merge)\n\nGiven k sorted non-decreasing integer arrays (some may be empty), merge them into a single sorted sequence in O(N log k) time using a min-heap (heapq). Print EMPTY if total elements N == 0.",
+    "constraintsText": "1 <= k <= 10^4; 0 <= total N <= 2 * 10^5; -10^9 <= values <= 10^9.",
+    "inputFormat": "Line 1: k. Next k lines: first integer m (size of list), followed by m sorted integers.",
+    "outputFormat": "Space-separated merged sorted integers, or EMPTY.",
+    "sampleInput": "3\n3 1 4 5\n3 1 3 4\n2 2 6",
+    "sampleOutput": "1 1 2 3 4 4 5 6",
+    "sampleExplanations": [
+      "Min-heap repeatedly pops the smallest stream head: 1 1 2 3 4 4 5 6.",
+      "All streams empty -> EMPTY."
+    ],
+    "explanation": "heapq.merge or an explicit 3-tuple heap achieves optimal O(N log k) merging versus O(N log N) full re-sorting.",
+    "edgeCases": [
+      "All lists empty",
+      "Mix of empty and non-empty",
+      "Single list",
+      "All duplicate values"
+    ],
+    "xpReward": 35,
+    "displayOrder": 28,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java",
+      "cpp",
+      "c"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys, heapq\nlines = sys.stdin.read().splitlines()\nk = int(lines[0])\nlists = []\nh = []\nfor i in range(k):\n    parts = list(map(int, lines[1 + i].split()))\n    m = parts[0]\n    if m > 0:\n        lists.append(parts[1:1 + m])\n        heapq.heappush(h, (lists[-1][0], len(lists) - 1, 0))\nres = []\nwhile h:\n    val, li, ei = heapq.heappop(h)\n    res.append(str(val))\n    if ei + 1 < len(lists[li]):\n        heapq.heappush(h, (lists[li][ei + 1], li, ei + 1))\nprint(\" \".join(res) if res else \"EMPTY\")\n",
+    "referenceSolutions": {
+      "python": "import sys, heapq\nlines = sys.stdin.read().splitlines()\nk = int(lines[0])\nlists = []\nh = []\nfor i in range(k):\n    parts = list(map(int, lines[1 + i].split()))\n    m = parts[0]\n    if m > 0:\n        lists.append(parts[1:1 + m])\n        heapq.heappush(h, (lists[-1][0], len(lists) - 1, 0))\nres = []\nwhile h:\n    val, li, ei = heapq.heappop(h)\n    res.append(str(val))\n    if ei + 1 < len(lists[li]):\n        heapq.heappush(h, (lists[li][ei + 1], li, ei + 1))\nprint(\" \".join(res) if res else \"EMPTY\")\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n3 1 4 5\n3 1 3 4\n2 2 6",
+        "expectedOutput": "1 1 2 3 4 4 5 6",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n0\n0",
+        "expectedOutput": "EMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n4 -5 -2 0 9",
+        "expectedOutput": "-5 -2 0 9",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n0\n2 10 20\n0",
+        "expectedOutput": "10 20",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\n1 9\n1 3\n1 7\n1 1",
+        "expectedOutput": "1 3 7 9",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\n3 1 1 1\n3 1 1 1",
+        "expectedOutput": "1 1 1 1 1 1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n2 -1000000000 1000000000\n1 0\n2 -1 1",
+        "expectedOutput": "-1000000000 -1 0 1 1000000000",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-015",
+    "packId": "stage21-master-bank",
+    "slug": "py-lru-ordereddict-sim",
+    "title": "LRU Cache Command Simulator via OrderedDict",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Hashing & Design",
+    "subtopic": "OrderedDict LRU",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (LRU Cache Design)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Virtual Memory & Page Replacement",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "OrderedDict LRU",
+    "interviewPatterns": [
+      "Hashing",
+      "Linked Lists"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(1) per GET/PUT",
+    "spaceComplexity": "O(C)",
+    "approachSummary": "Use OrderedDict.move_to_end(key) on GET/update and popitem(last=False) to evict the LRU entry in O(1).",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (LRU Cache Design)\n\nImplement an LRU cache of capacity C using collections.OrderedDict. Execute q operations: PUT k v (insert/update and mark most-recently-used; evict least-recently-used if exceeding C), GET k (print value and mark MRU, or -1 if absent), and DUMP (print current keys from LRU to MRU comma-separated, or EMPTY).",
+    "constraintsText": "1 <= C <= 10^4; 1 <= q <= 50000.",
+    "inputFormat": "Line 1: C q. Next q lines: PUT k v, GET k, or DUMP.",
+    "outputFormat": "One line per GET or DUMP.",
+    "sampleInput": "2 7\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nDUMP\nGET 3",
+    "sampleOutput": "10\n-1\n1,3\n30",
+    "sampleExplanations": [
+      "GET 1 promotes 1 to MRU; PUT 3 evicts 2; GET 2 returns -1; DUMP is 1,3.",
+      "Capacity 1 evicts 'a' when 'b' arrives."
+    ],
+    "explanation": "Updating an existing key MUST call move_to_end(key) and must NOT trigger eviction.",
+    "edgeCases": [
+      "Updating existing key does not evict",
+      "Value 0 distinct from miss (-1)",
+      "Capacity 1",
+      "Empty DUMP"
+    ],
+    "xpReward": 35,
+    "displayOrder": 29,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "javascript",
+      "java",
+      "cpp",
+      "c"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nfrom collections import OrderedDict\nlines = sys.stdin.read().splitlines()\ncap, q = map(int, lines[0].split())\nod = OrderedDict()\nout = []\nfor ln in lines[1:1 + q]:\n    p = ln.split()\n    if p[0] == \"PUT\":\n        k, v = p[1], p[2]\n        if k in od: od.move_to_end(k)\n        od[k] = v\n        if len(od) > cap: od.popitem(last=False)\n    elif p[0] == \"GET\":\n        k = p[1]\n        if k not in od: out.append(\"-1\")\n        else: od.move_to_end(k); out.append(od[k])\n    elif p[0] == \"DUMP\":\n        out.append(\",\".join(od.keys()) if od else \"EMPTY\")\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys\nfrom collections import OrderedDict\nlines = sys.stdin.read().splitlines()\ncap, q = map(int, lines[0].split())\nod = OrderedDict()\nout = []\nfor ln in lines[1:1 + q]:\n    p = ln.split()\n    if p[0] == \"PUT\":\n        k, v = p[1], p[2]\n        if k in od: od.move_to_end(k)\n        od[k] = v\n        if len(od) > cap: od.popitem(last=False)\n    elif p[0] == \"GET\":\n        k = p[1]\n        if k not in od: out.append(\"-1\")\n        else: od.move_to_end(k); out.append(od[k])\n    elif p[0] == \"DUMP\":\n        out.append(\",\".join(od.keys()) if od else \"EMPTY\")\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 7\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2\nDUMP\nGET 3",
+        "expectedOutput": "10\n-1\n1,3\n30",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 4\nPUT a 1\nPUT b 2\nGET a\nGET b",
+        "expectedOutput": "-1\n2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 5\nPUT 1 1\nPUT 1 99\nGET 1\nPUT 2 2\nDUMP",
+        "expectedOutput": "99\n1,2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 4\nGET x\nDUMP\nPUT x 5\nGET x",
+        "expectedOutput": "-1\nEMPTY\n5",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 6\nPUT a 1\nPUT b 2\nPUT a 3\nPUT c 4\nGET b\nGET a",
+        "expectedOutput": "-1\n3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 6\nPUT 1 1\nPUT 2 2\nPUT 3 3\nGET 1\nPUT 4 4\nDUMP",
+        "expectedOutput": "1\n3,1,4",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 3\nPUT k 0\nGET k\nDUMP",
+        "expectedOutput": "0\nk",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-PY-016",
+    "packId": "stage21-master-bank",
+    "slug": "py-context-nested-txn-ledger",
+    "title": "Nested Rollback Key-Value Transaction Store",
+    "subjectSlug": "python",
+    "topicSlug": null,
+    "topicLabel": "Transactions & Stacks",
+    "subtopic": "Savepoint Undo Log",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Nested Transactions)",
+    "sourceName": "BEU Connect — Python Programming (100218) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 2,
+    "beuSubjectCode": "100218",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Transactions",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Savepoint Undo Log",
+    "interviewPatterns": [
+      "Stacks & Queues",
+      "Hashing"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(1) per SET/DEL/GET/BEGIN",
+    "spaceComplexity": "O(total writes)",
+    "approachSummary": "Maintain a stack of undo logs (each recording the FIRST prior state of each mutated key in that frame using a sentinel for absent keys). On COMMIT append the inner undo entries only where absent in the parent log so outer ROLLBACK restores original pre-outer values!",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Original interview-style practice (Nested Transactions)\n\nBuild an in-memory key-value store supporting nested transactions: SET k v, DEL k, GET k (print value or NULL), BEGIN (push transaction frame), ROLLBACK (undo changes since innermost BEGIN; print NO_TXN if none active), COMMIT (merge innermost transaction into parent or base; print NO_TXN if none active).",
+    "constraintsText": "1 <= q <= 50000.",
+    "inputFormat": "Line 1: q. Next q lines: commands.",
+    "outputFormat": "One line per GET, or NO_TXN on invalid ROLLBACK/COMMIT.",
+    "sampleInput": "9\nSET a 1\nBEGIN\nSET a 2\nBEGIN\nDEL a\nGET a\nROLLBACK\nGET a\nCOMMIT",
+    "sampleOutput": "NULL\n2",
+    "sampleExplanations": [
+      "Inner DEL a sets a=NULL; ROLLBACK restores inner snapshot so a=2; COMMIT keeps a=2.",
+      "ROLLBACK and COMMIT with no active BEGIN emit NO_TXN."
+    ],
+    "explanation": "Recording only the first prior state per key per transaction frame avoids cloning the whole store on BEGIN and ensures multi-level commit-then-rollback stays exact.",
+    "edgeCases": [
+      "Commit inner then rollback outer",
+      "Multiple overwrites of same key in one txn",
+      "DEL of absent key",
+      "NO_TXN on empty stack"
+    ],
+    "xpReward": 35,
+    "displayOrder": 30,
+    "published": true,
+    "acceptedLanguages": [
+      "python",
+      "java",
+      "cpp"
+    ],
+    "referenceLanguage": "python",
+    "referenceSolution": "import sys\nlines = sys.stdin.read().splitlines()\nq = int(lines[0])\nABSENT = object()\nstore = {}\ntxns = []\nout = []\ndef record(k):\n    if txns and k not in txns[-1]:\n        txns[-1][k] = store.get(k, ABSENT)\nfor ln in lines[1:1 + q]:\n    p = ln.split()\n    op = p[0]\n    if op == \"SET\":\n        k, v = p[1], p[2]\n        record(k); store[k] = v\n    elif op == \"DEL\":\n        k = p[1]\n        if k in store: record(k); del store[k]\n    elif op == \"GET\":\n        out.append(store.get(p[1], \"NULL\"))\n    elif op == \"BEGIN\":\n        txns.append({})\n    elif op == \"ROLLBACK\":\n        if not txns: out.append(\"NO_TXN\")\n        else:\n            log = txns.pop()\n            for k, old in log.items():\n                if old is ABSENT: store.pop(k, None)\n                else: store[k] = old\n    elif op == \"COMMIT\":\n        if not txns: out.append(\"NO_TXN\")\n        else:\n            log = txns.pop()\n            if txns:\n                parent = txns[-1]\n                for k, old in log.items():\n                    if k not in parent: parent[k] = old\nprint(\"\\n\".join(out))\n",
+    "referenceSolutions": {
+      "python": "import sys\nlines = sys.stdin.read().splitlines()\nq = int(lines[0])\nABSENT = object()\nstore = {}\ntxns = []\nout = []\ndef record(k):\n    if txns and k not in txns[-1]:\n        txns[-1][k] = store.get(k, ABSENT)\nfor ln in lines[1:1 + q]:\n    p = ln.split()\n    op = p[0]\n    if op == \"SET\":\n        k, v = p[1], p[2]\n        record(k); store[k] = v\n    elif op == \"DEL\":\n        k = p[1]\n        if k in store: record(k); del store[k]\n    elif op == \"GET\":\n        out.append(store.get(p[1], \"NULL\"))\n    elif op == \"BEGIN\":\n        txns.append({})\n    elif op == \"ROLLBACK\":\n        if not txns: out.append(\"NO_TXN\")\n        else:\n            log = txns.pop()\n            for k, old in log.items():\n                if old is ABSENT: store.pop(k, None)\n                else: store[k] = old\n    elif op == \"COMMIT\":\n        if not txns: out.append(\"NO_TXN\")\n        else:\n            log = txns.pop()\n            if txns:\n                parent = txns[-1]\n                for k, old in log.items():\n                    if k not in parent: parent[k] = old\nprint(\"\\n\".join(out))\n"
+    },
+    "starterTemplates": {
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "9\nSET a 1\nBEGIN\nSET a 2\nBEGIN\nDEL a\nGET a\nROLLBACK\nGET a\nCOMMIT",
+        "expectedOutput": "NULL\n2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nROLLBACK\nCOMMIT\nSET x 9\nGET x",
+        "expectedOutput": "NO_TXN\nNO_TXN\n9",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "7\nBEGIN\nSET a 10\nBEGIN\nSET a 20\nCOMMIT\nROLLBACK\nGET a",
+        "expectedOutput": "NULL",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nSET k v\nBEGIN\nDEL k\nCOMMIT\nGET k",
+        "expectedOutput": "NULL",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nBEGIN\nDEL missing\nGET missing\nROLLBACK\nGET missing",
+        "expectedOutput": "NULL\nNULL",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\nSET a 1\nBEGIN\nSET a 2\nSET a 3\nROLLBACK\nGET a",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nBEGIN\nSET x 5\nROLLBACK\nGET x",
+        "expectedOutput": "NULL",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  }
+]

@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   buildCategoryFilters,
+  computePrepProgress,
   computeSubjectTotals,
   extractCatalogErrorMessage,
+  filterProblemsList,
   filterSubjects,
   getProblemWorkspacePath,
   getSubjectSupportMeta,
@@ -121,4 +123,32 @@ test('computeSubjectTotals summarizes real subject and published problem counts 
     comingSoonSubjectsCount: 2,
     totalProblems: 10,
   });
+});
+
+test('filterProblemsList filters by title, pattern, BEU code, and solved status', () => {
+  const sample = [
+    { slug: 'c-armstrong-range-finder', title: 'Armstrong Numbers', beuSubjectCode: '100203', difficulty: 'EASY', prepCategories: ['BEU'], interviewPatterns: [] },
+    { slug: 'dsa-kmp-pattern-search', title: 'KMP Search', difficulty: 'HARD', prepCategories: ['GATE', 'INTERVIEW'], interviewPatterns: ['Strings'] },
+  ];
+  const solved = new Set(['c-armstrong-range-finder']);
+
+  assert.equal(filterProblemsList(sample, { searchQuery: '100203' }).length, 1);
+  assert.equal(filterProblemsList(sample, { searchQuery: 'strings' }).length, 1);
+  assert.deepEqual(
+    filterProblemsList(sample, { statusFilter: 'SOLVED', solvedSlugs: solved }).map((p) => p.slug),
+    ['c-armstrong-range-finder'],
+  );
+  assert.deepEqual(
+    filterProblemsList(sample, { statusFilter: 'UNSOLVED', solvedSlugs: solved }).map((p) => p.slug),
+    ['dsa-kmp-pattern-search'],
+  );
+
+  const progress = computePrepProgress(sample, solved);
+  assert.equal(progress.total, 2);
+  assert.equal(progress.solved, 1);
+  assert.equal(progress.percent, 50);
+  assert.equal(progress.byDifficulty.EASY, 1);
+  assert.equal(progress.byDifficulty.HARD, 1);
+  assert.equal(progress.byTrack.BEU, 1);
+  assert.equal(progress.byTrack.GATE, 1);
 });

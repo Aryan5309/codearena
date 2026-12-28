@@ -111,6 +111,8 @@ export default function OutputConsolePane({
   executionError,
   onRetryPoll = null,
   forceExpanded = false,
+  runSupported = false,
+  submitSupported = false,
 }) {
   const location = useLocation();
   const shouldReduceMotion = useReducedMotion();
@@ -418,7 +420,9 @@ export default function OutputConsolePane({
 
               {!isExecuting && !activeOutcome && !executionError && casesToShow.length === 0 && (
                 <p className="py-1 font-mono text-xs text-[#57534E]">
-                  Click Run Code to test with sample cases, or Submit Solution when you are ready.
+                  {runSupported || submitSupported
+                    ? 'Click Run Code to test with sample cases, or Submit Solution when you are ready.'
+                    : 'Live code execution is currently disabled in this environment. You can still write and save drafts locally.'}
                 </p>
               )}
             </div>

@@ -1,0 +1,2447 @@
+[
+  {
+    "stableKey": "CA-S21-CPP-001",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-reference-swap-rotate",
+    "title": "Three-Way Rotate Using Pass-by-Reference",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "References & Functions",
+    "subtopic": "Pass-by-Reference",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Pass-by-Reference",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Reduce k modulo 3 first to handle huge k in O(1), then apply reference-parameter swaps.",
+    "statement": "Preparation: BEU Semester Practice · Programming Fundamentals\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nWrite a C++ function using non-const reference parameters rotate(a, b, c) that rotates three integers left k times (one left rotation moves (a, b, c) -> (b, c, a)). Print the final values separated by single spaces.",
+    "constraintsText": "-10^9 <= a, b, c <= 10^9; 0 <= k <= 10^12.",
+    "inputFormat": "A single line containing four integers: a b c k.",
+    "outputFormat": "Final values of a, b, c separated by single spaces.",
+    "sampleInput": "1 2 3 1",
+    "sampleOutput": "2 3 1",
+    "sampleExplanations": [
+      "1 left rotation moves (1, 2, 3) to (2, 3, 1).",
+      "5 % 3 = 2 left rotations: (10,20,30) -> (20,30,10) -> (30,10,20)."
+    ],
+    "explanation": "C++ references act as non-null aliases for caller variables, avoiding pointer syntax while allowing in-place mutation.",
+    "edgeCases": [
+      "k = 0",
+      "k divisible by 3",
+      "Huge 64-bit k",
+      "Negative integers"
+    ],
+    "xpReward": 10,
+    "displayOrder": 15,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "c",
+      "java",
+      "python"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\nusing namespace std;\nvoid rotateLeft(long long &a, long long &b, long long &c) {\n    long long tmp = a; a = b; b = c; c = tmp;\n}\nint main() {\n    long long a, b, c, k;\n    if (!(cin >> a >> b >> c >> k)) return 0;\n    int r = (int)(k % 3);\n    for (int i = 0; i < r; i++) rotateLeft(a, b, c);\n    cout << a << ' ' << b << ' ' << c << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\nusing namespace std;\nvoid rotateLeft(long long &a, long long &b, long long &c) {\n    long long tmp = a; a = b; b = c; c = tmp;\n}\nint main() {\n    long long a, b, c, k;\n    if (!(cin >> a >> b >> c >> k)) return 0;\n    int r = (int)(k % 3);\n    for (int i = 0; i < r; i++) rotateLeft(a, b, c);\n    cout << a << ' ' << b << ' ' << c << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1 2 3 1",
+        "expectedOutput": "2 3 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "10 20 30 5",
+        "expectedOutput": "30 10 20",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "7 8 9 0",
+        "expectedOutput": "7 8 9",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "7 8 9 3",
+        "expectedOutput": "7 8 9",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 2 3 1000000000000",
+        "expectedOutput": "2 3 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "-5 0 5 2",
+        "expectedOutput": "5 -5 0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "100 -200 300 1000000000001",
+        "expectedOutput": "300 100 -200",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-002",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-string-stream-parser",
+    "title": "Parse CSV Student Scores via stringstream",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "Strings & Streams",
+    "subtopic": "istringstream CSV Parsing",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Input Parsing)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "istringstream CSV Parsing",
+    "interviewPatterns": [
+      "Strings"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n * m + n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use stringstream + getline(ss, token, ',') to parse fields cleanly; compare averages via exact cross-multiplication (sumA * cntB vs sumB * cntA) to eliminate floating-point tie issues.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Input Parsing)\n\nRead n CSV lines formatted as 'name,score1,score2,...'. Using std::istringstream and std::getline with delimiter ',', parse each student's name and integer scores, compute the average rounded to 2 decimal places, and print '<name> <avg_2dp>' sorted by average descending, then name ascending.",
+    "constraintsText": "1 <= n <= 500; 1 <= scores per student <= 20; 0 <= score <= 100.",
+    "inputFormat": "Line 1: integer n. Next n lines: name followed by comma-separated integer scores.",
+    "outputFormat": "n lines formatted as '<name> <avg_2dp>'.",
+    "sampleInput": "3\nAsha,80,90,100\nRavi,90,90\nNeha,70,85,80",
+    "sampleOutput": "Asha 90.00\nRavi 90.00\nNeha 78.33",
+    "sampleExplanations": [
+      "Asha=90.00, Ravi=90.00 (tie-break Asha before Ravi), Neha=78.33.",
+      "Both have 100.00; alphabetical tie-break prints Aman before Zara."
+    ],
+    "explanation": "Cross-multiplying rational sums avoids rounding glitches when comparing averages like 1/2 vs 2/4 or 99/3 vs 66/2.",
+    "edgeCases": [
+      "Variable score counts per line",
+      "Exact average ties",
+      "All zeros",
+      "Single student"
+    ],
+    "xpReward": 10,
+    "displayOrder": 16,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "python",
+      "java"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <sstream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <iomanip>\nusing namespace std;\nstruct Rec { string name; long long sum; long long cnt; };\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    string line;\n    getline(cin, line);\n    vector<Rec> v;\n    for (int i = 0; i < n; i++) {\n        getline(cin, line);\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        istringstream ss(line);\n        string tok, name;\n        getline(ss, name, ',');\n        long long s = 0, c = 0;\n        while (getline(ss, tok, ',')) {\n            if (!tok.empty()) { s += stoll(tok); c++; }\n        }\n        v.push_back({name, s, c});\n    }\n    sort(v.begin(), v.end(), [](const Rec &a, const Rec &b) {\n        long long lhs = a.sum * b.cnt, rhs = b.sum * a.cnt;\n        if (lhs != rhs) return lhs > rhs;\n        return a.name < b.name;\n    });\n    cout << fixed << setprecision(2);\n    for (const auto &r : v)\n        cout << r.name << ' ' << ((double)r.sum / (double)r.cnt) << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <sstream>\n#include <vector>\n#include <string>\n#include <algorithm>\n#include <iomanip>\nusing namespace std;\nstruct Rec { string name; long long sum; long long cnt; };\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    string line;\n    getline(cin, line);\n    vector<Rec> v;\n    for (int i = 0; i < n; i++) {\n        getline(cin, line);\n        if (!line.empty() && line.back() == '\\r') line.pop_back();\n        istringstream ss(line);\n        string tok, name;\n        getline(ss, name, ',');\n        long long s = 0, c = 0;\n        while (getline(ss, tok, ',')) {\n            if (!tok.empty()) { s += stoll(tok); c++; }\n        }\n        v.push_back({name, s, c});\n    }\n    sort(v.begin(), v.end(), [](const Rec &a, const Rec &b) {\n        long long lhs = a.sum * b.cnt, rhs = b.sum * a.cnt;\n        if (lhs != rhs) return lhs > rhs;\n        return a.name < b.name;\n    });\n    cout << fixed << setprecision(2);\n    for (const auto &r : v)\n        cout << r.name << ' ' << ((double)r.sum / (double)r.cnt) << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nAsha,80,90,100\nRavi,90,90\nNeha,70,85,80",
+        "expectedOutput": "Asha 90.00\nRavi 90.00\nNeha 78.33",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nZara,100\nAman,100",
+        "expectedOutput": "Aman 100.00\nZara 100.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\nSolo,0,0,0",
+        "expectedOutput": "Solo 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nA,1,2\nB,1,2,3\nC,0,100",
+        "expectedOutput": "C 50.00\nB 2.00\nA 1.50",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nM,99,98,100\nN,99,99,99\nO,99,98,99",
+        "expectedOutput": "M 99.00\nN 99.00\nO 98.67",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nAlpha,50,51\nBeta,50,50,52",
+        "expectedOutput": "Beta 50.67\nAlpha 50.50",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1\nTopper,100,100,100,100,100",
+        "expectedOutput": "Topper 100.00",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-003",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-vector-pair-sort",
+    "title": "Sort 2D Points by Origin Distance",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "STL Containers",
+    "subtopic": "vector<pair> & Custom Comparator",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Custom Sort)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "vector<pair> & Custom Comparator",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use unsigned long long / long double or 64-bit safe distance comparison: note |x| <= 10^9 so x*x + y*y <= 2*10^18, which fits strictly inside signed 64-bit long long (max ~9.22e18)!",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Custom Sort)\n\nGiven n integer 2D coordinates (x, y), sort them by ascending squared Euclidean distance x^2 + y^2 from the origin. Break ties by x ascending, then y ascending. Print each sorted point on its own line.",
+    "constraintsText": "1 <= n <= 10^5; -10^9 <= x, y <= 10^9.",
+    "inputFormat": "Line 1: n. Next n lines: x y.",
+    "outputFormat": "n lines of sorted coordinates '<x> <y>'.",
+    "sampleInput": "4\n3 4\n0 5\n1 1\n-1 -1",
+    "sampleOutput": "-1 -1\n1 1\n0 5\n3 4",
+    "sampleExplanations": [
+      "Distances^2: (1,1)=2, (-1,-1)=2 (tie-break x: -1<1), (0,5)=25, (3,4)=25 (tie-break x: 0<3).",
+      "(0,0) has distance 0, (2,0) has distance 4."
+    ],
+    "explanation": "Avoiding sqrt() keeps comparisons exact and faster. With |x|, |y| <= 10^9, x^2 + y^2 <= 2e18 safely fits in signed 64-bit long long.",
+    "edgeCases": [
+      "Exact distance ties across quadrants",
+      "Extreme 10^9 coordinates",
+      "Origin (0,0)",
+      "Single point"
+    ],
+    "xpReward": 10,
+    "displayOrder": 17,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "c",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<pair<long long, long long>> pts(n);\n    for (int i = 0; i < n; i++) cin >> pts[i].first >> pts[i].second;\n    sort(pts.begin(), pts.end(), [](const pair<long long, long long> &a, const pair<long long, long long> &b) {\n        long long da = a.first * a.first + a.second * a.second;\n        long long db = b.first * b.first + b.second * b.second;\n        if (da != db) return da < db;\n        if (a.first != b.first) return a.first < b.first;\n        return a.second < b.second;\n    });\n    for (const auto &p : pts) cout << p.first << ' ' << p.second << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<pair<long long, long long>> pts(n);\n    for (int i = 0; i < n; i++) cin >> pts[i].first >> pts[i].second;\n    sort(pts.begin(), pts.end(), [](const pair<long long, long long> &a, const pair<long long, long long> &b) {\n        long long da = a.first * a.first + a.second * a.second;\n        long long db = b.first * b.first + b.second * b.second;\n        if (da != db) return da < db;\n        if (a.first != b.first) return a.first < b.first;\n        return a.second < b.second;\n    });\n    for (const auto &p : pts) cout << p.first << ' ' << p.second << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n3 4\n0 5\n1 1\n-1 -1",
+        "expectedOutput": "-1 -1\n1 1\n0 5\n3 4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n0 0\n2 0",
+        "expectedOutput": "0 0\n2 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n-100 200",
+        "expectedOutput": "-100 200",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\n1 0\n-1 0\n0 1\n0 -1",
+        "expectedOutput": "-1 0\n0 -1\n0 1\n1 0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\n1000000000 0\n0 1000000000\n-1000000000 0",
+        "expectedOutput": "-1000000000 0\n0 1000000000\n1000000000 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\n2 2\n2 -2\n-2 2",
+        "expectedOutput": "-2 2\n2 -2\n2 2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n5 12\n9 10",
+        "expectedOutput": "5 12\n9 10",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-004",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-unordered-map-first-unique",
+    "title": "First Non-Repeating Character Index",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "STL Hashing",
+    "subtopic": "unordered_map Frequency Count",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Hashing)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "unordered_map Frequency Count",
+    "interviewPatterns": [
+      "Hashing",
+      "Strings"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(1) ASCII alphabet",
+    "approachSummary": "Count frequencies in pass 1 using unordered_map<char, int> (or 256-slot array), then scan s left-to-right in pass 2 to return the first index with count == 1.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Common interview pattern (Hashing)\n\nGiven a string s, find the 0-based index of the first character that occurs strictly once in s, and print '<index> <char>'. If every character repeats, print -1.",
+    "constraintsText": "1 <= len(s) <= 2 * 10^5.",
+    "inputFormat": "A single line string s (non-whitespace printable ASCII).",
+    "outputFormat": "Either '<index> <char>' or -1.",
+    "sampleInput": "codearena",
+    "sampleOutput": "0 c",
+    "sampleExplanations": [
+      "Counts: c=1 at index 0, so output is '0 c'.",
+      "Every character appears twice -> -1."
+    ],
+    "explanation": "Two linear passes guarantee exact O(n) worst-case lookup while respecting original string order.",
+    "edgeCases": [
+      "All characters repeat",
+      "Unique char at very end",
+      "Case sensitivity ('A' != 'a')",
+      "Single character"
+    ],
+    "xpReward": 10,
+    "displayOrder": 18,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "c",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <string>\n#include <unordered_map>\nusing namespace std;\nint main() {\n    string s;\n    if (!(cin >> s)) return 0;\n    unordered_map<char, int> freq;\n    for (char ch : s) freq[ch]++;\n    for (size_t i = 0; i < s.size(); i++) {\n        if (freq[s[i]] == 1) {\n            cout << i << ' ' << s[i] << '\\n';\n            return 0;\n        }\n    }\n    cout << -1 << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <string>\n#include <unordered_map>\nusing namespace std;\nint main() {\n    string s;\n    if (!(cin >> s)) return 0;\n    unordered_map<char, int> freq;\n    for (char ch : s) freq[ch]++;\n    for (size_t i = 0; i < s.size(); i++) {\n        if (freq[s[i]] == 1) {\n            cout << i << ' ' << s[i] << '\\n';\n            return 0;\n        }\n    }\n    cout << -1 << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "codearena",
+        "expectedOutput": "0 c",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "aabbcc",
+        "expectedOutput": "-1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "z",
+        "expectedOutput": "0 z",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "aabbcdd",
+        "expectedOutput": "4 c",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "loveleetcode",
+        "expectedOutput": "2 v",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "xxyyzzw",
+        "expectedOutput": "6 w",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "AaBbCc",
+        "expectedOutput": "0 A",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "112233445",
+        "expectedOutput": "8 5",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-005",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-stack-balanced-html-tags",
+    "title": "Balanced Bracket and Angle Tag Checker",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "STL Stack",
+    "subtopic": "Nested Delimiter Validation",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Stack Matching)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Nested Delimiter Validation",
+    "interviewPatterns": [
+      "Stacks & Queues",
+      "Strings"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Push opening delimiters onto std::stack<char>; on closing delimiter verify non-empty stack and exact matching opener.",
+    "statement": "Preparation: Interview Frequently Tested Concept · Programming Fundamentals\nProvenance: Original interview-style practice (Stack Matching)\n\nGiven a string containing (), {}, [], <>, and ordinary alphanumeric characters, verify whether all bracket delimiters are properly balanced and nested. Print VALID or INVALID (ignoring non-bracket characters).",
+    "constraintsText": "1 <= len(s) <= 10^5.",
+    "inputFormat": "Single line string s.",
+    "outputFormat": "VALID or INVALID.",
+    "sampleInput": "<div[a+(b*c)]>{ok}",
+    "sampleOutput": "VALID",
+    "sampleExplanations": [
+      "Every opener matches the most recent unclosed opener in LIFO order -> VALID.",
+      "Angle '>' closes while '[' is on top of the stack -> INVALID."
+    ],
+    "explanation": "Skipping non-delimiter text generalizes the classic bracket validator to realistic markup/code tokens.",
+    "edgeCases": [
+      "No brackets at all (VALID)",
+      "Leading closer",
+      "Unclosed openers remaining",
+      "Interleaved mismatch"
+    ],
+    "xpReward": 10,
+    "displayOrder": 19,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "c",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <stack>\n#include <string>\nusing namespace std;\nstatic bool match(char o, char c) {\n    return (o == '(' && c == ')') || (o == '{' && c == '}') ||\n           (o == '[' && c == ']') || (o == '<' && c == '>');\n}\nint main() {\n    string s;\n    if (!getline(cin, s)) return 0;\n    stack<char> st;\n    for (char ch : s) {\n        if (ch == '(' || ch == '{' || ch == '[' || ch == '<') st.push(ch);\n        else if (ch == ')' || ch == '}' || ch == ']' || ch == '>') {\n            if (st.empty() || !match(st.top(), ch)) { cout << \"INVALID\\n\"; return 0; }\n            st.pop();\n        }\n    }\n    cout << (st.empty() ? \"VALID\\n\" : \"INVALID\\n\");\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <stack>\n#include <string>\nusing namespace std;\nstatic bool match(char o, char c) {\n    return (o == '(' && c == ')') || (o == '{' && c == '}') ||\n           (o == '[' && c == ']') || (o == '<' && c == '>');\n}\nint main() {\n    string s;\n    if (!getline(cin, s)) return 0;\n    stack<char> st;\n    for (char ch : s) {\n        if (ch == '(' || ch == '{' || ch == '[' || ch == '<') st.push(ch);\n        else if (ch == ')' || ch == '}' || ch == ']' || ch == '>') {\n            if (st.empty() || !match(st.top(), ch)) { cout << \"INVALID\\n\"; return 0; }\n            st.pop();\n        }\n    }\n    cout << (st.empty() ? \"VALID\\n\" : \"INVALID\\n\");\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "<div[a+(b*c)]>{ok}",
+        "expectedOutput": "VALID",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "<a[b>c]",
+        "expectedOutput": "INVALID",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "hello",
+        "expectedOutput": "VALID",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "((({[[<>]]})))",
+        "expectedOutput": "VALID",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "]",
+        "expectedOutput": "INVALID",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "<>",
+        "expectedOutput": "VALID",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "((()",
+        "expectedOutput": "INVALID",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "{a(b[c<d>e]f)g}",
+        "expectedOutput": "VALID",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-006",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-deque-palindrome-window",
+    "title": "Deque Command and Symmetry Simulator",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "STL Deque",
+    "subtopic": "Double-Ended Queue",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313 / STL)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Double-Ended Queue",
+    "interviewPatterns": [
+      "Stacks & Queues",
+      "Two Pointers"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(1) push/pop, O(n) IS_PAL",
+    "spaceComplexity": "O(q)",
+    "approachSummary": "Use std::deque<long long> with random-access iterators for O(n) two-pointer symmetry checks.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (OOP C++ 100313 / STL)\n\nSimulate a std::deque<long long> processing q commands: PUSH_F x, PUSH_B x, POP_F, POP_B (safe no-op if empty), IS_PAL (prints YES if current deque is a palindrome — empty is YES — else NO). At the end print the remaining elements front-to-back or EMPTY.",
+    "constraintsText": "1 <= q <= 5000; -10^9 <= x <= 10^9.",
+    "inputFormat": "Line 1: q. Next q lines: commands.",
+    "outputFormat": "One line per IS_PAL command, plus final deque contents on the last line.",
+    "sampleInput": "6\nPUSH_B 1\nPUSH_B 2\nPUSH_B 1\nIS_PAL\nPOP_F\nIS_PAL",
+    "sampleOutput": "YES\nNO\n2 1",
+    "sampleExplanations": [
+      "[1,2,1] is a palindrome (YES); after POP_F -> [2,1] (NO); final output '2 1'.",
+      "Empty deque ignores pops, reports IS_PAL=YES, and final state is EMPTY."
+    ],
+    "explanation": "std::deque provides amortized O(1) push/pop at both ends plus random-access indexing, unlike std::list.",
+    "edgeCases": [
+      "Empty deque pops",
+      "Empty deque IS_PAL",
+      "Single element IS_PAL",
+      "Negative values"
+    ],
+    "xpReward": 10,
+    "displayOrder": 20,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <deque>\n#include <string>\nusing namespace std;\nint main() {\n    int q;\n    if (!(cin >> q)) return 0;\n    deque<long long> dq;\n    string op;\n    while (q--) {\n        cin >> op;\n        if (op == \"PUSH_F\") { long long x; cin >> x; dq.push_front(x); }\n        else if (op == \"PUSH_B\") { long long x; cin >> x; dq.push_back(x); }\n        else if (op == \"POP_F\") { if (!dq.empty()) dq.pop_front(); }\n        else if (op == \"POP_B\") { if (!dq.empty()) dq.pop_back(); }\n        else if (op == \"IS_PAL\") {\n            bool ok = true;\n            for (size_t l = 0, r = dq.size(); l < r; l++) {\n                if (dq[l] != dq[--r]) { ok = false; break; }\n            }\n            cout << (ok ? \"YES\\n\" : \"NO\\n\");\n        }\n    }\n    if (dq.empty()) { cout << \"EMPTY\\n\"; }\n    else {\n        for (size_t i = 0; i < dq.size(); i++) {\n            if (i) cout << ' ';\n            cout << dq[i];\n        }\n        cout << '\\n';\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <deque>\n#include <string>\nusing namespace std;\nint main() {\n    int q;\n    if (!(cin >> q)) return 0;\n    deque<long long> dq;\n    string op;\n    while (q--) {\n        cin >> op;\n        if (op == \"PUSH_F\") { long long x; cin >> x; dq.push_front(x); }\n        else if (op == \"PUSH_B\") { long long x; cin >> x; dq.push_back(x); }\n        else if (op == \"POP_F\") { if (!dq.empty()) dq.pop_front(); }\n        else if (op == \"POP_B\") { if (!dq.empty()) dq.pop_back(); }\n        else if (op == \"IS_PAL\") {\n            bool ok = true;\n            for (size_t l = 0, r = dq.size(); l < r; l++) {\n                if (dq[l] != dq[--r]) { ok = false; break; }\n            }\n            cout << (ok ? \"YES\\n\" : \"NO\\n\");\n        }\n    }\n    if (dq.empty()) { cout << \"EMPTY\\n\"; }\n    else {\n        for (size_t i = 0; i < dq.size(); i++) {\n            if (i) cout << ' ';\n            cout << dq[i];\n        }\n        cout << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\nPUSH_B 1\nPUSH_B 2\nPUSH_B 1\nIS_PAL\nPOP_F\nIS_PAL",
+        "expectedOutput": "YES\nNO\n2 1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nPOP_F\nPOP_B\nIS_PAL",
+        "expectedOutput": "YES\nEMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nPUSH_F 5\nPUSH_F 5\nIS_PAL\nPOP_B",
+        "expectedOutput": "YES\n5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nPUSH_F 1\nPUSH_B 2\nPUSH_F 2\nPUSH_B 1\nIS_PAL",
+        "expectedOutput": "NO\n2 1 2 1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nPUSH_B 42\nIS_PAL\nPOP_F",
+        "expectedOutput": "YES\nEMPTY",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nPUSH_B -1\nPUSH_F -2\nPUSH_B -2\nIS_PAL",
+        "expectedOutput": "YES\n-2 -1 -2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nPUSH_B 10\nPUSH_B 20\nPUSH_B 20\nPUSH_B 10\nIS_PAL",
+        "expectedOutput": "YES\n10 20 20 10",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-007",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-static-instance-counter",
+    "title": "Class Static Instance and Active Object Tracker",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "OOP",
+    "subtopic": "Static Members & Destructors",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "GATE"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Programming and Data Structures",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Static Members & Destructors",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(1) average per op",
+    "spaceComplexity": "O(active)",
+    "approachSummary": "Use std::unordered_map<int, std::unique_ptr<Tracked>> so actual C++ constructors and destructors maintain the static counters automatically.",
+    "statement": "Preparation: BEU Semester Practice · GATE Concept Practice\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nTrack a class with static counters totalCreated, activeCount, and peakActive. Process commands: CREATE id (construct object with unique id), DESTROY id (destroy active object with id if active), STATUS (print '<active> <totalCreated> <peakActive>').",
+    "constraintsText": "1 <= q <= 50000; 1 <= id <= 10^6.",
+    "inputFormat": "Line 1: q. Next q lines: CREATE id, DESTROY id, or STATUS.",
+    "outputFormat": "One line per STATUS command.",
+    "sampleInput": "7\nCREATE 1\nCREATE 2\nSTATUS\nDESTROY 1\nCREATE 3\nDESTROY 99\nSTATUS",
+    "sampleOutput": "2 2 2\n2 3 2",
+    "sampleExplanations": [
+      "After CREATE 1,2: active=2 total=2 peak=2. DESTROY 1 -> active=1. CREATE 3 -> active=2 total=3 peak=2. DESTROY 99 ignored.",
+      "Initially all counters are 0."
+    ],
+    "explanation": "Binding object lifetime to unique_ptr inside an associative container ensures constructors run on CREATE and destructors run automatically on DESTROY and program exit.",
+    "edgeCases": [
+      "Destroy nonexistent ID",
+      "Duplicate CREATE ID ignored",
+      "Peak remains historical max after destroys",
+      "Initial zero state"
+    ],
+    "xpReward": 10,
+    "displayOrder": 21,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <unordered_map>\n#include <memory>\n#include <string>\n#include <algorithm>\nusing namespace std;\nclass Tracked {\npublic:\n    static long long active, total, peak;\n    Tracked() { active++; total++; peak = max(peak, active); }\n    ~Tracked() { active--; }\n};\nlong long Tracked::active = 0;\nlong long Tracked::total = 0;\nlong long Tracked::peak = 0;\nint main() {\n    int q;\n    if (!(cin >> q)) return 0;\n    unordered_map<int, unique_ptr<Tracked>> live;\n    string op;\n    while (q--) {\n        cin >> op;\n        if (op == \"CREATE\") {\n            int id; cin >> id;\n            if (!live.count(id)) live[id] = unique_ptr<Tracked>(new Tracked());\n        } else if (op == \"DESTROY\") {\n            int id; cin >> id;\n            live.erase(id);\n        } else if (op == \"STATUS\") {\n            cout << Tracked::active << ' ' << Tracked::total << ' ' << Tracked::peak << '\\n';\n        }\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <unordered_map>\n#include <memory>\n#include <string>\n#include <algorithm>\nusing namespace std;\nclass Tracked {\npublic:\n    static long long active, total, peak;\n    Tracked() { active++; total++; peak = max(peak, active); }\n    ~Tracked() { active--; }\n};\nlong long Tracked::active = 0;\nlong long Tracked::total = 0;\nlong long Tracked::peak = 0;\nint main() {\n    int q;\n    if (!(cin >> q)) return 0;\n    unordered_map<int, unique_ptr<Tracked>> live;\n    string op;\n    while (q--) {\n        cin >> op;\n        if (op == \"CREATE\") {\n            int id; cin >> id;\n            if (!live.count(id)) live[id] = unique_ptr<Tracked>(new Tracked());\n        } else if (op == \"DESTROY\") {\n            int id; cin >> id;\n            live.erase(id);\n        } else if (op == \"STATUS\") {\n            cout << Tracked::active << ' ' << Tracked::total << ' ' << Tracked::peak << '\\n';\n        }\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nCREATE 1\nCREATE 2\nSTATUS\nDESTROY 1\nCREATE 3\nDESTROY 99\nSTATUS",
+        "expectedOutput": "2 2 2\n2 3 2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nSTATUS\nDESTROY 1\nSTATUS",
+        "expectedOutput": "0 0 0\n0 0 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nCREATE 10\nCREATE 20\nDESTROY 10\nDESTROY 20\nSTATUS",
+        "expectedOutput": "0 2 2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nCREATE 5\nCREATE 5\nDESTROY 5\nDESTROY 5\nSTATUS",
+        "expectedOutput": "0 1 1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\nCREATE 1\nDESTROY 1\nCREATE 2\nDESTROY 2\nCREATE 3\nSTATUS",
+        "expectedOutput": "1 3 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nCREATE 1\nCREATE 2\nCREATE 3\nSTATUS",
+        "expectedOutput": "3 3 3",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\nDESTROY 100\nSTATUS",
+        "expectedOutput": "0 0 0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-008",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-copy-constructor-deep",
+    "title": "Deep Copy Buffer Class Isolation Check",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "OOP",
+    "subtopic": "Copy Constructor (Rule of Three)",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Copy Constructor (Rule of Three)",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n + m)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Allocate an independent new long long[sz] in both copy constructor and copy-assignment operator, copying elements explicitly.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nImplement a Buffer class managing a heap-allocated int array with a proper deep copy constructor, copy assignment operator (guarding self-assignment), and destructor. Read n initial elements into buffer A, clone B = A (deep copy), then apply m mutations 'SET <A|B> <idx> <val>'. Print A's contents on line 1 and B's contents on line 2 to prove edits do not alias.",
+    "constraintsText": "1 <= n <= 10000; 0 <= m <= 50000; 0 <= idx < n.",
+    "inputFormat": "Line 1: n m. Line 2: n integers for A. Next m lines: buf(A/B) idx val.",
+    "outputFormat": "Line 1: final A. Line 2: final B.",
+    "sampleInput": "4 2\n1 2 3 4\nSET A 0 99\nSET B 3 -5",
+    "sampleOutput": "99 2 3 4\n1 2 3 -5",
+    "sampleExplanations": [
+      "Mutating A[0] does not alter B[0], and mutating B[3] does not alter A[3].",
+      "With zero mutations, deep copy B matches A element-for-element."
+    ],
+    "explanation": "Default compiler-generated copy performs a shallow pointer copy, causing aliased mutations and double-free undefined behavior when both destructors run.",
+    "edgeCases": [
+      "Zero mutations",
+      "Overwrite same index repeatedly",
+      "Mutate only B leaving A untouched",
+      "Singleton buffer"
+    ],
+    "xpReward": 20,
+    "displayOrder": 22,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <algorithm>\n#include <string>\nusing namespace std;\nclass Buffer {\n    int n;\n    long long *data;\npublic:\n    explicit Buffer(int sz) : n(sz), data(new long long[sz]()) {}\n    Buffer(const Buffer &o) : n(o.n), data(new long long[o.n]) { copy(o.data, o.data + n, data); }\n    Buffer &operator=(const Buffer &o) {\n        if (this != &o) {\n            long long *nd = new long long[o.n];\n            copy(o.data, o.data + o.n, nd);\n            delete[] data;\n            data = nd; n = o.n;\n        }\n        return *this;\n    }\n    ~Buffer() { delete[] data; }\n    long long &operator[](int i) { return data[i]; }\n    void print() const {\n        for (int i = 0; i < n; i++) { if (i) cout << ' '; cout << data[i]; }\n        cout << '\\n';\n    }\n};\nint main() {\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    Buffer A(n);\n    for (int i = 0; i < n; i++) cin >> A[i];\n    Buffer B = A;\n    while (m--) {\n        string cmd, which; int idx; long long val;\n        cin >> cmd >> which >> idx >> val;\n        if (which == \"A\") A[idx] = val; else B[idx] = val;\n    }\n    A.print();\n    B.print();\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <algorithm>\n#include <string>\nusing namespace std;\nclass Buffer {\n    int n;\n    long long *data;\npublic:\n    explicit Buffer(int sz) : n(sz), data(new long long[sz]()) {}\n    Buffer(const Buffer &o) : n(o.n), data(new long long[o.n]) { copy(o.data, o.data + n, data); }\n    Buffer &operator=(const Buffer &o) {\n        if (this != &o) {\n            long long *nd = new long long[o.n];\n            copy(o.data, o.data + o.n, nd);\n            delete[] data;\n            data = nd; n = o.n;\n        }\n        return *this;\n    }\n    ~Buffer() { delete[] data; }\n    long long &operator[](int i) { return data[i]; }\n    void print() const {\n        for (int i = 0; i < n; i++) { if (i) cout << ' '; cout << data[i]; }\n        cout << '\\n';\n    }\n};\nint main() {\n    int n, m;\n    if (!(cin >> n >> m)) return 0;\n    Buffer A(n);\n    for (int i = 0; i < n; i++) cin >> A[i];\n    Buffer B = A;\n    while (m--) {\n        string cmd, which; int idx; long long val;\n        cin >> cmd >> which >> idx >> val;\n        if (which == \"A\") A[idx] = val; else B[idx] = val;\n    }\n    A.print();\n    B.print();\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 2\n1 2 3 4\nSET A 0 99\nSET B 3 -5",
+        "expectedOutput": "99 2 3 4\n1 2 3 -5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 0\n10 20 30",
+        "expectedOutput": "10 20 30\n10 20 30",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 2\n5\nSET A 0 10\nSET B 0 20",
+        "expectedOutput": "10\n20",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 3\n1 1 1\nSET B 0 2\nSET B 1 3\nSET B 2 4",
+        "expectedOutput": "1 1 1\n2 3 4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 4\n0 0 0 0 0\nSET A 2 7\nSET A 2 8\nSET B 2 9\nSET A 4 -1",
+        "expectedOutput": "0 0 8 0 -1\n0 0 9 0 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 1\n-1000000 1000000\nSET B 0 0",
+        "expectedOutput": "-1000000 1000000\n0 1000000",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4 2\n7 8 9 10\nSET A 1 100\nSET A 3 200",
+        "expectedOutput": "7 100 9 200\n7 8 9 10",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-009",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-operator-overload-matrix",
+    "title": "Matrix Addition and Equality Operator Overloading",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "OOP",
+    "subtopic": "Operator Overloading",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Operator Overloading",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(r * c)",
+    "spaceComplexity": "O(r * c)",
+    "approachSummary": "Store values in vector<vector<long long>> inside class Matrix; implement const-correct operator+ and operator== member functions.",
+    "statement": "Preparation: BEU Semester Practice\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nDefine a Matrix class overloading operator+ and operator==. Given two r x c integer matrices A and B, print EQUAL if A == B else NOT_EQUAL on line 1, followed by the sum matrix A + B on the next r lines.",
+    "constraintsText": "1 <= r, c <= 100; -10^9 <= values <= 10^9.",
+    "inputFormat": "Line 1: r c. Next r lines: A. Next r lines: B.",
+    "outputFormat": "Line 1: EQUAL or NOT_EQUAL. Next r lines: c space-separated integers of A + B.",
+    "sampleInput": "2 2\n1 2\n3 4\n1 2\n3 4",
+    "sampleOutput": "EQUAL\n2 4\n6 8",
+    "sampleExplanations": [
+      "A and B are identical -> EQUAL, and A+B doubles every element.",
+      "A != B -> NOT_EQUAL, and A+B is the zero matrix."
+    ],
+    "explanation": "Const-qualified binary operators allow comparing and adding temporary or const Matrix objects cleanly without accidental copies or mutation.",
+    "edgeCases": [
+      "Additive inverses producing zero matrix",
+      "Large sums exceeding 32-bit int",
+      "1xN and Nx1 shapes",
+      "Differing only in last element"
+    ],
+    "xpReward": 20,
+    "displayOrder": 23,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\nusing namespace std;\nclass Matrix {\npublic:\n    int r, c;\n    vector<vector<long long>> d;\n    Matrix(int r_, int c_) : r(r_), c(c_), d(r_, vector<long long>(c_, 0)) {}\n    bool operator==(const Matrix &o) const { return r == o.r && c == o.c && d == o.d; }\n    Matrix operator+(const Matrix &o) const {\n        Matrix res(r, c);\n        for (int i = 0; i < r; i++)\n            for (int j = 0; j < c; j++)\n                res.d[i][j] = d[i][j] + o.d[i][j];\n        return res;\n    }\n};\nint main() {\n    int r, c;\n    if (!(cin >> r >> c)) return 0;\n    Matrix A(r, c), B(r, c);\n    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) cin >> A.d[i][j];\n    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) cin >> B.d[i][j];\n    cout << (A == B ? \"EQUAL\\n\" : \"NOT_EQUAL\\n\");\n    Matrix C = A + B;\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) { if (j) cout << ' '; cout << C.d[i][j]; }\n        cout << '\\n';\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <vector>\nusing namespace std;\nclass Matrix {\npublic:\n    int r, c;\n    vector<vector<long long>> d;\n    Matrix(int r_, int c_) : r(r_), c(c_), d(r_, vector<long long>(c_, 0)) {}\n    bool operator==(const Matrix &o) const { return r == o.r && c == o.c && d == o.d; }\n    Matrix operator+(const Matrix &o) const {\n        Matrix res(r, c);\n        for (int i = 0; i < r; i++)\n            for (int j = 0; j < c; j++)\n                res.d[i][j] = d[i][j] + o.d[i][j];\n        return res;\n    }\n};\nint main() {\n    int r, c;\n    if (!(cin >> r >> c)) return 0;\n    Matrix A(r, c), B(r, c);\n    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) cin >> A.d[i][j];\n    for (int i = 0; i < r; i++) for (int j = 0; j < c; j++) cin >> B.d[i][j];\n    cout << (A == B ? \"EQUAL\\n\" : \"NOT_EQUAL\\n\");\n    Matrix C = A + B;\n    for (int i = 0; i < r; i++) {\n        for (int j = 0; j < c; j++) { if (j) cout << ' '; cout << C.d[i][j]; }\n        cout << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 2\n1 2\n3 4\n1 2\n3 4",
+        "expectedOutput": "EQUAL\n2 4\n6 8",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 3\n1 0 -1\n2 3 4\n-1 0 1\n-2 -3 -4",
+        "expectedOutput": "NOT_EQUAL\n0 0 0\n0 0 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n1000000000\n1000000000",
+        "expectedOutput": "EQUAL\n2000000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 1\n-5\n5",
+        "expectedOutput": "NOT_EQUAL\n0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 2\n0 0\n0 0\n0 0\n0 0",
+        "expectedOutput": "EQUAL\n0 0\n0 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 1\n1\n2\n3\n4\n5\n6",
+        "expectedOutput": "NOT_EQUAL\n5\n7\n9",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 4\n1 2 3 4\n1 2 3 5",
+        "expectedOutput": "NOT_EQUAL\n2 4 6 9",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-010",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-friend-function-distance",
+    "title": "Euclidean and Manhattan Distance via friend Function",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "OOP",
+    "subtopic": "friend Functions",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "friend Functions",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(t)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Use std::hypot(dx, dy) for numerically stable Euclidean distance and llabs(dx) + llabs(dy) for exact Manhattan distance.",
+    "statement": "Preparation: BEU Semester Practice\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nDeclare private coordinates in a Point2D class and grant access to a non-member friend function computeDistances(const Point2D&, const Point2D&) that prints the Euclidean distance (4 decimal places) and Manhattan distance (exact integer) for each query pair.",
+    "constraintsText": "1 <= t <= 10^4; -10^6 <= coordinates <= 10^6.",
+    "inputFormat": "Line 1: t test pairs. Next t lines: x1 y1 x2 y2.",
+    "outputFormat": "Per line: '<euclidean_4dp> <manhattan_int>'.",
+    "sampleInput": "2\n0 0 3 4\n-1 -2 2 2",
+    "sampleOutput": "5.0000 7\n5.0000 7",
+    "sampleExplanations": [
+      "(0,0) to (3,4): Euclidean=5.0000, Manhattan=7; (-1,-2) to (2,2): dx=3 dy=4 -> 5.0000 7.",
+      "Identical points have distance 0.0000 and 0."
+    ],
+    "explanation": "Friend functions in C++ can access private members across two separate class objects while staying decoupled from either object's member interface.",
+    "edgeCases": [
+      "Zero distance",
+      "Large coordinate difference",
+      "Axis-aligned segments",
+      "Negative quadrants"
+    ],
+    "xpReward": 20,
+    "displayOrder": 24,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <cmath>\n#include <iomanip>\n#include <cstdlib>\nusing namespace std;\nclass Point2D {\n    long long x, y;\npublic:\n    Point2D(long long x_, long long y_) : x(x_), y(y_) {}\n    friend void printDistances(const Point2D &a, const Point2D &b);\n};\nvoid printDistances(const Point2D &a, const Point2D &b) {\n    long long dx = a.x - b.x, dy = a.y - b.y;\n    double euc = hypot((double)dx, (double)dy);\n    long long man = llabs(dx) + llabs(dy);\n    cout << fixed << setprecision(4) << euc << ' ' << man << '\\n';\n}\nint main() {\n    int t;\n    if (!(cin >> t)) return 0;\n    while (t--) {\n        long long x1, y1, x2, y2;\n        cin >> x1 >> y1 >> x2 >> y2;\n        printDistances(Point2D(x1, y1), Point2D(x2, y2));\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <cmath>\n#include <iomanip>\n#include <cstdlib>\nusing namespace std;\nclass Point2D {\n    long long x, y;\npublic:\n    Point2D(long long x_, long long y_) : x(x_), y(y_) {}\n    friend void printDistances(const Point2D &a, const Point2D &b);\n};\nvoid printDistances(const Point2D &a, const Point2D &b) {\n    long long dx = a.x - b.x, dy = a.y - b.y;\n    double euc = hypot((double)dx, (double)dy);\n    long long man = llabs(dx) + llabs(dy);\n    cout << fixed << setprecision(4) << euc << ' ' << man << '\\n';\n}\nint main() {\n    int t;\n    if (!(cin >> t)) return 0;\n    while (t--) {\n        long long x1, y1, x2, y2;\n        cin >> x1 >> y1 >> x2 >> y2;\n        printDistances(Point2D(x1, y1), Point2D(x2, y2));\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\n0 0 3 4\n-1 -2 2 2",
+        "expectedOutput": "5.0000 7\n5.0000 7",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\n5 5 5 5",
+        "expectedOutput": "0.0000 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\n-1000000 -1000000 1000000 1000000\n0 0 1 1",
+        "expectedOutput": "2828427.1247 4000000\n1.4142 2",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n1 2 1 10\n10 2 1 2\n-3 4 3 -4",
+        "expectedOutput": "8.0000 8\n9.0000 9\n10.0000 14",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1\n0 0 5 12",
+        "expectedOutput": "13.0000 17",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\n-100 0 100 0",
+        "expectedOutput": "200.0000 200",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n2 3 4 5\n10 -10 -10 10",
+        "expectedOutput": "2.8284 4\n28.2843 40",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-011",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-multilevel-payroll-inherit",
+    "title": "Multilevel Inheritance Salary Hierarchy",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "Inheritance",
+    "subtopic": "Multilevel Class Chain",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Multilevel Class Chain",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Chain base constructor calls via member initializer lists and accumulate grand total in 64-bit long long.",
+    "statement": "Preparation: BEU Semester Practice\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nModel a 3-level inheritance chain: Person(name) -> Employee(basePay) -> Manager(bonusPercent). For n managers compute total compensation = basePay + (basePay * bonusPercent) / 100 (integer division). Print each '<name> <total>' in input order, and on the last line print the grand total.",
+    "constraintsText": "1 <= n <= 1000; 0 <= basePay <= 10^9; 0 <= bonusPercent <= 200.",
+    "inputFormat": "Line 1: n. Next n lines: name basePay bonusPercent.",
+    "outputFormat": "n lines '<name> <total>', then final line '<grand_total>'.",
+    "sampleInput": "2\nAsha 50000 20\nRavi 80000 10",
+    "sampleOutput": "Asha 60000\nRavi 88000\n148000",
+    "sampleExplanations": [
+      "Asha: 50000 + 10000 = 60000; Ravi: 80000 + 8000 = 88000; total = 148000.",
+      "0% bonus leaves base pay unchanged."
+    ],
+    "explanation": "In C++ multilevel inheritance, constructors execute top-down (Person -> Employee -> Manager) and destructors execute bottom-up.",
+    "edgeCases": [
+      "Zero bonus",
+      "Zero basePay",
+      "Integer division truncation",
+      "Large grand totals > 2^31"
+    ],
+    "xpReward": 20,
+    "displayOrder": 25,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Person {\nprotected:\n    string name;\npublic:\n    explicit Person(string n) : name(move(n)) {}\n};\nclass Employee : public Person {\nprotected:\n    long long basePay;\npublic:\n    Employee(string n, long long b) : Person(move(n)), basePay(b) {}\n};\nclass Manager : public Employee {\n    long long bonusPct;\npublic:\n    Manager(string n, long long b, long long p) : Employee(move(n), b), bonusPct(p) {}\n    long long total() const { return basePay + (basePay * bonusPct) / 100LL; }\n    const string &getName() const { return name; }\n};\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    long long grand = 0;\n    for (int i = 0; i < n; i++) {\n        string name; long long b, p;\n        cin >> name >> b >> p;\n        Manager m(name, b, p);\n        long long t = m.total();\n        grand += t;\n        cout << m.getName() << ' ' << t << '\\n';\n    }\n    cout << grand << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <string>\nusing namespace std;\nclass Person {\nprotected:\n    string name;\npublic:\n    explicit Person(string n) : name(move(n)) {}\n};\nclass Employee : public Person {\nprotected:\n    long long basePay;\npublic:\n    Employee(string n, long long b) : Person(move(n)), basePay(b) {}\n};\nclass Manager : public Employee {\n    long long bonusPct;\npublic:\n    Manager(string n, long long b, long long p) : Employee(move(n), b), bonusPct(p) {}\n    long long total() const { return basePay + (basePay * bonusPct) / 100LL; }\n    const string &getName() const { return name; }\n};\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    long long grand = 0;\n    for (int i = 0; i < n; i++) {\n        string name; long long b, p;\n        cin >> name >> b >> p;\n        Manager m(name, b, p);\n        long long t = m.total();\n        grand += t;\n        cout << m.getName() << ' ' << t << '\\n';\n    }\n    cout << grand << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\nAsha 50000 20\nRavi 80000 10",
+        "expectedOutput": "Asha 60000\nRavi 88000\n148000",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nSolo 100000 0",
+        "expectedOutput": "Solo 100000\n100000",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nA 1000000000 100\nB 1000000000 50\nC 1000000000 0",
+        "expectedOutput": "A 2000000000\nB 1500000000\nC 1000000000\n4500000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nX 99 10\nY 0 200",
+        "expectedOutput": "X 108\nY 0\n108",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1\nZ 555 33",
+        "expectedOutput": "Z 738\n738",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\nM1 12000 15\nM2 15000 25\nM3 20000 5",
+        "expectedOutput": "M1 13800\nM2 18750\nM3 21000\n53550",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\nP 1 99\nQ 100 1",
+        "expectedOutput": "P 1\nQ 101\n102",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-012",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-abstract-shape-area-sort",
+    "title": "Abstract Shape Class Pure Virtual Area Sum",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "Polymorphism",
+    "subtopic": "Pure Virtual Functions",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Pure Virtual Functions",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(n log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use std::stable_sort on vector<unique_ptr<Shape>> with virtual dispatch through base pointers and a virtual destructor.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nCreate an abstract Shape class with a pure virtual double area() const = 0 and virtual destructor. Derive Circle(r), Rect(w, h), and Triangle(b, h). Read n shapes, store them polymorphically as unique_ptr<Shape>, sort them by area descending (keeping input order on ties), and print '<type> <area_2dp>' per line followed by total area (2 dp). Use PI = 3.141592653589793.",
+    "constraintsText": "1 <= n <= 1000; 0 < dimensions <= 10000.",
+    "inputFormat": "Line 1: n. Next n lines: 'C r', 'R w h', or 'T b h'.",
+    "outputFormat": "n lines '<type> <area_2dp>', then total area '<sum_2dp>'.",
+    "sampleInput": "3\nR 4 5\nC 2\nT 6 5",
+    "sampleOutput": "R 20.00\nT 15.00\nC 12.57\n47.57",
+    "sampleExplanations": [
+      "Rect=20.00, Triangle=15.00, Circle=12.57; total=47.57.",
+      "Single rectangle area=100.00."
+    ],
+    "explanation": "Always declare a virtual destructor in polymorphic base classes so deleting derived objects via base pointers avoids undefined behavior and memory leaks.",
+    "edgeCases": [
+      "Exact area ties preserve input order",
+      "Floating-point dimensions",
+      "Single shape",
+      "Large radius"
+    ],
+    "xpReward": 20,
+    "displayOrder": 26,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\n#include <memory>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\nusing namespace std;\nstatic constexpr double PI = 3.141592653589793;\nstruct Shape {\n    virtual ~Shape() {}\n    virtual double area() const = 0;\n    virtual char kind() const = 0;\n};\nstruct Circle : Shape {\n    double r; explicit Circle(double r_) : r(r_) {}\n    double area() const override { return PI * r * r; }\n    char kind() const override { return 'C'; }\n};\nstruct Rect : Shape {\n    double w, h; Rect(double w_, double h_) : w(w_), h(h_) {}\n    double area() const override { return w * h; }\n    char kind() const override { return 'R'; }\n};\nstruct Tri : Shape {\n    double b, h; Tri(double b_, double h_) : b(b_), h(h_) {}\n    double area() const override { return 0.5 * b * h; }\n    char kind() const override { return 'T'; }\n};\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<unique_ptr<Shape>> shapes;\n    for (int i = 0; i < n; i++) {\n        char t; cin >> t;\n        if (t == 'C') { double r; cin >> r; shapes.emplace_back(new Circle(r)); }\n        else if (t == 'R') { double w, h; cin >> w >> h; shapes.emplace_back(new Rect(w, h)); }\n        else { double b, h; cin >> b >> h; shapes.emplace_back(new Tri(b, h)); }\n    }\n    stable_sort(shapes.begin(), shapes.end(), [](const unique_ptr<Shape> &a, const unique_ptr<Shape> &b) {\n        double da = a->area(), db = b->area();\n        if (fabs(da - db) < 1e-9) return false;\n        return da > db;\n    });\n    double total = 0;\n    cout << fixed << setprecision(2);\n    for (const auto &s : shapes) {\n        double a = s->area(); total += a;\n        cout << s->kind() << ' ' << a << '\\n';\n    }\n    cout << total << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <memory>\n#include <algorithm>\n#include <iomanip>\n#include <cmath>\nusing namespace std;\nstatic constexpr double PI = 3.141592653589793;\nstruct Shape {\n    virtual ~Shape() {}\n    virtual double area() const = 0;\n    virtual char kind() const = 0;\n};\nstruct Circle : Shape {\n    double r; explicit Circle(double r_) : r(r_) {}\n    double area() const override { return PI * r * r; }\n    char kind() const override { return 'C'; }\n};\nstruct Rect : Shape {\n    double w, h; Rect(double w_, double h_) : w(w_), h(h_) {}\n    double area() const override { return w * h; }\n    char kind() const override { return 'R'; }\n};\nstruct Tri : Shape {\n    double b, h; Tri(double b_, double h_) : b(b_), h(h_) {}\n    double area() const override { return 0.5 * b * h; }\n    char kind() const override { return 'T'; }\n};\nint main() {\n    int n;\n    if (!(cin >> n)) return 0;\n    vector<unique_ptr<Shape>> shapes;\n    for (int i = 0; i < n; i++) {\n        char t; cin >> t;\n        if (t == 'C') { double r; cin >> r; shapes.emplace_back(new Circle(r)); }\n        else if (t == 'R') { double w, h; cin >> w >> h; shapes.emplace_back(new Rect(w, h)); }\n        else { double b, h; cin >> b >> h; shapes.emplace_back(new Tri(b, h)); }\n    }\n    stable_sort(shapes.begin(), shapes.end(), [](const unique_ptr<Shape> &a, const unique_ptr<Shape> &b) {\n        double da = a->area(), db = b->area();\n        if (fabs(da - db) < 1e-9) return false;\n        return da > db;\n    });\n    double total = 0;\n    cout << fixed << setprecision(2);\n    for (const auto &s : shapes) {\n        double a = s->area(); total += a;\n        cout << s->kind() << ' ' << a << '\\n';\n    }\n    cout << total << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nR 4 5\nC 2\nT 6 5",
+        "expectedOutput": "R 20.00\nT 15.00\nC 12.57\n47.57",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1\nR 10 10",
+        "expectedOutput": "R 100.00\n100.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nR 2 6\nT 4 6\nR 3 4",
+        "expectedOutput": "R 12.00\nT 12.00\nR 12.00\n36.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nC 1\nC 10",
+        "expectedOutput": "C 314.16\nC 3.14\n317.30",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nT 1 1\nR 0.5 1\nC 0.5\nR 2 0.25",
+        "expectedOutput": "C 0.79\nT 0.50\nR 0.50\nR 0.50\n2.29",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\nC 100",
+        "expectedOutput": "C 31415.93\n31415.93",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\nT 10 20\nR 10 10",
+        "expectedOutput": "T 100.00\nR 100.00\n200.00",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-013",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-template-stack-generic",
+    "title": "Generic Class Template Stack Simulator",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "Templates",
+    "subtopic": "Class Template & Underflow",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Class Template & Underflow",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(1) amortized per op",
+    "spaceComplexity": "O(q)",
+    "approachSummary": "Parameterize both MyStack<T> and a helper runOps<T>(int q) template function to eliminate duplicate logic across types.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nImplement a generic class template MyStack<T> backed by std::vector<T>. Depending on line 1 type tag ('INT' or 'STR'), instantiate MyStack<long long> or MyStack<std::string> and execute q operations: PUSH x, POP (print popped item or UNDERFLOW), TOP (print top item or EMPTY), SIZE.",
+    "constraintsText": "1 <= q <= 50000.",
+    "inputFormat": "Line 1: type (INT or STR) and q. Next q lines: commands.",
+    "outputFormat": "One line per POP, TOP, or SIZE command.",
+    "sampleInput": "INT 6\nPUSH 10\nPUSH 20\nTOP\nPOP\nSIZE\nPOP",
+    "sampleOutput": "20\n20\n1\n10",
+    "sampleExplanations": [
+      "Top is 20; POP returns 20; SIZE is 1; next POP returns 10.",
+      "Empty POP prints UNDERFLOW; after PUSH hi, TOP is hi and SIZE is 1."
+    ],
+    "explanation": "C++ class templates generate type-safe machine code at compile time with zero runtime boxing overhead.",
+    "edgeCases": [
+      "Empty POP vs empty TOP messages",
+      "String vs 64-bit integer instantiation",
+      "Size after underflow stays 0"
+    ],
+    "xpReward": 20,
+    "displayOrder": 27,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\ntemplate <typename T>\nclass MyStack {\n    vector<T> st;\npublic:\n    void push(const T &x) { st.push_back(x); }\n    bool empty() const { return st.empty(); }\n    size_t size() const { return st.size(); }\n    const T &top() const { return st.back(); }\n    T pop() { T v = st.back(); st.pop_back(); return v; }\n};\ntemplate <typename T>\nvoid runOps(int q) {\n    MyStack<T> s; string op;\n    while (q--) {\n        cin >> op;\n        if (op == \"PUSH\") { T x; cin >> x; s.push(x); }\n        else if (op == \"POP\") { if (s.empty()) cout << \"UNDERFLOW\\n\"; else cout << s.pop() << '\\n'; }\n        else if (op == \"TOP\") { if (s.empty()) cout << \"EMPTY\\n\"; else cout << s.top() << '\\n'; }\n        else if (op == \"SIZE\") { cout << s.size() << '\\n'; }\n    }\n}\nint main() {\n    string kind; int q;\n    if (!(cin >> kind >> q)) return 0;\n    if (kind == \"INT\") runOps<long long>(q);\n    else runOps<string>(q);\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\ntemplate <typename T>\nclass MyStack {\n    vector<T> st;\npublic:\n    void push(const T &x) { st.push_back(x); }\n    bool empty() const { return st.empty(); }\n    size_t size() const { return st.size(); }\n    const T &top() const { return st.back(); }\n    T pop() { T v = st.back(); st.pop_back(); return v; }\n};\ntemplate <typename T>\nvoid runOps(int q) {\n    MyStack<T> s; string op;\n    while (q--) {\n        cin >> op;\n        if (op == \"PUSH\") { T x; cin >> x; s.push(x); }\n        else if (op == \"POP\") { if (s.empty()) cout << \"UNDERFLOW\\n\"; else cout << s.pop() << '\\n'; }\n        else if (op == \"TOP\") { if (s.empty()) cout << \"EMPTY\\n\"; else cout << s.top() << '\\n'; }\n        else if (op == \"SIZE\") { cout << s.size() << '\\n'; }\n    }\n}\nint main() {\n    string kind; int q;\n    if (!(cin >> kind >> q)) return 0;\n    if (kind == \"INT\") runOps<long long>(q);\n    else runOps<string>(q);\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "INT 6\nPUSH 10\nPUSH 20\nTOP\nPOP\nSIZE\nPOP",
+        "expectedOutput": "20\n20\n1\n10",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "STR 4\nPOP\nPUSH hi\nTOP\nSIZE",
+        "expectedOutput": "UNDERFLOW\nhi\n1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "INT 4\nTOP\nSIZE\nPOP\nPUSH -99",
+        "expectedOutput": "EMPTY\n0\nUNDERFLOW",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "STR 6\nPUSH alpha\nPUSH beta\nPOP\nPUSH gamma\nTOP\nPOP",
+        "expectedOutput": "beta\ngamma\ngamma",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "INT 5\nPUSH 1\nPOP\nPOP\nTOP\nSIZE",
+        "expectedOutput": "1\nUNDERFLOW\nEMPTY\n0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "STR 3\nPUSH codearena\nPUSH cpp\nSIZE",
+        "expectedOutput": "2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "INT 6\nPUSH 1000000000\nPUSH -1000000000\nTOP\nPOP\nTOP\nSIZE",
+        "expectedOutput": "-1000000000\n-1000000000\n1000000000\n1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-014",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-exception-bank-withdraw",
+    "title": "Custom Exception Hierarchy for Bank Ledger",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "Exception Handling",
+    "subtopic": "std::exception Subclasses",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "BEU syllabus practice (OOP C++ 100313)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "std::exception Subclasses",
+    "interviewPatterns": [],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "timeComplexity": "O(q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Catch custom exceptions by const reference (most specific first) so object slicing never occurs and balance remains strictly unchanged on failure.",
+    "statement": "Preparation: BEU Semester Practice\nProvenance: BEU syllabus practice (OOP C++ 100313)\n\nSimulate a bank account starting with balance B. Process q commands: DEPOSIT x and WITHDRAW x. Define custom exceptions derived from std::runtime_error: InvalidAmountError (x <= 0 -> prints INVALID_AMOUNT) and InsufficientFundsError (withdraw x > balance -> prints INSUFFICIENT_FUNDS). Valid operations print OK <new_balance>.",
+    "constraintsText": "0 <= B <= 10^12; 1 <= q <= 50000; -10^12 <= x <= 10^12.",
+    "inputFormat": "Line 1: initial balance B and integer q. Next q lines: DEPOSIT x or WITHDRAW x.",
+    "outputFormat": "One line per command: OK <balance>, INVALID_AMOUNT, or INSUFFICIENT_FUNDS.",
+    "sampleInput": "1000 4\nDEPOSIT 500\nWITHDRAW 2000\nDEPOSIT -50\nWITHDRAW 300",
+    "sampleOutput": "OK 1500\nINSUFFICIENT_FUNDS\nINVALID_AMOUNT\nOK 1200",
+    "sampleExplanations": [
+      "1000+500=1500; withdrawing 2000 fails; negative deposit fails; 1500-300=1200.",
+      "Withdraw 1 fails (0<1); deposit 0 fails (<=0); deposit 100 succeeds."
+    ],
+    "explanation": "Strong exception safety guarantees that failed operations leave object invariants (non-negative balance) completely intact.",
+    "edgeCases": [
+      "Zero amount",
+      "Negative withdrawal",
+      "Exact balance withdrawal",
+      "64-bit balances"
+    ],
+    "xpReward": 20,
+    "displayOrder": 28,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "java"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <stdexcept>\n#include <string>\nusing namespace std;\nstruct InvalidAmountError : runtime_error { InvalidAmountError() : runtime_error(\"INVALID_AMOUNT\") {} };\nstruct InsufficientFundsError : runtime_error { InsufficientFundsError() : runtime_error(\"INSUFFICIENT_FUNDS\") {} };\nclass Account {\n    long long bal;\npublic:\n    explicit Account(long long b) : bal(b) {}\n    long long deposit(long long x) { if (x <= 0) throw InvalidAmountError(); bal += x; return bal; }\n    long long withdraw(long long x) { if (x <= 0) throw InvalidAmountError(); if (x > bal) throw InsufficientFundsError(); bal -= x; return bal; }\n};\nint main() {\n    long long b; int q;\n    if (!(cin >> b >> q)) return 0;\n    Account acc(b); string op; long long x;\n    while (q--) {\n        cin >> op >> x;\n        try {\n            long long nb = (op == \"DEPOSIT\") ? acc.deposit(x) : acc.withdraw(x);\n            cout << \"OK \" << nb << '\\n';\n        } catch (const runtime_error &e) {\n            cout << e.what() << '\\n';\n        }\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <stdexcept>\n#include <string>\nusing namespace std;\nstruct InvalidAmountError : runtime_error { InvalidAmountError() : runtime_error(\"INVALID_AMOUNT\") {} };\nstruct InsufficientFundsError : runtime_error { InsufficientFundsError() : runtime_error(\"INSUFFICIENT_FUNDS\") {} };\nclass Account {\n    long long bal;\npublic:\n    explicit Account(long long b) : bal(b) {}\n    long long deposit(long long x) { if (x <= 0) throw InvalidAmountError(); bal += x; return bal; }\n    long long withdraw(long long x) { if (x <= 0) throw InvalidAmountError(); if (x > bal) throw InsufficientFundsError(); bal -= x; return bal; }\n};\nint main() {\n    long long b; int q;\n    if (!(cin >> b >> q)) return 0;\n    Account acc(b); string op; long long x;\n    while (q--) {\n        cin >> op >> x;\n        try {\n            long long nb = (op == \"DEPOSIT\") ? acc.deposit(x) : acc.withdraw(x);\n            cout << \"OK \" << nb << '\\n';\n        } catch (const runtime_error &e) {\n            cout << e.what() << '\\n';\n        }\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1000 4\nDEPOSIT 500\nWITHDRAW 2000\nDEPOSIT -50\nWITHDRAW 300",
+        "expectedOutput": "OK 1500\nINSUFFICIENT_FUNDS\nINVALID_AMOUNT\nOK 1200",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 3\nWITHDRAW 1\nDEPOSIT 0\nDEPOSIT 100",
+        "expectedOutput": "INSUFFICIENT_FUNDS\nINVALID_AMOUNT\nOK 100",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "500 3\nWITHDRAW 500\nWITHDRAW 1\nDEPOSIT 10",
+        "expectedOutput": "OK 0\nINSUFFICIENT_FUNDS\nOK 10",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "100 3\nWITHDRAW -10\nWITHDRAW 0\nDEPOSIT 1",
+        "expectedOutput": "INVALID_AMOUNT\nINVALID_AMOUNT\nOK 101",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1000000000000 2\nDEPOSIT 1000000000000\nWITHDRAW 2000000000000",
+        "expectedOutput": "OK 2000000000000\nOK 0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "50 2\nDEPOSIT 25\nWITHDRAW 76",
+        "expectedOutput": "OK 75\nINSUFFICIENT_FUNDS",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "10 4\nDEPOSIT 5\nDEPOSIT 5\nWITHDRAW 19\nWITHDRAW 1",
+        "expectedOutput": "OK 15\nOK 20\nOK 1\nOK 0",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-015",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-lower-upper-bound-range",
+    "title": "Count Elements in Range Using lower_bound and upper_bound",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "STL Algorithms",
+    "subtopic": "Binary Search Bounds",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Binary Search Bounds)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Searching and Sorting",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Binary Search Bounds",
+    "interviewPatterns": [
+      "Binary Search"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O((n + q) log n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Sort once, then answer upper_bound(R) - lower_bound(L).",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: GATE Concept Practice (Binary Search Bounds)\n\nGiven an unsorted array of n integers and q queries [L, R], sort the array once and answer each query with the count of elements satisfying L <= a[i] <= R using std::lower_bound and std::upper_bound in O(log n) per query.",
+    "constraintsText": "1 <= n, q <= 10^5; -10^9 <= a[i], L, R <= 10^9; L <= R.",
+    "inputFormat": "Line 1: n q. Line 2: n integers. Next q lines: L R.",
+    "outputFormat": "One integer count per query.",
+    "sampleInput": "6 3\n5 1 3 3 7 9\n3 7\n2 2\n-10 100",
+    "sampleOutput": "4\n0\n6",
+    "sampleExplanations": [
+      "Sorted: [1,3,3,5,7,9]. [3,7] -> 4; [2,2] -> 0; [-10,100] -> 6.",
+      "Single element 5 matches [5,5] (1) and misses [6,9] (0)."
+    ],
+    "explanation": "lower_bound returns the first iterator >= L and upper_bound returns the first iterator > R, so their distance counts all duplicates cleanly in the closed interval [L, R].",
+    "edgeCases": [
+      "All duplicates",
+      "No element in range",
+      "Single point interval L == R",
+      "Extreme negative/positive bounds"
+    ],
+    "xpReward": 20,
+    "displayOrder": 29,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "c",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    vector<long long> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    sort(a.begin(), a.end());\n    while (q--) {\n        long long L, R; cin >> L >> R;\n        auto it1 = lower_bound(a.begin(), a.end(), L);\n        auto it2 = upper_bound(a.begin(), a.end(), R);\n        cout << (it2 - it1) << '\\n';\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    vector<long long> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    sort(a.begin(), a.end());\n    while (q--) {\n        long long L, R; cin >> L >> R;\n        auto it1 = lower_bound(a.begin(), a.end(), L);\n        auto it2 = upper_bound(a.begin(), a.end(), R);\n        cout << (it2 - it1) << '\\n';\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 3\n5 1 3 3 7 9\n3 7\n2 2\n-10 100",
+        "expectedOutput": "4\n0\n6",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 2\n5\n5 5\n6 9",
+        "expectedOutput": "1\n0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5 3\n2 2 2 2 2\n2 2\n1 1\n3 3",
+        "expectedOutput": "5\n0\n0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4 3\n-1000000000 0 0 1000000000\n-1000000000 -1000000000\n0 0\n-1000000000 1000000000",
+        "expectedOutput": "1\n2\n4",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 2\n10 20 30 40 50\n15 45\n5 55",
+        "expectedOutput": "3\n5",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 3\n-5 -3 -1\n-4 -2\n-5 -1\n0 5",
+        "expectedOutput": "1\n3\n0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 2\n100 101\n100 100\n101 101",
+        "expectedOutput": "1\n1",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-016",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-unordered-set-longest-consec",
+    "title": "Longest Consecutive Integer Sequence",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "STL Hashing",
+    "subtopic": "unordered_set Sequence Start",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Hashing)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Hashing",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "unordered_set Sequence Start",
+    "interviewPatterns": [
+      "Hashing",
+      "Arrays"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n) average",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Insert all numbers into unordered_set<long long>. Only expand a run starting at x when (x - 1) is NOT present in the set so every element is visited at most twice.",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Hashing)\n\nGiven an unsorted array of n integers (duplicates allowed), find the length of the longest sequence of consecutive integers (x, x+1, x+2, ...) in O(n) average time without sorting.",
+    "constraintsText": "1 <= n <= 10^5; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: n. Line 2: n space-separated integers.",
+    "outputFormat": "Integer length of the longest consecutive sequence.",
+    "sampleInput": "6\n100 4 200 1 3 2",
+    "sampleOutput": "4",
+    "sampleExplanations": [
+      "The consecutive run [1, 2, 3, 4] has length 4.",
+      "Ignoring duplicate 0, the consecutive run [0..8] has length 9."
+    ],
+    "explanation": "Checking !st.count(x - 1) ensures inner while-loops only fire at true sequence starts, guaranteeing amortized linear work.",
+    "edgeCases": [
+      "Singleton",
+      "All duplicates",
+      "Negative sequences spanning zero",
+      "No adjacent values"
+    ],
+    "xpReward": 20,
+    "displayOrder": 30,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "c",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <unordered_set>\n#include <algorithm>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n;\n    if (!(cin >> n)) return 0;\n    unordered_set<long long> st;\n    st.reserve((size_t)n * 2);\n    for (int i = 0; i < n; i++) { long long x; cin >> x; st.insert(x); }\n    int best = 0;\n    for (long long x : st) {\n        if (!st.count(x - 1)) {\n            int len = 1;\n            long long cur = x;\n            while (st.count(cur + 1)) { cur++; len++; }\n            best = max(best, len);\n        }\n    }\n    cout << best << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <unordered_set>\n#include <algorithm>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n;\n    if (!(cin >> n)) return 0;\n    unordered_set<long long> st;\n    st.reserve((size_t)n * 2);\n    for (int i = 0; i < n; i++) { long long x; cin >> x; st.insert(x); }\n    int best = 0;\n    for (long long x : st) {\n        if (!st.count(x - 1)) {\n            int len = 1;\n            long long cur = x;\n            while (st.count(cur + 1)) { cur++; len++; }\n            best = max(best, len);\n        }\n    }\n    cout << best << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\n100 4 200 1 3 2",
+        "expectedOutput": "4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "10\n0 3 7 2 5 8 4 6 0 1",
+        "expectedOutput": "9",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n42",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\n5 5 5 5 5",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\n-3 -2 -1 0 1",
+        "expectedOutput": "5",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\n10 30 50 70 90 110",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "7\n1 9 3 10 4 20 2",
+        "expectedOutput": "4",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-017",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-multiset-sliding-median",
+    "title": "Sliding Window Range Difference via multiset",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "STL Ordered Containers",
+    "subtopic": "Sliding Window multiset",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW",
+      "GATE"
+    ],
+    "provenanceType": "INTERVIEW_PATTERN",
+    "provenanceLabel": "Common interview pattern (Sliding Window + BST)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Trees and Binary Search Trees",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Sliding Window multiset",
+    "interviewPatterns": [
+      "Sliding Window",
+      "Trees & BST"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n log k)",
+    "spaceComplexity": "O(k)",
+    "approachSummary": "Maintain a multiset of size k; when sliding remove a single occurrence via ms.erase(ms.find(outgoing)), NEVER ms.erase(value) which deletes all duplicates!",
+    "statement": "Preparation: Interview Frequently Tested Concept · GATE Concept Practice\nProvenance: Common interview pattern (Sliding Window + BST)\n\nGiven an integer array of size n and window size k, output for every contiguous window of length k the range difference (max - min) using a balanced BST (std::multiset) so duplicates are handled accurately in O(n log k) time.",
+    "constraintsText": "1 <= k <= n <= 10^5; -10^9 <= a[i] <= 10^9.",
+    "inputFormat": "Line 1: n k. Line 2: n integers.",
+    "outputFormat": "n - k + 1 space-separated integers representing max - min for each window.",
+    "sampleInput": "6 3\n1 3 -1 -3 5 3",
+    "sampleOutput": "4 6 8 8",
+    "sampleExplanations": [
+      "Windows: [1,3,-1]->4, [3,-1,-3]->6, [-1,-3,5]->8, [-3,5,3]->8.",
+      "Every size-1 window has max == min, so range difference is 0."
+    ],
+    "explanation": "One of the most common C++ STL interview bugs is erasing by value on a multiset. Erasing the iterator from find() removes strictly one copy in O(log k).",
+    "edgeCases": [
+      "Duplicate values exiting window",
+      "k = 1",
+      "k = n",
+      "Full 2e9 range requiring 64-bit subtraction"
+    ],
+    "xpReward": 35,
+    "displayOrder": 31,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "python",
+      "java"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\n#include <set>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, k;\n    if (!(cin >> n >> k)) return 0;\n    vector<long long> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    multiset<long long> ms;\n    bool first = true;\n    for (int i = 0; i < n; i++) {\n        ms.insert(a[i]);\n        if (i >= k) ms.erase(ms.find(a[i - k]));\n        if (i >= k - 1) {\n            if (!first) cout << ' ';\n            cout << (*ms.rbegin() - *ms.begin());\n            first = false;\n        }\n    }\n    cout << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <set>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, k;\n    if (!(cin >> n >> k)) return 0;\n    vector<long long> a(n);\n    for (int i = 0; i < n; i++) cin >> a[i];\n    multiset<long long> ms;\n    bool first = true;\n    for (int i = 0; i < n; i++) {\n        ms.insert(a[i]);\n        if (i >= k) ms.erase(ms.find(a[i - k]));\n        if (i >= k - 1) {\n            if (!first) cout << ' ';\n            cout << (*ms.rbegin() - *ms.begin());\n            first = false;\n        }\n    }\n    cout << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6 3\n1 3 -1 -3 5 3",
+        "expectedOutput": "4 6 8 8",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4 1\n10 -2 5 5",
+        "expectedOutput": "0 0 0 0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5 5\n-1000000000 0 1000000000 5 -5",
+        "expectedOutput": "2000000000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 2\n4 4 4 4 4",
+        "expectedOutput": "0 0 0 0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6 4\n10 9 8 7 6 5",
+        "expectedOutput": "3 3 3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6 3\n5 5 1 5 5 5",
+        "expectedOutput": "4 4 4 0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 2\n-1000000000 1000000000 -1000000000",
+        "expectedOutput": "2000000000 2000000000",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-018",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-raii-resource-guard-trace",
+    "title": "RAII Scope Guard Acquire and Release Trace",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "Memory & RAII",
+    "subtopic": "Deterministic Destruction",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "BEU",
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (C++ RAII)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Deterministic Destruction",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(total acquisitions)",
+    "spaceComplexity": "O(max active resources)",
+    "approachSummary": "Maintain a vector of vectors representing active scope frames; always keep a base global frame at index 0; pop each frame backward on EXIT or THROW.",
+    "statement": "Preparation: BEU Semester Practice · Interview Frequently Tested Concept\nProvenance: Original interview-style practice (C++ RAII)\n\nSimulate C++ RAII lexical scope lifetime. Read commands: ENTER (push new scope frame), ACQUIRE name (construct resource inside current scope; print ACQ <name>), EXIT (unwind current scope, destroying its resources in reverse acquisition order; print REL <name>), THROW (unwind ALL active scopes back to top-level in LIFO order, printing REL <name> for each).",
+    "constraintsText": "1 <= q <= 50000; nested depth <= q.",
+    "inputFormat": "Line 1: q. Next q lines: ENTER, ACQUIRE name, EXIT, or THROW.",
+    "outputFormat": "Chronological ACQ/REL log lines; if no events emitted print NONE.",
+    "sampleInput": "7\nENTER\nACQUIRE db\nENTER\nACQUIRE lock\nEXIT\nACQUIRE file\nEXIT",
+    "sampleOutput": "ACQ db\nACQ lock\nREL lock\nACQ file\nREL file\nREL db",
+    "sampleExplanations": [
+      "Inner EXIT releases lock; outer EXIT releases file then db (strict LIFO).",
+      "THROW unwinds every open scope, releasing b then a."
+    ],
+    "explanation": "Deterministic stack unwinding (RAII) is why C++ does not leak file handles or mutexes when exceptions propagate.",
+    "edgeCases": [
+      "EXIT on empty/top frame",
+      "Multiple resources inside one scope released in reverse order",
+      "THROW clears all open scopes",
+      "No logs -> NONE"
+    ],
+    "xpReward": 35,
+    "displayOrder": 32,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "python",
+      "java"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q;\n    if (!(cin >> q)) return 0;\n    vector<vector<string>> scopes(1);\n    string cmd, name;\n    bool printed = false;\n    while (q--) {\n        cin >> cmd;\n        if (cmd == \"ENTER\") scopes.emplace_back();\n        else if (cmd == \"ACQUIRE\") {\n            cin >> name;\n            scopes.back().push_back(name);\n            cout << \"ACQ \" << name << '\\n'; printed = true;\n        } else if (cmd == \"EXIT\") {\n            if (scopes.size() > 1) {\n                auto &top = scopes.back();\n                for (int i = (int)top.size() - 1; i >= 0; i--) {\n                    cout << \"REL \" << top[i] << '\\n'; printed = true;\n                }\n                scopes.pop_back();\n            }\n        } else if (cmd == \"THROW\") {\n            while (!scopes.empty()) {\n                auto &top = scopes.back();\n                for (int i = (int)top.size() - 1; i >= 0; i--) {\n                    cout << \"REL \" << top[i] << '\\n'; printed = true;\n                }\n                scopes.pop_back();\n            }\n            scopes.emplace_back();\n        }\n    }\n    if (!printed) cout << \"NONE\\n\";\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int q;\n    if (!(cin >> q)) return 0;\n    vector<vector<string>> scopes(1);\n    string cmd, name;\n    bool printed = false;\n    while (q--) {\n        cin >> cmd;\n        if (cmd == \"ENTER\") scopes.emplace_back();\n        else if (cmd == \"ACQUIRE\") {\n            cin >> name;\n            scopes.back().push_back(name);\n            cout << \"ACQ \" << name << '\\n'; printed = true;\n        } else if (cmd == \"EXIT\") {\n            if (scopes.size() > 1) {\n                auto &top = scopes.back();\n                for (int i = (int)top.size() - 1; i >= 0; i--) {\n                    cout << \"REL \" << top[i] << '\\n'; printed = true;\n                }\n                scopes.pop_back();\n            }\n        } else if (cmd == \"THROW\") {\n            while (!scopes.empty()) {\n                auto &top = scopes.back();\n                for (int i = (int)top.size() - 1; i >= 0; i--) {\n                    cout << \"REL \" << top[i] << '\\n'; printed = true;\n                }\n                scopes.pop_back();\n            }\n            scopes.emplace_back();\n        }\n    }\n    if (!printed) cout << \"NONE\\n\";\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nENTER\nACQUIRE db\nENTER\nACQUIRE lock\nEXIT\nACQUIRE file\nEXIT",
+        "expectedOutput": "ACQ db\nACQ lock\nREL lock\nACQ file\nREL file\nREL db",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nENTER\nACQUIRE a\nENTER\nACQUIRE b\nTHROW",
+        "expectedOutput": "ACQ a\nACQ b\nREL b\nREL a",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nENTER\nEXIT",
+        "expectedOutput": "NONE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6\nACQUIRE root\nENTER\nACQUIRE r1\nACQUIRE r2\nTHROW\nEXIT",
+        "expectedOutput": "ACQ root\nACQ r1\nACQ r2\nREL r2\nREL r1\nREL root",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nEXIT\nEXIT\nTHROW\nENTER",
+        "expectedOutput": "NONE",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\nENTER\nACQUIRE x\nENTER\nACQUIRE y\nEXIT\nTHROW",
+        "expectedOutput": "ACQ x\nACQ y\nREL y\nREL x",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nACQUIRE a\nACQUIRE b\nACQUIRE c\nTHROW\nACQUIRE d",
+        "expectedOutput": "ACQ a\nACQ b\nACQ c\nREL c\nREL b\nREL a\nACQ d",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-019",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-bitset-subset-sum-check",
+    "title": "Fast Subset Sum Queries Using std::bitset",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "Dynamic Programming & STL",
+    "subtopic": "Bitset DP Optimization",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Subset Sum Optimization)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Dynamic Programming",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Bitset DP Optimization",
+    "interviewPatterns": [
+      "Dynamic Programming",
+      "Bit Manipulation"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(n * Smax / 64 + q)",
+    "spaceComplexity": "O(Smax / 8) bytes",
+    "approachSummary": "Initialize bitset<100001> dp; dp[0] = 1; and for each value x update dp |= (dp << x).",
+    "statement": "Preparation: GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Subset Sum Optimization)\n\nGiven n non-negative integers and q target queries S, answer YES if some subset of the n integers sums exactly to S, else NO. Use std::bitset to achieve O(n * Smax / 64) word-parallel DP transitions.",
+    "constraintsText": "1 <= n <= 500; 0 <= a[i] <= 200; 0 <= S <= 100000; 1 <= q <= 10000.",
+    "inputFormat": "Line 1: n q. Line 2: n non-negative integers. Next q lines: target S.",
+    "outputFormat": "YES or NO per query.",
+    "sampleInput": "4 4\n3 5 7 10\n0\n12\n9\n25",
+    "sampleOutput": "YES\nYES\nNO\nYES",
+    "sampleExplanations": [
+      "0 via empty subset (YES); 12 = 5+7 (YES); 9 unreachable (NO); 25 = 3+5+7+10 (YES).",
+      "Only 0, 4, 6, 10 are reachable."
+    ],
+    "explanation": "Bitset shift-OR executes 64 boolean DP transitions in a single CPU instruction, speeding up classic subset-sum DP by roughly 64x.",
+    "edgeCases": [
+      "Target S = 0 (always YES)",
+      "Element equal to 0",
+      "Powers of 2 forming contiguous range",
+      "Target exceeding total sum"
+    ],
+    "xpReward": 35,
+    "displayOrder": 33,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "python"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <bitset>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    static bitset<100005> dp;\n    dp.set(0);\n    for (int i = 0; i < n; i++) {\n        int x; cin >> x;\n        dp |= (dp << x);\n    }\n    while (q--) {\n        int s; cin >> s;\n        cout << (s >= 0 && s <= 100000 && dp.test((size_t)s) ? \"YES\\n\" : \"NO\\n\");\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <bitset>\nusing namespace std;\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    static bitset<100005> dp;\n    dp.set(0);\n    for (int i = 0; i < n; i++) {\n        int x; cin >> x;\n        dp |= (dp << x);\n    }\n    while (q--) {\n        int s; cin >> s;\n        cout << (s >= 0 && s <= 100000 && dp.test((size_t)s) ? \"YES\\n\" : \"NO\\n\");\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 4\n3 5 7 10\n0\n12\n9\n25",
+        "expectedOutput": "YES\nYES\nNO\nYES",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 3\n4 6\n5\n6\n10",
+        "expectedOutput": "NO\nYES\nYES",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 3\n0\n0\n1\n2",
+        "expectedOutput": "YES\nNO\nNO",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5 4\n1 2 4 8 16\n15\n31\n32\n0",
+        "expectedOutput": "YES\nYES\nNO\nYES",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4 3\n50 50 50 50\n100\n150\n125",
+        "expectedOutput": "YES\nYES\nNO",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 3\n200 200 200\n600\n400\n1",
+        "expectedOutput": "YES\nYES\nNO",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "6 3\n7 11 13 17 19 23\n40\n90\n1",
+        "expectedOutput": "YES\nYES\nNO",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-020",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-custom-hash-pair-counter",
+    "title": "Distinct Grid Coordinates via Custom Hash Functor",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "STL Hashing",
+    "subtopic": "Custom Hasher for pair<int,int>",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "INTERVIEW"
+    ],
+    "provenanceType": "ORIGINAL_INTERVIEW_PRACTICE",
+    "provenanceLabel": "Original interview-style practice (Custom Hash)",
+    "sourceName": "BEU Connect — OOP using C++ (100313) Syllabus Portal",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "100313",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Custom Hasher for pair<int,int>",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "ORIGINAL_STYLE",
+    "companyTags": [],
+    "timeComplexity": "O(n) average",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Implement a PairHash struct combining coordinates with splitmix64 bit mixing to avoid hash collisions in unordered_set<pair<long long, long long>, PairHash>.",
+    "statement": "Preparation: Interview Frequently Tested Concept\nProvenance: Original interview-style practice (Custom Hash)\n\nStarting at (0, 0), follow a movement string consisting of 'U', 'D', 'L', 'R'. Using a custom hash functor (e.g., splitmix64 mixing) with std::unordered_set<pair<long long, long long>>, count the total number of distinct coordinates visited (including the origin) and also print the maximum Manhattan distance reached from the origin.",
+    "constraintsText": "1 <= len(moves) <= 2 * 10^5.",
+    "inputFormat": "Single line string of moves (U, D, L, R).",
+    "outputFormat": "<distinct_visited> <max_manhattan>",
+    "sampleInput": "URDL",
+    "sampleOutput": "4 2",
+    "sampleExplanations": [
+      "Path visits (0,0)->(0,1)->(1,1)->(1,0)->(0,0): 4 distinct cells, max Manhattan distance = 2 at (1,1).",
+      "Visits 9 distinct cells ending at (4,4) with max Manhattan distance = 8."
+    ],
+    "explanation": "C++'s standard library intentionally omits std::hash<std::pair<T, U>>. Naive XOR hashing (h1 ^ h2) collapses symmetric coordinates like (x, x) into bucket 0; proper bit mixing prevents adversarial blowups.",
+    "edgeCases": [
+      "Closing loop returning to origin",
+      "Back-and-forth oscillation",
+      "Symmetric (x, x) coordinates",
+      "Single move"
+    ],
+    "xpReward": 35,
+    "displayOrder": 34,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "c",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <unordered_set>\n#include <string>\n#include <cstdlib>\n#include <algorithm>\n#include <cstdint>\nusing namespace std;\nstruct PairHash {\n    static uint64_t mix(uint64_t x) {\n        x += 0x9e3779b97f4a7c15ULL;\n        x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n        x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n        return x ^ (x >> 31);\n    }\n    size_t operator()(const pair<long long, long long> &p) const {\n        return (size_t)(mix((uint64_t)p.first) ^ mix((uint64_t)p.second + 0x517cc1b727220a95ULL));\n    }\n};\nint main() {\n    string s;\n    if (!(cin >> s)) return 0;\n    unordered_set<pair<long long, long long>, PairHash> vis;\n    long long x = 0, y = 0, best = 0;\n    vis.insert({0, 0});\n    for (char ch : s) {\n        if (ch == 'U') y++;\n        else if (ch == 'D') y--;\n        else if (ch == 'L') x--;\n        else if (ch == 'R') x++;\n        vis.insert({x, y});\n        best = max(best, llabs(x) + llabs(y));\n    }\n    cout << vis.size() << ' ' << best << '\\n';\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <unordered_set>\n#include <string>\n#include <cstdlib>\n#include <algorithm>\n#include <cstdint>\nusing namespace std;\nstruct PairHash {\n    static uint64_t mix(uint64_t x) {\n        x += 0x9e3779b97f4a7c15ULL;\n        x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n        x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n        return x ^ (x >> 31);\n    }\n    size_t operator()(const pair<long long, long long> &p) const {\n        return (size_t)(mix((uint64_t)p.first) ^ mix((uint64_t)p.second + 0x517cc1b727220a95ULL));\n    }\n};\nint main() {\n    string s;\n    if (!(cin >> s)) return 0;\n    unordered_set<pair<long long, long long>, PairHash> vis;\n    long long x = 0, y = 0, best = 0;\n    vis.insert({0, 0});\n    for (char ch : s) {\n        if (ch == 'U') y++;\n        else if (ch == 'D') y--;\n        else if (ch == 'L') x--;\n        else if (ch == 'R') x++;\n        vis.insert({x, y});\n        best = max(best, llabs(x) + llabs(y));\n    }\n    cout << vis.size() << ' ' << best << '\\n';\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "URDL",
+        "expectedOutput": "4 2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "UUUURRRR",
+        "expectedOutput": "9 8",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "U",
+        "expectedOutput": "2 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "LR",
+        "expectedOutput": "2 1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "UDLRUDLR",
+        "expectedOutput": "3 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "UUDDLLRR",
+        "expectedOutput": "5 2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "RRRRDDDDLLLLUUUU",
+        "expectedOutput": "16 8",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "URURDRDL",
+        "expectedOutput": "9 4",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-S21-CPP-021",
+    "packId": "stage21-master-bank",
+    "slug": "cpp-dsu-template-components",
+    "title": "Disjoint Set Union With Dynamic Component Queries",
+    "subjectSlug": "cpp",
+    "topicSlug": null,
+    "topicLabel": "Graphs & DSU",
+    "subtopic": "Path Compression & Union by Size",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "prepCategories": [
+      "GATE",
+      "INTERVIEW"
+    ],
+    "provenanceType": "GATE_CONCEPT_PRACTICE",
+    "provenanceLabel": "GATE Concept Practice (Disjoint Set Union)",
+    "sourceName": "GATE 2026 CS Syllabus (IIT Guwahati)",
+    "sourceUrl": "https://gate2026.iitg.ac.in/",
+    "beuSemester": null,
+    "beuSubjectCode": null,
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": "Graphs",
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": "CONCEPT_PRACTICE",
+    "algorithmicConcept": "Path Compression & Union by Size",
+    "interviewPatterns": [
+      "Graphs"
+    ],
+    "companyTagStatus": "COMMON_PATTERN",
+    "companyTags": [],
+    "timeComplexity": "O(q * alpha(n))",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Store parent[] and sz[] vectors; flatten chains recursively/iteratively in find(), always attach smaller tree under larger root, and decrement components count only when merging distinct roots.",
+    "statement": "Preparation: GATE Concept Practice · Interview Frequently Tested Concept\nProvenance: GATE Concept Practice (Disjoint Set Union)\n\nMaintain n nodes (1..n) using a Disjoint Set Union (Union-Find) data structure with path compression and union by size. Process q commands: UNION u v, SAME u v (prints YES/NO), SIZE u (prints size of u's component), COUNT (prints current number of connected components).",
+    "constraintsText": "1 <= n, q <= 10^5; 1 <= u, v <= n.",
+    "inputFormat": "Line 1: n q. Next q lines: commands.",
+    "outputFormat": "One line per SAME, SIZE, or COUNT command.",
+    "sampleInput": "5 7\nCOUNT\nUNION 1 2\nUNION 2 3\nSAME 1 3\nSIZE 1\nUNION 1 3\nCOUNT",
+    "sampleOutput": "5\nYES\n3\n3",
+    "sampleExplanations": [
+      "Initially 5 components; merging 1-2-3 yields 3 components of sizes {3,1,1}; duplicate UNION 1 3 changes nothing.",
+      "Single isolated node has 1 component of size 1."
+    ],
+    "explanation": "Combining path compression with union by size bounds every operation to amortized inverse Ackermann time O(alpha(n)), effectively constant for all realistic inputs.",
+    "edgeCases": [
+      "Self-union UNION u u",
+      "Redundant union of already connected nodes",
+      "Single node n=1",
+      "Chained unions"
+    ],
+    "xpReward": 35,
+    "displayOrder": 35,
+    "published": true,
+    "acceptedLanguages": [
+      "cpp",
+      "c",
+      "java",
+      "python",
+      "javascript"
+    ],
+    "referenceLanguage": "cpp",
+    "referenceSolution": "#include <iostream>\n#include <vector>\n#include <string>\n#include <numeric>\n#include <utility>\nusing namespace std;\nclass DSU {\n    vector<int> p, sz;\n    int comps;\npublic:\n    explicit DSU(int n) : p(n + 1), sz(n + 1, 1), comps(n) { iota(p.begin(), p.end(), 0); }\n    int find(int x) { return p[x] == x ? x : p[x] = find(p[x]); }\n    void unite(int a, int b) {\n        a = find(a); b = find(b);\n        if (a == b) return;\n        if (sz[a] < sz[b]) swap(a, b);\n        p[b] = a; sz[a] += sz[b]; comps--;\n    }\n    bool same(int a, int b) { return find(a) == find(b); }\n    int compSize(int a) { return sz[find(a)]; }\n    int count() const { return comps; }\n};\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    DSU dsu(n); string op;\n    while (q--) {\n        cin >> op;\n        if (op == \"UNION\") { int u, v; cin >> u >> v; dsu.unite(u, v); }\n        else if (op == \"SAME\") { int u, v; cin >> u >> v; cout << (dsu.same(u, v) ? \"YES\\n\" : \"NO\\n\"); }\n        else if (op == \"SIZE\") { int u; cin >> u; cout << dsu.compSize(u) << '\\n'; }\n        else if (op == \"COUNT\") { cout << dsu.count() << '\\n'; }\n    }\n    return 0;\n}\n",
+    "referenceSolutions": {
+      "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <numeric>\n#include <utility>\nusing namespace std;\nclass DSU {\n    vector<int> p, sz;\n    int comps;\npublic:\n    explicit DSU(int n) : p(n + 1), sz(n + 1, 1), comps(n) { iota(p.begin(), p.end(), 0); }\n    int find(int x) { return p[x] == x ? x : p[x] = find(p[x]); }\n    void unite(int a, int b) {\n        a = find(a); b = find(b);\n        if (a == b) return;\n        if (sz[a] < sz[b]) swap(a, b);\n        p[b] = a; sz[a] += sz[b]; comps--;\n    }\n    bool same(int a, int b) { return find(a) == find(b); }\n    int compSize(int a) { return sz[find(a)]; }\n    int count() const { return comps; }\n};\nint main() {\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n, q;\n    if (!(cin >> n >> q)) return 0;\n    DSU dsu(n); string op;\n    while (q--) {\n        cin >> op;\n        if (op == \"UNION\") { int u, v; cin >> u >> v; dsu.unite(u, v); }\n        else if (op == \"SAME\") { int u, v; cin >> u >> v; cout << (dsu.same(u, v) ? \"YES\\n\" : \"NO\\n\"); }\n        else if (op == \"SIZE\") { int u; cin >> u; cout << dsu.compSize(u) << '\\n'; }\n        else if (op == \"COUNT\") { cout << dsu.count() << '\\n'; }\n    }\n    return 0;\n}\n"
+    },
+    "starterTemplates": {
+      "cpp": "#include <iostream>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n    // Write your C++ solution\n    return 0;\n}\n",
+      "c": "#include <stdio.h>\n\nint main(void) {\n    /* Write your C solution */\n    return 0;\n}\n",
+      "java": "import java.util.*;\nimport java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Write your Java 21 solution\n    }\n}\n",
+      "python": "import sys\n\ndef solve():\n    data = sys.stdin.read()\n    # Write your Python 3 solution\n\nif __name__ == '__main__':\n    solve()\n",
+      "javascript": "'use strict';\nconst fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\n// Write your JavaScript (Node.js) solution\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5 7\nCOUNT\nUNION 1 2\nUNION 2 3\nSAME 1 3\nSIZE 1\nUNION 1 3\nCOUNT",
+        "expectedOutput": "5\nYES\n3\n3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 3\nCOUNT\nSIZE 1\nSAME 1 1",
+        "expectedOutput": "1\n1\nYES",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 5\nUNION 1 2\nUNION 3 4\nCOUNT\nUNION 2 3\nSIZE 4",
+        "expectedOutput": "2\n4",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6 4\nSAME 1 6\nUNION 6 1\nSAME 1 6\nCOUNT",
+        "expectedOutput": "NO\nYES\n5",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5 6\nUNION 1 1\nCOUNT\nUNION 1 5\nUNION 5 2\nSIZE 2\nCOUNT",
+        "expectedOutput": "5\n3\n3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 3\nUNION 1 2\nUNION 2 3\nCOUNT",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "10 4\nUNION 1 2\nUNION 3 4\nUNION 5 6\nCOUNT",
+        "expectedOutput": "7",
+        "sample": false,
+        "orderIndex": 7
+      }
+    ]
+  }
+]

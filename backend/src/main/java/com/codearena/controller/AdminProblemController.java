@@ -8,9 +8,11 @@ import com.codearena.dto.AdminTestCaseDto;
 import com.codearena.dto.AdminTestCaseRequest;
 import com.codearena.dto.PagedResponse;
 import com.codearena.dto.ProblemBankImportReport;
+import com.codearena.dto.Stage21ImportReport;
 import com.codearena.entity.Difficulty;
 import com.codearena.service.AdminProblemService;
 import com.codearena.service.Stage20ProblemBankImportService;
+import com.codearena.service.Stage21ProblemBankImportService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,13 +39,16 @@ public class AdminProblemController {
 
 	private final AdminProblemService problemService;
 	private final Stage20ProblemBankImportService problemBankImportService;
+	private final Stage21ProblemBankImportService stage21ProblemBankImportService;
 
 	public AdminProblemController(
 			AdminProblemService problemService,
-			Stage20ProblemBankImportService problemBankImportService
+			Stage20ProblemBankImportService problemBankImportService,
+			Stage21ProblemBankImportService stage21ProblemBankImportService
 	) {
 		this.problemService = problemService;
 		this.problemBankImportService = problemBankImportService;
+		this.stage21ProblemBankImportService = stage21ProblemBankImportService;
 	}
 
 	@GetMapping
@@ -129,5 +134,13 @@ public class AdminProblemController {
 	@PostMapping("/import-stage20")
 	public ResponseEntity<ProblemBankImportReport> importStage20Bank(Authentication authentication) {
 		return ResponseEntity.ok(problemBankImportService.importStage20Bank(authentication.getName()));
+	}
+
+	@PostMapping("/import-stage21")
+	public ResponseEntity<Stage21ImportReport> importStage21Bank(
+			@RequestParam(defaultValue = "false") boolean dryRun,
+			Authentication authentication
+	) {
+		return ResponseEntity.ok(stage21ProblemBankImportService.importStage21Bank(authentication.getName(), dryRun));
 	}
 }

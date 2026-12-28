@@ -22,10 +22,17 @@ export async function fetchSubjects() {
 }
 
 /**
- * Fetches published problems for a subject slug with optional difficulty, topicSlug, and prep filters:
- * GET /api/subjects/{slug}/problems(?difficulty=EASY|MEDIUM|HARD&topicSlug=...&prep=BEU|GATE|INTERVIEW)
+ * Fetches published problems for a subject slug with optional difficulty, topicSlug, prep,
+ * interview pattern, BEU semester, and BEU subject code filters:
+ * GET /api/subjects/{slug}/problems
  */
-export async function fetchSubjectProblems(slug, difficulty = 'ALL', topicSlug = '', prep = 'ALL') {
+export async function fetchSubjectProblems(
+  slug,
+  difficulty = 'ALL',
+  topicSlug = '',
+  prep = 'ALL',
+  { pattern = '', semester = '', subjectCode = '' } = {},
+) {
   const normalizedDifficulty = normalizeDifficultyFilter(difficulty);
   const params = {};
   if (normalizedDifficulty !== 'ALL') {
@@ -36,6 +43,15 @@ export async function fetchSubjectProblems(slug, difficulty = 'ALL', topicSlug =
   }
   if (prep && String(prep).trim() && String(prep).trim().toUpperCase() !== 'ALL') {
     params.prep = String(prep).trim().toUpperCase();
+  }
+  if (pattern && String(pattern).trim()) {
+    params.pattern = String(pattern).trim();
+  }
+  if (semester && String(semester).trim()) {
+    params.semester = String(semester).trim();
+  }
+  if (subjectCode && String(subjectCode).trim()) {
+    params.subjectCode = String(subjectCode).trim();
   }
 
   try {

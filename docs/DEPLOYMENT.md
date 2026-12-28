@@ -4,24 +4,27 @@ This guide describes how to deploy CodeArena publicly with:
 
 - **Backend**: **Northflank** (Docker + Java 21 + Spring Boot 3.5.16)
 - **Frontend**: **Cloudflare Pages** (React 19 + Vite 8 + Tailwind CSS 4 SPA)
-- **Database**: **TiDB Cloud Starter** (`codearena_db`, TLS `VERIFY_IDENTITY`, Flyway `V1`–`V8`)
-- **Code Execution (OnlineCompiler.io / Judge0-Compatible API)**: Integrated server-side (`Judge0CodeExecutionEngine`) targeting `https://api.onlinecompiler.io/api/judge0`, **disabled by default** (`JUDGE0_ENABLED=false`) so `/api/problems/{slug}/run` and `/api/problems/{slug}/submit` cleanly return HTTP `503` until live execution is explicitly approved, rotated, and verified.
+- **Database**: **TiDB Cloud Starter** (`codearena_db`, TLS `VERIFY_IDENTITY`, Flyway `V1`–`V14`)
+- **Code Execution (OnlineCompiler.io / Judge0-Compatible API)**: Integrated server-side (`Judge0CodeExecutionEngine`) targeting `https://api.onlinecompiler.io/api/judge0`, **disabled by default** (`JUDGE0_ENABLED=false`, `EXECUTION_QUEUE_WORKER_ENABLED=false`, `SQL_RUNNER_ENABLED=false`). The public UI reads `GET /api/execution/capabilities` and disables Run/Submit honestly until isolated remote runners are explicitly approved, configured, and security-tested.
 
 ---
 
 ## 1. Pre-Release Checklist
 
-1. **DO NOT execute `V6__remove_verification_dummy_students.sql` against production TiDB** until both accounts (`'verify_1797066394'`, `'fe_int_1797066907'`) and the production Flyway migration state are explicitly verified as disposable.
-2. **Treat any previously shared OnlineCompiler API key as exposed.** Rotate/revoke it in the OnlineCompiler dashboard and verify plan quotas/limits before enabling `JUDGE0_ENABLED=true`.
-3. **Owner Legal Input Required:** Supply `VITE_MAINTAINER_NAME` and `VITE_GOVERNING_JURISDICTION` in Cloudflare Pages before public launch to replace the visible `[... — Owner Input Required]` review placeholders on `/privacy` and `/terms`.
-4. Confirm no `.env` files, secrets, API keys, or local logs are staged for Git commit.
-5. Confirm you have committed and pushed the audited release to `https://github.com/Aryan5309/codearena` (`main`).
+1. **Run the read-only TiDB audit FIRST** using `STAGE21_PRODUCTION_READ_ONLY_AUDIT.sql` and `STAGE21_DATABASE_AUDIT_GUIDE.md`. Confirm `flyway_schema_history` shows every existing migration succeeded before deploying code containing `V14`.
+2. **Take a TiDB Cloud snapshot/backup** of `codearena_db` before deploying.
+3. **DO NOT execute `V6__remove_verification_dummy_students.sql` against production TiDB** until both accounts (`'verify_1797066394'`, `'fe_int_1797066907'`) and the production Flyway migration state are explicitly verified as disposable.
+4. **Keep execution flags OFF for public beta launch** (`JUDGE0_ENABLED=false`, `EXECUTION_QUEUE_WORKER_ENABLED=false`, `SQL_RUNNER_ENABLED=false`). Treat any previously shared OnlineCompiler API key as exposed and rotate it before enabling `JUDGE0_ENABLED=true`.
+5. **Owner Legal Input Required:** Supply `VITE_MAINTAINER_NAME` and `VITE_GOVERNING_JURISDICTION` in Cloudflare Pages before public launch to replace the visible `[... — Owner Input Required]` review placeholders on `/privacy` and `/terms`.
+6. Confirm no `.env` files, secrets, API keys, local logs, or stray untracked assets are staged for Git commit.
+7. Confirm you have committed and pushed the audited release to `https://github.com/Aryan5309/codearena` (`main`).
 
 ---
 
 ## 2. Database Preparation (TiDB Cloud Starter)
 
-1. Use your existing `codearena_db` database and allow Flyway to apply migrations `V1`–`V8` on startup (including `V7` admin/notifications/announcements and `V8` persistent `refresh_tokens`).
+1. Use your existing `codearena_db` database and allow Flyway to apply migrations `V1`–`V14` on startup **only after** verifying `flyway_schema_history` via `STAGE21_PRODUCTION_READ_ONLY_AUDIT.sql` and taking a backup.
+2. The Stage 21 question-bank importer (`Stage21ProblemBankImportService`) intentionally blocks TiDB Cloud / remote hosts and `prod`/`production` profiles. Do **not** bypass that guard—perform any production question-bank import as a separately approved, reviewed rollout step after verifying schema state and dry-run counts.
 2. Never hardcode database credentials in Git, `application.properties`, or `VITE_` frontend variables.
 3. Connection string enforced in `application.properties`:
    ```text
@@ -75,7 +78,9 @@ See `backend/.env.example` for reference (never commit real values):
 | `AUTH_CSRF_HEADER_REQUIRED` | `true` *(enforces `X-Requested-With` + `Origin`/`Referer` checks on cookie endpoints)* |
 | `CORS_ALLOWED_ORIGINS` | Exact Cloudflare Pages HTTPS origin, e.g. `https://codearena.pages.dev` *(no trailing slash)* |
 | `LEADERBOARD_DEMO_ENABLED` | `false` *(must remain `false` in production)* |
-| `JUDGE0_ENABLED` | `false` *(safe default; keep `false` until key rotation and provider verification are complete)* |
+| `JUDGE0_ENABLED` | `false` *(safe default; keep `false` until isolated runner, key rotation, and provider verification are complete)* |
+| `EXECUTION_QUEUE_WORKER_ENABLED` | `false` *(safe default; durable submission queue worker stays paused until runner is enabled)* |
+| `SQL_RUNNER_ENABLED` | `false` *(safe default; keep `false` until isolated remote sql-runner is deployed and audited)* |
 | `ONLINECOMPILER_BASE_URL` | `https://api.onlinecompiler.io/api/judge0` *(fallback alias: `JUDGE0_BASE_URL`)* |
 | `ONLINECOMPILER_API_KEY` | Rotated OnlineCompiler API key *(secret; backend-only; exclusive env var for `judge0.api-key`)* |
 | `JUDGE0_API_KEY_HEADER` | `X-Auth-Token` |
@@ -84,7 +89,7 @@ See `backend/.env.example` for reference (never commit real values):
 | `RATE_LIMIT_FORWARDED_HEADER_NAME` | `X-Forwarded-For` default; use `X-Envoy-External-Address` on Northflank public HTTP/S ingress |
 | `RATE_LIMIT_TRUSTED_PROXIES` | Comma-separated trusted proxy IP/CIDR entries *(leave empty while forwarding trust is `false`)* |
 
-**Flyway Migration Reference (`V1`–`V8`):**
+**Flyway Migration Reference (`V1`–`V14`):**
 - `V1__init_schema.sql` — `subjects`, `problems`, `test_cases`
 - `V2__seed_subjects.sql` — 11 initial subjects
 - `V3__seed_initial_problems.sql` — 10 initial problems (5 DSA, 5 Java), 10 sample + 20 hidden test cases
@@ -93,6 +98,12 @@ See `backend/.env.example` for reference (never commit real values):
 - `V6__remove_verification_dummy_students.sql` — deletes `'verify_1797066394'` and `'fe_int_1797066907'` *(DO NOT run against production until both accounts are confirmed disposable)*
 - `V7__stage14_admin_notifications_announcements.sql` — admin/notification/announcement columns & tables (`announcements`, `notifications`, `admin_audit_logs`)
 - `V8__create_refresh_tokens_table.sql` — persistent `refresh_tokens` table for rotation & revocation
+- `V9__create_submission_jobs_table.sql` — durable async submission job queue & provider state tables
+- `V10__queue_safety_fencing_and_idempotency.sql` — queue fencing, idempotency keys, and lease safety constraints
+- `V11__topics_and_mcq_foundation.sql` — `topics`, `mcq_questions`, quiz attempts, and solve tables
+- `V12__seed_topics_and_mcqs.sql` — seeded curriculum topics and 150 MCQs
+- `V13__sql_challenge_foundation.sql` — `sql_challenges`, `sql_test_cases`, `sql_submissions`, `user_sql_solves`
+- `V14__problem_metadata_and_prep_tracks.sql` — additive `problem_metadata` table for BEU/GATE/Interview tracks & provenance
 
 Optional rate-limit and execution tuning variables (`RATE_LIMIT_LOGIN_*`, `RATE_LIMIT_REGISTER_*`, `RATE_LIMIT_RUN_*`, `RATE_LIMIT_SUBMIT_*`, `RATE_LIMIT_MAX_BUCKETS`, `JUDGE0_*_TIMEOUT_MS`, `JUDGE0_MAX_*`) keep safe defaults in `application.properties`.
 
@@ -156,9 +167,10 @@ Note: Rate-limit buckets are stored in JVM memory (`ConcurrentHashMap`, capped a
 1. Push the audited release commit to `main` on `https://github.com/Aryan5309/codearena`.
 2. Deploy Northflank backend first; verify:
    - `GET https://<backend>/api/health` returns HTTP `200` `{"status":"UP","message":"CodeArena backend is running"}`.
+   - `GET https://<backend>/api/execution/capabilities` returns HTTP `200` with `codeExecutionEnabled: false`, `submissionQueueEnabled: false`, `sqlExecutionEnabled: false`, zero secrets.
    - `GET https://<backend>/api/db-test` returns HTTP `401` when unauthenticated and HTTP `403` for a `STUDENT` token.
    - `GET https://<backend>/api/leaderboard` contains zero demo profiles.
-3. Deploy Cloudflare Pages frontend with `VITE_API_BASE_URL` set.
+3. Deploy Cloudflare Pages frontend with `VITE_API_BASE_URL` (and `VITE_MAINTAINER_NAME` + `VITE_GOVERNING_JURISDICTION`) set.
 4. Set Northflank `CORS_ALLOWED_ORIGINS` to the exact Cloudflare Pages HTTPS origin and redeploy/restart.
-5. Smoke-test end-to-end: registration, login (with and without Remember Me), reload persistence, cross-tab logout, subject catalogue, `/home#domains` mobile navigation, legal footer links, and admin dashboard access (`ROLE_ADMIN` promoted in TiDB via SQL, never via public sign-up).
-6. Keep `JUDGE0_ENABLED=false` until OnlineCompiler key rotation, free/paid plan quotas, and all 5 languages (`Java`, `C`, `C++`, `Python`, `JavaScript`) are verified live.
+5. Smoke-test end-to-end: registration, login (with and without Remember Me), reload persistence, cross-tab logout, subject catalogue, C / Java OOP / Python / HTML / CSS workspace previews, `/home#domains` mobile navigation, legal footer links (zero placeholder brackets), and admin dashboard access (`ROLE_ADMIN` promoted in TiDB via SQL, never via public sign-up).
+6. Keep `JUDGE0_ENABLED=false`, `EXECUTION_QUEUE_WORKER_ENABLED=false`, and `SQL_RUNNER_ENABLED=false` until isolated runners, key rotation, plan quotas, and all 5 executable languages (`Java`, `C`, `C++`, `Python`, `JavaScript`) plus SQL sandbox are security-audited and verified live.
