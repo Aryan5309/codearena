@@ -111,6 +111,14 @@ export async function updateAdminUserStatus(id, active) {
   return response.data;
 }
 
+export async function updateAdminUserRole(id, role) {
+  const response = await apiClient.patch(
+    `/api/admin/users/${encodeURIComponent(id)}/role`,
+    { role },
+  );
+  return response.data;
+}
+
 export async function fetchAdminSubmissions(params = {}) {
   const response = await apiClient.get('/api/admin/submissions', { params });
   return response.data;

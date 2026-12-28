@@ -27,6 +27,7 @@ import com.codearena.repository.UserRepository;
 import com.codearena.service.AuthService;
 import com.codearena.service.LeaderboardService;
 import com.codearena.service.PasswordResetService;
+import com.codearena.service.RegistrationOtpService;
 import com.codearena.service.ProblemService;
 import com.codearena.service.ProfileStatsService;
 import com.codearena.service.RefreshTokenService;
@@ -117,6 +118,9 @@ class SecurityFilterIntegrationTest {
 
 	@MockitoBean
 	private PasswordResetService passwordResetService;
+
+	@MockitoBean
+	private RegistrationOtpService registrationOtpService;
 
 	@MockitoBean
 	private SubmissionService submissionService;

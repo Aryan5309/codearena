@@ -53,13 +53,22 @@ public class RateLimitFilter extends OncePerRequestFilter {
 			HttpServletResponse response,
 			FilterChain filterChain
 	) throws ServletException, IOException {
-		if (!properties.isEnabled() || !HttpMethod.POST.matches(request.getMethod())) {
+		if (!properties.isEnabled()) {
 			filterChain.doFilter(request, response);
 			return;
 		}
 
+		String method = request.getMethod();
 		String path = resolveApplicationPath(request);
-		RateLimitPolicy policy = resolvePolicy(path);
+		RateLimitPolicy policy;
+		if (HttpMethod.GET.matches(method) && "/api/auth/check-username".equals(path)) {
+			policy = RateLimitPolicy.AUTH_CHECK_USERNAME;
+		} else if (HttpMethod.POST.matches(method)) {
+			policy = resolvePolicy(path);
+		} else {
+			filterChain.doFilter(request, response);
+			return;
+		}
 		if (policy == null) {
 			filterChain.doFilter(request, response);
 			return;
@@ -86,8 +95,14 @@ public class RateLimitFilter extends OncePerRequestFilter {
 		if ("/api/auth/login".equals(path)) {
 			return RateLimitPolicy.AUTH_LOGIN;
 		}
-		if ("/api/auth/register".equals(path)) {
+		if ("/api/auth/register".equals(path) || "/api/auth/register/request-otp".equals(path)) {
 			return RateLimitPolicy.AUTH_REGISTER;
+		}
+		if ("/api/auth/register/verify-otp".equals(path)) {
+			return RateLimitPolicy.AUTH_REGISTER_VERIFY_OTP;
+		}
+		if ("/api/support/contact".equals(path)) {
+			return RateLimitPolicy.SUPPORT_CONTACT;
 		}
 		if ("/api/auth/forgot-password".equals(path)) {
 			return RateLimitPolicy.AUTH_FORGOT_PASSWORD;

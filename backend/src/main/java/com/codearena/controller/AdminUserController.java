@@ -58,4 +58,15 @@ public class AdminUserController {
 				userService.updateUserStatus(authentication.getName(), id, request.active())
 		);
 	}
+
+	@PatchMapping("/{id}/role")
+	public ResponseEntity<AdminUserSummaryResponse> updateUserRole(
+			@PathVariable Long id,
+			@Valid @RequestBody com.codearena.dto.AdminUserRoleRequest request,
+			Authentication authentication
+	) {
+		return ResponseEntity.ok(
+				userService.updateUserRole(authentication.getName(), id, request.role())
+		);
+	}
 }

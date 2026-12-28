@@ -72,6 +72,17 @@ public class GlobalExceptionHandler {
 				));
 	}
 
+	@ExceptionHandler(AccountDeactivatedException.class)
+	public ResponseEntity<ApiErrorResponse> handleAccountDeactivated(AccountDeactivatedException ex) {
+		return ResponseEntity.status(HttpStatus.FORBIDDEN)
+				.body(new ApiErrorResponse(
+						HttpStatus.FORBIDDEN.value(),
+						HttpStatus.FORBIDDEN.getReasonPhrase(),
+						ex.getMessage(),
+						AccountDeactivatedException.ERROR_CODE
+				));
+	}
+
 	@ExceptionHandler(CsrfValidationException.class)
 	public ResponseEntity<ApiErrorResponse> handleCsrfFailure(CsrfValidationException ex) {
 		return ResponseEntity.status(HttpStatus.FORBIDDEN)

@@ -17,6 +17,8 @@ import com.codearena.service.AuthService;
 import com.codearena.service.PasswordResetService;
 import com.codearena.service.PasswordResetService.ForgotPasswordResult;
 import com.codearena.service.RefreshTokenService;
+import com.codearena.service.RegistrationOtpService;
+import com.codearena.service.RegistrationOtpService.RegistrationOtpResult;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -64,25 +66,60 @@ class AuthControllerTest {
 	private PasswordResetService passwordResetService;
 
 	@MockitoBean
+	private RegistrationOtpService registrationOtpService;
+
+	@MockitoBean
 	private UserRepository userRepository;
 
 	@Test
-	void registerReturns201WithJwtAndNeverExposesPasswordHash() throws Exception {
-		UserProfileResponse user = new UserProfileResponse(
-				1L, "Rohan Sharma", "rohan_cs25", "rohan@college.edu", UserRole.STUDENT, 0, Instant.now()
-		);
-		when(authService.register(any())).thenReturn(new AuthResponse("jwt-token", "Bearer", 900000L, user));
-		when(refreshTokenService.issueRefreshCookieForEmail("rohan@college.edu", false))
-				.thenReturn(ResponseCookie.from("codearena_refresh_token", "raw-refresh").httpOnly(true).path("/api/auth").build());
-
+	void legacyDirectRegisterIsBlockedToEnforceEmailOtpVerification() throws Exception {
 		mockMvc.perform(post("/api/auth/register")
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{
-								  "fullName": "Rohan Sharma",
-								  "username": "rohan_cs25",
-								  "email": "rohan@college.edu",
+								  "fullName": "Aryan Singh",
+								  "username": "aryan_cs25",
+								  "email": "aryan@college.edu",
 								  "password": "Password123!"
+								}
+								"""))
+				.andExpect(status().isForbidden())
+				.andExpect(jsonPath("$.code").value("EMAIL_OTP_REQUIRED"));
+	}
+
+	@Test
+	void registerOtpFlowReturns202Then201WithJwtAndNeverExposesPasswordHash() throws Exception {
+		when(registrationOtpService.requestRegistrationOtp(any())).thenReturn(
+				new RegistrationOtpResult("We've sent a verification code to your email address.", "aryan@college.edu", 600, 60)
+		);
+		UserProfileResponse user = new UserProfileResponse(
+				1L, "Aryan Singh", "aryan_cs25", "aryan@college.edu", UserRole.STUDENT, 0, Instant.now()
+		);
+		when(registrationOtpService.verifyRegistrationOtp("aryan@college.edu", "123456"))
+				.thenReturn(new AuthResponse("jwt-token", "Bearer", 900000L, user));
+		when(refreshTokenService.issueRefreshCookieForEmail("aryan@college.edu", false))
+				.thenReturn(ResponseCookie.from("codearena_refresh_token", "raw-refresh").httpOnly(true).path("/api/auth").build());
+
+		mockMvc.perform(post("/api/auth/register/request-otp")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{
+								  "fullName": "Aryan Singh",
+								  "username": "aryan_cs25",
+								  "email": "aryan@college.edu",
+								  "password": "Password123!"
+								}
+								"""))
+				.andExpect(status().isAccepted())
+				.andExpect(jsonPath("$.expiresInSeconds").value(600))
+				.andExpect(jsonPath("$.resendCooldownSeconds").value(60));
+
+		mockMvc.perform(post("/api/auth/register/verify-otp")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{
+								  "email": "aryan@college.edu",
+								  "otp": "123456"
 								}
 								"""))
 				.andExpect(status().isCreated())
@@ -94,7 +131,7 @@ class AuthControllerTest {
 
 	@Test
 	void registerReturns400OnInvalidInput() throws Exception {
-		mockMvc.perform(post("/api/auth/register")
+		mockMvc.perform(post("/api/auth/register/request-otp")
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{
@@ -111,16 +148,16 @@ class AuthControllerTest {
 
 	@Test
 	void registerReturns409OnDuplicateAccount() throws Exception {
-		when(authService.register(any()))
+		when(registrationOtpService.requestRegistrationOtp(any()))
 				.thenThrow(new DuplicateResourceException("An account with this email already exists."));
 
-		mockMvc.perform(post("/api/auth/register")
+		mockMvc.perform(post("/api/auth/register/request-otp")
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{
-								  "fullName": "Rohan Sharma",
-								  "username": "rohan_cs25",
-								  "email": "rohan@college.edu",
+								  "fullName": "Aryan Singh",
+								  "username": "aryan_cs25",
+								  "email": "aryan@college.edu",
 								  "password": "Password123!"
 								}
 								"""))
@@ -149,16 +186,16 @@ class AuthControllerTest {
 
 	@Test
 	void registerReturns409WithoutSqlDetailsOnDataIntegrityViolation() throws Exception {
-		when(authService.register(any()))
+		when(registrationOtpService.requestRegistrationOtp(any()))
 				.thenThrow(new DataIntegrityViolationException("Duplicate entry for key 'users.uq_users_email'"));
 
-		mockMvc.perform(post("/api/auth/register")
+		mockMvc.perform(post("/api/auth/register/request-otp")
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
 								{
-								  "fullName": "Rohan Sharma",
-								  "username": "rohan_cs25",
-								  "email": "rohan@college.edu",
+								  "fullName": "Aryan Singh",
+								  "username": "aryan_cs25",
+								  "email": "aryan@college.edu",
 								  "password": "Password123!"
 								}
 								"""))

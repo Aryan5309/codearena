@@ -107,6 +107,7 @@ public class SecurityConfig {
 						.requestMatchers(
 								HttpMethod.GET,
 								"/api/health",
+								"/api/auth/check-username",
 								"/api/execution/capabilities",
 								"/api/announcements",
 								"/api/subjects",
@@ -117,11 +118,14 @@ public class SecurityConfig {
 						.requestMatchers(
 								HttpMethod.POST,
 								"/api/auth/register",
+								"/api/auth/register/request-otp",
+								"/api/auth/register/verify-otp",
 								"/api/auth/login",
 								"/api/auth/refresh",
 								"/api/auth/logout",
 								"/api/auth/forgot-password",
-								"/api/auth/reset-password"
+								"/api/auth/reset-password",
+								"/api/support/contact"
 						).permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/db-test").hasRole("ADMIN")
 						.requestMatchers("/api/admin/**").hasRole("ADMIN")

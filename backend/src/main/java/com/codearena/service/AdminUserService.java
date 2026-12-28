@@ -203,6 +203,54 @@ public class AdminUserService {
 				"username=" + saved.getUsername() + ",role=" + saved.getRole()
 		);
 
+		return buildSummaryResponse(saved);
+	}
+
+	@Transactional
+	public AdminUserSummaryResponse updateUserRole(String adminEmail, Long id, UserRole nextRole) {
+		User admin = adminAuditService.requireActiveAdmin(adminEmail);
+		if (nextRole != UserRole.ADMIN && nextRole != UserRole.STUDENT) {
+			throw new IllegalArgumentException("Role must be ADMIN or STUDENT.");
+		}
+
+		User target = userRepository.findById(id)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found."));
+
+		UserRole previousRole = target.getRole();
+		if (previousRole == nextRole) {
+			return buildSummaryResponse(target);
+		}
+
+		if (nextRole == UserRole.STUDENT) {
+			if (target.getId().equals(admin.getId())) {
+				throw new IllegalArgumentException("You cannot demote your own administrator account.");
+			}
+			if (previousRole == UserRole.ADMIN
+					&& Boolean.TRUE.equals(target.getActive())
+					&& userRepository.findActiveByRoleForUpdate(UserRole.ADMIN).size() <= 1) {
+				throw new IllegalArgumentException("Cannot demote the only active administrator account.");
+			}
+		}
+
+		if (nextRole == UserRole.ADMIN && !Boolean.TRUE.equals(target.getActive())) {
+			throw new IllegalArgumentException("Cannot promote a deactivated account to administrator.");
+		}
+
+		target.setRole(nextRole);
+		User saved = userRepository.save(target);
+
+		adminAuditService.recordAction(
+				admin,
+				nextRole == UserRole.ADMIN ? "USER_PROMOTED_TO_ADMIN" : "USER_DEMOTED_TO_STUDENT",
+				"USER",
+				saved.getId(),
+				"username=" + saved.getUsername() + ",fromRole=" + previousRole + ",toRole=" + nextRole
+		);
+
+		return buildSummaryResponse(saved);
+	}
+
+	private AdminUserSummaryResponse buildSummaryResponse(User saved) {
 		int xp = saved.getTotalXp() != null ? saved.getTotalXp() : 0;
 		long totalSubmissions = submissionRepository.countByUserId(saved.getId());
 		long solvedCount = solveRepository.countByUserId(saved.getId());

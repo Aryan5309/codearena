@@ -1,9 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, Loader2, MailCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, Loader2, MailCheck, ShieldAlert, XCircle } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
-import { requestPasswordResetOtp, resetPasswordWithOtp } from '../services/authService';
+import {
+  checkUsernameAvailability,
+  requestPasswordResetOtp,
+  requestRegistrationOtp,
+  resetPasswordWithOtp,
+} from '../services/authService';
 import { sanitizeNotificationTargetUrl } from '../utils/notificationUtils';
 import {
   BottomGradient,
@@ -17,7 +22,7 @@ export default function AuthPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const { isAuthenticated, isLoading, login, register } = useAuth();
+  const { isAuthenticated, isLoading, login, completeRegistrationOtp } = useAuth();
 
   // Sync active tab with route path and URL query (?mode=signup | /signup -> Create Account, ?mode=forgot -> Forgot Password)
   const rawMode = searchParams.get('mode');
@@ -35,6 +40,19 @@ export default function AuthPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
+
+  // Real-time username availability state ('idle' | 'checking' | 'available' | 'taken' | 'invalid' | 'error')
+  const [usernameStatus, setUsernameStatus] = useState('idle');
+  const [usernameMessage, setUsernameMessage] = useState('');
+  const usernameCheckSeqRef = useRef(0);
+
+  // Registration email OTP flow state
+  const [signupStep, setSignupStep] = useState('form'); // 'form' | 'otp'
+  const [signupOtp, setSignupOtp] = useState('');
+  const [signupResendCooldown, setSignupResendCooldown] = useState(0);
+
+  // Deactivated account state (set ONLY when server returns ACCOUNT_DEACTIVATED after password check)
+  const [accountDeactivated, setAccountDeactivated] = useState(false);
 
   // Forgot-password OTP flow state
   const [resetStep, setResetStep] = useState('email'); // 'email' | 'otp' | 'done'
@@ -57,11 +75,72 @@ export default function AuthPage() {
     return () => window.clearInterval(timer);
   }, [resendCooldown]);
 
+  useEffect(() => {
+    if (signupResendCooldown <= 0) return undefined;
+    const timer = window.setInterval(() => {
+      setSignupResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [signupResendCooldown]);
+
+  // Debounced real-time username availability check with stale-response cancellation.
+  useEffect(() => {
+    if (mode !== 'signup' || signupStep !== 'form') {
+      return undefined;
+    }
+    const trimmed = username.trim();
+    if (!trimmed) {
+      setUsernameStatus('idle');
+      setUsernameMessage('');
+      return undefined;
+    }
+    if (trimmed.length < 3 || trimmed.length > 50 || !/^[a-zA-Z0-9_.-]+$/.test(trimmed)) {
+      setUsernameStatus('invalid');
+      setUsernameMessage(
+        trimmed.length < 3 || trimmed.length > 50
+          ? 'Username must be between 3 and 50 characters.'
+          : 'Username may contain only letters, digits, underscores, hyphens, and dots.',
+      );
+      return undefined;
+    }
+
+    const requestSeq = ++usernameCheckSeqRef.current;
+    setUsernameStatus('checking');
+    setUsernameMessage('Checking availability...');
+
+    const timer = window.setTimeout(() => {
+      checkUsernameAvailability(trimmed)
+        .then((res) => {
+          if (requestSeq !== usernameCheckSeqRef.current) return;
+          if (!res?.valid) {
+            setUsernameStatus('invalid');
+            setUsernameMessage(res?.message || 'Invalid username format.');
+          } else if (res.available) {
+            setUsernameStatus('available');
+            setUsernameMessage('Username is available');
+          } else {
+            setUsernameStatus('taken');
+            setUsernameMessage(res?.message || 'Username already exists');
+          }
+        })
+        .catch(() => {
+          if (requestSeq !== usernameCheckSeqRef.current) return;
+          setUsernameStatus('error');
+          setUsernameMessage('Unable to verify username right now. Please try again.');
+        });
+    }, 350);
+
+    return () => {
+      window.clearTimeout(timer);
+    };
+  }, [username, mode, signupStep]);
+
   const switchMode = (nextMode) => {
     setErrorMessage('');
     setStatusMessage('');
     setResetUnavailable(false);
     setResetAccountMissing(false);
+    setAccountDeactivated(false);
     if (nextMode === 'forgot') {
       setResetStep('email');
       setOtp('');
@@ -69,6 +148,10 @@ export default function AuthPage() {
       setConfirmPassword('');
       setSearchParams({ mode: 'forgot' }, { state: location.state, replace: true });
       return;
+    }
+    if (nextMode === 'signup') {
+      setSignupStep('form');
+      setSignupOtp('');
     }
     setSearchParams(nextMode === 'signup' ? { mode: 'signup' } : { mode: 'login' }, {
       state: location.state,
@@ -136,28 +219,84 @@ export default function AuthPage() {
     }
   };
 
-  // Wired directly to Spring Boot JWT auth endpoints (/api/auth/login & /api/auth/register)
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+  const handleResendRegistrationOtp = async () => {
+    if (loading || signupResendCooldown > 0) return;
     setErrorMessage('');
     setStatusMessage('');
+    setLoading(true);
+    try {
+      const res = await requestRegistrationOtp({
+        fullName,
+        username,
+        email,
+        password,
+        confirmPassword,
+      });
+      setStatusMessage(res?.message || "We've sent a verification code to your email address.");
+      setSignupResendCooldown(
+        typeof res?.resendCooldownSeconds === 'number' ? res.resendCooldownSeconds : 60,
+      );
+    } catch (error) {
+      setErrorMessage(error.message || 'Unable to resend verification code right now.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifySignupOtp = async (event) => {
+    event.preventDefault();
+    if (loading) return;
+    setErrorMessage('');
+    setStatusMessage('');
+    setLoading(true);
+    try {
+      await completeRegistrationOtp({ email, otp: signupOtp });
+      navigate('/home', {
+        replace: true,
+        state: { welcomeMessage: 'Email verified successfully! Welcome to CodeArena.' },
+      });
+    } catch (error) {
+      setErrorMessage(error.message || 'Invalid or expired verification code.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Wired directly to Spring Boot JWT auth endpoints (/api/auth/login & /api/auth/register/request-otp)
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (loading) return;
+    setErrorMessage('');
+    setStatusMessage('');
+    setAccountDeactivated(false);
     setLoading(true);
 
     try {
       if (mode === 'signin') {
         await login({ email, password, rememberMe });
+        navigate(redirectTarget, { replace: true });
       } else {
-        await register({
+        const res = await requestRegistrationOtp({
           fullName,
           username,
           email,
           password,
           confirmPassword,
         });
+        setStatusMessage(res?.message || "We've sent a verification code to your email address.");
+        setSignupOtp('');
+        setSignupResendCooldown(
+          typeof res?.resendCooldownSeconds === 'number' ? res.resendCooldownSeconds : 60,
+        );
+        setSignupStep('otp');
       }
-      navigate(redirectTarget, { replace: true });
     } catch (error) {
-      setErrorMessage(error.message || 'Authentication request failed.');
+      if (error.code === 'ACCOUNT_DEACTIVATED') {
+        setAccountDeactivated(true);
+        setErrorMessage('');
+      } else {
+        setErrorMessage(error.message || 'Authentication request failed.');
+      }
     } finally {
       setLoading(false);
     }
@@ -165,6 +304,18 @@ export default function AuthPage() {
 
   const isSignUp = mode === 'signup';
   const isForgot = mode === 'forgot';
+  const isSignupOtpStep = isSignUp && signupStep === 'otp';
+
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const isPasswordValid = password.length >= 8 && password.length <= 72;
+  const doPasswordsMatch = password === confirmPassword && confirmPassword.length > 0;
+  const isSignupFormReady =
+    fullName.trim().length >= 2 &&
+    fullName.trim().length <= 100 &&
+    usernameStatus === 'available' &&
+    isEmailValid &&
+    isPasswordValid &&
+    doPasswordsMatch;
 
   if (isLoading) {
     return (
@@ -210,9 +361,11 @@ export default function AuthPage() {
             <h1 className="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#18181B] sm:text-[34px]">
               {isForgot
                 ? 'Reset your password'
-                : isSignUp
-                  ? 'Create your account'
-                  : 'Sign in to CodeArena'}
+                : isSignupOtpStep
+                  ? 'Verify Your Email'
+                  : isSignUp
+                    ? 'Create your account'
+                    : 'Sign in to CodeArena'}
             </h1>
           </BoxReveal>
 
@@ -220,9 +373,11 @@ export default function AuthPage() {
             <p className="mt-2 max-w-prose font-sans text-[15px] font-normal leading-[1.68] text-[#44403C] sm:text-base">
               {isForgot
                 ? 'Enter your email to receive a 6-digit verification code from CodeArena and set a new password.'
-                : isSignUp
-                  ? 'Register with your college email to track practice across subjects.'
-                  : 'Enter your college credentials or student email to resume your coding journey.'}
+                : isSignupOtpStep
+                  ? "We've sent a verification code to your email address."
+                  : isSignUp
+                    ? 'Register with your email to verify your account and track practice across subjects.'
+                    : 'Enter your student email and password to resume your coding journey.'}
             </p>
           </BoxReveal>
 
@@ -531,6 +686,101 @@ export default function AuthPage() {
                   </form>
                 )}
               </motion.div>
+            ) : isSignupOtpStep ? (
+            <motion.form
+              key="signup-otp"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              onSubmit={handleVerifySignupOtp}
+              className="mt-6 space-y-4"
+              noValidate
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setSignupStep('form');
+                  setSignupOtp('');
+                  setErrorMessage('');
+                  setStatusMessage('');
+                }}
+                className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-medium text-[#57534E] hover:text-[#D95D24]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Change email or go back</span>
+              </button>
+
+              {statusMessage && (
+                <div
+                  role="status"
+                  className="flex items-start gap-2.5 rounded-md border border-[#E6E0D6] bg-[#FAF7F2] px-3.5 py-2.5 text-xs text-[#18181B]"
+                >
+                  <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D95D24]" aria-hidden="true" />
+                  <span>
+                    {statusMessage}{' '}
+                    <strong className="font-mono text-[11px]">{email.trim().toLowerCase()}</strong>
+                  </span>
+                </div>
+              )}
+
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <label
+                    htmlFor="signup-otp-input"
+                    className="block text-xs font-semibold text-[#18181B]"
+                  >
+                    6-Digit Verification Code (OTP)
+                  </label>
+                  <button
+                    type="button"
+                    disabled={loading || signupResendCooldown > 0}
+                    onClick={handleResendRegistrationOtp}
+                    className="text-xs font-medium text-[#D95D24] hover:underline disabled:cursor-not-allowed disabled:text-[#A1A1AA] disabled:no-underline"
+                  >
+                    {signupResendCooldown > 0 ? `Resend in ${signupResendCooldown}s` : 'Resend OTP'}
+                  </button>
+                </div>
+                <GlowInput className="mt-1.5">
+                  <input
+                    id="signup-otp-input"
+                    name="otp"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={signupOtp}
+                    onChange={(e) => setSignupOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    placeholder="000000"
+                    required
+                    className="min-h-[44px] w-full rounded-[8px] border border-[#E6E0D6] bg-white px-3.5 text-center font-mono text-lg font-bold tracking-[0.35em] text-[#18181B] placeholder:font-normal placeholder:tracking-[0.2em] placeholder:text-[#A1A1AA] focus:border-[#D95D24] focus:outline-none"
+                  />
+                </GlowInput>
+              </div>
+
+              {errorMessage && (
+                <p
+                  role="alert"
+                  className="rounded-md border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800"
+                >
+                  {errorMessage}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading || signupOtp.length !== 6}
+                className="group/btn relative inline-flex min-h-[44px] w-full items-center justify-between overflow-hidden rounded-lg bg-[#D95D24] px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-65"
+              >
+                <span>Verify OTP</span>
+                {loading ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                )}
+                <BottomGradient />
+              </button>
+            </motion.form>
             ) : (
             <motion.form
               key={mode}
@@ -560,7 +810,7 @@ export default function AuthPage() {
                           autoComplete="name"
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
-                          placeholder="Rohan Sharma"
+                          placeholder="Aryan Singh"
                           required
                           className="min-h-[44px] w-full rounded-[8px] border border-[#E6E0D6] bg-white px-3.5 text-sm text-[#18181B] placeholder:text-[#A1A1AA] focus:border-[#D95D24] focus:outline-none"
                         />
@@ -577,20 +827,56 @@ export default function AuthPage() {
                         Username
                       </label>
                       <GlowInput className="mt-1.5">
-                        <input
-                          id="auth-username"
-                          name="username"
-                          type="text"
-                          autoComplete="username"
-                          value={username}
-                          onChange={(e) => setUsername(e.target.value)}
-                          placeholder="rohan_cs25"
-                          required
-                          className="min-h-[44px] w-full rounded-[8px] border border-[#E6E0D6] bg-white px-3.5 font-mono text-sm text-[#18181B] placeholder:font-sans placeholder:text-[#A1A1AA] focus:border-[#D95D24] focus:outline-none"
-                        />
+                        <div className="relative">
+                          <input
+                            id="auth-username"
+                            name="username"
+                            type="text"
+                            autoComplete="username"
+                            value={username}
+                            onChange={(e) => setUsername(e.target.value)}
+                            placeholder="aryan_cs25"
+                            required
+                            className="min-h-[44px] w-full rounded-[8px] border border-[#E6E0D6] bg-white pr-11 pl-3.5 font-mono text-sm text-[#18181B] placeholder:font-sans placeholder:text-[#A1A1AA] focus:border-[#D95D24] focus:outline-none"
+                          />
+                          <div className="pointer-events-none absolute top-0 right-0 flex h-[44px] w-[44px] items-center justify-center">
+                            {usernameStatus === 'checking' && (
+                              <Loader2
+                                className="h-4 w-4 animate-spin text-[#78716C]"
+                                aria-label="Checking username availability"
+                              />
+                            )}
+                            {usernameStatus === 'available' && (
+                              <CheckCircle2
+                                className="h-4 w-4 text-emerald-600"
+                                aria-label="Username is available"
+                              />
+                            )}
+                            {(usernameStatus === 'taken' ||
+                              usernameStatus === 'invalid' ||
+                              usernameStatus === 'error') && (
+                              <XCircle
+                                className="h-4 w-4 text-rose-600"
+                                aria-label="Username unavailable or invalid"
+                              />
+                            )}
+                          </div>
+                        </div>
                       </GlowInput>
-                      <p className="mt-1 text-xs text-[#57534E]">
-                        3–50 characters: letters, numbers, underscores, dots, or hyphens.
+                      <p
+                        className={[
+                          'mt-1 text-xs',
+                          usernameStatus === 'available'
+                            ? 'text-emerald-700'
+                            : usernameStatus === 'taken' ||
+                                usernameStatus === 'invalid' ||
+                                usernameStatus === 'error'
+                              ? 'text-rose-700'
+                              : 'text-[#57534E]',
+                        ].join(' ')}
+                      >
+                        {usernameMessage ||
+                          '3–50 characters: letters, numbers, underscores, dots, or hyphens.'}
                       </p>
                     </div>
                   </BoxReveal>
@@ -609,7 +895,7 @@ export default function AuthPage() {
                     htmlFor="auth-email"
                     className="block text-xs font-semibold text-[#18181B]"
                   >
-                    {isSignUp ? 'College / Email' : 'Email Address'}
+                    {isSignUp ? 'Email ID' : 'Email Address'}
                   </label>
                   <GlowInput className="mt-1.5">
                     <input
@@ -744,6 +1030,29 @@ export default function AuthPage() {
                 </label>
               )}
 
+              {accountDeactivated && (
+                <div
+                  role="alert"
+                  className="space-y-2.5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950"
+                >
+                  <div className="flex items-center gap-2 font-display text-sm font-bold text-amber-950">
+                    <ShieldAlert className="h-4 w-4 shrink-0 text-[#D95D24]" aria-hidden="true" />
+                    <span>Account Deactivated</span>
+                  </div>
+                  <p className="leading-relaxed text-amber-900">
+                    Your account has been deactivated or restricted from using CodeArena. If you
+                    believe this action was taken by mistake, please contact our support team.
+                  </p>
+                  <Link
+                    to="/contact"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#D95D24] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C]"
+                  >
+                    <span>Contact Support</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              )}
+
               {errorMessage && (
                 <p
                   role="alert"
@@ -771,7 +1080,7 @@ export default function AuthPage() {
 
               <button
                 type="submit"
-                disabled={loading}
+                disabled={loading || (isSignUp && !isSignupFormReady)}
                 className="group/btn relative inline-flex min-h-[44px] w-full items-center justify-between overflow-hidden rounded-lg bg-[#D95D24] px-5 py-3 text-sm font-medium text-white transition-colors duration-200 hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-65"
               >
                 <span>{isSignUp ? 'Create Account' : 'Sign In'}</span>

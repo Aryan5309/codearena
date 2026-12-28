@@ -18,6 +18,8 @@ import com.codearena.exception.GlobalExceptionHandler;
 import com.codearena.repository.UserRepository;
 import com.codearena.service.AuthService;
 import com.codearena.service.PasswordResetService;
+import com.codearena.service.RegistrationOtpService;
+import com.codearena.service.RegistrationOtpService.RegistrationOtpResult;
 import com.codearena.service.RefreshTokenService;
 import com.codearena.service.SubjectService;
 import com.codearena.service.SubmissionService;
@@ -102,6 +104,9 @@ class RateLimitIntegrationTest {
 	private PasswordResetService passwordResetService;
 
 	@MockitoBean
+	private RegistrationOtpService registrationOtpService;
+
+	@MockitoBean
 	private SubmissionService submissionService;
 
 	@MockitoBean
@@ -171,29 +176,29 @@ class RateLimitIntegrationTest {
 				.andExpect(status().isOk());
 
 		// Same IP still has independent registration bucket
-		mockMvc.perform(post("/api/auth/register")
+		when(registrationOtpService.requestRegistrationOtp(any()))
+				.thenReturn(new RegistrationOtpResult("Sent", "new@college.edu", 600, 60));
+		mockMvc.perform(post("/api/auth/register/request-otp")
 						.with(req -> {
 							req.setRemoteAddr(loginIp);
 							return req;
 						})
 						.contentType(MediaType.APPLICATION_JSON)
 						.content("""
-								{"fullName":"Rohan","username":"rohan_new","email":"new@college.edu","password":"Password123!"}
+								{"fullName":"Aryan","username":"aryan_new","email":"new@college.edu","password":"Password123!"}
 								"""))
-				.andExpect(status().isCreated());
+				.andExpect(status().isAccepted());
 	}
 
 	@Test
 	void registrationRateLimitReturns429AndIgnoresUntrustedForwardedHeadersByDefault() throws Exception {
-		UserProfileResponse user = new UserProfileResponse(
-				2L, "Ananya Verma", "ananya_v", "ananya@college.edu", UserRole.STUDENT, 0, Instant.now()
-		);
-		when(authService.register(any())).thenReturn(new AuthResponse("jwt", "Bearer", 86400000L, user));
+		when(registrationOtpService.requestRegistrationOtp(any()))
+				.thenReturn(new RegistrationOtpResult("Sent", "ananya@college.edu", 600, 60));
 
 		String attackerRemoteAddr = "10.0.2.20";
 		for (int i = 0; i < 2; i++) {
 			final int idx = i;
-			mockMvc.perform(post("/api/auth/register")
+			mockMvc.perform(post("/api/auth/register/request-otp")
 							.with(req -> {
 								req.setRemoteAddr(attackerRemoteAddr);
 								return req;
@@ -204,11 +209,11 @@ class RateLimitIntegrationTest {
 							.content("""
 									{"fullName":"Ananya","username":"ananya_v","email":"ananya@college.edu","password":"Password123!"}
 									"""))
-					.andExpect(status().isCreated());
+					.andExpect(status().isAccepted());
 		}
 
 		// Even with a brand new spoofed X-Forwarded-For IP, the 3rd attempt is blocked
-		mockMvc.perform(post("/api/auth/register")
+		mockMvc.perform(post("/api/auth/register/request-otp")
 						.with(req -> {
 							req.setRemoteAddr(attackerRemoteAddr);
 							return req;

@@ -20,6 +20,7 @@ public class EmailProperties {
 	private String provider = "disabled";
 	private String fromName = "CodeArena";
 	private String fromAddress = "";
+	private String supportAddress = "codearenasupport53@gmail.com";
 	private String brevoApiKey = "";
 	private String resendApiKey = "";
 	private int connectTimeoutMs = 5000;
@@ -92,6 +93,16 @@ public class EmailProperties {
 
 	public void setFromAddress(String fromAddress) {
 		this.fromAddress = fromAddress;
+	}
+
+	public String getSupportAddress() {
+		return (supportAddress == null || supportAddress.isBlank())
+				? "codearenasupport53@gmail.com"
+				: supportAddress.trim();
+	}
+
+	public void setSupportAddress(String supportAddress) {
+		this.supportAddress = supportAddress;
 	}
 
 	public String getBrevoApiKey() {

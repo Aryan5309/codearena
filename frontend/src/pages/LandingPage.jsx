@@ -299,10 +299,14 @@ export default function LandingPage() {
               delay: shouldReduceMotion ? 0 : 0.2,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-5 max-w-2xl font-['Figtree'] text-[16px] font-normal leading-[1.35] text-[#4A4A48] sm:text-[18px] md:text-[20px]"
+            className="mt-5 max-w-2xl font-['Figtree'] text-[16px] font-normal leading-[1.45] text-[#4A4A48] sm:text-[18px] md:text-[20px]"
           >
-            Solve test-case verified problems across DSA, Java, Python, C++, Web Tech, DBMS,
-            and OS. Track your ranking and level up on laptop or Android mobile.
+            <span className="block font-medium text-[#121212]">
+              Practice every coding subject.
+            </span>
+            <span className="mt-1.5 block text-[15px] font-normal text-[#57534E] sm:text-[16px]">
+              CodeArena built by a student, for students.
+            </span>
           </motion.p>
 
           <motion.div

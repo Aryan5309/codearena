@@ -6,19 +6,24 @@ import {
   Eye,
   Search,
   ShieldAlert,
+  ShieldCheck,
   UserCheck,
+  UserCog,
   UserX,
   X,
 } from 'lucide-react';
+import { useAuth } from '../../context/useAuth';
 import {
   extractAdminErrorMessage,
   fetchAdminUserDetail,
   fetchAdminUsers,
+  updateAdminUserRole,
   updateAdminUserStatus,
 } from '../../services/adminService';
 import { formatAdminDate } from '../../utils/adminUtils';
 
 export default function UserManagement() {
+  const { user: currentAdmin } = useAuth();
   const [data, setData] = useState(null);
   const [reloadTick, setReloadTick] = useState(0);
   const [loadedKey, setLoadedKey] = useState('');
@@ -31,6 +36,7 @@ export default function UserManagement() {
 
   const [selectedUser, setSelectedUser] = useState(null);
   const [confirmToggle, setConfirmToggle] = useState(null);
+  const [confirmRoleChange, setConfirmRoleChange] = useState(null);
 
   const requestKey = `${page}:${search}:${statusFilter}:${reloadTick}`;
   const loading = loadedKey !== requestKey;
@@ -88,6 +94,30 @@ export default function UserManagement() {
     } catch (error) {
       setErrorMessage(extractAdminErrorMessage(error, 'Could not change account status.'));
       setConfirmToggle(null);
+    }
+  };
+
+  const handleConfirmRoleChange = async () => {
+    if (!confirmRoleChange) return;
+    setErrorMessage('');
+    setFeedback('');
+    const target = confirmRoleChange;
+    const nextRole = target.role === 'ADMIN' ? 'STUDENT' : 'ADMIN';
+    try {
+      await updateAdminUserRole(target.id, nextRole);
+      setFeedback(
+        nextRole === 'ADMIN'
+          ? `@${target.username} has been promoted to Admin.`
+          : `@${target.username} has been demoted to Student.`,
+      );
+      setConfirmRoleChange(null);
+      if (selectedUser?.id === target.id) {
+        setSelectedUser((prev) => (prev ? { ...prev, role: nextRole } : null));
+      }
+      await loadUsers();
+    } catch (error) {
+      setErrorMessage(extractAdminErrorMessage(error, 'Could not update user role.'));
+      setConfirmRoleChange(null);
     }
   };
 
@@ -152,6 +182,48 @@ export default function UserManagement() {
             <button
               type="button"
               onClick={handleConfirmStatusChange}
+              className="rounded-lg bg-[#D95D24] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#C2410C]"
+            >
+              Confirm
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Role Change Confirmation Banner */}
+      {confirmRoleChange && (
+        <div
+          role="dialog"
+          aria-label="Confirm role change"
+          className="flex flex-col gap-3 rounded-xl border border-[#D95D24]/40 bg-[#D95D24]/10 p-4 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="flex items-start gap-2.5 text-xs text-[#FDE8DC]">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FDBA74]" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">
+                {confirmRoleChange.role === 'ADMIN'
+                  ? `Demote @${confirmRoleChange.username} to Student?`
+                  : `Promote @${confirmRoleChange.username} to Admin?`}
+              </p>
+              <p className="mt-0.5 text-[#FDE8DC]/80">
+                {confirmRoleChange.role === 'ADMIN'
+                  ? 'Administrative access to the private console and management APIs will be removed immediately.'
+                  : 'This grants full administrative permissions to manage users, problems, MCQs, SQL challenges, and platform settings.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              onClick={() => setConfirmRoleChange(null)}
+              className="rounded-lg border border-[#27272E] bg-[#16161B] px-3 py-1.5 text-xs text-[#FAF7F2]"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleConfirmRoleChange}
               className="rounded-lg bg-[#D95D24] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#C2410C]"
             >
               Confirm
@@ -340,7 +412,10 @@ export default function UserManagement() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => setConfirmToggle(u)}
+                            onClick={() => {
+                              setConfirmRoleChange(null);
+                              setConfirmToggle(u);
+                            }}
                             className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium ${
                               u.active
                                 ? 'border-[#27272E] bg-[#0F0F12] text-rose-300 hover:border-rose-500'
@@ -356,6 +431,41 @@ export default function UserManagement() {
                               <>
                                 <UserCheck className="h-3 w-3" aria-hidden="true" />
                                 <span>Activate</span>
+                              </>
+                            )}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={
+                              (u.role === 'ADMIN' && currentAdmin?.id === u.id) ||
+                              (u.role !== 'ADMIN' && !u.active)
+                            }
+                            title={
+                              u.role === 'ADMIN' && currentAdmin?.id === u.id
+                                ? 'You cannot demote your own administrator account.'
+                                : u.role !== 'ADMIN' && !u.active
+                                  ? 'Activate this account before promoting to Admin.'
+                                  : undefined
+                            }
+                            onClick={() => {
+                              setConfirmToggle(null);
+                              setConfirmRoleChange(u);
+                            }}
+                            className={`inline-flex items-center gap-1 rounded border px-2.5 py-1 text-[11px] font-medium disabled:cursor-not-allowed disabled:opacity-40 ${
+                              u.role === 'ADMIN'
+                                ? 'border-[#27272E] bg-[#0F0F12] text-amber-300 hover:border-amber-500'
+                                : 'border-[#D95D24]/40 bg-[#D95D24]/10 text-[#FDBA74] hover:bg-[#D95D24]/20'
+                            }`}
+                          >
+                            {u.role === 'ADMIN' ? (
+                              <>
+                                <UserCog className="h-3 w-3" aria-hidden="true" />
+                                <span>Demote to Student</span>
+                              </>
+                            ) : (
+                              <>
+                                <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                                <span>Promote to Admin</span>
                               </>
                             )}
                           </button>

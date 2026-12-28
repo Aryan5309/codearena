@@ -72,6 +72,9 @@ public class RateLimitingService {
 			case AUTH_RESET_PASSWORD -> properties.getResetPassword();
 			case AUTH_REFRESH -> properties.getRefresh();
 			case AUTH_LOGOUT -> properties.getLogout();
+			case AUTH_CHECK_USERNAME -> properties.getCheckUsername();
+			case AUTH_REGISTER_VERIFY_OTP -> properties.getRegisterVerifyOtp();
+			case SUPPORT_CONTACT -> properties.getSupportContact();
 			case EXECUTION_RUN -> properties.getRun();
 			case EXECUTION_SUBMIT -> properties.getSubmit();
 			case SQL_RUN -> properties.getSqlRun();
@@ -138,6 +141,9 @@ public class RateLimitingService {
 		AUTH_RESET_PASSWORD("Too many password reset attempts."),
 		AUTH_REFRESH("Too many session refresh requests."),
 		AUTH_LOGOUT("Too many logout requests."),
+		AUTH_CHECK_USERNAME("Too many username checks."),
+		AUTH_REGISTER_VERIFY_OTP("Too many verification attempts."),
+		SUPPORT_CONTACT("Too many support messages."),
 		EXECUTION_RUN("Too many code run requests."),
 		EXECUTION_SUBMIT("Too many solution submissions."),
 		SQL_RUN("Too many SQL run requests."),

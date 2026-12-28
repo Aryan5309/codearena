@@ -35,6 +35,9 @@ public class RateLimitProperties {
 	private EndpointLimit resetPassword = new EndpointLimit(10, 10, 300);
 	private EndpointLimit refresh = new EndpointLimit(60, 60, 60);
 	private EndpointLimit logout = new EndpointLimit(30, 30, 60);
+	private EndpointLimit checkUsername = new EndpointLimit(60, 60, 60);
+	private EndpointLimit registerVerifyOtp = new EndpointLimit(10, 10, 300);
+	private EndpointLimit supportContact = new EndpointLimit(5, 5, 300);
 	private EndpointLimit run = new EndpointLimit(15, 15, 60);
 	private EndpointLimit submit = new EndpointLimit(6, 6, 60);
 	private EndpointLimit sqlRun = new EndpointLimit(10, 10, 60);
@@ -69,6 +72,9 @@ public class RateLimitProperties {
 		validateEndpoint("reset-password", resetPassword);
 		validateEndpoint("refresh", refresh);
 		validateEndpoint("logout", logout);
+		validateEndpoint("check-username", checkUsername);
+		validateEndpoint("register-verify-otp", registerVerifyOtp);
+		validateEndpoint("support-contact", supportContact);
 		validateEndpoint("run", run);
 		validateEndpoint("submit", submit);
 		validateEndpoint("sql-run", sqlRun);
@@ -175,6 +181,30 @@ public class RateLimitProperties {
 
 	public void setLogout(EndpointLimit logout) {
 		this.logout = logout;
+	}
+
+	public EndpointLimit getCheckUsername() {
+		return checkUsername;
+	}
+
+	public void setCheckUsername(EndpointLimit checkUsername) {
+		this.checkUsername = checkUsername;
+	}
+
+	public EndpointLimit getRegisterVerifyOtp() {
+		return registerVerifyOtp;
+	}
+
+	public void setRegisterVerifyOtp(EndpointLimit registerVerifyOtp) {
+		this.registerVerifyOtp = registerVerifyOtp;
+	}
+
+	public EndpointLimit getSupportContact() {
+		return supportContact;
+	}
+
+	public void setSupportContact(EndpointLimit supportContact) {
+		this.supportContact = supportContact;
 	}
 
 	public EndpointLimit getMcqSubmit() {

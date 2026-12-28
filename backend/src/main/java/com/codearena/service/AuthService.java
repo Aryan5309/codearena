@@ -4,14 +4,17 @@ import com.codearena.dto.AuthResponse;
 import com.codearena.dto.LoginRequest;
 import com.codearena.dto.RegisterRequest;
 import com.codearena.dto.UserProfileResponse;
+import com.codearena.dto.UsernameAvailabilityResponse;
 import com.codearena.entity.User;
 import com.codearena.entity.UserRole;
+import com.codearena.exception.AccountDeactivatedException;
 import com.codearena.exception.DuplicateResourceException;
 import com.codearena.exception.InvalidCredentialsException;
 import com.codearena.exception.ResourceNotFoundException;
 import com.codearena.repository.UserRepository;
 import com.codearena.security.JwtService;
 import java.util.Locale;
+import java.util.regex.Pattern;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +24,10 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class AuthService {
+
+	private static final Pattern USERNAME_PATTERN = Pattern.compile("^[a-zA-Z0-9_.-]+$");
+	private static final String DEACTIVATED_ACCOUNT_MESSAGE =
+			"Your account has been deactivated or restricted from using CodeArena. If you believe this action was taken by mistake, please contact our support team.";
 
 	private final UserRepository userRepository;
 	private final PasswordEncoder passwordEncoder;
@@ -66,18 +73,44 @@ public class AuthService {
 	}
 
 	@Transactional(readOnly = true)
+	public UsernameAvailabilityResponse checkUsernameAvailability(String rawUsername) {
+		String trimmed = rawUsername == null ? "" : rawUsername.trim();
+		if (trimmed.length() < 3 || trimmed.length() > 50) {
+			return new UsernameAvailabilityResponse(
+					trimmed, false, false, "Username must be between 3 and 50 characters."
+			);
+		}
+		if (!USERNAME_PATTERN.matcher(trimmed).matches()) {
+			return new UsernameAvailabilityResponse(
+					trimmed, false, false,
+					"Username may contain only letters, digits, underscores, hyphens, and dots."
+			);
+		}
+		boolean taken = userRepository.existsByUsernameIgnoreCase(trimmed);
+		if (taken) {
+			return new UsernameAvailabilityResponse(trimmed, true, false, "Username already exists");
+		}
+		return new UsernameAvailabilityResponse(trimmed, true, true, "Username is available");
+	}
+
+	@Transactional(readOnly = true)
 	public AuthResponse login(LoginRequest request) {
 		String normalizedEmail = request.email().trim().toLowerCase(Locale.ROOT);
 
 		User user = userRepository.findByEmailIgnoreCase(normalizedEmail).orElse(null);
-		if (user == null || !Boolean.TRUE.equals(user.getActive())) {
-			// Run BCrypt verification even when account is absent/inactive to mitigate timing enumeration.
+		if (user == null) {
+			// Run BCrypt verification even when account is absent to mitigate timing enumeration.
 			passwordEncoder.matches(request.password(), dummyPasswordHash);
 			throw new InvalidCredentialsException("Invalid email or password.");
 		}
 
+		// Always verify the password BEFORE revealing account deactivation status.
 		if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
 			throw new InvalidCredentialsException("Invalid email or password.");
+		}
+
+		if (!Boolean.TRUE.equals(user.getActive())) {
+			throw new AccountDeactivatedException(DEACTIVATED_ACCOUNT_MESSAGE);
 		}
 
 		return buildAuthResponse(user);

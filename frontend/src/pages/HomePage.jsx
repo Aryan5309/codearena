@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
   AlertCircle,
@@ -31,6 +31,10 @@ function getIllustrationKey(slug) {
 
 export default function HomePage() {
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
+  const location = useLocation();
+  const [welcomeMessage, setWelcomeMessage] = useState(
+    () => (typeof location.state?.welcomeMessage === 'string' ? location.state.welcomeMessage : ''),
+  );
 
   const [subjects, setSubjects] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -118,6 +122,24 @@ export default function HomePage() {
 
   return (
     <div className="space-y-8 pb-20 md:pb-6">
+      {welcomeMessage && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-950"
+        >
+          <div className="flex items-center gap-2.5">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+            <span className="font-medium">{welcomeMessage}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setWelcomeMessage('')}
+            className="text-xs font-semibold text-emerald-800 underline underline-offset-2 hover:text-emerald-950"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
       {/* Page Header: Display H1 + Subtitle + Inline Student XP / Solved Pill */}
       <section
         aria-labelledby="catalog-heading"

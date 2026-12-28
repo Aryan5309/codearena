@@ -12,6 +12,7 @@ import {
   signIn,
   signOut,
   signUp,
+  verifyRegistrationOtp,
 } from '../services/authService';
 import { invalidateSolvedSlugsCache } from '../services/profileService';
 import { isDefinitiveAuthError, isRefreshSkippedError } from '../utils/authRetryUtils';
@@ -219,6 +220,18 @@ export function AuthProvider({ children }) {
     [scheduleProactiveRenewal],
   );
 
+  const completeRegistrationOtp = useCallback(
+    async (payload) => {
+      const authResponse = await verifyRegistrationOtp(payload);
+      if (authResponse?.user) {
+        setUser(authResponse.user);
+        scheduleProactiveRenewal(authResponse.expiresInMs);
+      }
+      return authResponse;
+    },
+    [scheduleProactiveRenewal],
+  );
+
   const logout = useCallback(() => {
     clearRenewalTimer();
     setUser(null);
@@ -232,6 +245,7 @@ export function AuthProvider({ children }) {
     isLoading,
     login,
     register,
+    completeRegistrationOtp,
     logout,
     refreshUser,
   };
