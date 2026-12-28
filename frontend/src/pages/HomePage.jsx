@@ -353,12 +353,12 @@ export default function HomePage() {
 
                     <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#E6E0D6] pt-3">
                       {support.isReady ? (
-                        <span className="rounded border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] font-medium tabular-nums text-emerald-800">
+                        <span className="rounded border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-xs font-medium tabular-nums text-emerald-800">
                           {support.problemCount}{' '}
                           {support.problemCount === 1 ? 'Problem' : 'Problems'}
                         </span>
                       ) : (
-                        <span className="rounded border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#57534E]">
+                        <span className="rounded border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-0.5 font-mono text-xs font-medium uppercase tracking-wider text-[#57534E]">
                           Coming Soon
                         </span>
                       )}
@@ -388,7 +388,7 @@ export default function HomePage() {
           </h2>
 
           <div className="rounded-lg border border-[#E6E0D6] bg-white p-5">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-[#D95D24]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[#D95D24]">
               Live Catalogue
             </p>
             <p className="mt-2 font-sans text-xs leading-[1.65] text-[#57534E]">
@@ -407,7 +407,7 @@ export default function HomePage() {
                         className="flex min-h-[44px] items-center justify-between py-2.5 text-xs font-semibold text-[#18181B] transition-colors duration-200 hover:text-[#D95D24]"
                       >
                         <span className="truncate">{subject.name}</span>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] font-medium tabular-nums text-[#D95D24]">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-medium tabular-nums text-[#D95D24]">
                           <span>{subject.publishedProblemCount}</span>
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>

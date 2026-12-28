@@ -162,7 +162,7 @@ export default function McqPracticePage() {
         <div>
           <Link
             to={selectedSubject ? `/subjects/${encodeURIComponent(selectedSubject)}` : '/home'}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#57534E] hover:text-[#D95D24]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-[#57534E] hover:text-[#D95D24]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Subject</span>
@@ -182,7 +182,7 @@ export default function McqPracticePage() {
             setActiveView((prev) => (prev === 'history' ? 'quiz' : 'history'));
           }}
           className={[
-            'inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors',
+            'inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors',
             activeView === 'history'
               ? 'border-[#D95D24] bg-[#D95D24] text-white'
               : 'border-[#E6E0D6] bg-white text-[#18181B] hover:border-[#D95D24] hover:text-[#D95D24]',
@@ -206,13 +206,13 @@ export default function McqPracticePage() {
       {activeView !== 'history' && (
         <section className="grid gap-3 rounded-2xl border border-[#E6E0D6] bg-white p-4 sm:grid-cols-3">
           <label className="space-y-1">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
               Subject
             </span>
             <select
               value={selectedSubject}
               onChange={(e) => handleSubjectChange(e.target.value)}
-              className="w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
             >
               {subjects.map((sub) => (
                 <option key={sub.slug} value={sub.slug}>
@@ -223,13 +223,13 @@ export default function McqPracticePage() {
           </label>
 
           <label className="space-y-1">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
               Topic
             </span>
             <select
               value={selectedTopic}
               onChange={(e) => handleTopicChange(e.target.value)}
-              className="w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
             >
               <option value="">All Topics</option>
               {topics.map((t) => (
@@ -241,13 +241,13 @@ export default function McqPracticePage() {
           </label>
 
           <label className="space-y-1">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
               Difficulty
             </span>
             <select
               value={difficulty}
               onChange={(e) => handleDifficultyChange(e.target.value)}
-              className="w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              className="min-h-[44px] w-full rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-3 py-2 text-xs font-medium text-[#18181B] focus:border-[#D95D24] focus:outline-none"
             >
               {MCQ_DIFFICULTY_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>

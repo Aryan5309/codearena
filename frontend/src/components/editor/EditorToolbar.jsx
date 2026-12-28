@@ -73,9 +73,9 @@ export default function EditorToolbar({
         : null;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E0D6] bg-[#FDFBF7] px-3 py-2 sm:px-4">
+    <div className="flex flex-nowrap items-center justify-between gap-1.5 border-b border-[#E6E0D6] bg-[#FDFBF7] px-2.5 py-1.5 sm:flex-wrap sm:gap-2 sm:px-4 sm:py-2">
       {/* Left: Language Selector (or fixed pill) + Filename + Save state */}
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
+      <div className="flex min-w-0 shrink-0 items-center gap-1.5 sm:flex-wrap sm:gap-2">
         {showLanguageSelector && acceptedLanguages.length > 1 ? (
           <div>
             <label htmlFor="workspace-language" className="sr-only">
@@ -88,7 +88,7 @@ export default function EditorToolbar({
                 setPendingAction(null);
                 onLanguageChange?.(e.target.value);
               }}
-              className="min-h-[34px] rounded-lg border border-[#E6E0D6] bg-white px-2.5 py-1 font-mono text-xs font-medium text-[#18181B] transition-colors focus:border-[#D95D24] focus:outline-none"
+              className="min-h-[36px] max-w-[116px] truncate rounded-lg border border-[#E6E0D6] bg-white px-2 py-1 font-mono text-xs font-medium text-[#18181B] transition-colors focus:border-[#D95D24] focus:outline-none sm:min-h-[34px] sm:max-w-none sm:px-2.5"
             >
               {acceptedLanguages.map((langId) => {
                 const meta = getLanguageConfig(langId);
@@ -139,9 +139,9 @@ export default function EditorToolbar({
       </div>
 
       {/* Right: Editor actions + Preferences */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="no-scrollbar flex min-w-0 items-center gap-1 overflow-x-auto sm:flex-wrap sm:gap-1.5 sm:overflow-visible">
         {pendingAction ? (
-          <div className="flex items-center gap-1">
+          <div className="flex shrink-0 items-center gap-1">
             <button
               type="button"
               onClick={() => {
@@ -149,14 +149,14 @@ export default function EditorToolbar({
                 if (pendingAction === 'clear') onClear?.();
                 setPendingAction(null);
               }}
-              className="min-h-[32px] rounded-lg border border-[#D95D24] bg-[#FDF1EA] px-2.5 text-[11px] font-semibold text-[#C2410C]"
+              className="min-h-[36px] rounded-lg border border-[#D95D24] bg-[#FDF1EA] px-2.5 text-xs font-semibold text-[#C2410C] sm:min-h-[32px]"
             >
               {pendingAction === 'reset' ? 'Confirm Reset' : 'Confirm Clear'}
             </button>
             <button
               type="button"
               onClick={() => setPendingAction(null)}
-              className="min-h-[32px] rounded-lg border border-[#E6E0D6] bg-white px-2 text-[11px] text-[#57534E]"
+              className="min-h-[36px] rounded-lg border border-[#E6E0D6] bg-white px-2.5 text-xs text-[#57534E] sm:min-h-[32px]"
             >
               Cancel
             </button>
@@ -169,7 +169,7 @@ export default function EditorToolbar({
                 onClick={handleSaveClick}
                 title="Save draft locally (Ctrl+S)"
                 aria-label="Save draft locally"
-                className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B]"
+                className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center gap-1 rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B] sm:min-h-[32px] sm:min-w-[32px]"
               >
                 <Save className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden xl:inline">Save</span>
@@ -182,7 +182,7 @@ export default function EditorToolbar({
                 onClick={handleCopyClick}
                 title="Copy code"
                 aria-label="Copy code"
-                className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B]"
+                className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center gap-1 rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B] sm:min-h-[32px] sm:min-w-[32px]"
               >
                 {copied ? (
                   <Check className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
@@ -199,7 +199,7 @@ export default function EditorToolbar({
                 onClick={onSelectAll}
                 title="Select all code"
                 aria-label="Select all code"
-                className="hidden min-h-[32px] items-center rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B] sm:inline-flex"
+                className="hidden min-h-[32px] min-w-[32px] items-center justify-center rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B] sm:inline-flex"
               >
                 <TextSelect className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -211,7 +211,7 @@ export default function EditorToolbar({
                 onClick={() => setPendingAction('clear')}
                 title="Clear editor"
                 aria-label="Clear code"
-                className="inline-flex min-h-[32px] items-center rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs text-[#57534E] transition-colors hover:border-rose-400 hover:text-rose-700"
+                className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs text-[#57534E] transition-colors hover:border-rose-400 hover:text-rose-700 sm:min-h-[32px] sm:min-w-[32px]"
               >
                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -223,7 +223,7 @@ export default function EditorToolbar({
                 onClick={() => setPendingAction('reset')}
                 title="Reset to starter template"
                 aria-label="Reset starter code"
-                className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs font-medium text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B]"
+                className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center gap-1 rounded-lg border border-[#E6E0D6] bg-white px-2 text-xs font-medium text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B] sm:min-h-[32px] sm:min-w-[32px]"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden md:inline">Reset</span>
@@ -271,7 +271,7 @@ export default function EditorToolbar({
               title={prefs.wordWrap ? 'Disable word wrap' : 'Enable word wrap'}
               aria-label="Toggle word wrap"
               className={[
-                'inline-flex min-h-[32px] items-center rounded-lg border px-2 transition-colors',
+                'inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg border px-2 transition-colors sm:min-h-[32px] sm:min-w-[32px]',
                 prefs.wordWrap
                   ? 'border-[#18181B] bg-[#18181B] text-white'
                   : 'border-[#E6E0D6] bg-white text-[#57534E] hover:border-[#18181B] hover:text-[#18181B]',
@@ -307,7 +307,7 @@ export default function EditorToolbar({
               aria-pressed={prefs.theme === 'dark'}
               title={prefs.theme === 'dark' ? 'Switch to light editor theme' : 'Switch to dark editor theme'}
               aria-label="Toggle editor theme"
-              className="inline-flex min-h-[32px] items-center rounded-lg border border-[#E6E0D6] bg-white px-2 text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B]"
+              className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg border border-[#E6E0D6] bg-white px-2 text-[#57534E] transition-colors hover:border-[#18181B] hover:text-[#18181B] sm:min-h-[32px] sm:min-w-[32px]"
             >
               {prefs.theme === 'dark' ? (
                 <Sun className="h-3.5 w-3.5" aria-hidden="true" />
@@ -324,7 +324,7 @@ export default function EditorToolbar({
             onClick={onOpenWalkthrough}
             title="Open beginner editor guide"
             aria-label="Open beginner walkthrough"
-            className="inline-flex min-h-[32px] items-center rounded-lg border border-[#E6E0D6] bg-white px-2 text-[#57534E] transition-colors hover:border-[#D95D24] hover:text-[#D95D24]"
+            className="inline-flex min-h-[36px] min-w-[36px] shrink-0 items-center justify-center rounded-lg border border-[#E6E0D6] bg-white px-2 text-[#57534E] transition-colors hover:border-[#D95D24] hover:text-[#D95D24] sm:min-h-[32px] sm:min-w-[32px]"
           >
             <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
           </button>

@@ -407,7 +407,7 @@ export default function SubjectProblemsPage() {
                       : 'Challenges coming soon for this track.'}
                   </p>
                 </div>
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-wide text-[#57534E]">
+                <span className="font-mono text-xs font-semibold uppercase tracking-wide text-[#57534E]">
                   {problems.length > 0 ? 'Active Below' : 'Coming Soon'}
                 </span>
               </div>
@@ -429,7 +429,7 @@ export default function SubjectProblemsPage() {
                 <Link
                   to={isAuthenticated ? `/subjects/${encodeURIComponent(slug)}/mcq` : '/auth'}
                   state={isAuthenticated ? undefined : { from: `/subjects/${slug}/mcq` }}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D95D24] hover:underline"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-[#D95D24] hover:underline"
                 >
                   <span>{isAuthenticated ? 'Open MCQ Practice' : 'Sign In for MCQs'}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -450,7 +450,7 @@ export default function SubjectProblemsPage() {
                   <Link
                     to={isAuthenticated ? `/subjects/${encodeURIComponent(slug)}/sql-practice` : '/auth'}
                     state={isAuthenticated ? undefined : { from: `/subjects/${slug}/sql-practice` }}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 hover:underline"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-amber-900 hover:underline"
                   >
                     <span>{isAuthenticated ? 'Open SQL Practice' : 'Sign In for SQL Practice'}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -491,12 +491,12 @@ export default function SubjectProblemsPage() {
                           {topic.name}
                         </p>
                         {topic.description && (
-                          <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#57534E]">
+                          <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#57534E]">
                             {topic.description}
                           </p>
                         )}
                       </div>
-                      <div className="flex items-center justify-between pt-1 font-mono text-[10px] text-[#57534E]">
+                      <div className="flex items-center justify-between pt-1 font-mono text-xs text-[#57534E]">
                         <span>
                           {topic.codingProblemCount} coding · {topic.mcqQuestionCount} MCQs
                         </span>
@@ -576,7 +576,7 @@ export default function SubjectProblemsPage() {
       <div className="space-y-3 rounded-xl border border-[#E6E0D6] bg-white p-3.5 sm:p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by preparation track">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
               Prep Track:
             </span>
             {PREP_TRACK_OPTIONS.map((item) => {
@@ -588,7 +588,7 @@ export default function SubjectProblemsPage() {
                   onClick={() => handlePrepFilterChange(item.id)}
                   aria-pressed={active}
                   className={[
-                    'min-h-[34px] rounded-md border px-3 py-1 font-mono text-[11px] font-medium transition-colors',
+                    'min-h-[38px] rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors',
                     active
                       ? 'border-[#D95D24] bg-[#FFF4EE] text-[#B94A17]'
                       : 'border-[#E6E0D6] bg-[#FAF7F2] text-[#57534E] hover:border-[#18181B] hover:text-[#18181B]',
@@ -604,7 +604,7 @@ export default function SubjectProblemsPage() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="font-mono text-[11px] font-medium text-[#D95D24] hover:underline"
+              className="inline-flex min-h-[44px] items-center px-2 font-mono text-xs font-medium text-[#D95D24] hover:underline"
             >
               Reset Filters
             </button>
@@ -648,7 +648,7 @@ export default function SubjectProblemsPage() {
 
           {isAuthenticated && (
             <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by completion status">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-[#57534E]">
                 Status:
               </span>
               {STATUS_FILTER_OPTIONS.map((opt) => {
@@ -660,7 +660,7 @@ export default function SubjectProblemsPage() {
                     onClick={() => handleStatusFilterChange(opt.id)}
                     aria-pressed={active}
                     className={[
-                      'min-h-[32px] rounded-md border px-2.5 py-0.5 font-mono text-[11px] transition-colors',
+                      'min-h-[38px] rounded-md border px-3 py-1 font-mono text-xs transition-colors',
                       active
                         ? 'border-[#18181B] bg-[#18181B] text-white'
                         : 'border-[#E6E0D6] bg-white text-[#57534E] hover:border-[#18181B]',
@@ -674,7 +674,7 @@ export default function SubjectProblemsPage() {
           )}
 
           {!loading && !errorMessage && problems.length > 0 && (
-            <div className="ml-auto flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#57534E]">
+            <div className="ml-auto flex flex-wrap items-center gap-2 font-mono text-xs text-[#57534E]">
               <span>E:{progress.byDifficulty.EASY}</span>
               <span>M:{progress.byDifficulty.MEDIUM}</span>
               <span>H:{progress.byDifficulty.HARD}</span>

@@ -344,10 +344,10 @@ export default function LandingPage() {
             {WORKFLOW_STEPS.map((item, idx) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 12 }}
+                initial={shouldReduceMotion ? false : { opacity: 1, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.06, ease: 'easeOut' }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.3, delay: shouldReduceMotion ? 0 : idx * 0.05, ease: 'easeOut' }}
                 className="rounded-lg border border-[#E6E0D6] bg-white p-5 transition-colors duration-200 hover:border-[#D24B3E]/60"
               >
                 <span className="font-mono text-xs font-semibold tracking-wider tabular-nums text-[#D24B3E]">

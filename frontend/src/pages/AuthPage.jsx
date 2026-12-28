@@ -581,7 +581,7 @@ export default function AuthPage() {
                           className="min-h-[44px] w-full rounded-[8px] border border-[#E6E0D6] bg-white px-3.5 font-mono text-sm text-[#18181B] placeholder:font-sans placeholder:text-[#A1A1AA] focus:border-[#D95D24] focus:outline-none"
                         />
                       </GlowInput>
-                      <p className="mt-1 text-[11px] text-[#57534E]">
+                      <p className="mt-1 text-xs text-[#57534E]">
                         3–50 characters: letters, numbers, underscores, dots, or hyphens.
                       </p>
                     </div>
@@ -637,7 +637,7 @@ export default function AuthPage() {
                       <button
                         type="button"
                         onClick={handleForgotPassword}
-                        className="text-xs font-medium text-[#18181B] underline underline-offset-4 hover:text-[#D95D24]"
+                        className="inline-flex min-h-[44px] items-center px-1 text-xs font-medium text-[#18181B] underline underline-offset-4 hover:text-[#D95D24]"
                       >
                         Forgot password?
                       </button>
@@ -671,7 +671,7 @@ export default function AuthPage() {
                     </div>
                   </GlowInput>
                   {isSignUp && (
-                    <p className="mt-1 text-[11px] text-[#57534E]">
+                    <p className="mt-1 text-xs text-[#57534E]">
                       Must be 8–72 characters.
                     </p>
                   )}
@@ -720,7 +720,7 @@ export default function AuthPage() {
               )}
 
               {!isSignUp && (
-                <label className="flex min-h-[36px] cursor-pointer items-center gap-2.5 text-xs text-[#57534E]">
+                <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-xs text-[#57534E]">
                   <input
                     type="checkbox"
                     checked={rememberMe}
@@ -779,7 +779,7 @@ export default function AuthPage() {
             <button
               type="button"
               onClick={() => switchMode(isSignUp ? 'signin' : 'signup')}
-              className="font-semibold text-[#18181B] underline underline-offset-4 hover:text-[#D95D24]"
+              className="inline-flex min-h-[44px] items-center px-1 font-semibold text-[#18181B] underline underline-offset-4 hover:text-[#D95D24]"
             >
               {isSignUp ? 'Sign in' : 'Sign up for free'}
             </button>

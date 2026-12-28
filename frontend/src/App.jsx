@@ -23,6 +23,7 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 const NotificationPage = lazy(() => import('./pages/NotificationPage'));
 const UpdatesPage = lazy(() => import('./pages/UpdatesPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
 const AdminProtectedRoute = lazy(() => import('./components/admin/AdminProtectedRoute'));
 
@@ -180,6 +181,8 @@ function AppLayout() {
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/updates" element={<UpdatesPage />} />
             <Route path="/help" element={<Navigate to="/faq" replace />} />
+            <Route path="/dashboard" element={<Navigate to="/home" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>
