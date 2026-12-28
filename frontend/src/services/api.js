@@ -33,6 +33,17 @@ let inMemoryAccessToken = null;
 let inMemoryAccessExpiresAt = 0;
 let activeRefreshPromise = null;
 let sharedSyncBus = null;
+let sessionEpoch = 0;
+
+function createSessionClearedError() {
+  const err = new Error('Refresh skipped because session was cleared.');
+  err.code = 'AUTH_SESSION_CLEARED';
+  return err;
+}
+
+export function getSessionEpoch() {
+  return sessionEpoch;
+}
 
 export function getAuthSyncBus() {
   if (!sharedSyncBus) {
@@ -61,6 +72,7 @@ export function setStoredToken(token, expiresInMs = 900_000) {
 }
 
 export function clearStoredToken({ clearHint = true } = {}) {
+  sessionEpoch += 1;
   inMemoryAccessToken = null;
   inMemoryAccessExpiresAt = 0;
   if (clearHint) {
@@ -107,16 +119,32 @@ const refreshClient = axios.create({
 });
 
 export async function refreshSessionWithCookie({ broadcast = true } = {}) {
+  if (!hasSessionHint()) {
+    throw createSessionClearedError();
+  }
+
   if (activeRefreshPromise) {
     return activeRefreshPromise;
   }
 
+  const expectedEpoch = sessionEpoch;
   activeRefreshPromise = runWithCrossTabRefreshLock(async () => {
+    // Re-check inside lock in case another tab signed out while we waited.
+    if (!hasSessionHint() || sessionEpoch !== expectedEpoch) {
+      throw createSessionClearedError();
+    }
+
     const response = await refreshClient.post('/api/auth/refresh');
     const data = response.data;
     if (!data?.accessToken) {
       throw new Error('Invalid refresh response from server.');
     }
+
+    // Never resurrect a session if logout occurred while the refresh request was in flight.
+    if (!hasSessionHint() || sessionEpoch !== expectedEpoch) {
+      throw createSessionClearedError();
+    }
+
     setStoredToken(data.accessToken, data.expiresInMs);
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent(AUTH_SESSION_UPDATED_EVENT, { detail: data }));

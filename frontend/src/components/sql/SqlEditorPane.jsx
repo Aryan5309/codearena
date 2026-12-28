@@ -74,7 +74,7 @@ export default function SqlEditorPane({
 
       <StarterCodeGuide config={sqlConfig} subjectSlug="dbms" />
 
-      <div className="flex min-h-[240px] flex-1 flex-col overflow-hidden">
+      <div className="flex min-h-[200px] flex-1 flex-col overflow-hidden lg:min-h-[240px]">
         <CodeEditor
           ref={editorRef}
           value={query}

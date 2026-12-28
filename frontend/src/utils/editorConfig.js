@@ -825,37 +825,50 @@ export function extractChecklistItems(problem) {
  * Always rendered inside <iframe sandbox="" srcDoc={...} /> (zero scripts, zero same-origin).
  */
 export function buildSafePreviewDoc({ language, code, previewHtml = '' }) {
+  const viewportMeta = `<meta name="viewport" content="width=device-width, initial-scale=1" />`;
   const cspMeta = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:;" />`;
   const baseStyle = `
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+    }
     body {
       font-family: system-ui, -apple-system, sans-serif;
       color: #18181b;
-      margin: 0;
       padding: 16px;
       line-height: 1.5;
       background: #ffffff;
+      overflow-wrap: break-word;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
+    img, svg, video, canvas { max-width: 100%; height: auto; }
   `;
   const stripScripts = (str) =>
     String(str || '')
       .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
       .replace(/\son[a-z]+\s*=\s*(['"])[\s\S]*?\1/gi, '');
 
+  const buildHeadExtras = (html) =>
+    /name\s*=\s*["']viewport["']/i.test(html) ? cspMeta : `${viewportMeta}${cspMeta}`;
+
   if (String(language).toLowerCase() === 'css') {
     const safeMarkup = stripScripts(previewHtml) || '<div class="demo"><p>Add preview HTML markup or inspect your CSS rules below.</p></div>';
     const safeCss = String(code || '').replace(/<\/style/gi, '');
-    return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" />${cspMeta}<style>${baseStyle}\n${safeCss}</style></head><body>${safeMarkup}</body></html>`;
+    return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" />${viewportMeta}${cspMeta}<style>${baseStyle}\n${safeCss}</style></head><body>${safeMarkup}</body></html>`;
   }
 
   const cleanedHtml = stripScripts(code);
   if (/<!DOCTYPE|<html/i.test(cleanedHtml)) {
+    const headExtras = buildHeadExtras(cleanedHtml);
     if (/<head[^>]*>/i.test(cleanedHtml)) {
-      return cleanedHtml.replace(/<head[^>]*>/i, (m) => `${m}${cspMeta}`);
+      return cleanedHtml.replace(/<head[^>]*>/i, (m) => `${m}${headExtras}`);
     }
-    return cleanedHtml.replace(/<html[^>]*>/i, (m) => `${m}<head>${cspMeta}</head>`);
+    return cleanedHtml.replace(/<html[^>]*>/i, (m) => `${m}<head>${headExtras}</head>`);
   }
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" />${cspMeta}<style>${baseStyle}</style></head><body>${cleanedHtml}</body></html>`;
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" />${viewportMeta}${cspMeta}<style>${baseStyle}</style></head><body>${cleanedHtml}</body></html>`;
 }
 
 export function getProblemTypeLabel(problemType, subjectSlug) {

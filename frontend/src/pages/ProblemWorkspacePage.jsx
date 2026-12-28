@@ -760,7 +760,7 @@ export default function ProblemWorkspacePage() {
   const lastTimeMs = activeOutcome ? activeOutcome.data.executionTimeMs : null;
 
   return (
-    <div className="flex min-h-[calc(100vh-4.25rem)] flex-col overflow-x-hidden bg-[#FAF7F2] text-[#18181B] lg:h-[calc(100vh-4.25rem)] lg:overflow-hidden">
+    <div className="flex min-h-[calc(100dvh-4.25rem)] flex-col overflow-x-hidden bg-[#FAF7F2] text-[#18181B] lg:h-[calc(100dvh-4.25rem)] lg:overflow-hidden">
       {/* 1. Compact Workspace Top Header */}
       <div className="flex min-h-[3.5rem] shrink-0 items-center justify-between gap-3 border-b border-[#E6E0D6] bg-white px-3 py-2 sm:px-5">
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
@@ -1043,7 +1043,7 @@ export default function ProblemWorkspacePage() {
           transition={{ duration: 0.22, ease: 'easeOut' }}
           aria-label="Code editor and output"
           className={[
-            'min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#E6E0D6] bg-white lg:flex lg:h-full',
+            'scroll-mt-20 min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#E6E0D6] bg-white lg:flex lg:h-full',
             isEditorExpanded ? 'lg:w-full' : 'lg:w-[65%]',
             mobileTab === 'code' || mobileTab === 'output' ? 'flex' : 'hidden lg:flex',
           ].join(' ')}

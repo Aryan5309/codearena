@@ -190,16 +190,45 @@ export function createAuthSyncBus({
   return { tabId, publish, close };
 }
 
+function isLockApiUnavailableError(error) {
+  const name = error?.name || '';
+  return name === 'NotSupportedError' || name === 'SecurityError' || name === 'TypeError';
+}
+
+function readLockEntry(storage) {
+  try {
+    const raw = storage.getItem(REFRESH_LOCK_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function runWithCrossTabRefreshLock(
   fn,
   {
     locks = typeof navigator !== 'undefined' ? navigator.locks : null,
     storage,
     lockTimeoutMs = 8000,
+    verifyDelayMs = 20,
   } = {},
 ) {
   if (locks && typeof locks.request === 'function') {
-    return locks.request(REFRESH_LOCK_NAME, async () => fn());
+    let lockEntered = false;
+    try {
+      return await locks.request(REFRESH_LOCK_NAME, async () => {
+        lockEntered = true;
+        return fn();
+      });
+    } catch (error) {
+      // Only fall back to storage locking if the Web Locks API itself is unavailable/blocked.
+      // Errors thrown by `fn()` must propagate directly.
+      if (lockEntered || !isLockApiUnavailableError(error)) {
+        throw error;
+      }
+    }
   }
 
   const targetStorage = getSafeLocalStorage(storage);
@@ -208,38 +237,55 @@ export async function runWithCrossTabRefreshLock(
   }
 
   const ownerToken = createTabId();
-  const start = Date.now();
-  while (Date.now() - start < lockTimeoutMs) {
-    const existing = targetStorage.getItem(REFRESH_LOCK_STORAGE_KEY);
-    if (existing) {
-      try {
-        const parsed = JSON.parse(existing);
-        if (Date.now() - (parsed?.ts || 0) < lockTimeoutMs) {
-          await new Promise((resolve) => setTimeout(resolve, 60));
-          continue;
-        }
-      } catch {
-        // Stale or invalid lock entry -> reclaim
-      }
+  const deadline = Date.now() + lockTimeoutMs;
+  let acquired = false;
+
+  while (Date.now() < deadline) {
+    const existing = readLockEntry(targetStorage);
+    const isHeldByOther =
+      existing &&
+      existing.owner !== ownerToken &&
+      Date.now() - (Number(existing.ts) || 0) < lockTimeoutMs;
+
+    if (isHeldByOther) {
+      await new Promise((resolve) => setTimeout(resolve, 40 + Math.floor(Math.random() * 25)));
+      continue;
     }
-    break;
+
+    try {
+      targetStorage.setItem(
+        REFRESH_LOCK_STORAGE_KEY,
+        JSON.stringify({ owner: ownerToken, ts: Date.now() }),
+      );
+    } catch {
+      return fn();
+    }
+
+    // Verify ownership after a short settle window to eliminate check-then-set races.
+    if (verifyDelayMs > 0) {
+      await new Promise((resolve) =>
+        setTimeout(resolve, verifyDelayMs + Math.floor(Math.random() * 12)),
+      );
+    }
+    const confirmed = readLockEntry(targetStorage);
+    if (confirmed?.owner === ownerToken) {
+      acquired = true;
+      break;
+    }
   }
 
-  try {
-    targetStorage.setItem(
-      REFRESH_LOCK_STORAGE_KEY,
-      JSON.stringify({ owner: ownerToken, ts: Date.now() }),
-    );
-  } catch {
-    return fn();
+  if (!acquired) {
+    const timeoutError = new Error('Timed out waiting for cross-tab auth refresh lock.');
+    timeoutError.code = 'AUTH_LOCK_TIMEOUT';
+    throw timeoutError;
   }
 
   try {
     return await fn();
   } finally {
     try {
-      const current = targetStorage.getItem(REFRESH_LOCK_STORAGE_KEY);
-      if (current && current.includes(ownerToken)) {
+      const current = readLockEntry(targetStorage);
+      if (current?.owner === ownerToken) {
         targetStorage.removeItem(REFRESH_LOCK_STORAGE_KEY);
       }
     } catch {

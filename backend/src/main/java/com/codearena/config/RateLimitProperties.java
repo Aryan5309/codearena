@@ -31,6 +31,8 @@ public class RateLimitProperties {
 
 	private EndpointLimit login = new EndpointLimit(10, 10, 60);
 	private EndpointLimit register = new EndpointLimit(5, 5, 300);
+	private EndpointLimit forgotPassword = new EndpointLimit(5, 5, 300);
+	private EndpointLimit resetPassword = new EndpointLimit(10, 10, 300);
 	private EndpointLimit run = new EndpointLimit(15, 15, 60);
 	private EndpointLimit submit = new EndpointLimit(6, 6, 60);
 	private EndpointLimit sqlRun = new EndpointLimit(10, 10, 60);
@@ -58,6 +60,8 @@ public class RateLimitProperties {
 		}
 		validateEndpoint("login", login);
 		validateEndpoint("register", register);
+		validateEndpoint("forgot-password", forgotPassword);
+		validateEndpoint("reset-password", resetPassword);
 		validateEndpoint("run", run);
 		validateEndpoint("submit", submit);
 		validateEndpoint("sql-run", sqlRun);
@@ -129,6 +133,22 @@ public class RateLimitProperties {
 
 	public void setRegister(EndpointLimit register) {
 		this.register = register;
+	}
+
+	public EndpointLimit getForgotPassword() {
+		return forgotPassword;
+	}
+
+	public void setForgotPassword(EndpointLimit forgotPassword) {
+		this.forgotPassword = forgotPassword;
+	}
+
+	public EndpointLimit getResetPassword() {
+		return resetPassword;
+	}
+
+	public void setResetPassword(EndpointLimit resetPassword) {
+		this.resetPassword = resetPassword;
 	}
 
 	public EndpointLimit getRun() {

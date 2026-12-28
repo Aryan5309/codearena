@@ -5,7 +5,8 @@ import apiClient, {
   refreshSessionWithCookie,
   setStoredToken,
 } from './api';
-import { AUTH_SYNC_EVENTS, hasSessionHint } from '../utils/authSessionSync';
+import { AUTH_SYNC_EVENTS, hasSessionHint, runWithCrossTabRefreshLock } from '../utils/authSessionSync';
+import { invalidateSolvedSlugsCache } from './profileService';
 
 const USERNAME_PATTERN = /^[a-zA-Z0-9_.-]+$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -120,16 +121,19 @@ export async function fetchCurrentUser() {
 
 export async function signOut() {
   clearStoredToken();
+  invalidateSolvedSlugsCache();
   getAuthSyncBus().publish(AUTH_SYNC_EVENTS.LOGOUT);
   try {
-    await apiClient.post(
-      '/api/auth/logout',
-      {},
-      {
-        withCredentials: true,
-        headers: { 'X-Requested-With': 'XMLHttpRequest' },
-      },
-    );
+    await runWithCrossTabRefreshLock(async () => {
+      await apiClient.post(
+        '/api/auth/logout',
+        {},
+        {
+          withCredentials: true,
+          headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        },
+      );
+    });
   } catch {
     // Local session state and cross-tab logout are already cleared even if offline.
   }
@@ -137,4 +141,79 @@ export async function signOut() {
 
 export function hasStoredToken() {
   return Boolean(getStoredToken() || hasSessionHint());
+}
+
+export async function requestPasswordResetOtp({ email }) {
+  const trimmedEmail = (email || '').trim().toLowerCase();
+  if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
+    throw new Error('Please enter a valid registered email address.');
+  }
+
+  try {
+    const response = await apiClient.post(
+      '/api/auth/forgot-password',
+      { email: trimmedEmail },
+      { timeout: 20000 },
+    );
+    return response.data;
+  } catch (error) {
+    const status = error.response?.status;
+    if (status === 429) {
+      throw new Error(
+        error.response?.data?.message ||
+          'Too many reset requests. Please wait a few minutes and try again.',
+      );
+    }
+    if (status === 503) {
+      const err = new Error(
+        error.response?.data?.message ||
+          'Password reset email service is not configured yet. Please contact support.',
+      );
+      err.status = 503;
+      throw err;
+    }
+    throw new Error(extractAuthErrorMessage(error, 'Unable to send verification code right now.'));
+  }
+}
+
+export async function resetPasswordWithOtp({ email, otp, newPassword, confirmPassword }) {
+  const trimmedEmail = (email || '').trim().toLowerCase();
+  const trimmedOtp = (otp || '').trim();
+
+  if (!trimmedEmail || !EMAIL_PATTERN.test(trimmedEmail)) {
+    throw new Error('Please enter a valid email address.');
+  }
+  if (!/^\d{6}$/.test(trimmedOtp)) {
+    throw new Error('Please enter the 6-digit verification code sent to your email.');
+  }
+  if (!newPassword || newPassword.length < 8 || newPassword.length > 72) {
+    throw new Error('New password must be between 8 and 72 characters.');
+  }
+  if (newPassword !== confirmPassword) {
+    throw new Error('Passwords do not match.');
+  }
+
+  try {
+    const response = await apiClient.post(
+      '/api/auth/reset-password',
+      {
+        email: trimmedEmail,
+        otp: trimmedOtp,
+        newPassword,
+      },
+      { timeout: 20000 },
+    );
+    return response.data;
+  } catch (error) {
+    const status = error.response?.status;
+    if (status === 429) {
+      throw new Error(
+        error.response?.data?.message ||
+          'Too many reset attempts. Please wait a few minutes and try again.',
+      );
+    }
+    throw new Error(
+      extractAuthErrorMessage(error, 'Invalid or expired verification code. Please try again.'),
+    );
+  }
 }

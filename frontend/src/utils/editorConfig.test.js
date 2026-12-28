@@ -251,7 +251,7 @@ test('editor prefs and walkthrough dismissal persist cleanly', () => {
   assert.equal(isWalkthroughDismissed(storage), false);
 });
 
-test('buildSafePreviewDoc strips scripts, inline handlers, and adds strict CSP', () => {
+test('buildSafePreviewDoc strips scripts, inline handlers, and adds strict CSP + viewport + safe resets', () => {
   const htmlDoc = buildSafePreviewDoc({
     language: 'html',
     code: '<div onclick="alert(1)">Hello</div><script>alert(2)</script>',
@@ -259,6 +259,24 @@ test('buildSafePreviewDoc strips scripts, inline handlers, and adds strict CSP',
   assert.doesNotMatch(htmlDoc, /<script/i);
   assert.doesNotMatch(htmlDoc, /onclick=/i);
   assert.match(htmlDoc, /Content-Security-Policy/);
+  assert.match(htmlDoc, /name="viewport" content="width=device-width, initial-scale=1"/i);
+  assert.match(htmlDoc, /box-sizing:\s*border-box/i);
+  assert.match(htmlDoc, /max-width:\s*100%/i);
+
+  // Full HTML document without viewport gets one injected exactly once
+  const fullHtml = buildSafePreviewDoc({
+    language: 'html',
+    code: '<!DOCTYPE html><html><head><title>Demo</title></head><body><h1>Hi</h1></body></html>',
+  });
+  assert.match(fullHtml, /name="viewport" content="width=device-width, initial-scale=1"/i);
+  assert.match(fullHtml, /Content-Security-Policy/);
+
+  // Full HTML document that already declares viewport does not get a duplicate meta tag
+  const existingViewportHtml = buildSafePreviewDoc({
+    language: 'html',
+    code: '<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><h1>Hi</h1></body></html>',
+  });
+  assert.equal((existingViewportHtml.match(/name="viewport"/gi) || []).length, 1);
 
   const cssDoc = buildSafePreviewDoc({
     language: 'css',
@@ -268,6 +286,8 @@ test('buildSafePreviewDoc strips scripts, inline handlers, and adds strict CSP',
   assert.doesNotMatch(cssDoc, /onmouseover=/i);
   assert.match(cssDoc, /\.box \{ color: #d95d24; \}/);
   assert.match(cssDoc, /Content-Security-Policy/);
+  assert.match(cssDoc, /name="viewport" content="width=device-width, initial-scale=1"/i);
+  assert.match(cssDoc, /overflow-wrap:\s*break-word/i);
 });
 
 test('isSafeHttpUrl rejects javascript: and data: schemes', () => {

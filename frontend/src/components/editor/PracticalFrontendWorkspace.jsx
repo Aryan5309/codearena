@@ -94,7 +94,7 @@ export default function PracticalFrontendWorkspace({
       {/* Split Editor + Safe Preview / Checklist */}
       <div className="grid min-h-0 flex-1 grid-cols-1 divide-y divide-[#E6E0D6] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
         {/* Source Editor */}
-        <div className="flex min-h-[280px] flex-col overflow-hidden">
+        <div className="flex min-h-[220px] flex-col overflow-hidden lg:min-h-[280px]">
           <div className="flex items-center justify-between border-b border-[#E6E0D6] bg-[#FAF7F2] px-3 py-1.5 text-[11px] text-[#57534E]">
             <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#18181B]">
               <Code2 className="h-3.5 w-3.5 text-[#D95D24]" aria-hidden="true" />
@@ -181,7 +181,7 @@ export default function PracticalFrontendWorkspace({
 
           <div className="min-h-0 flex-1 overflow-auto bg-white">
             {rightTab === 'preview' && (
-              <div className="flex h-full min-h-[260px] flex-col">
+              <div className="flex h-full min-h-[260px] w-full min-w-0 flex-col overflow-hidden">
                 <div className="border-b border-[#E6E0D6] bg-[#FAF7F2] px-3 py-1.5 text-[10px] text-[#57534E]">
                   Sandboxed local preview (scripts &amp; network disabled for safety).
                 </div>
@@ -189,7 +189,7 @@ export default function PracticalFrontendWorkspace({
                   title={`${problem?.title || 'Exercise'} preview`}
                   sandbox=""
                   srcDoc={previewDoc}
-                  className="h-full min-h-[220px] w-full flex-1 border-0 bg-white"
+                  className="block h-full min-h-[240px] w-full flex-1 border-0 bg-white"
                 />
               </div>
             )}

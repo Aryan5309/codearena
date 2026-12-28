@@ -101,7 +101,7 @@ export default function CodeEditorPane({
 
       <StarterCodeGuide config={config} subjectSlug={subjectSlug} />
 
-      <div className="flex min-h-[340px] flex-1 flex-col overflow-hidden">
+      <div className="flex min-h-[200px] flex-1 flex-col overflow-hidden lg:min-h-[340px]">
         <CodeEditor
           ref={editorRef}
           value={code}

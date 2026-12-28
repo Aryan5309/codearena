@@ -175,6 +175,8 @@ const CodeEditor = forwardRef(function CodeEditor(
             },
             '.cm-scroller': {
               overflow: 'auto',
+              overscrollBehavior: 'contain',
+              WebkitOverflowScrolling: 'touch',
             },
             '.cm-content': {
               caretColor: '#D95D24',
@@ -204,7 +206,12 @@ const CodeEditor = forwardRef(function CodeEditor(
           }),
         ];
 
-    const list = [langExt, shortcutExt, ...baseTheme];
+    const list = [
+      langExt,
+      shortcutExt,
+      EditorView.scrollMargins.of(() => ({ top: 20, bottom: 20 })),
+      ...baseTheme,
+    ];
     if (wordWrap) {
       list.push(EditorView.lineWrapping);
     }
@@ -225,7 +232,7 @@ const CodeEditor = forwardRef(function CodeEditor(
       <div
         role="region"
         aria-label={ariaLabel}
-        className={`min-h-0 flex-1 overflow-hidden ${isDark ? 'bg-[#18181B]' : 'bg-white'}`}
+        className={`scroll-mt-[84px] min-h-0 flex-1 overflow-hidden [&_.cm-editor]:max-h-[clamp(180px,46dvh,380px)] [&_.cm-scroller]:max-h-[clamp(180px,46dvh,380px)] lg:[&_.cm-editor]:max-h-none lg:[&_.cm-scroller]:max-h-none ${isDark ? 'bg-[#18181B]' : 'bg-white'}`}
       >
         <CodeMirror
           value={value}
@@ -258,7 +265,7 @@ const CodeEditor = forwardRef(function CodeEditor(
         <div
           aria-label="Quick code symbols"
           className={[
-            'no-scrollbar flex shrink-0 items-center gap-1.5 overflow-x-auto border-t px-3 py-2 lg:hidden',
+            'no-scrollbar sticky bottom-0 z-10 flex shrink-0 items-center gap-1.5 overflow-x-auto border-t px-3 py-2 lg:hidden',
             isDark
               ? 'border-[#27272A] bg-[#111114]'
               : 'border-[#E6E0D6] bg-[#FDFBF7]',

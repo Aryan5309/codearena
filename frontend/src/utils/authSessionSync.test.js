@@ -131,3 +131,69 @@ test('runWithCrossTabRefreshLock serializes concurrent refresh operations via We
 
   assert.deepEqual(events, ['start-1', 'end-1', 'start-2', 'end-2']);
 });
+
+test('runWithCrossTabRefreshLock serializes 3 concurrent callers and falls back when Web Locks throws NotSupportedError', async () => {
+  const storage = createMemoryStorage();
+  const order = [];
+  const brokenLocks = {
+    request: async () => {
+      const err = new Error('Locks unavailable');
+      err.name = 'NotSupportedError';
+      throw err;
+    },
+  };
+
+  await Promise.all([
+    runWithCrossTabRefreshLock(
+      async () => {
+        order.push('start-1');
+        await new Promise((r) => setTimeout(r, 35));
+        order.push('end-1');
+      },
+      { locks: brokenLocks, storage, verifyDelayMs: 5 },
+    ),
+    runWithCrossTabRefreshLock(
+      async () => {
+        order.push('start-2');
+        await new Promise((r) => setTimeout(r, 20));
+        order.push('end-2');
+      },
+      { locks: brokenLocks, storage, verifyDelayMs: 5 },
+    ),
+    runWithCrossTabRefreshLock(
+      async () => {
+        order.push('start-3');
+        order.push('end-3');
+      },
+      { locks: brokenLocks, storage, verifyDelayMs: 5 },
+    ),
+  ]);
+
+  // No two critical sections may overlap
+  for (let i = 0; i < order.length; i += 2) {
+    const startTag = order[i];
+    const endTag = order[i + 1];
+    assert.ok(startTag.startsWith('start-'));
+    assert.equal(endTag, startTag.replace('start-', 'end-'));
+  }
+});
+
+test('runWithCrossTabRefreshLock propagates errors from callback without swallowing or retrying', async () => {
+  const storage = createMemoryStorage();
+  let attempts = 0;
+
+  await assert.rejects(
+    () =>
+      runWithCrossTabRefreshLock(
+        async () => {
+          attempts += 1;
+          const err = new Error('Refresh unauthorized');
+          err.response = { status: 401 };
+          throw err;
+        },
+        { locks: null, storage, verifyDelayMs: 5 },
+      ),
+    /Refresh unauthorized/,
+  );
+  assert.equal(attempts, 1);
+});

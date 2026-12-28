@@ -132,20 +132,38 @@ export const BoxReveal = memo(function BoxReveal({
   delay = 0,
   width = 'fit-content',
   className = '',
+  immediate = false,
 }) {
   const shouldReduceMotion = useReducedMotion();
   const mainControls = useAnimation();
   const slideControls = useAnimation();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
+  const [revealDone, setRevealDone] = useState(false);
+
+  const shouldReveal = immediate || isInView;
 
   useEffect(() => {
-    if (shouldReduceMotion) return;
-    if (isInView) {
+    if (shouldReduceMotion) {
+      return undefined;
+    }
+
+    if (shouldReveal) {
       slideControls.start('visible');
       mainControls.start('visible');
     }
-  }, [isInView, mainControls, slideControls, shouldReduceMotion]);
+
+    // Safe fallback: ensure essential content and form controls can never remain
+    // hidden or covered even if IntersectionObserver or motion stalls on mobile.
+    const fallbackMs = Math.max(450, Math.round((delay + duration + 0.25) * 1000));
+    const timer = window.setTimeout(() => {
+      slideControls.set('visible');
+      mainControls.set('visible');
+      setRevealDone(true);
+    }, fallbackMs);
+
+    return () => window.clearTimeout(timer);
+  }, [delay, duration, mainControls, shouldReduceMotion, shouldReveal, slideControls]);
 
   if (shouldReduceMotion) {
     return (
@@ -158,40 +176,47 @@ export const BoxReveal = memo(function BoxReveal({
   return (
     <div
       ref={ref}
-      style={{ position: 'relative', width, overflow: 'hidden' }}
+      style={{ position: 'relative', width, overflow: revealDone ? 'visible' : 'hidden' }}
       className={className}
     >
       <motion.div
         variants={{
-          hidden: { opacity: 0, y: 18 },
+          hidden: { opacity: 0, y: 12 },
           visible: { opacity: 1, y: 0 },
         }}
-        initial="hidden"
+        initial={immediate ? 'visible' : 'hidden'}
         animate={mainControls}
-        transition={{ duration, delay: delay + 0.08, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration, delay: delay + 0.04, ease: [0.22, 1, 0.36, 1] }}
       >
         {children}
       </motion.div>
 
-      <motion.div
-        variants={{
-          hidden: { left: 0 },
-          visible: { left: '100%' },
-        }}
-        initial="hidden"
-        animate={slideControls}
-        transition={{ duration, delay, ease: 'easeIn' }}
-        style={{
-          position: 'absolute',
-          top: 4,
-          bottom: 4,
-          left: 0,
-          right: 0,
-          zIndex: 20,
-          background: boxColor,
-          borderRadius: '4px',
-        }}
-      />
+      {!revealDone && (
+        <motion.div
+          aria-hidden="true"
+          data-testid="box-reveal-overlay"
+          className="pointer-events-none"
+          variants={{
+            hidden: { left: 0, opacity: 1 },
+            visible: { left: '100%', opacity: 0 },
+          }}
+          initial="hidden"
+          animate={slideControls}
+          transition={{ duration, delay, ease: 'easeIn' }}
+          onAnimationComplete={() => setRevealDone(true)}
+          style={{
+            position: 'absolute',
+            top: 4,
+            bottom: 4,
+            left: 0,
+            right: 0,
+            zIndex: 20,
+            background: boxColor,
+            borderRadius: '4px',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
     </div>
   );
 });

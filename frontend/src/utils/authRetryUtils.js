@@ -8,7 +8,9 @@ export function isPublicAuthAttempt(url = '') {
     url.includes('/api/auth/login') ||
     url.includes('/api/auth/register') ||
     url.includes('/api/auth/refresh') ||
-    url.includes('/api/auth/logout')
+    url.includes('/api/auth/logout') ||
+    url.includes('/api/auth/forgot-password') ||
+    url.includes('/api/auth/reset-password')
   );
 }
 
@@ -32,6 +34,15 @@ export function shouldAttemptRefreshOn401({ status, config, hasToken, hasHint })
   if (isPublicAuthAttempt(requestUrl)) return false;
   if (config?._hasRetriedAfterRefresh) return false;
   return Boolean(hasToken || hasHint);
+}
+
+export function isDefinitiveAuthError(error) {
+  const status = error?.response?.status;
+  return status === 401 || status === 403;
+}
+
+export function isRefreshSkippedError(error) {
+  return error?.code === 'AUTH_SESSION_CLEARED';
 }
 
 export function createRefreshRetryHandler({
@@ -67,7 +78,11 @@ export function createRefreshRetryHandler({
       setRequestAuthHeader(config, refreshed.accessToken);
       return await retryRequest(config);
     } catch (refreshError) {
-      onRefreshFailure();
+      // Only wipe cross-tab session state on definitive auth rejection (401/403).
+      // Transient network errors, 5xx cold starts, and lock timeouts must NOT log out healthy tabs.
+      if (isDefinitiveAuthError(refreshError)) {
+        onRefreshFailure(refreshError);
+      }
       return Promise.reject(refreshError);
     }
   };

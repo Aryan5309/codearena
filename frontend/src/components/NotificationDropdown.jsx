@@ -21,7 +21,7 @@ export default function NotificationDropdown({
     <div
       role="dialog"
       aria-label="Notifications"
-      className="absolute right-0 z-50 mt-2 w-[min(92vw,380px)] overflow-hidden rounded-xl border border-[#E6E0D6] bg-white shadow-xl"
+      className="fixed inset-x-3 top-[68px] z-50 flex max-h-[calc(100dvh-5.5rem)] w-auto flex-col overflow-hidden rounded-xl border border-[#E6E0D6] bg-white shadow-xl sm:absolute sm:inset-x-auto sm:top-full sm:right-0 sm:mt-2 sm:max-h-none sm:w-[min(92vw,380px)]"
     >
       <div className="flex items-center justify-between border-b border-[#E6E0D6] bg-[#FAF7F2] px-4 py-3">
         <div className="flex items-center gap-2">
@@ -48,7 +48,7 @@ export default function NotificationDropdown({
         )}
       </div>
 
-      <div className="max-h-[340px] overflow-y-auto divide-y divide-[#E6E0D6]">
+      <div className="min-h-0 flex-1 divide-y divide-[#E6E0D6] overflow-y-auto sm:max-h-[340px]">
         {loading ? (
           <div className="flex items-center justify-center gap-2 py-10 font-mono text-xs text-[#57534E]">
             <Loader2 className="h-4 w-4 animate-spin text-[#D95D24]" aria-hidden="true" />

@@ -17,6 +17,7 @@ import com.codearena.entity.UserRole;
 import com.codearena.exception.GlobalExceptionHandler;
 import com.codearena.repository.UserRepository;
 import com.codearena.service.AuthService;
+import com.codearena.service.PasswordResetService;
 import com.codearena.service.RefreshTokenService;
 import com.codearena.service.SubjectService;
 import com.codearena.service.SubmissionService;
@@ -96,6 +97,9 @@ class RateLimitIntegrationTest {
 
 	@MockitoBean
 	private RefreshTokenService refreshTokenService;
+
+	@MockitoBean
+	private PasswordResetService passwordResetService;
 
 	@MockitoBean
 	private SubmissionService submissionService;

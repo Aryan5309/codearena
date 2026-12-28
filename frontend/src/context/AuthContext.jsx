@@ -13,6 +13,8 @@ import {
   signOut,
   signUp,
 } from '../services/authService';
+import { invalidateSolvedSlugsCache } from '../services/profileService';
+import { isDefinitiveAuthError, isRefreshSkippedError } from '../utils/authRetryUtils';
 import { AUTH_SYNC_EVENTS, createAuthSyncBus, hasSessionHint } from '../utils/authSessionSync';
 import { AuthContext } from './useAuth';
 
@@ -38,7 +40,10 @@ export function AuthProvider({ children }) {
       if (!ttl) return;
 
       // Refresh ~60s before short-lived access token expires (minimum 15s guard for short test TTLs)
-      const delay = Math.max(15_000, ttl - 60_000);
+      // Add slight random jitter so multiple tabs opened together do not trigger renewal simultaneously.
+      const baseDelay = Math.max(15_000, ttl - 60_000);
+      const jitterMs = Math.min(10_000, Math.floor(ttl * 0.05));
+      const delay = baseDelay + Math.floor(Math.random() * jitterMs);
       renewalTimerRef.current = window.setTimeout(async function runRenewal() {
         if (!hasSessionHint()) return;
         try {
@@ -47,9 +52,13 @@ export function AuthProvider({ children }) {
             setUser(refreshed.user);
             // AUTH_SESSION_UPDATED_EVENT listener will reschedule the next renewal timer
           }
-        } catch {
-          clearStoredToken();
-          setUser(null);
+        } catch (error) {
+          if (isDefinitiveAuthError(error) || isRefreshSkippedError(error)) {
+            clearStoredToken();
+            invalidateSolvedSlugsCache();
+            setUser(null);
+          }
+          // Transient network/5xx errors leave the session intact for later retry.
         }
       }, delay);
     },
@@ -76,10 +85,13 @@ export function AuthProvider({ children }) {
       const profile = await fetchCurrentUser();
       setUser(profile);
       return profile;
-    } catch {
-      clearRenewalTimer();
-      clearStoredToken();
-      setUser(null);
+    } catch (error) {
+      if (isDefinitiveAuthError(error) || isRefreshSkippedError(error)) {
+        clearRenewalTimer();
+        clearStoredToken();
+        invalidateSolvedSlugsCache();
+        setUser(null);
+      }
       return null;
     } finally {
       setIsLoading(false);
@@ -101,10 +113,13 @@ export function AuthProvider({ children }) {
             setUser(null);
           }
         })
-        .catch(() => {
+        .catch((error) => {
           if (!active) return;
-          clearStoredToken();
-          setUser(null);
+          if (isDefinitiveAuthError(error) || isRefreshSkippedError(error)) {
+            clearStoredToken();
+            invalidateSolvedSlugsCache();
+            setUser(null);
+          }
         })
         .finally(() => {
           if (active) setIsLoading(false);
@@ -114,6 +129,7 @@ export function AuthProvider({ children }) {
     const handleUnauthorized = () => {
       clearRenewalTimer();
       clearStoredToken();
+      invalidateSolvedSlugsCache();
       if (active) {
         setUser(null);
         setIsLoading(false);
@@ -133,6 +149,7 @@ export function AuthProvider({ children }) {
         if (type === AUTH_SYNC_EVENTS.LOGOUT || type === AUTH_SYNC_EVENTS.SESSION_EXPIRED) {
           clearRenewalTimer();
           clearStoredToken();
+          invalidateSolvedSlugsCache();
           setUser(null);
           setIsLoading(false);
           return;
@@ -140,7 +157,7 @@ export function AuthProvider({ children }) {
         if (type === AUTH_SYNC_EVENTS.LOGIN || type === AUTH_SYNC_EVENTS.REFRESHED) {
           // Only call /api/auth/refresh if this tab does not yet hold an active access token
           // or was logged out when another tab signed in.
-          if (!getStoredToken() || type === AUTH_SYNC_EVENTS.LOGIN) {
+          if ((!getStoredToken() && hasSessionHint()) || type === AUTH_SYNC_EVENTS.LOGIN) {
             setIsLoading((prev) => prev || !getStoredToken());
             restoreSession({ broadcast: false })
               .then((authResponse) => {
@@ -150,11 +167,14 @@ export function AuthProvider({ children }) {
                   scheduleProactiveRenewal(authResponse.expiresInMs);
                 }
               })
-              .catch(() => {
+              .catch((error) => {
                 if (!active) return;
-                clearRenewalTimer();
-                clearStoredToken();
-                setUser(null);
+                if (isDefinitiveAuthError(error) || isRefreshSkippedError(error)) {
+                  clearRenewalTimer();
+                  clearStoredToken();
+                  invalidateSolvedSlugsCache();
+                  setUser(null);
+                }
               })
               .finally(() => {
                 if (active) setIsLoading(false);

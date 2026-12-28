@@ -1,10 +1,14 @@
 package com.codearena.controller;
 
 import com.codearena.dto.AuthResponse;
+import com.codearena.dto.ForgotPasswordRequest;
 import com.codearena.dto.LoginRequest;
 import com.codearena.dto.RegisterRequest;
+import com.codearena.dto.ResetPasswordRequest;
 import com.codearena.exception.InvalidCredentialsException;
 import com.codearena.service.AuthService;
+import com.codearena.service.PasswordResetService;
+import com.codearena.service.PasswordResetService.ForgotPasswordResult;
 import com.codearena.service.RefreshTokenService;
 import com.codearena.service.RefreshTokenService.RefreshRotationResult;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,10 +32,16 @@ public class AuthController {
 
 	private final AuthService authService;
 	private final RefreshTokenService refreshTokenService;
+	private final PasswordResetService passwordResetService;
 
-	public AuthController(AuthService authService, RefreshTokenService refreshTokenService) {
+	public AuthController(
+			AuthService authService,
+			RefreshTokenService refreshTokenService,
+			PasswordResetService passwordResetService
+	) {
 		this.authService = authService;
 		this.refreshTokenService = refreshTokenService;
+		this.passwordResetService = passwordResetService;
 	}
 
 	@PostMapping("/register")
@@ -87,5 +97,27 @@ public class AuthController {
 		return ResponseEntity.ok()
 				.header(HttpHeaders.SET_COOKIE, clearedCookie.toString())
 				.body(Map.of("message", "Signed out successfully."));
+	}
+
+	@PostMapping("/forgot-password")
+	public ResponseEntity<Map<String, Object>> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
+		ForgotPasswordResult result = passwordResetService.requestResetOtp(request.email());
+		return ResponseEntity.ok(Map.of(
+				"message", result.message(),
+				"expiresInSeconds", result.expiresInSeconds(),
+				"resendCooldownSeconds", result.resendCooldownSeconds()
+		));
+	}
+
+	@PostMapping("/reset-password")
+	public ResponseEntity<Map<String, String>> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+		passwordResetService.resetPasswordWithOtp(request.email(), request.otp(), request.newPassword());
+		ResponseCookie clearedCookie = refreshTokenService.buildClearedRefreshCookie();
+		return ResponseEntity.ok()
+				.header(HttpHeaders.SET_COOKIE, clearedCookie.toString())
+				.body(Map.of(
+						"message",
+						"Your password has been reset successfully. You can now sign in with your new password."
+				));
 	}
 }

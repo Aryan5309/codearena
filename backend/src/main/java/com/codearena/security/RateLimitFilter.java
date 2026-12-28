@@ -87,6 +87,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
 		if ("/api/auth/register".equals(path)) {
 			return RateLimitPolicy.AUTH_REGISTER;
 		}
+		if ("/api/auth/forgot-password".equals(path)) {
+			return RateLimitPolicy.AUTH_FORGOT_PASSWORD;
+		}
+		if ("/api/auth/reset-password".equals(path)) {
+			return RateLimitPolicy.AUTH_RESET_PASSWORD;
+		}
 		if (RUN_PATH_PATTERN.matcher(path).matches()) {
 			return RateLimitPolicy.EXECUTION_RUN;
 		}

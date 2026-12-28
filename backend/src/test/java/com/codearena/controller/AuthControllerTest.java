@@ -14,6 +14,8 @@ import com.codearena.security.RestAccessDeniedHandler;
 import com.codearena.security.RestAuthenticationEntryPoint;
 import com.codearena.security.SecurityConfig;
 import com.codearena.service.AuthService;
+import com.codearena.service.PasswordResetService;
+import com.codearena.service.PasswordResetService.ForgotPasswordResult;
 import com.codearena.service.RefreshTokenService;
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
@@ -57,6 +59,9 @@ class AuthControllerTest {
 
 	@MockitoBean
 	private RefreshTokenService refreshTokenService;
+
+	@MockitoBean
+	private PasswordResetService passwordResetService;
 
 	@MockitoBean
 	private UserRepository userRepository;
@@ -172,5 +177,35 @@ class AuthControllerTest {
 				.andExpect(jsonPath("$.status").value(400))
 				.andExpect(jsonPath("$.error").value("Bad Request"))
 				.andExpect(jsonPath("$.message").value("Malformed or unreadable JSON request body."));
+	}
+
+	@Test
+	void forgotPasswordAndResetPasswordEndpointsValidateAndRespondCleanly() throws Exception {
+		when(passwordResetService.requestResetOtp("rohan@college.edu"))
+				.thenReturn(new ForgotPasswordResult(
+						"If an account exists for that email, we've sent a 6-digit verification code from CodeArena.",
+						600,
+						60
+				));
+		when(refreshTokenService.buildClearedRefreshCookie())
+				.thenReturn(ResponseCookie.from("codearena_refresh_token", "").httpOnly(true).path("/api/auth").maxAge(0).build());
+
+		mockMvc.perform(post("/api/auth/forgot-password")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("{\"email\":\"rohan@college.edu\"}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.expiresInSeconds").value(600))
+				.andExpect(jsonPath("$.resendCooldownSeconds").value(60));
+
+		mockMvc.perform(post("/api/auth/reset-password")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("{\"email\":\"rohan@college.edu\",\"otp\":\"123\",\"newPassword\":\"short\"}"))
+				.andExpect(status().isBadRequest());
+
+		mockMvc.perform(post("/api/auth/reset-password")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("{\"email\":\"rohan@college.edu\",\"otp\":\"123456\",\"newPassword\":\"NewStrongPass123!\"}"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.message").exists());
 	}
 }

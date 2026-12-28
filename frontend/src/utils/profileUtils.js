@@ -255,3 +255,56 @@ export function formatRelativeTime(isoString, referenceDate = new Date()) {
     year: 'numeric',
   });
 }
+
+export const MAX_SOLVES_PAGE_SIZE = 50;
+
+export function clampSolvesPageSize(size, maxSize = MAX_SOLVES_PAGE_SIZE) {
+  const numeric = Number(size);
+  if (!Number.isFinite(numeric) || numeric < 1) {
+    return 10;
+  }
+  return Math.min(Math.trunc(numeric), maxSize);
+}
+
+/**
+ * Walks all pages of GET /api/users/me/solves using a backend-compliant page size (<= 50)
+ * and returns a deduplicated Set of solved problem slugs.
+ */
+export async function collectAllSolvedProblemSlugs({
+  fetchPage,
+  pageSize = MAX_SOLVES_PAGE_SIZE,
+  maxPages = 50,
+} = {}) {
+  if (typeof fetchPage !== 'function') {
+    throw new Error('fetchPage callback is required.');
+  }
+
+  const safeSize = clampSolvesPageSize(pageSize, MAX_SOLVES_PAGE_SIZE);
+  const safeMaxPages = Math.max(1, Number.isFinite(maxPages) ? Math.trunc(maxPages) : 50);
+  const solvedSlugs = new Set();
+
+  for (let page = 0; page < safeMaxPages; page += 1) {
+    const data = await fetchPage({ page, size: safeSize });
+    const items = Array.isArray(data?.items) ? data.items : [];
+    for (const item of items) {
+      if (item && typeof item.problemSlug === 'string' && item.problemSlug.trim()) {
+        solvedSlugs.add(item.problemSlug.trim());
+      }
+    }
+
+    const totalPages = Number.isFinite(data?.totalPages) ? Number(data.totalPages) : null;
+    const explicitHasNext = typeof data?.hasNext === 'boolean' ? data.hasNext : null;
+    const hasMore =
+      explicitHasNext !== null
+        ? explicitHasNext
+        : totalPages !== null
+          ? page + 1 < totalPages
+          : items.length >= safeSize;
+
+    if (!hasMore || items.length === 0) {
+      break;
+    }
+  }
+
+  return solvedSlugs;
+}

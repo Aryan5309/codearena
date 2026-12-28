@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   createRefreshRetryHandler,
+  isDefinitiveAuthError,
   isPublicAuthAttempt,
+  isRefreshSkippedError,
   setRequestAuthHeader,
   shouldAttemptRefreshOn401,
 } from './authRetryUtils.js';
@@ -85,7 +87,9 @@ test('failed refresh clears session once and does not retry infinitely', async (
   const handleError = createRefreshRetryHandler({
     refreshSession: async () => {
       refreshCalls += 1;
-      throw new Error('Refresh cookie expired');
+      const err = new Error('Refresh cookie expired');
+      err.response = { status: 401 };
+      throw err;
     },
     retryRequest: async () => {
       retryCalls += 1;
@@ -199,4 +203,53 @@ test('concurrent 401 errors share a single refresh call via deduped refreshSessi
   assert.equal(refreshCalls, 1);
   assert.equal(topicsRes.auth, 'Bearer shared-new-token');
   assert.equal(questionsRes.auth, 'Bearer shared-new-token');
+});
+
+test('transient refresh failure (network / 503) does not wipe session, while 401/403 does', async () => {
+  assert.equal(isDefinitiveAuthError({ response: { status: 401 } }), true);
+  assert.equal(isDefinitiveAuthError({ response: { status: 403 } }), true);
+  assert.equal(isDefinitiveAuthError({ response: { status: 503 } }), false);
+  assert.equal(isDefinitiveAuthError(new Error('Network Error')), false);
+  assert.equal(isRefreshSkippedError({ code: 'AUTH_SESSION_CLEARED' }), true);
+
+  let failureCalled = 0;
+  const transientHandler = createRefreshRetryHandler({
+    refreshSession: async () => {
+      throw { response: { status: 503 } };
+    },
+    retryRequest: async () => assert.fail('Should not retry on failed refresh'),
+    getToken: () => 'token',
+    hasHint: () => true,
+    onRefreshFailure: () => {
+      failureCalled += 1;
+    },
+  });
+
+  await assert.rejects(() =>
+    transientHandler({
+      response: { status: 401 },
+      config: { url: '/api/users/me/stats', headers: createMockHeaders() },
+    }),
+  );
+  assert.equal(failureCalled, 0);
+
+  const authExpiredHandler = createRefreshRetryHandler({
+    refreshSession: async () => {
+      throw { response: { status: 401 } };
+    },
+    retryRequest: async () => assert.fail('Should not retry on 401 refresh'),
+    getToken: () => 'token',
+    hasHint: () => true,
+    onRefreshFailure: () => {
+      failureCalled += 1;
+    },
+  });
+
+  await assert.rejects(() =>
+    authExpiredHandler({
+      response: { status: 401 },
+      config: { url: '/api/users/me/stats', headers: createMockHeaders() },
+    }),
+  );
+  assert.equal(failureCalled, 1);
 });

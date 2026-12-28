@@ -67,6 +67,8 @@ public class RateLimitingService {
 		return switch (policy) {
 			case AUTH_LOGIN -> properties.getLogin();
 			case AUTH_REGISTER -> properties.getRegister();
+			case AUTH_FORGOT_PASSWORD -> properties.getForgotPassword();
+			case AUTH_RESET_PASSWORD -> properties.getResetPassword();
 			case EXECUTION_RUN -> properties.getRun();
 			case EXECUTION_SUBMIT -> properties.getSubmit();
 			case SQL_RUN -> properties.getSqlRun();
@@ -123,6 +125,8 @@ public class RateLimitingService {
 	public enum RateLimitPolicy {
 		AUTH_LOGIN("Too many login attempts."),
 		AUTH_REGISTER("Too many registration attempts."),
+		AUTH_FORGOT_PASSWORD("Too many password reset requests."),
+		AUTH_RESET_PASSWORD("Too many password reset attempts."),
 		EXECUTION_RUN("Too many code run requests."),
 		EXECUTION_SUBMIT("Too many solution submissions."),
 		SQL_RUN("Too many SQL run requests."),

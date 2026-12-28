@@ -18,7 +18,7 @@ import {
 import { useAuth } from '../context/useAuth';
 import { fetchSubjectProblems, fetchSubjects } from '../services/catalogService';
 import { fetchSubjectTopics } from '../services/learningService';
-import { fetchMySolvedProblems } from '../services/profileService';
+import { fetchAllMySolvedProblemSlugs } from '../services/profileService';
 import {
   DIFFICULTY_OPTIONS,
   INTERVIEW_PATTERN_OPTIONS,
@@ -63,6 +63,8 @@ export default function SubjectProblemsPage() {
   const [problems, setProblems] = useState([]);
   const [knownPatternsBySlug, setKnownPatternsBySlug] = useState({});
   const [solvedSlugs, setSolvedSlugs] = useState(() => new Set());
+  const [solvedFetchStatus, setSolvedFetchStatus] = useState('idle'); // 'idle' | 'loaded' | 'error'
+  const [solvedError, setSolvedError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
   const [fetchedKey, setFetchedKey] = useState('');
   const [retrying, setRetrying] = useState(false);
@@ -92,29 +94,27 @@ export default function SubjectProblemsPage() {
     }
     let active = true;
 
-    (async () => {
-      try {
-        const collected = new Set();
-        const maxPages = 20;
-        for (let page = 0; page < maxPages; page += 1) {
-          const data = await fetchMySolvedProblems({ page, size: 100 });
-          if (!active) return;
-          const items = Array.isArray(data?.items) ? data.items : [];
-          for (const item of items) {
-            if (item?.problemSlug) collected.add(item.problemSlug);
-          }
-          if (!data?.hasNext || items.length === 0) break;
-        }
-        if (active) setSolvedSlugs(collected);
-      } catch {
-        // Silently ignore if optional solved-status badge data is unavailable.
-      }
-    })();
+    fetchAllMySolvedProblemSlugs()
+      .then((collected) => {
+        if (!active) return;
+        setSolvedSlugs(collected);
+        setSolvedError('');
+        setSolvedFetchStatus('loaded');
+      })
+      .catch(() => {
+        if (!active) return;
+        setSolvedSlugs(new Set());
+        setSolvedError('Solved status badges could not be loaded right now.');
+        setSolvedFetchStatus('error');
+      });
 
     return () => {
       active = false;
     };
   }, [isAuthenticated]);
+
+  const solvedLoading = isAuthenticated && solvedFetchStatus === 'idle';
+  const effectiveSolvedError = isAuthenticated ? solvedError : '';
 
   useEffect(() => {
     if (!slug || !isAuthenticated) {
@@ -324,7 +324,11 @@ export default function SubjectProblemsPage() {
                 <span className="text-[#E6E0D6]" aria-hidden="true">|</span>
                 <span className="inline-flex items-center gap-1 text-emerald-700">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  {solvedInViewCount}/{problems.length} Solved
+                  {solvedLoading
+                    ? 'Loading...'
+                    : effectiveSolvedError
+                      ? 'Solved N/A'
+                      : `${solvedInViewCount}/${problems.length} Solved`}
                 </span>
               </Link>
             )}

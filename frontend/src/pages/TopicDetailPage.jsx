@@ -16,7 +16,7 @@ import {
 import { useAuth } from '../context/useAuth';
 import { fetchSubjectProblems } from '../services/catalogService';
 import { fetchTopicBySlug } from '../services/learningService';
-import { fetchMySolvedProblems } from '../services/profileService';
+import { fetchAllMySolvedProblemSlugs } from '../services/profileService';
 import {
   DIFFICULTY_OPTIONS,
   getProblemWorkspacePath,
@@ -77,13 +77,14 @@ export default function TopicDetailPage() {
   useEffect(() => {
     if (!isAuthenticated) return undefined;
     let active = true;
-    fetchMySolvedProblems({ page: 0, size: 100 })
-      .then((data) => {
+    fetchAllMySolvedProblemSlugs()
+      .then((collected) => {
         if (!active) return;
-        const items = Array.isArray(data?.items) ? data.items : [];
-        setSolvedSlugs(new Set(items.map((item) => item.problemSlug).filter(Boolean)));
+        setSolvedSlugs(collected);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) setSolvedSlugs(new Set());
+      });
     return () => {
       active = false;
     };
@@ -114,7 +115,8 @@ export default function TopicDetailPage() {
   };
 
   const loading = retrying || fetchedKey !== requestKey;
-  const solvedCountInTopic = problems.filter((p) => solvedSlugs.has(p.slug)).length;
+  const activeSolvedSlugs = isAuthenticated ? solvedSlugs : new Set();
+  const solvedCountInTopic = problems.filter((p) => activeSolvedSlugs.has(p.slug)).length;
   const isDbms = slug.toLowerCase() === 'dbms';
 
   return (
@@ -302,7 +304,7 @@ export default function TopicDetailPage() {
             ) : (
               <div className="divide-y divide-[#E6E0D6] rounded-xl border border-[#E6E0D6]">
                 {problems.map((problem) => {
-                  const solved = solvedSlugs.has(problem.slug);
+                  const solved = activeSolvedSlugs.has(problem.slug);
                   return (
                     <Link
                       key={problem.id}

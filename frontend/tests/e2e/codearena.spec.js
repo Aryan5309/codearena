@@ -675,9 +675,11 @@ test('Task 3B, 3E, 3F: Auth flow, Forgot Password notice, Workspace stale-result
   await page.goto('/profile');
   await expect(page).toHaveURL(/\/auth$/);
 
-  // Forgot password communicates unavailable & Contact link works
+  // Forgot password navigates to OTP recovery form cleanly
   await page.getByRole('button', { name: 'Forgot password?' }).click();
-  await expect(page.getByText(/Self-service password reset is currently unavailable/i)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Reset your password' })).toBeVisible();
+  await page.getByRole('button', { name: 'Back to Sign In' }).click();
+  await expect(page.getByRole('heading', { name: 'Sign in to CodeArena' })).toBeVisible();
 
   // Invalid login displays clean 401 error
   await page.getByLabel('Email Address').fill('rohan@college.edu');

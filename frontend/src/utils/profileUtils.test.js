@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  MAX_SOLVES_PAGE_SIZE,
   VERDICT_FILTER_OPTIONS,
   buildActivityHeatmap,
+  clampSolvesPageSize,
+  collectAllSolvedProblemSlugs,
   computeCurrentStreakDays,
   computeEarnedMilestones,
   computeLevelInfo,
@@ -122,4 +125,98 @@ test('formatRelativeTime formats recent and older dates cleanly', () => {
   assert.equal(formatRelativeTime('2026-12-15T11:45:00Z', ref), '15m ago');
   assert.equal(formatRelativeTime('2026-12-13T12:00:00Z', ref), '2d ago');
   assert.equal(formatRelativeTime('', ref), '--');
+});
+
+test('clampSolvesPageSize never exceeds backend maximum of 50', () => {
+  assert.equal(clampSolvesPageSize(100), MAX_SOLVES_PAGE_SIZE);
+  assert.equal(clampSolvesPageSize(50), 50);
+  assert.equal(clampSolvesPageSize(25), 25);
+  assert.equal(clampSolvesPageSize(0), 10);
+  assert.equal(clampSolvesPageSize(-5), 10);
+  assert.equal(clampSolvesPageSize(Number.NaN), 10);
+});
+
+test('collectAllSolvedProblemSlugs handles 0, <50, exactly 50, >50 multi-page, duplicates, and API failure', async () => {
+  const makeItems = (start, count) =>
+    Array.from({ length: count }, (_, idx) => ({ problemSlug: `p-${start + idx}` }));
+
+  // 0 solved problems
+  const zeroCalls = [];
+  const zeroSet = await collectAllSolvedProblemSlugs({
+    fetchPage: async ({ page, size }) => {
+      zeroCalls.push({ page, size });
+      return { items: [], totalPages: 0, hasNext: false };
+    },
+  });
+  assert.equal(zeroSet.size, 0);
+  assert.deepEqual(zeroCalls, [{ page: 0, size: 50 }]);
+
+  // Less than 50 solved problems
+  const underCalls = [];
+  const underSet = await collectAllSolvedProblemSlugs({
+    pageSize: 100, // caller passes invalid >50 size -> must clamp to 50
+    fetchPage: async ({ page, size }) => {
+      underCalls.push({ page, size });
+      return { items: makeItems(0, 12), totalPages: 1, hasNext: false };
+    },
+  });
+  assert.equal(underSet.size, 12);
+  assert.deepEqual(underCalls, [{ page: 0, size: 50 }]);
+
+  // Exactly 50 solved problems
+  const exactCalls = [];
+  const exactSet = await collectAllSolvedProblemSlugs({
+    fetchPage: async ({ page, size }) => {
+      exactCalls.push({ page, size });
+      return { items: makeItems(0, 50), totalPages: 1, hasNext: false };
+    },
+  });
+  assert.equal(exactSet.size, 50);
+  assert.deepEqual(exactCalls, [{ page: 0, size: 50 }]);
+
+  // More than 50 solved problems across 3 pages + duplicate slugs + blank slug
+  const pages = [
+    { items: [...makeItems(0, 50)], totalPages: 3, hasNext: true },
+    { items: [...makeItems(48, 50), { problemSlug: '  ' }], totalPages: 3, hasNext: true },
+    { items: [...makeItems(95, 10)], totalPages: 3, hasNext: false },
+  ];
+  const multiCalls = [];
+  const multiSet = await collectAllSolvedProblemSlugs({
+    fetchPage: async ({ page, size }) => {
+      multiCalls.push({ page, size });
+      return pages[page];
+    },
+  });
+  assert.equal(multiSet.size, 105);
+  assert.equal(multiSet.has('p-0'), true);
+  assert.equal(multiSet.has('p-104'), true);
+  assert.deepEqual(multiCalls, [
+    { page: 0, size: 50 },
+    { page: 1, size: 50 },
+    { page: 2, size: 50 },
+  ]);
+
+  // Multiple pages inferred from totalPages when hasNext is omitted
+  const inferredCalls = [];
+  const inferredSet = await collectAllSolvedProblemSlugs({
+    fetchPage: async ({ page, size }) => {
+      inferredCalls.push({ page, size });
+      return page === 0
+        ? { items: makeItems(0, 50), totalPages: 2 }
+        : { items: makeItems(50, 5), totalPages: 2 };
+    },
+  });
+  assert.equal(inferredSet.size, 55);
+  assert.equal(inferredCalls.length, 2);
+
+  // API failure propagates cleanly
+  await assert.rejects(
+    () =>
+      collectAllSolvedProblemSlugs({
+        fetchPage: async () => {
+          throw new Error('HTTP 500');
+        },
+      }),
+    /HTTP 500/,
+  );
 });

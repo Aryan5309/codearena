@@ -222,6 +222,42 @@ class AuthRefreshEndToEndIntegrationTest {
 				.andExpect(header().string(HttpHeaders.SET_COOKIE, containsString("Max-Age=0")));
 	}
 
+	@Test
+	void uncoordinatedConcurrentRefreshWithSameCookiePreservesReuseDetectionAndRevokesFamily() throws Exception {
+		MvcResult loginResult = mockMvc.perform(post("/api/auth/login")
+						.contentType(MediaType.APPLICATION_JSON)
+						.content("""
+								{"email":"student.e2e@college.edu","password":"StrongPass123!"}
+								"""))
+				.andExpect(status().isOk())
+				.andReturn();
+		Cookie initialCookie = loginResult.getResponse().getCookie("codearena_refresh_token");
+		assertThat(initialCookie).isNotNull();
+
+		// First refresh rotates T1 -> T2
+		MvcResult firstRefresh = mockMvc.perform(post("/api/auth/refresh")
+						.header("X-Requested-With", "XMLHttpRequest")
+						.cookie(initialCookie))
+				.andExpect(status().isOk())
+				.andReturn();
+		Cookie rotatedCookie = firstRefresh.getResponse().getCookie("codearena_refresh_token");
+		assertThat(rotatedCookie).isNotNull();
+		assertThat(rotatedCookie.getValue()).isNotEqualTo(initialCookie.getValue());
+
+		// Second uncoordinated attempt replaying T1 must be rejected and revoke the whole family (including T2)
+		mockMvc.perform(post("/api/auth/refresh")
+						.header("X-Requested-With", "XMLHttpRequest")
+						.cookie(initialCookie))
+				.andExpect(status().isUnauthorized())
+				.andExpect(header().string(HttpHeaders.SET_COOKIE, containsString("Max-Age=0")));
+
+		mockMvc.perform(post("/api/auth/refresh")
+						.header("X-Requested-With", "XMLHttpRequest")
+						.cookie(rotatedCookie))
+				.andExpect(status().isUnauthorized())
+				.andExpect(header().string(HttpHeaders.SET_COOKIE, containsString("Max-Age=0")));
+	}
+
 	private User upsertUser(
 			String email,
 			String username,
