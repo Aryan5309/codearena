@@ -4,7 +4,6 @@ import { Loader2 } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/useAuth';
 import Navbar from './components/Navbar';
-import SiteFooter from './components/SiteFooter';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -184,8 +183,6 @@ function AppLayout() {
           </Routes>
         </Suspense>
       </main>
-
-      {!isWorkspace && <SiteFooter variant={isLanding ? 'landing' : 'default'} />}
     </div>
   );
 }

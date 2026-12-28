@@ -616,15 +616,15 @@ test('Task 3A, 3C, 3D, 3G: Landing, Home, Subject Problems, Coming Soon, and Inf
   await expect(page.getByText('#1').first()).toBeVisible();
   await expect(page.getByText('Rohan Sharma').first()).toBeVisible();
 
-  // Verify footer links reach legal & help pages (including /terms) from landing page
+  // Verify footer bar & legal/help links are removed from landing and home pages
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'Privacy' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Terms' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Contact' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'FAQ / Help' })).toBeVisible();
-  await page.getByRole('link', { name: 'Terms' }).click();
-  await expect(page).toHaveURL(/\/terms$/);
-  await expect(page.getByRole('heading', { name: 'Terms of Service' })).toBeVisible();
+  await expect(page.locator('footer')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Privacy', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Terms', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Contact', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'FAQ / Help', exact: true })).toHaveCount(0);
+  await page.goto('/home');
+  await expect(page.locator('footer')).toHaveCount(0);
 
   // Verify legacy /#domains redirects cleanly to /home#domains and target section exists
   await page.goto('/#domains');
