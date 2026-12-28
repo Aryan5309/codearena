@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import CodeEditor from '../editor/CodeEditor';
 import EditorToolbar from '../editor/EditorToolbar';
@@ -28,6 +28,10 @@ export default function CodeEditorPane({
   onOpenWalkthrough,
 }) {
   const editorRef = useRef(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const hasGuide =
+    (Array.isArray(config?.starterExplanation) && config.starterExplanation.length > 0) ||
+    Boolean(config?.entryPoint || config?.requiredClass);
 
   const handleCopy = async () => {
     try {
@@ -66,6 +70,10 @@ export default function CodeEditorPane({
         isExpanded={isExpanded}
         onToggleExpand={onToggleExpand}
         onOpenWalkthrough={onOpenWalkthrough}
+        showCodeLabel
+        showFileName={false}
+        isGuideOpen={guideOpen}
+        onToggleGuide={hasGuide ? () => setGuideOpen((prev) => !prev) : undefined}
       />
 
       {/* Non-blocking notices for invalid metadata, unsupported language fallback, or updated starter */}
@@ -99,9 +107,9 @@ export default function CodeEditorPane({
         </div>
       )}
 
-      <StarterCodeGuide config={config} subjectSlug={subjectSlug} />
+      {guideOpen && <StarterCodeGuide config={config} subjectSlug={subjectSlug} defaultOpen />}
 
-      <div className="flex min-h-[200px] flex-1 flex-col overflow-hidden lg:min-h-[340px]">
+      <div className="flex min-h-[240px] flex-1 flex-col overflow-hidden lg:min-h-[360px]">
         <CodeEditor
           ref={editorRef}
           value={code}

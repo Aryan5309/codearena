@@ -711,8 +711,14 @@ test('Task 3B, 3E, 3F: Auth flow, Forgot Password notice, Workspace stale-result
   const submitBtn = page.getByRole('button', { name: 'Submit Solution' });
   const runBox = await runBtn.boundingBox();
   const submitBox = await submitBtn.boundingBox();
-  expect(runBox?.height ?? 0).toBeGreaterThanOrEqual(40);
-  expect(submitBox?.height ?? 0).toBeGreaterThanOrEqual(40);
+  expect(runBox?.height ?? 0).toBeGreaterThanOrEqual(32);
+  expect(submitBox?.height ?? 0).toBeGreaterThanOrEqual(32);
+
+  // Clean LeetCode console: Test Result defaults to empty state until code is run
+  await page.getByRole('tab', { name: 'Test Result' }).click();
+  await expect(page.getByText('You must run your code first')).toBeVisible();
+  await page.getByRole('tab', { name: 'Testcase' }).click();
+  await expect(page.getByRole('tab', { name: 'Case 1' })).toBeVisible();
 
   // Edit Java code, switch to Python, switch back and verify code persists
   const editorContent = page.locator('.cm-content');
@@ -862,7 +868,7 @@ test('Task 4: Responsive layout verification across 360px-1440px and screenshots
   await page.locator('.cm-content').click();
   await page.keyboard.type('\n// mobile-360-persist');
   await page.getByRole('tab', { name: 'Problem' }).click();
-  await expect(page.getByText('Sample Input / Output')).toBeVisible();
+  await expect(page.getByText('Example 1:')).toBeVisible();
   await page.getByRole('tab', { name: 'Code' }).click();
   await expect(page.locator('.cm-content')).toContainText('// mobile-360-persist');
 

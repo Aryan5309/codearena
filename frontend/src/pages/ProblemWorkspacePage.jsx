@@ -36,7 +36,6 @@ import {
   DEFAULT_EXECUTION_CAPABILITIES,
   clearDraft,
   isPracticalFrontendProblem,
-  isWalkthroughDismissed,
   loadDraft,
   loadEditorPrefs,
   resolveDefaultLanguage,
@@ -63,7 +62,7 @@ const MOBILE_TABS = [
 
 const LEFT_PANE_TABS = [
   { id: 'description', label: 'Description' },
-  { id: 'submissions', label: 'My Submissions' },
+  { id: 'submissions', label: 'Submissions' },
 ];
 
 function getDifficultyBadgeClass(difficulty) {
@@ -129,7 +128,7 @@ export default function ProblemWorkspacePage() {
   const [capabilities, setCapabilities] = useState(DEFAULT_EXECUTION_CAPABILITIES);
   const capabilitiesRef = useRef(DEFAULT_EXECUTION_CAPABILITIES);
   const [prefs, setPrefs] = useState(() => loadEditorPrefs());
-  const [walkthroughOpen, setWalkthroughOpen] = useState(() => !isWalkthroughDismissed());
+  const [walkthroughOpen, setWalkthroughOpen] = useState(false);
 
   const [language, setLanguage] = useState(null);
   // Persist source code per `${slug}:${language}` in memory + localStorage
@@ -162,6 +161,7 @@ export default function ProblemWorkspacePage() {
   );
   const [isEditorExpanded, setIsEditorExpanded] = useState(false);
   const [isConsoleOpen, setIsConsoleOpen] = useState(false);
+  const [consoleTab, setConsoleTab] = useState('result');
 
   const [executionMode, setExecutionMode] = useState(null);
   const [isExecuting, setIsExecuting] = useState(false);
@@ -452,6 +452,7 @@ export default function ProblemWorkspacePage() {
       message: 'Please sign in to your account before running code or submitting a solution.',
     });
     setIsConsoleOpen(true);
+    setConsoleTab('result');
     setMobileTab('output');
     return false;
   };
@@ -466,6 +467,7 @@ export default function ProblemWorkspacePage() {
       message: 'Your code editor is empty. Write your solution before testing your code.',
     });
     setIsConsoleOpen(true);
+    setConsoleTab('result');
     setMobileTab('output');
     return false;
   };
@@ -494,6 +496,7 @@ export default function ProblemWorkspacePage() {
     setRunResult(null);
     setExecutionError(null);
     setIsConsoleOpen(true);
+    setConsoleTab('result');
     setMobileTab('output');
 
     try {
@@ -667,6 +670,7 @@ export default function ProblemWorkspacePage() {
     setSubmitResult(null);
     setExecutionError(null);
     setIsConsoleOpen(true);
+    setConsoleTab('result');
     setMobileTab('output');
 
     try {
@@ -787,13 +791,13 @@ export default function ProblemWorkspacePage() {
 
   return (
     <div className="flex min-h-[calc(100dvh-4.25rem)] flex-col overflow-x-hidden bg-[#FAF7F2] text-[#18181B] lg:h-[calc(100dvh-4.25rem)] lg:overflow-hidden">
-      {/* 1. Compact Workspace Top Header */}
-      <div className="flex min-h-[3.5rem] shrink-0 items-center justify-between gap-3 border-b border-[#E6E0D6] bg-white px-3 py-2 sm:px-5">
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+      {/* 1. Compact LeetCode-style Workspace Header (Run / Submit centered on lg+) */}
+      <div className="flex min-h-[3rem] shrink-0 items-center justify-between gap-2 border-b border-[#E6E0D6] bg-white px-3 py-1.5 sm:px-4">
+        <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-initial lg:max-w-[36%]">
           <Link
             to={backPath}
             aria-label={`Back to ${problem.subjectName || 'Subject'} problems`}
-            className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-1.5 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:border-[#D95D24] hover:text-[#D95D24]"
+            className="inline-flex min-h-[34px] shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#57534E] transition-colors duration-200 hover:bg-[#FAF7F2] hover:text-[#18181B]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Back</span>
@@ -801,26 +805,16 @@ export default function ProblemWorkspacePage() {
 
           <nav
             aria-label="Workspace breadcrumb"
-            className="flex min-w-0 items-center gap-1 font-sans text-sm"
+            className="flex min-w-0 items-center gap-1 font-sans text-xs sm:text-[13px]"
           >
             <Link
-              to="/home"
-              className="hidden shrink-0 text-[#57534E] transition-colors hover:text-[#18181B] md:inline"
-            >
-              Subjects
-            </Link>
-            <ChevronRight
-              className="hidden h-3.5 w-3.5 shrink-0 text-[#A8A29E] md:inline"
-              aria-hidden="true"
-            />
-            <Link
               to={backPath}
-              className="hidden max-w-[160px] truncate text-[#57534E] transition-colors hover:text-[#18181B] sm:inline"
+              className="hidden max-w-[120px] truncate text-[#78716C] transition-colors hover:text-[#18181B] xl:inline"
             >
               {problem.subjectName || 'Track'}
             </Link>
             <ChevronRight
-              className="hidden h-3.5 w-3.5 shrink-0 text-[#A8A29E] sm:inline"
+              className="hidden h-3 w-3 shrink-0 text-[#A8A29E] xl:inline"
               aria-hidden="true"
             />
             <span className="truncate font-semibold text-[#18181B]">
@@ -829,32 +823,88 @@ export default function ProblemWorkspacePage() {
           </nav>
         </div>
 
-        {/* Right: Difficulty & XP Pill + Live Student XP + Handle */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Center (lg+): LeetCode-style compact Run & Submit buttons (reclaims ~68px of code height) */}
+        {!isPractical && (
+          <div className="hidden shrink-0 items-center gap-1.5 lg:flex">
+            <motion.button
+              type="button"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              onClick={handleRunCode}
+              disabled={
+                !capabilities.runSupported || isExecuting || Boolean(activeJob) || authLoading
+              }
+              aria-label="Run Code"
+              title={
+                capabilities.runSupported
+                  ? 'Run against sample test cases (Ctrl+Enter)'
+                  : 'Code execution is currently disabled in this environment'
+              }
+              className="inline-flex min-h-[32px] items-center justify-center gap-1.5 rounded-md border border-[#E6E0D6] bg-[#FAF7F2] px-3 text-xs font-medium text-[#18181B] transition-colors hover:bg-[#F3EFE8] disabled:cursor-not-allowed disabled:opacity-55"
+            >
+              {isExecuting && executionMode === 'run' ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>Run</span>
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              onClick={handleSubmitSolution}
+              disabled={
+                !capabilities.submitSupported ||
+                isExecuting ||
+                Boolean(activeJob) ||
+                authLoading
+              }
+              aria-label="Submit Solution"
+              title={
+                capabilities.submitSupported
+                  ? 'Submit solution for full grading including hidden tests'
+                  : 'Graded submissions are currently disabled in this environment'
+              }
+              className="inline-flex min-h-[32px] items-center justify-center gap-1.5 rounded-md bg-[#D95D24] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-55"
+            >
+              {isExecuting && executionMode === 'submit' ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>Submit</span>
+            </motion.button>
+          </div>
+        )}
+
+        {/* Right: Compact XP + Status / Auth */}
+        <div className="flex shrink-0 items-center gap-2 lg:max-w-[36%] lg:justify-end">
+          {lastVerdictRaw && !isPractical && (
+            <span className="hidden font-mono text-[11px] font-medium tabular-nums text-[#57534E] xl:inline">
+              {getVerdictDisplay(lastVerdictRaw).label}
+              {lastTimeMs != null ? ` · ${lastTimeMs} ms` : ''}
+            </span>
+          )}
+
           <span
-            className={`hidden items-center rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums sm:inline-flex ${getDifficultyBadgeClass(problem.difficulty)}`}
+            className={`hidden items-center rounded-full px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums sm:inline-flex lg:hidden xl:inline-flex ${getDifficultyBadgeClass(problem.difficulty)}`}
           >
-            {formatDifficultyLabel(problem.difficulty)} • {problem.xpReward} XP
+            {formatDifficultyLabel(problem.difficulty)} · {problem.xpReward} XP
           </span>
 
           {isAuthenticated && user ? (
-            <>
-              <span className="inline-flex min-h-[34px] items-center rounded-lg border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[#D95D24]">
-                {typeof user.totalXp === 'number' ? user.totalXp : 0} XP
-              </span>
-              <span className="hidden min-h-[34px] items-center rounded-lg border border-[#E6E0D6] bg-white px-2.5 py-1 font-mono text-xs font-medium text-[#18181B] md:inline-flex">
-                @{user.username}
-              </span>
-            </>
+            <span className="inline-flex min-h-[30px] items-center rounded-md bg-[#FAF7F2] px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums text-[#D95D24]">
+              {typeof user.totalXp === 'number' ? user.totalXp : 0} XP
+            </span>
           ) : (
             !authLoading && (
               <Link
                 to="/auth"
                 state={{ from: location.pathname }}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#D95D24] px-3 py-1.5 text-xs font-medium text-white transition-colors duration-200 hover:bg-[#C2410C]"
+                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md bg-[#D95D24] px-3 py-1 text-xs font-medium text-white transition-colors duration-200 hover:bg-[#C2410C]"
               >
                 <Lock className="h-3 w-3" aria-hidden="true" />
-                <span className="hidden sm:inline">Sign In to Solve</span>
+                <span className="hidden sm:inline">Sign In</span>
                 <span className="sm:hidden">Sign In</span>
               </Link>
             )
@@ -910,23 +960,23 @@ export default function ProblemWorkspacePage() {
         </div>
       </LayoutGroup>
 
-      {/* 2. Asymmetric Split Workspace with 12px Warm Ivory Gutter */}
-      <div className="flex min-h-0 flex-1 flex-col gap-3 bg-[#FAF7F2] p-2.5 sm:p-3 lg:flex-row lg:overflow-hidden">
-        {/* Left Pane (~35%, hidden on desktop when Editor Expand Mode is active) */}
+      {/* 2. Clean 40 / 60 Split Workspace with slim 8px Warm Ivory Gutter */}
+      <div className="flex min-h-0 flex-1 flex-col gap-2 bg-[#FAF7F2] p-2 lg:flex-row lg:overflow-hidden">
+        {/* Left Pane (~40%, hidden on desktop when Editor Expand Mode is active) */}
         {!isEditorExpanded && (
           <section
             aria-label="Problem statement"
             className={[
-              'min-h-0 flex-col overflow-hidden rounded-2xl border border-[#E6E0D6] bg-white lg:flex lg:h-full lg:w-[35%]',
+              'min-h-0 flex-col overflow-hidden rounded-xl border border-[#E6E0D6] bg-white lg:flex lg:h-full lg:w-[40%]',
               mobileTab === 'problem' ? 'flex flex-1' : 'hidden lg:flex',
             ].join(' ')}
           >
-            {/* Left Pane Top Tab Bar (Description, My Submissions) */}
+            {/* Left Pane Top Tab Bar (Description, Submissions) */}
             <LayoutGroup id="workspace-left-tabs">
               <div
                 role="tablist"
                 aria-label="Problem details and submissions"
-                className="flex shrink-0 items-center gap-6 border-b border-[#E6E0D6] bg-[#FDFBF7] px-4 sm:px-6"
+                className="flex shrink-0 items-center gap-5 border-b border-[#E6E0D6] bg-[#FDFBF7] px-4"
               >
                 {LEFT_PANE_TABS.map((tab) => {
                   const isSelected = leftTab === tab.id;
@@ -943,7 +993,7 @@ export default function ProblemWorkspacePage() {
                       aria-selected={isSelected}
                       onClick={() => setLeftTab(tab.id)}
                       className={[
-                        'relative min-h-[44px] py-2.5 text-xs font-semibold transition-colors',
+                        'relative min-h-[38px] py-2 text-xs font-semibold transition-colors',
                         isSelected
                           ? 'text-[#18181B]'
                           : 'text-[#57534E] hover:text-[#18181B]',
@@ -1063,14 +1113,14 @@ export default function ProblemWorkspacePage() {
           </section>
         )}
 
-        {/* Right Pane — Larger Coding Block (~65%, or 100% when expanded) */}
+        {/* Right Pane — Spacious Coding Block (~60%, or 100% when expanded) */}
         <motion.section
           layout={!shouldReduceMotion}
           transition={{ duration: 0.22, ease: 'easeOut' }}
           aria-label="Code editor and output"
           className={[
-            'scroll-mt-20 min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#E6E0D6] bg-white lg:flex lg:h-full',
-            isEditorExpanded ? 'lg:w-full' : 'lg:w-[65%]',
+            'scroll-mt-20 min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-[#E6E0D6] bg-white lg:flex lg:h-full',
+            isEditorExpanded ? 'lg:w-full' : 'lg:w-[60%]',
             mobileTab === 'code' || mobileTab === 'output' ? 'flex' : 'hidden lg:flex',
           ].join(' ')}
         >
@@ -1133,6 +1183,9 @@ export default function ProblemWorkspacePage() {
                   problem={problem}
                   isOpen={isConsoleOpen}
                   onToggleOpen={() => setIsConsoleOpen((prev) => !prev)}
+                  onEnsureOpen={() => setIsConsoleOpen(true)}
+                  activeTab={consoleTab}
+                  onTabChange={setConsoleTab}
                   executionMode={executionMode}
                   isExecuting={isExecuting}
                   activeJob={activeJob}
@@ -1150,7 +1203,7 @@ export default function ProblemWorkspacePage() {
               {(!capabilities.runSupported || !capabilities.submitSupported) && (
                 <div
                   role="status"
-                  className="flex shrink-0 items-start gap-2 border-t border-amber-200 bg-amber-50 px-4 py-2 text-[11px] leading-relaxed text-amber-900"
+                  className="flex shrink-0 items-start gap-2 border-t border-amber-200 bg-amber-50 px-3.5 py-1.5 text-[11px] leading-relaxed text-amber-900"
                 >
                   <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" aria-hidden="true" />
                   <span>
@@ -1160,66 +1213,56 @@ export default function ProblemWorkspacePage() {
                 </div>
               )}
 
-              {/* Sticky Bottom Action Bar */}
-              <div className="sticky bottom-0 z-20 flex shrink-0 items-center justify-between gap-3 border-t border-[#E6E0D6] bg-white px-4 py-3">
-                <span className="hidden font-mono text-[11px] font-medium tabular-nums text-[#57534E] sm:inline">
-                  {!capabilities.runSupported && !capabilities.submitSupported
-                    ? 'Editor & local drafts active (runner offline)'
-                    : !isAuthenticated
-                      ? 'Sign in required to run or submit'
-                      : lastVerdictRaw
-                        ? `Last result: ${getVerdictDisplay(lastVerdictRaw).label}${lastTimeMs != null ? ` (${lastTimeMs} ms)` : ''}`
-                        : 'Ready to run'}
-                </span>
+              {/* Mobile-only Sticky Bottom Action Bar (desktop Run/Submit live in top bar) */}
+              <div className="sticky bottom-0 z-20 flex shrink-0 items-center justify-end gap-2 border-t border-[#E6E0D6] bg-white px-3 py-2.5 lg:hidden">
+                <motion.button
+                  type="button"
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                  onClick={handleRunCode}
+                  disabled={
+                    !capabilities.runSupported || isExecuting || Boolean(activeJob) || authLoading
+                  }
+                  aria-label="Run Code"
+                  title={
+                    capabilities.runSupported
+                      ? 'Run against visible sample test cases (Ctrl+Enter)'
+                      : 'Code execution is currently disabled in this environment'
+                  }
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#E6E0D6] bg-white px-4 py-2 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-55"
+                >
+                  {isExecuting && executionMode === 'run' ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>Run Code</span>
+                </motion.button>
 
-                <div className="flex w-full items-center justify-end gap-2.5 sm:w-auto">
-                  <motion.button
-                    type="button"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                    onClick={handleRunCode}
-                    disabled={
-                      !capabilities.runSupported || isExecuting || Boolean(activeJob) || authLoading
-                    }
-                    title={
-                      capabilities.runSupported
-                        ? 'Run against visible sample test cases (Ctrl+Enter)'
-                        : 'Code execution is currently disabled in this environment'
-                    }
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#E6E0D6] bg-white px-4 py-2 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-55 sm:flex-initial"
-                  >
-                    {isExecuting && executionMode === 'run' ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                    ) : (
-                      <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>Run Code</span>
-                  </motion.button>
-
-                  <motion.button
-                    type="button"
-                    whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
-                    onClick={handleSubmitSolution}
-                    disabled={
-                      !capabilities.submitSupported ||
-                      isExecuting ||
-                      Boolean(activeJob) ||
-                      authLoading
-                    }
-                    title={
-                      capabilities.submitSupported
-                        ? 'Submit solution for full grading including hidden tests'
-                        : 'Graded submissions are currently disabled in this environment'
-                    }
-                    className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#D95D24] px-5 py-2 text-xs font-medium text-white transition-colors duration-200 hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-55 sm:flex-initial"
-                  >
-                    {isExecuting && executionMode === 'submit' ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
-                    ) : (
-                      <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>Submit Solution</span>
-                  </motion.button>
-                </div>
+                <motion.button
+                  type="button"
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                  onClick={handleSubmitSolution}
+                  disabled={
+                    !capabilities.submitSupported ||
+                    isExecuting ||
+                    Boolean(activeJob) ||
+                    authLoading
+                  }
+                  aria-label="Submit Solution"
+                  title={
+                    capabilities.submitSupported
+                      ? 'Submit solution for full grading including hidden tests'
+                      : 'Graded submissions are currently disabled in this environment'
+                  }
+                  className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#D95D24] px-5 py-2 text-xs font-medium text-white transition-colors duration-200 hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-55"
+                >
+                  {isExecuting && executionMode === 'submit' ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>Submit Solution</span>
+                </motion.button>
               </div>
             </>
           )}

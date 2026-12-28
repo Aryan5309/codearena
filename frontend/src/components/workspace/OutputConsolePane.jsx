@@ -5,10 +5,12 @@ import {
   AlertTriangle,
   Award,
   CheckCircle2,
+  CheckSquare,
   ChevronDown,
   Clock,
   Lock,
   ServerCrash,
+  Terminal,
   XCircle,
 } from 'lucide-react';
 import {
@@ -29,7 +31,7 @@ function VerdictBadge({ verdict }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-semibold ${meta.badgeClass}`}
+      className={`inline-flex items-center gap-1.5 rounded border px-2 py-0.5 text-xs font-semibold ${meta.badgeClass}`}
     >
       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
       <span>{meta.label}</span>
@@ -99,10 +101,18 @@ function ErrorNotice({ error, authRedirectTo, onRetryPoll }) {
   );
 }
 
+/**
+ * Clean LeetCode-style bottom console with `Testcase` and `Test Result` tabs.
+ * Defaults to collapsed so the code editor gets maximum height, and never duplicates
+ * sample test-case cards inside `Test Result` before the user actually runs code.
+ */
 export default function OutputConsolePane({
   problem,
   isOpen,
   onToggleOpen,
+  onEnsureOpen,
+  activeTab: controlledTab,
+  onTabChange,
   executionMode,
   isExecuting,
   activeJob = null,
@@ -117,6 +127,10 @@ export default function OutputConsolePane({
   const location = useLocation();
   const shouldReduceMotion = useReducedMotion();
   const [selectedCaseIndex, setSelectedCaseIndex] = useState(0);
+  // Default tab is 'result' (clean "You must run your code first" empty state — no duplicate cases)
+  const [uncontrolledTab, setUncontrolledTab] = useState('result');
+  const consoleTab = controlledTab ?? uncontrolledTab;
+  const setConsoleTab = onTabChange ?? setUncontrolledTab;
 
   const activeOutcome = selectActiveExecutionOutcome({
     executionMode,
@@ -126,6 +140,8 @@ export default function OutputConsolePane({
     isExecuting,
   });
 
+  const hasExecutionActivity = Boolean(isExecuting || activeJob || activeOutcome || executionError);
+
   const baseCases = extractSampleCases(problem);
   const runSampleResults =
     activeOutcome?.type === 'run' && Array.isArray(activeOutcome.data.sampleResults)
@@ -133,7 +149,7 @@ export default function OutputConsolePane({
       : [];
 
   const casesToShow =
-    runSampleResults.length > 0
+    consoleTab === 'result' && runSampleResults.length > 0
       ? runSampleResults.map((sample, idx) => ({
           id: sample.testCaseId ?? sample.orderIndex ?? idx,
           label: `Case ${sample.orderIndex ?? idx + 1}`,
@@ -165,31 +181,71 @@ export default function OutputConsolePane({
 
   const isDrawerOpen = forceExpanded || isOpen;
 
+  const handleTabClick = (nextTab) => {
+    setConsoleTab(nextTab);
+    if (!isDrawerOpen) {
+      if (onEnsureOpen) onEnsureOpen();
+      else onToggleOpen?.();
+    }
+  };
+
   return (
     <div className="flex flex-col border-t border-[#E6E0D6] bg-[#FDFBF7]">
-      {/* Drawer Header Bar */}
-      <button
-        type="button"
-        onClick={onToggleOpen}
-        aria-expanded={isDrawerOpen}
-        className="flex min-h-[42px] w-full items-center justify-between gap-3 px-4 py-2 text-left transition-colors hover:bg-[#FAF7F2]"
-      >
-        <div className="flex min-w-0 items-center gap-2.5">
-          <ChevronDown
-            className={`h-4 w-4 shrink-0 text-[#57534E] transition-transform duration-200 ${isDrawerOpen ? 'rotate-180' : ''}`}
-            aria-hidden="true"
-          />
-          <span className="font-mono text-xs font-semibold text-[#18181B]">
-            Console • Test Cases
-          </span>
-          {casesToShow.length > 0 && (
-            <span className="hidden rounded border border-[#E6E0D6] bg-white px-2 py-0.5 font-mono text-[10px] font-medium tabular-nums text-[#57534E] sm:inline-flex">
-              {casesToShow.length} {casesToShow.length === 1 ? 'case' : 'cases'}
-            </span>
-          )}
+      {/* Slim LeetCode-style Tab Bar: Testcase | Test Result + Status + Collapse */}
+      <div className="flex min-h-[38px] items-center justify-between gap-2 px-2.5 sm:px-3.5">
+        <div
+          role="tablist"
+          aria-label="Console views"
+          className="flex items-center gap-1"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isDrawerOpen && consoleTab === 'testcase'}
+            onClick={() => handleTabClick('testcase')}
+            className={[
+              'inline-flex min-h-[30px] items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+              isDrawerOpen && consoleTab === 'testcase'
+                ? 'bg-white text-[#18181B] shadow-[0_0_0_1px_#E6E0D6]'
+                : 'text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#18181B]',
+            ].join(' ')}
+          >
+            <CheckSquare
+              className="h-3.5 w-3.5 text-emerald-700"
+              aria-hidden="true"
+            />
+            <span>Testcase</span>
+          </button>
+
+          <span aria-hidden="true" className="h-3.5 w-px bg-[#E6E0D6]" />
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isDrawerOpen && consoleTab === 'result'}
+            onClick={() => handleTabClick('result')}
+            className={[
+              'inline-flex min-h-[30px] items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+              isDrawerOpen && consoleTab === 'result'
+                ? 'bg-white text-[#18181B] shadow-[0_0_0_1px_#E6E0D6]'
+                : 'text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#18181B]',
+            ].join(' ')}
+          >
+            <Terminal
+              className="h-3.5 w-3.5 text-emerald-700"
+              aria-hidden="true"
+            />
+            <span>Test Result</span>
+          </button>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] tabular-nums">
+        <button
+          type="button"
+          onClick={onToggleOpen}
+          aria-expanded={isDrawerOpen}
+          aria-label={isDrawerOpen ? 'Collapse console' : 'Expand console'}
+          className="inline-flex min-h-[30px] items-center gap-2 rounded-md px-2 font-mono text-[11px] tabular-nums text-[#57534E] transition-colors hover:bg-[#FAF7F2] hover:text-[#18181B]"
+        >
           {activeJob ? (
             <span className="font-medium text-[#D95D24]">
               {activeJob.status === 'RUNNING'
@@ -203,21 +259,30 @@ export default function OutputConsolePane({
               {executionMode === 'submit' ? 'Judging...' : 'Running...'}
             </span>
           ) : executionError ? (
-            <span className="font-medium text-[#B91C1C]">{executionError.title}</span>
+            <span className="max-w-[140px] truncate font-medium text-[#B91C1C]">
+              {executionError.title}
+            </span>
           ) : activeOutcome && activeVerdict ? (
-            <span className="font-medium text-[#18181B]">
+            <span
+              className={`font-semibold ${
+                activeVerdict === 'ACCEPTED' ? 'text-emerald-700' : 'text-[#B91C1C]'
+              }`}
+            >
               {getVerdictDisplay(activeVerdict).label}
               {activeOutcome.data.executionTimeMs != null
                 ? ` · ${activeOutcome.data.executionTimeMs} ms`
                 : ''}
             </span>
-          ) : (
-            <span className="text-[#57534E]">Ready</span>
-          )}
-        </div>
-      </button>
+          ) : null}
 
-      {/* Collapsible Animated Drawer Body */}
+          <ChevronDown
+            className={`h-3.5 w-3.5 shrink-0 transition-transform duration-200 ${isDrawerOpen ? 'rotate-180' : ''}`}
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+
+      {/* Collapsible Drawer Body */}
       <AnimatePresence initial={false}>
         {isDrawerOpen && (
           <motion.div
@@ -225,205 +290,255 @@ export default function OutputConsolePane({
             initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={shouldReduceMotion ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: 'easeOut' }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: 'easeOut' }}
             className="overflow-hidden border-t border-[#E6E0D6] bg-white"
           >
-            <div className="max-h-[260px] space-y-3 overflow-y-auto p-3.5 sm:p-4 lg:max-h-[240px]">
-              {executionError && (
-                <ErrorNotice
-                  error={executionError}
-                  authRedirectTo={location.pathname}
-                  onRetryPoll={onRetryPoll}
-                />
-              )}
+            <div className="max-h-[250px] space-y-3 overflow-y-auto p-3.5 sm:p-4 lg:max-h-[230px]">
+              {consoleTab === 'testcase' ? (
+                baseCases.length > 0 ? (
+                  <div className="space-y-2.5">
+                    <div
+                      className="flex flex-wrap items-center gap-1.5"
+                      role="tablist"
+                      aria-label="Sample test case tabs"
+                    >
+                      {baseCases.map((sample, idx) => {
+                        const active = idx === safeCaseIndex;
+                        return (
+                          <button
+                            key={sample.id ?? idx}
+                            type="button"
+                            role="tab"
+                            aria-selected={active}
+                            onClick={() => setSelectedCaseIndex(idx)}
+                            className={[
+                              'inline-flex min-h-[30px] items-center rounded-md px-3 py-1 font-mono text-[11px] font-medium transition-colors',
+                              active
+                                ? 'bg-[#FAF7F2] text-[#18181B] shadow-[0_0_0_1px_#D6CEC2]'
+                                : 'text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#18181B]',
+                            ].join(' ')}
+                          >
+                            {sample.label}
+                          </button>
+                        );
+                      })}
+                    </div>
 
-              {(isExecuting || activeJob) && (
-                <div className="space-y-1 py-2">
-                  <LoadingLines
-                    text={
-                      activeJob?.status === 'QUEUED'
-                        ? 'Queued'
-                        : executionMode === 'submit' || activeJob?.status === 'RUNNING'
-                          ? 'Judging'
-                          : 'Running'
-                    }
-                    subtext={
-                      activeJob?.status === 'QUEUED'
-                        ? activeJob.queuePosition
-                          ? `Queued in arena (position #${activeJob.queuePosition})...`
-                          : 'Waiting for an execution slot...'
-                        : activeJob?.status === 'RUNNING'
-                          ? `Evaluating test cases (attempt ${activeJob.attemptCount || 1}/${activeJob.maxAttempts || 3})...`
-                          : executionMode === 'submit'
-                            ? 'Evaluating test cases...'
-                            : 'Running sample cases...'
-                    }
-                  />
-                  {activeJob?.errorMessage && (
-                    <p className="text-center font-mono text-[11px] text-[#57534E]">
-                      {activeJob.errorMessage}
+                    {baseCases[safeCaseIndex] && (
+                      <div className="space-y-2.5 font-mono text-[12px]">
+                        <div>
+                          <p className="text-[11px] font-medium text-[#57534E]">Input</p>
+                          <pre className="mt-1 overflow-x-auto rounded-lg bg-[#FAF7F2] px-3 py-2 text-[#18181B]">
+                            {baseCases[safeCaseIndex].inputData}
+                          </pre>
+                        </div>
+                        <div>
+                          <p className="text-[11px] font-medium text-[#57534E]">Expected Output</p>
+                          <pre className="mt-1 overflow-x-auto rounded-lg bg-[#FAF7F2] px-3 py-2 text-[#18181B]">
+                            {baseCases[safeCaseIndex].expectedOutput}
+                          </pre>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <p className="py-6 text-center text-xs text-[#57534E]">
+                    No sample test cases configured for this problem.
+                  </p>
+                )
+              ) : (
+                <>
+                  {executionError && (
+                    <ErrorNotice
+                      error={executionError}
+                      authRedirectTo={location.pathname}
+                      onRetryPoll={onRetryPoll}
+                    />
+                  )}
+
+                  {(isExecuting || activeJob) && (
+                    <div className="space-y-1 py-4">
+                      <LoadingLines
+                        text={
+                          activeJob?.status === 'QUEUED'
+                            ? 'Queued'
+                            : executionMode === 'submit' || activeJob?.status === 'RUNNING'
+                              ? 'Judging'
+                              : 'Running'
+                        }
+                        subtext={
+                          activeJob?.status === 'QUEUED'
+                            ? activeJob.queuePosition
+                              ? `Queued in arena (position #${activeJob.queuePosition})...`
+                              : 'Waiting for an execution slot...'
+                            : activeJob?.status === 'RUNNING'
+                              ? `Evaluating test cases (attempt ${activeJob.attemptCount || 1}/${activeJob.maxAttempts || 3})...`
+                              : executionMode === 'submit'
+                                ? 'Evaluating test cases...'
+                                : 'Running sample cases...'
+                        }
+                      />
+                      {activeJob?.errorMessage && (
+                        <p className="text-center font-mono text-[11px] text-[#57534E]">
+                          {activeJob.errorMessage}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {activeOutcome && activeVerdict && (
+                    <div
+                      className={`space-y-3 rounded-xl border p-3.5 ${getVerdictBannerStyle(activeVerdict)}`}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <VerdictBadge verdict={activeVerdict} />
+                          <span className="font-mono text-[11px] uppercase text-[#57534E]">
+                            {activeOutcome.type === 'submit' ? 'Full Submit' : 'Sample Run'} ·{' '}
+                            {activeOutcome.data.language}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-3 font-mono text-xs font-medium tabular-nums text-[#57534E]">
+                          <span>
+                            {activeOutcome.data.passedCount}/{activeOutcome.data.totalCount} passed
+                          </span>
+                          {activeOutcome.data.executionTimeMs != null && (
+                            <span>{activeOutcome.data.executionTimeMs} ms</span>
+                          )}
+                          {activeOutcome.data.memoryUsedKb != null && (
+                            <span>{activeOutcome.data.memoryUsedKb} KB</span>
+                          )}
+                        </div>
+                      </div>
+
+                      {activeOutcome.type === 'submit' &&
+                        activeOutcome.data.failedTestCaseOrder != null && (
+                          <p className="font-mono text-xs font-medium tabular-nums text-[#B91C1C]">
+                            Failed on Test Case #{activeOutcome.data.failedTestCaseOrder}
+                          </p>
+                        )}
+
+                      {activeOutcome.data.compileError && (
+                        <div className="rounded-lg border border-[#FDE68A] bg-white p-2.5">
+                          <p className="font-mono text-[11px] font-semibold text-[#B45309]">
+                            Compiler Output
+                          </p>
+                          <pre className="mt-1 overflow-x-auto whitespace-pre-wrap font-mono text-xs text-[#78350F]">
+                            {activeOutcome.data.compileError}
+                          </pre>
+                        </div>
+                      )}
+
+                      {activeOutcome.type === 'submit' && activeOutcome.data.runtimeError && (
+                        <div className="rounded-lg border border-[#FECDD3] bg-white p-2.5">
+                          <p className="font-mono text-[11px] font-semibold text-[#BE123C]">
+                            Runtime Output
+                          </p>
+                          <pre className="mt-1 overflow-x-auto whitespace-pre-wrap font-mono text-xs text-[#9F1239]">
+                            {activeOutcome.data.runtimeError}
+                          </pre>
+                        </div>
+                      )}
+
+                      {activeOutcome.type === 'submit' && activeVerdict === 'ACCEPTED' && (
+                        <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#A7F3D0] bg-white px-3 py-1.5 font-mono text-xs font-medium tabular-nums text-[#047857]">
+                          <Award className="h-4 w-4" aria-hidden="true" />
+                          <span>
+                            {activeOutcome.data.xpAwarded > 0
+                              ? `+${activeOutcome.data.xpAwarded} XP awarded`
+                              : 'Accepted (Previously solved — 0 additional XP)'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Per-case Run Output (shown ONLY after running code) */}
+                  {!isExecuting && runSampleResults.length > 0 && (
+                    <div className="space-y-2.5">
+                      <div
+                        className="flex flex-wrap items-center gap-1.5"
+                        role="tablist"
+                        aria-label="Test result cases"
+                      >
+                        {casesToShow.map((sample, idx) => {
+                          const active = idx === safeCaseIndex;
+                          return (
+                            <button
+                              key={sample.id}
+                              type="button"
+                              role="tab"
+                              aria-selected={active}
+                              onClick={() => setSelectedCaseIndex(idx)}
+                              className={[
+                                'inline-flex min-h-[30px] items-center gap-1.5 rounded-md px-3 py-1 font-mono text-[11px] font-medium transition-colors',
+                                active
+                                  ? 'bg-[#FAF7F2] text-[#18181B] shadow-[0_0_0_1px_#D6CEC2]'
+                                  : 'text-[#57534E] hover:bg-[#FAF7F2] hover:text-[#18181B]',
+                              ].join(' ')}
+                            >
+                              {sample.verdict && (
+                                <span
+                                  aria-hidden="true"
+                                  className={`h-1.5 w-1.5 rounded-full ${
+                                    sample.verdict === 'ACCEPTED' ? 'bg-emerald-500' : 'bg-rose-500'
+                                  }`}
+                                />
+                              )}
+                              <span>{sample.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      {currentCase && (
+                        <div className="space-y-2 font-mono text-[12px]">
+                          <div>
+                            <p className="text-[11px] font-medium text-[#57534E]">Input</p>
+                            <pre className="mt-1 overflow-x-auto rounded-lg bg-[#FAF7F2] px-3 py-2 text-[#18181B]">
+                              {currentCase.inputData}
+                            </pre>
+                          </div>
+                          {currentCase.actualOutput != null && (
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-[11px] font-medium text-[#57534E]">Output</p>
+                                {currentCase.verdict && <VerdictBadge verdict={currentCase.verdict} />}
+                              </div>
+                              <pre className="mt-1 overflow-x-auto rounded-lg bg-[#FAF7F2] px-3 py-2 text-[#18181B]">
+                                {currentCase.actualOutput}
+                              </pre>
+                            </div>
+                          )}
+                          <div>
+                            <p className="text-[11px] font-medium text-[#57534E]">Expected</p>
+                            <pre className="mt-1 overflow-x-auto rounded-lg bg-[#FAF7F2] px-3 py-2 text-[#18181B]">
+                              {currentCase.expectedOutput}
+                            </pre>
+                          </div>
+                          {currentCase.stderr && (
+                            <div>
+                              <p className="text-[11px] font-medium text-[#BE123C]">Error Output</p>
+                              <pre className="mt-1 overflow-x-auto rounded-lg border border-[#FECDD3] bg-[#FEF2F2] px-3 py-2 text-[#9F1239]">
+                                {currentCase.stderr}
+                              </pre>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Clean LeetCode empty state when Test Result is opened before running code */}
+                  {!hasExecutionActivity && (
+                    <p className="py-8 text-center text-xs text-[#78716C]">
+                      {runSupported || submitSupported
+                        ? 'You must run your code first'
+                        : 'Live code execution is currently disabled in this environment.'}
                     </p>
                   )}
-                </div>
-              )}
-
-              {/* Submission / Run Verdict Banner */}
-              {activeOutcome && activeVerdict && (
-                <div
-                  className={`space-y-3 rounded-xl border p-3.5 ${getVerdictBannerStyle(activeVerdict)}`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <VerdictBadge verdict={activeVerdict} />
-                      <span className="font-mono text-[11px] uppercase text-[#57534E]">
-                        {activeOutcome.type === 'submit' ? 'Full Submit' : 'Sample Run'} ·{' '}
-                        {activeOutcome.data.language}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-3 font-mono text-xs font-medium tabular-nums text-[#57534E]">
-                      <span>
-                        Cases: {activeOutcome.data.passedCount}/{activeOutcome.data.totalCount}
-                      </span>
-                      {activeOutcome.data.executionTimeMs != null && (
-                        <span>{activeOutcome.data.executionTimeMs} ms</span>
-                      )}
-                      {activeOutcome.data.memoryUsedKb != null && (
-                        <span>{activeOutcome.data.memoryUsedKb} KB</span>
-                      )}
-                    </div>
-                  </div>
-
-                  {activeOutcome.type === 'submit' &&
-                    activeOutcome.data.failedTestCaseOrder != null && (
-                      <p className="font-mono text-xs font-medium tabular-nums text-[#B91C1C]">
-                        Failed on Test Case #{activeOutcome.data.failedTestCaseOrder}
-                      </p>
-                    )}
-
-                  {activeOutcome.data.compileError && (
-                    <div className="rounded-lg border border-[#FDE68A] bg-white p-2.5">
-                      <p className="font-mono text-[11px] font-semibold text-[#B45309]">
-                        Compiler Output
-                      </p>
-                      <pre className="mt-1 overflow-x-auto whitespace-pre-wrap font-mono text-xs text-[#78350F]">
-                        {activeOutcome.data.compileError}
-                      </pre>
-                    </div>
-                  )}
-
-                  {activeOutcome.type === 'submit' && activeOutcome.data.runtimeError && (
-                    <div className="rounded-lg border border-[#FECDD3] bg-white p-2.5">
-                      <p className="font-mono text-[11px] font-semibold text-[#BE123C]">
-                        Runtime Output
-                      </p>
-                      <pre className="mt-1 overflow-x-auto whitespace-pre-wrap font-mono text-xs text-[#9F1239]">
-                        {activeOutcome.data.runtimeError}
-                      </pre>
-                    </div>
-                  )}
-
-                  {activeOutcome.type === 'submit' && activeVerdict === 'ACCEPTED' && (
-                    <div className="inline-flex items-center gap-1.5 rounded-lg border border-[#A7F3D0] bg-white px-3 py-1.5 font-mono text-xs font-medium tabular-nums text-[#047857]">
-                      <Award className="h-4 w-4" aria-hidden="true" />
-                      <span>
-                        {activeOutcome.data.xpAwarded > 0
-                          ? `+${activeOutcome.data.xpAwarded} XP awarded`
-                          : 'Accepted (Previously solved — 0 additional XP)'}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {/* Sample Test Case Tabs */}
-              {!isExecuting && casesToShow.length > 0 && (
-                <div className="space-y-2.5">
-                  <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Sample test case tabs">
-                    {casesToShow.map((sample, idx) => {
-                      const active = idx === safeCaseIndex;
-                      return (
-                        <button
-                          key={sample.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={active}
-                          onClick={() => setSelectedCaseIndex(idx)}
-                          className={[
-                            'inline-flex min-h-[32px] items-center gap-1.5 rounded-lg border px-3 py-1 font-mono text-[11px] font-medium transition-colors',
-                            active
-                              ? 'border-[#18181B] bg-[#18181B] text-white'
-                              : 'border-[#E6E0D6] bg-[#FAF7F2] text-[#57534E] hover:border-[#18181B] hover:text-[#18181B]',
-                          ].join(' ')}
-                        >
-                          {sample.verdict && (
-                            <span
-                              aria-hidden="true"
-                              className={`h-1.5 w-1.5 rounded-full ${
-                                sample.verdict === 'ACCEPTED' ? 'bg-emerald-400' : 'bg-rose-400'
-                              }`}
-                            />
-                          )}
-                          <span>{sample.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {currentCase && (
-                    <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-[#E6E0D6] bg-[#FDFBF7] p-3 font-mono text-[12px] sm:grid-cols-2">
-                      <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
-                          Input
-                        </p>
-                        <pre className="mt-1 overflow-x-auto rounded-lg border border-[#E6E0D6] bg-white p-2 text-[#18181B]">
-                          {currentCase.inputData}
-                        </pre>
-                      </div>
-                      <div>
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
-                          Expected Output
-                        </p>
-                        <pre className="mt-1 overflow-x-auto rounded-lg border border-[#E6E0D6] bg-white p-2 text-[#18181B]">
-                          {currentCase.expectedOutput}
-                        </pre>
-                      </div>
-
-                      {currentCase.actualOutput != null && (
-                        <div className="sm:col-span-2">
-                          <div className="flex items-center justify-between gap-2">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#57534E]">
-                              Actual Output
-                            </p>
-                            {currentCase.verdict && <VerdictBadge verdict={currentCase.verdict} />}
-                          </div>
-                          <pre className="mt-1 overflow-x-auto rounded-lg border border-[#E6E0D6] bg-white p-2 text-[#18181B]">
-                            {currentCase.actualOutput}
-                          </pre>
-                        </div>
-                      )}
-
-                      {currentCase.stderr && (
-                        <div className="sm:col-span-2">
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#BE123C]">
-                            Error Output
-                          </p>
-                          <pre className="mt-1 overflow-x-auto rounded-lg border border-[#FECDD3] bg-white p-2 text-[#9F1239]">
-                            {currentCase.stderr}
-                          </pre>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {!isExecuting && !activeOutcome && !executionError && casesToShow.length === 0 && (
-                <p className="py-1 font-mono text-xs text-[#57534E]">
-                  {runSupported || submitSupported
-                    ? 'Click Run Code to test with sample cases, or Submit Solution when you are ready.'
-                    : 'Live code execution is currently disabled in this environment. You can still write and save drafts locally.'}
-                </p>
+                </>
               )}
             </div>
           </motion.div>
