@@ -157,7 +157,7 @@ Note: Rate-limit buckets are stored in JVM memory (`ConcurrentHashMap`, capped a
    - `VITE_GOVERNING_JURISDICTION` *(required before launch to replace visible `[Owner Jurisdiction — Owner Input Required]` placeholder)*
    - `VITE_REPOSITORY_URL` *(defaults to `https://github.com/Aryan5309/codearena`)*
    - `VITE_ISSUES_URL` *(defaults to `https://github.com/Aryan5309/codearena/issues`)*
-4. `frontend/public/_redirects` (`/* /index.html 200`) is copied automatically to `dist/_redirects` so deep links (`/home`, `/subjects/dsa`, `/workspace/two-sum`, `/profile`, `/privacy`, `/terms`, `/contact`, `/faq`, `/admin/*`) work on direct refresh.
+4. `frontend/wrangler.jsonc` configures Cloudflare Workers Static Assets (`"directory": "./dist"`, `"not_found_handling": "single-page-application"`) so deep links (`/home`, `/subjects/dsa`, `/workspace/two-sum`, `/profile`, `/privacy`, `/terms`, `/contact`, `/faq`, `/admin/*`) work on direct refresh. Do **not** place a Pages-style `/* /index.html 200` `_redirects` file in `frontend/public/` — Cloudflare Workers rejects it with error `[code: 100324]` (infinite loop).
 5. After Cloudflare Pages issues your HTTPS domain, set that exact origin (no trailing slash) in Northflank's `CORS_ALLOWED_ORIGINS`.
 
 ---
