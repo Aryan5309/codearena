@@ -2,7 +2,7 @@ package com.codearena.config;
 
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.MediaType;
@@ -14,7 +14,7 @@ import org.springframework.web.client.RestClient;
  * Uses environment-configured base URL, optional auth headers, and strict connect/read timeouts.
  */
 @Configuration
-@ConditionalOnProperty(prefix = "judge0", name = "enabled", havingValue = "true")
+@ConditionalOnExpression("${judge0.enabled:false} && '${app.execution.provider:judge0}'.equalsIgnoreCase('judge0')")
 public class Judge0ClientConfig {
 
 	@Bean

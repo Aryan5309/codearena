@@ -23,7 +23,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.HttpMessageConversionException;
@@ -40,7 +40,7 @@ import org.springframework.web.client.RestClientResponseException;
  * tokens within bounded limits.
  */
 @Component
-@ConditionalOnProperty(prefix = "judge0", name = "enabled", havingValue = "true")
+@ConditionalOnExpression("${judge0.enabled:false} && '${app.execution.provider:judge0}'.equalsIgnoreCase('judge0')")
 public class Judge0CodeExecutionEngine implements CodeExecutionEngine {
 
 	private static final Logger log = LoggerFactory.getLogger(Judge0CodeExecutionEngine.class);
