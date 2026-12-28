@@ -18,7 +18,7 @@ const PLATFORM_PILLARS = [
     index: '03',
     title: 'Active Subjects Today',
     detail:
-      'Data Structures & Algorithms (5 problems) and Java (5 problems) are currently published with sample and hidden test cases. The remaining 9 catalogue subjects are transparently marked Coming Soon.',
+      'All 11 core computer science subjects are published on CodeArena—spanning DSA, Java, C, C++, Python, JavaScript, HTML, CSS, DBMS, Operating Systems, and Computer Networks—with curated problems, topic MCQs, and practical HTML/CSS exercises.',
   },
 ];
 
@@ -36,7 +36,7 @@ const HOW_IT_WORKS = [
   {
     label: 'XP & First-Solve Integrity',
     detail:
-      'Solved problems award XP once on your first Accepted solution (Easy: 10 XP, Medium: 20 XP, Hard: 30 XP). Re-submitting an already solved problem or failing test cases awards 0 additional XP.',
+      'Solved problems award XP once on your first Accepted solution (Easy: 10 XP, Medium: 20 XP, Hard: 35 XP). Re-submitting an already solved problem or failing test cases awards 0 additional XP.',
   },
   {
     label: 'Leaderboard Rankings',
@@ -47,35 +47,35 @@ const HOW_IT_WORKS = [
 
 const UPCOMING_TRACKS = [
   {
-    group: 'Programming Tracks In Preparation',
-    subjects: ['C Programming', 'C++ Programming', 'Python', 'JavaScript'],
-    note: 'Curated problem sets and verified test suites are currently being authored and reviewed.',
+    group: 'Live Sandboxed Tracks',
+    subjects: ['DSA', 'Java', 'C', 'C++', 'Python', 'JavaScript', 'HTML', 'CSS', 'OS', 'Computer Networks'],
+    note: 'Published coding problems, practical HTML/CSS live-preview exercises, and topic-wise MCQs are live across these tracks.',
   },
   {
-    group: 'Interactive Labs Planned Next',
-    subjects: ['HTML', 'CSS', 'DBMS', 'Operating Systems', 'Computer Networks'],
-    note: 'Web layout previews, interactive SQL practice, and core CS labs will be rolled out in dedicated stages.',
+    group: 'Isolated Sandbox In Progress',
+    subjects: ['Interactive SQL Execution (DBMS)'],
+    note: 'DBMS coding problems, MCQs, and SQL challenge schemas are live; arbitrary student SQL execution stays safely disabled until the isolated SQL sandbox is deployed.',
   },
 ];
 
 const DEVELOPMENT_ROADMAP = [
   {
     status: 'Completed',
-    title: 'Core Platform, Accounts, Submissions & Rankings',
+    title: 'Multi-Subject Bank, Auth, Submissions & Rankings',
     detail:
-      'Student sign-in and profiles, subject problem sets, code editor workspace, submission history tracking, and the live student leaderboard.',
+      '11 active subjects, student accounts with rotating refresh sessions and email OTP password reset, sandboxed HTML/CSS previews, durable submission queueing, topic MCQs, and the live student leaderboard.',
   },
   {
     status: 'Current Stage',
-    title: 'User Experience & Mobile Polish',
+    title: 'Global Launch Audit & Polish',
     detail:
-      'Clearer feedback messages, refined typography, honest Coming Soon labels, and responsive layouts across desktop and mobile screens.',
+      'Security hardening, responsive layout polish across mobile and desktop viewports, accessibility improvements, and production readiness checks.',
   },
   {
     status: 'Next Milestones',
-    title: 'More Practice Tracks & Account Recovery',
+    title: 'Isolated SQL Sandbox Rollout',
     detail:
-      'Expanding curated C, C++, Python, and JavaScript problem sets alongside email-based password recovery.',
+      'Deploying the dedicated, network-isolated sql-runner container so DBMS SQL challenges support live query execution safely.',
   },
 ];
 

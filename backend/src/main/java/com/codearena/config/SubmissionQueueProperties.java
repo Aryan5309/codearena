@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 public class SubmissionQueueProperties {
 
 	private String providerName = "onlinecompiler";
-	private boolean workerEnabled = true;
+	private boolean workerEnabled = false;
 	private long workerIntervalMs = 500L;
 	private int workerBatchSize = 4;
 	private int leaseDurationSeconds = 90;

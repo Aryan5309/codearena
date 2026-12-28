@@ -603,7 +603,7 @@ export default function ProblemWorkspacePage() {
       pollerRef.current = poller;
       poller.start({ immediate });
     },
-    [slug, stopPolling, loadHistory, refreshUser],
+    [slug, stopPolling, loadHistory, refreshUser, setMobileTab],
   );
 
   const handleRetryPoll = useCallback(() => {
@@ -900,12 +900,11 @@ export default function ProblemWorkspacePage() {
             !authLoading && (
               <Link
                 to="/auth"
-                state={{ from: location.pathname }}
+                state={{ from: `${location.pathname}${location.search}${location.hash}` }}
                 className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md bg-[#D95D24] px-3 py-1 text-xs font-medium text-white transition-colors duration-200 hover:bg-[#C2410C]"
               >
                 <Lock className="h-3 w-3" aria-hidden="true" />
-                <span className="hidden sm:inline">Sign In</span>
-                <span className="sm:hidden">Sign In</span>
+                <span>Sign In</span>
               </Link>
             )
           )}

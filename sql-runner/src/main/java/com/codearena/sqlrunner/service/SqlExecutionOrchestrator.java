@@ -19,12 +19,14 @@ import jakarta.annotation.PreDestroy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.Semaphore;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -173,22 +175,23 @@ public class SqlExecutionOrchestrator {
 			int maxOutputBytes
 	) {
 		String executionId = UUID.randomUUID().toString();
-		SandboxHandle handle = null;
+		AtomicReference<SandboxHandle> handleRef = new AtomicReference<>();
 		long startMs = System.currentTimeMillis();
 		Future<SandboxQueryResult> future = null;
 		boolean timedOut = false;
 
 		try {
-			handle = sandboxExecutor.provision(executionId, mode);
-			orphanReaper.register(handle);
-			sandboxExecutor.loadSchemaAndDataset(handle, schemaSql, tc.seedSql());
-
-			final SandboxHandle activeHandle = handle;
-			future = boundedExecutor.submit(() -> sandboxExecutor.executeQuery(
-					activeHandle, query, tc.verificationQuery(), mode, timeoutMs, maxRows
-			));
-
 			long watchdogMs = Math.min(properties.getWatchdogTimeoutMs(), Math.max(timeoutMs + 1_000L, timeoutMs));
+			future = boundedExecutor.submit(() -> {
+				SandboxHandle created = sandboxExecutor.provision(executionId, mode);
+				handleRef.set(created);
+				orphanReaper.register(created);
+				sandboxExecutor.loadSchemaAndDataset(created, schemaSql, tc.seedSql());
+				return sandboxExecutor.executeQuery(
+						created, query, tc.verificationQuery(), mode, timeoutMs, maxRows
+				);
+			});
+
 			SandboxQueryResult queryResult = future.get(watchdogMs, TimeUnit.MILLISECONDS);
 			long elapsedMs = Math.max(0L, System.currentTimeMillis() - startMs);
 
@@ -224,6 +227,17 @@ public class SqlExecutionOrchestrator {
 			);
 		} catch (SandboxUnavailableException ex) {
 			throw ex;
+		} catch (ExecutionException ex) {
+			if (ex.getCause() instanceof SandboxUnavailableException unavailable) {
+				throw unavailable;
+			}
+			Throwable cause = ex.getCause() != null ? ex.getCause() : ex;
+			long elapsedMs = Math.max(0L, System.currentTimeMillis() - startMs);
+			String safeMsg = SqlErrorSanitizer.sanitize(cause.getMessage(), "SQL execution failed.");
+			return new SqlRunnerTestCaseResult(
+					tc.testCaseId(), tc.orderIndex(), SqlRunnerExecutionStatus.SQL_ERROR,
+					List.of(), List.of(), elapsedMs, false, "SQL_ERROR", safeMsg
+			);
 		} catch (Exception ex) {
 			long elapsedMs = Math.max(0L, System.currentTimeMillis() - startMs);
 			String safeMsg = SqlErrorSanitizer.sanitize(ex.getMessage(), "SQL execution failed.");
@@ -232,6 +246,7 @@ public class SqlExecutionOrchestrator {
 					List.of(), List.of(), elapsedMs, false, "SQL_ERROR", safeMsg
 			);
 		} finally {
+			SandboxHandle handle = handleRef.get();
 			if (handle != null) {
 				if (timedOut) {
 					try {

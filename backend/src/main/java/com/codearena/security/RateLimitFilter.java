@@ -30,6 +30,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
 	private static final Pattern SUBMIT_PATH_PATTERN = Pattern.compile("^/api/problems/[^/]+/submit$");
 	private static final Pattern SQL_RUN_PATH_PATTERN = Pattern.compile("^/api/sql/challenges/[^/]+/run$");
 	private static final Pattern SQL_SUBMIT_PATH_PATTERN = Pattern.compile("^/api/sql/challenges/[^/]+/submit$");
+	private static final Pattern MCQ_SUBMIT_PATH_PATTERN = Pattern.compile("^/api/mcq/questions/[^/]+/submit$");
+	private static final Pattern MCQ_ATTEMPT_SUBMIT_PATH_PATTERN = Pattern.compile("^/api/mcq/attempts/[^/]+/submit$");
 
 	private final RateLimitingService rateLimitingService;
 	private final RateLimitProperties properties;
@@ -93,6 +95,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
 		if ("/api/auth/reset-password".equals(path)) {
 			return RateLimitPolicy.AUTH_RESET_PASSWORD;
 		}
+		if ("/api/auth/refresh".equals(path)) {
+			return RateLimitPolicy.AUTH_REFRESH;
+		}
+		if ("/api/auth/logout".equals(path)) {
+			return RateLimitPolicy.AUTH_LOGOUT;
+		}
 		if (RUN_PATH_PATTERN.matcher(path).matches()) {
 			return RateLimitPolicy.EXECUTION_RUN;
 		}
@@ -105,6 +113,15 @@ public class RateLimitFilter extends OncePerRequestFilter {
 		if (SQL_SUBMIT_PATH_PATTERN.matcher(path).matches()) {
 			return RateLimitPolicy.SQL_SUBMIT;
 		}
+		if (MCQ_SUBMIT_PATH_PATTERN.matcher(path).matches()) {
+			return RateLimitPolicy.MCQ_SUBMIT;
+		}
+		if ("/api/mcq/attempts".equals(path)) {
+			return RateLimitPolicy.MCQ_ATTEMPT_CREATE;
+		}
+		if (MCQ_ATTEMPT_SUBMIT_PATH_PATTERN.matcher(path).matches()) {
+			return RateLimitPolicy.MCQ_ATTEMPT_SUBMIT;
+		}
 		return null;
 	}
 
@@ -112,7 +129,10 @@ public class RateLimitFilter extends OncePerRequestFilter {
 		if (policy == RateLimitPolicy.EXECUTION_RUN
 				|| policy == RateLimitPolicy.EXECUTION_SUBMIT
 				|| policy == RateLimitPolicy.SQL_RUN
-				|| policy == RateLimitPolicy.SQL_SUBMIT) {
+				|| policy == RateLimitPolicy.SQL_SUBMIT
+				|| policy == RateLimitPolicy.MCQ_SUBMIT
+				|| policy == RateLimitPolicy.MCQ_ATTEMPT_CREATE
+				|| policy == RateLimitPolicy.MCQ_ATTEMPT_SUBMIT) {
 			Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 			if (authentication == null
 					|| !authentication.isAuthenticated()

@@ -3,14 +3,14 @@ import { ArrowLeft } from 'lucide-react';
 
 const FAQ_ITEMS = [
   {
-    question: 'Why do only DSA and Java currently have problems?',
+    question: 'Which subjects currently have problems on CodeArena?',
     answer:
-      'CodeArena launches with 10 curated challenges across DSA (5) and Java (5), each backed by sample and hidden test cases. The other 9 subjects remain visible on the roadmap and are marked Coming Soon until verified challenge sets or specialized evaluators are completed.',
+      'CodeArena includes 11 active subjects covering DSA, Java, C, C++, Python, JavaScript, HTML, CSS, DBMS, Operating Systems, and Computer Networks—alongside topic-wise MCQs and practical frontend exercises. Availability of interactive SQL execution depends on whether the isolated SQL sandbox is enabled.',
   },
   {
-    question: 'Why are HTML, CSS, DBMS, OS, and Computer Networks marked Coming Soon?',
+    question: 'How do HTML, CSS, and DBMS/SQL challenges work?',
     answer:
-      'Current coding problems focus on console-based programming in C, C++, Java, Python, and JavaScript. Interactive challenges for HTML/CSS, SQL/DBMS, OS, and Computer Networks require specialized checkers and are planned for upcoming updates.',
+      'Console coding problems run in Java, C, C++, Python, and JavaScript via the configured sandbox judge. HTML and CSS practical exercises provide a sandboxed live preview and acceptance checklist, while DBMS includes SQL practice challenges whose live execution stays disabled until the isolated SQL sandbox is enabled.',
   },
   {
     question: 'What is the difference between Run Code and Submit Solution?',
@@ -20,7 +20,7 @@ const FAQ_ITEMS = [
   {
     question: 'How much XP do I earn per problem?',
     answer:
-      'Easy problems award 10 XP, Medium problems award 20 XP, and Hard problems award 30 XP. Re-submitting a problem you already solved updates your history without awarding duplicate XP.',
+      'Easy problems award 10 XP, Medium problems award 20 XP, and Hard problems award 35 XP. Re-submitting a problem you already solved updates your history without awarding duplicate XP.',
   },
   {
     question: 'Why might code execution show "Code Runner Unavailable"?',
@@ -30,7 +30,7 @@ const FAQ_ITEMS = [
   {
     question: 'Can I reset my password if I forget it?',
     answer:
-      'Automated email-based password reset is not yet enabled. See our Contact page for maintainer support options.',
+      'Yes. Select "Forgot password?" on the Sign In page to request a 6-digit email verification code (OTP). If email delivery is temporarily disabled on the deployment, see our Contact page for maintainer support options.',
   },
 ];
 

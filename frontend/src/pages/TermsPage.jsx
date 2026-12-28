@@ -47,8 +47,8 @@ export default function TermsPage() {
           </h2>
           <p>
             You must not submit malicious code intended to probe, bypass, overload, or
-            disrupt CodeArena&apos;s backend or its third-party execution provider
-            (OnlineCompiler.io). Automated scraping, credential brute-forcing, or
+            disrupt CodeArena&apos;s backend or its third-party execution providers
+            (OnlineCompiler.io / OneCompiler). Automated scraping, credential brute-forcing, or
             circumventing rate limits may result in account deactivation.
           </p>
         </section>

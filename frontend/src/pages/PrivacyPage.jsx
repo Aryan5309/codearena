@@ -66,10 +66,10 @@ export default function PrivacyPage() {
             <p className="mt-1.5 text-[#44403C]">
               When live code execution is enabled, code you submit through Run Code or
               Submit Solution (together with test inputs and outputs) is transmitted by our
-              Spring Boot backend to our third-party sandbox provider,{' '}
-              <strong>OnlineCompiler.io</strong> (Judge0-compatible API), for compilation
-              and isolated execution. Do not include personal secrets, credentials, or
-              confidential information inside submitted code. CodeArena cannot guarantee
+              Spring Boot backend to our configured third-party sandbox provider (
+              <strong>OnlineCompiler.io</strong> or <strong>OneCompiler</strong>), for
+              compilation and isolated execution. Do not include personal secrets, credentials,
+              or confidential information inside submitted code. CodeArena cannot guarantee
               that submitted code or execution metadata is never logged or temporarily
               retained by third-party sandbox or hosting providers.
             </p>

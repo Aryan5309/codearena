@@ -1,5 +1,6 @@
 package com.codearena.service;
 
+import com.codearena.config.Judge0Properties;
 import com.codearena.config.SubmissionQueueProperties;
 import com.codearena.dto.CodeExecutionRequest;
 import com.codearena.dto.SubmissionJobResponse;
@@ -13,6 +14,7 @@ import com.codearena.entity.TestCase;
 import com.codearena.entity.User;
 import com.codearena.exception.DuplicateResourceException;
 import com.codearena.exception.ExecutionRateLimitedException;
+import com.codearena.exception.ExecutionUnavailableException;
 import com.codearena.exception.ResourceNotFoundException;
 import com.codearena.repository.ProblemRepository;
 import com.codearena.repository.SubmissionJobRepository;
@@ -63,6 +65,7 @@ public class SubmissionQueueService {
 	private final CodeExecutionService codeExecutionService;
 	private final SubmissionPersistenceService submissionPersistenceService;
 	private final ProviderExecutionCoordinator providerCoordinator;
+	private final Judge0Properties judge0Properties;
 	private final SubmissionQueueProperties properties;
 	private final TransactionTemplate writeTx;
 	private final TransactionTemplate readTx;
@@ -75,6 +78,7 @@ public class SubmissionQueueService {
 			CodeExecutionService codeExecutionService,
 			SubmissionPersistenceService submissionPersistenceService,
 			ProviderExecutionCoordinator providerCoordinator,
+			Judge0Properties judge0Properties,
 			SubmissionQueueProperties properties,
 			PlatformTransactionManager transactionManager
 	) {
@@ -85,6 +89,7 @@ public class SubmissionQueueService {
 		this.codeExecutionService = codeExecutionService;
 		this.submissionPersistenceService = submissionPersistenceService;
 		this.providerCoordinator = providerCoordinator;
+		this.judge0Properties = judge0Properties;
 		this.properties = properties;
 		this.writeTx = new TransactionTemplate(transactionManager);
 		this.writeTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
@@ -99,13 +104,21 @@ public class SubmissionQueueService {
 			String authenticatedEmail,
 			String rawIdempotencyKey
 	) {
+		if (!judge0Properties.isEnabled() || !properties.isWorkerEnabled()) {
+			throw new ExecutionUnavailableException(
+					"Code execution sandbox is currently disabled on this server."
+			);
+		}
 		ExecutionLanguage language = codeExecutionService.validateAndParseLanguage(request.language());
 		codeExecutionService.validateSourceCode(request.sourceCode());
 		String idempotencyKey = normalizeOrGenerateIdempotencyKey(rawIdempotencyKey);
 
 		try {
 			return writeTx.execute(status -> {
-				User user = requireActiveUser(authenticatedEmail);
+				User foundUser = requireActiveUser(authenticatedEmail);
+				// Lock user row so concurrent distinct idempotency keys cannot bypass maxPendingJobsPerUser.
+				User user = userRepository.findActiveByIdForUpdate(foundUser.getId())
+						.orElseThrow(() -> new ResourceNotFoundException("Authenticated student profile not found."));
 				Problem problem = requirePublishedProblem(problemSlug);
 				String requestHash = computeRequestHash(user.getId(), problem.getId(), language.getKey(), request.sourceCode());
 

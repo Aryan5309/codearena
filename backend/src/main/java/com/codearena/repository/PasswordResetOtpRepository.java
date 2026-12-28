@@ -30,6 +30,8 @@ public interface PasswordResetOtpRepository extends JpaRepository<PasswordResetO
 
 	Optional<PasswordResetOtp> findTopByUserIdOrderByIdDesc(Long userId);
 
+	long countByUserIdAndCreatedAtAfter(Long userId, Instant since);
+
 	@Modifying(flushAutomatically = true, clearAutomatically = true)
 	@Query("""
 			UPDATE PasswordResetOtp o

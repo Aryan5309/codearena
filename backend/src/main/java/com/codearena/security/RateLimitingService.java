@@ -6,7 +6,8 @@ import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
 import io.github.bucket4j.ConsumptionProbe;
 import java.time.Duration;
-import java.util.Iterator;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
@@ -69,10 +70,15 @@ public class RateLimitingService {
 			case AUTH_REGISTER -> properties.getRegister();
 			case AUTH_FORGOT_PASSWORD -> properties.getForgotPassword();
 			case AUTH_RESET_PASSWORD -> properties.getResetPassword();
+			case AUTH_REFRESH -> properties.getRefresh();
+			case AUTH_LOGOUT -> properties.getLogout();
 			case EXECUTION_RUN -> properties.getRun();
 			case EXECUTION_SUBMIT -> properties.getSubmit();
 			case SQL_RUN -> properties.getSqlRun();
 			case SQL_SUBMIT -> properties.getSqlSubmit();
+			case MCQ_SUBMIT -> properties.getMcqSubmit();
+			case MCQ_ATTEMPT_CREATE -> properties.getMcqAttemptCreate();
+			case MCQ_ATTEMPT_SUBMIT -> properties.getMcqAttemptSubmit();
 		};
 	}
 
@@ -115,10 +121,13 @@ public class RateLimitingService {
 		}
 
 		int targetEvictions = Math.max(1, maxBuckets / 10);
-		Iterator<Map.Entry<String, BucketEntry>> iterator = buckets.entrySet().iterator();
-		while (iterator.hasNext() && targetEvictions-- > 0) {
-			iterator.next();
-			iterator.remove();
+		List<String> oldestKeys = buckets.entrySet().stream()
+				.sorted(Comparator.comparingLong(e -> e.getValue().lastAccessedNanos().get()))
+				.limit(targetEvictions)
+				.map(Map.Entry::getKey)
+				.toList();
+		for (String key : oldestKeys) {
+			buckets.remove(key);
 		}
 	}
 
@@ -127,10 +136,15 @@ public class RateLimitingService {
 		AUTH_REGISTER("Too many registration attempts."),
 		AUTH_FORGOT_PASSWORD("Too many password reset requests."),
 		AUTH_RESET_PASSWORD("Too many password reset attempts."),
+		AUTH_REFRESH("Too many session refresh requests."),
+		AUTH_LOGOUT("Too many logout requests."),
 		EXECUTION_RUN("Too many code run requests."),
 		EXECUTION_SUBMIT("Too many solution submissions."),
 		SQL_RUN("Too many SQL run requests."),
-		SQL_SUBMIT("Too many SQL submissions.");
+		SQL_SUBMIT("Too many SQL submissions."),
+		MCQ_SUBMIT("Too many MCQ answer submissions."),
+		MCQ_ATTEMPT_CREATE("Too many MCQ quiz creation requests."),
+		MCQ_ATTEMPT_SUBMIT("Too many MCQ quiz submissions.");
 
 		private final String rejectionPrefix;
 

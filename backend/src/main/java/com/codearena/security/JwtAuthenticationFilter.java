@@ -64,6 +64,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 				if (activeUser.isPresent()) {
 					User user = activeUser.get();
+					Object uidClaim = claims.get("uid");
+					if (uidClaim instanceof Number number && !user.getId().equals(number.longValue())) {
+						SecurityContextHolder.clearContext();
+						filterChain.doFilter(request, response);
+						return;
+					}
 					List<SimpleGrantedAuthority> authorities = user.getRole() != null
 							? List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))
 							: List.of();

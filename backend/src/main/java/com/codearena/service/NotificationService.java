@@ -317,8 +317,22 @@ public class NotificationService {
 			return "/notifications";
 		}
 		String trimmed = targetUrl.trim();
-		if (!trimmed.startsWith("/") || trimmed.startsWith("//")) {
+		if (!trimmed.startsWith("/") || trimmed.startsWith("//") || trimmed.contains("\\")) {
 			throw new IllegalArgumentException("Target URL must be a relative in-app route starting with a single '/'.");
+		}
+		for (int i = 0; i < trimmed.length(); i++) {
+			char ch = trimmed.charAt(i);
+			if (ch < 0x20 || ch == 0x7F) {
+				throw new IllegalArgumentException("Target URL must not contain control characters.");
+			}
+		}
+		try {
+			java.net.URI parsed = java.net.URI.create(trimmed);
+			if (parsed.getScheme() != null || parsed.getHost() != null || parsed.getRawAuthority() != null) {
+				throw new IllegalArgumentException("Target URL must be a relative in-app route starting with a single '/'.");
+			}
+		} catch (IllegalArgumentException ex) {
+			throw new IllegalArgumentException("Target URL must be a valid relative in-app route starting with a single '/'.");
 		}
 		return trimmed;
 	}

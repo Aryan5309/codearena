@@ -33,10 +33,15 @@ public class RateLimitProperties {
 	private EndpointLimit register = new EndpointLimit(5, 5, 300);
 	private EndpointLimit forgotPassword = new EndpointLimit(5, 5, 300);
 	private EndpointLimit resetPassword = new EndpointLimit(10, 10, 300);
+	private EndpointLimit refresh = new EndpointLimit(60, 60, 60);
+	private EndpointLimit logout = new EndpointLimit(30, 30, 60);
 	private EndpointLimit run = new EndpointLimit(15, 15, 60);
 	private EndpointLimit submit = new EndpointLimit(6, 6, 60);
 	private EndpointLimit sqlRun = new EndpointLimit(10, 10, 60);
 	private EndpointLimit sqlSubmit = new EndpointLimit(5, 5, 60);
+	private EndpointLimit mcqSubmit = new EndpointLimit(30, 30, 60);
+	private EndpointLimit mcqAttemptCreate = new EndpointLimit(15, 15, 60);
+	private EndpointLimit mcqAttemptSubmit = new EndpointLimit(20, 20, 60);
 
 	@PostConstruct
 	public void validate() {
@@ -62,10 +67,15 @@ public class RateLimitProperties {
 		validateEndpoint("register", register);
 		validateEndpoint("forgot-password", forgotPassword);
 		validateEndpoint("reset-password", resetPassword);
+		validateEndpoint("refresh", refresh);
+		validateEndpoint("logout", logout);
 		validateEndpoint("run", run);
 		validateEndpoint("submit", submit);
 		validateEndpoint("sql-run", sqlRun);
 		validateEndpoint("sql-submit", sqlSubmit);
+		validateEndpoint("mcq-submit", mcqSubmit);
+		validateEndpoint("mcq-attempt-create", mcqAttemptCreate);
+		validateEndpoint("mcq-attempt-submit", mcqAttemptSubmit);
 	}
 
 	private void validateEndpoint(String name, EndpointLimit limit) {
@@ -149,6 +159,46 @@ public class RateLimitProperties {
 
 	public void setResetPassword(EndpointLimit resetPassword) {
 		this.resetPassword = resetPassword;
+	}
+
+	public EndpointLimit getRefresh() {
+		return refresh;
+	}
+
+	public void setRefresh(EndpointLimit refresh) {
+		this.refresh = refresh;
+	}
+
+	public EndpointLimit getLogout() {
+		return logout;
+	}
+
+	public void setLogout(EndpointLimit logout) {
+		this.logout = logout;
+	}
+
+	public EndpointLimit getMcqSubmit() {
+		return mcqSubmit;
+	}
+
+	public void setMcqSubmit(EndpointLimit mcqSubmit) {
+		this.mcqSubmit = mcqSubmit;
+	}
+
+	public EndpointLimit getMcqAttemptCreate() {
+		return mcqAttemptCreate;
+	}
+
+	public void setMcqAttemptCreate(EndpointLimit mcqAttemptCreate) {
+		this.mcqAttemptCreate = mcqAttemptCreate;
+	}
+
+	public EndpointLimit getMcqAttemptSubmit() {
+		return mcqAttemptSubmit;
+	}
+
+	public void setMcqAttemptSubmit(EndpointLimit mcqAttemptSubmit) {
+		this.mcqAttemptSubmit = mcqAttemptSubmit;
 	}
 
 	public EndpointLimit getRun() {

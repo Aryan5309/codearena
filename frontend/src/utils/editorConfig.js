@@ -849,7 +849,8 @@ export function buildSafePreviewDoc({ language, code, previewHtml = '' }) {
   const stripScripts = (str) =>
     String(str || '')
       .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
-      .replace(/\son[a-z]+\s*=\s*(['"])[\s\S]*?\1/gi, '');
+      .replace(/\son[a-z]+\s*=\s*(?:(['"])[\s\S]*?\1|[^\s>]+)/gi, '')
+      .replace(/\b(href|src|xlink:href|formaction)\s*=\s*(['"]?)\s*javascript:[^'"\s>]*\2/gi, '$1="#"');
 
   const buildHeadExtras = (html) =>
     /name\s*=\s*["']viewport["']/i.test(html) ? cspMeta : `${viewportMeta}${cspMeta}`;

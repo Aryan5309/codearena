@@ -17,7 +17,8 @@ export default function AdminProtectedRoute({ children }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
+    const from = `${location.pathname}${location.search}${location.hash}`;
+    return <Navigate to="/auth" replace state={{ from }} />;
   }
 
   if (!isAdminUser(user)) {

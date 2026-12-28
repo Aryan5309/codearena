@@ -26,6 +26,8 @@ public interface TestCaseRepository extends JpaRepository<TestCase, Long> {
 
 	long countByProblemId(Long problemId);
 
+	long countByProblemIdAndSampleTrue(Long problemId);
+
 	@Query("SELECT tc.problem.id, COUNT(tc) FROM TestCase tc GROUP BY tc.problem.id")
 	List<Object[]> countByProblemIdsGrouped();
 

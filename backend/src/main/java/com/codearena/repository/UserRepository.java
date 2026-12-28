@@ -78,6 +78,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
 	@Query("SELECT u FROM User u WHERE u.id = :id AND u.active = true")
 	Optional<User> findActiveByIdForUpdate(@Param("id") Long id);
 
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("SELECT u FROM User u WHERE u.role = :role AND u.active = true")
+	List<User> findActiveByRoleForUpdate(@Param("role") UserRole role);
+
 	@Modifying(flushAutomatically = true, clearAutomatically = true)
 	@Query("UPDATE User u SET u.totalXp = u.totalXp + :xpDelta WHERE u.id = :id")
 	int incrementTotalXp(@Param("id") Long id, @Param("xpDelta") int xpDelta);

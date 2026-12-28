@@ -25,6 +25,7 @@ public class AuthService {
 	private final UserRepository userRepository;
 	private final PasswordEncoder passwordEncoder;
 	private final JwtService jwtService;
+	private final String dummyPasswordHash;
 
 	public AuthService(
 			UserRepository userRepository,
@@ -34,6 +35,8 @@ public class AuthService {
 		this.userRepository = userRepository;
 		this.passwordEncoder = passwordEncoder;
 		this.jwtService = jwtService;
+		// Pre-computed BCrypt hash used on missing/inactive accounts to keep login timing consistent.
+		this.dummyPasswordHash = passwordEncoder.encode("codearena-dummy-timing-guard");
 	}
 
 	@Transactional
@@ -66,11 +69,14 @@ public class AuthService {
 	public AuthResponse login(LoginRequest request) {
 		String normalizedEmail = request.email().trim().toLowerCase(Locale.ROOT);
 
-		User user = userRepository.findByEmailIgnoreCase(normalizedEmail)
-				.orElseThrow(() -> new InvalidCredentialsException("Invalid email or password."));
+		User user = userRepository.findByEmailIgnoreCase(normalizedEmail).orElse(null);
+		if (user == null || !Boolean.TRUE.equals(user.getActive())) {
+			// Run BCrypt verification even when account is absent/inactive to mitigate timing enumeration.
+			passwordEncoder.matches(request.password(), dummyPasswordHash);
+			throw new InvalidCredentialsException("Invalid email or password.");
+		}
 
-		if (!Boolean.TRUE.equals(user.getActive())
-				|| !passwordEncoder.matches(request.password(), user.getPasswordHash())) {
+		if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
 			throw new InvalidCredentialsException("Invalid email or password.");
 		}
 

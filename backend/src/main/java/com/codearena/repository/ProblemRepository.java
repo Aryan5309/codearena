@@ -2,11 +2,13 @@ package com.codearena.repository;
 
 import com.codearena.entity.Difficulty;
 import com.codearena.entity.Problem;
+import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -25,6 +27,10 @@ public interface ProblemRepository extends JpaRepository<Problem, Long> {
 	Optional<Problem> findBySlugAndPublishedTrue(String slug);
 
 	Optional<Problem> findBySlugIgnoreCase(String slug);
+
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("SELECT p FROM Problem p WHERE p.id = :id")
+	Optional<Problem> findByIdForUpdate(@Param("id") Long id);
 
 	long countByPublishedTrue();
 

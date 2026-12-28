@@ -321,7 +321,7 @@ public class AdminProblemService {
 	@Transactional
 	public void deleteTestCase(String adminEmail, Long problemId, Long testCaseId) {
 		User admin = adminAuditService.requireActiveAdmin(adminEmail);
-		Problem problem = problemRepository.findById(problemId)
+		Problem problem = problemRepository.findByIdForUpdate(problemId)
 				.orElseThrow(() -> new ResourceNotFoundException("Problem not found."));
 		TestCase tc = testCaseRepository.findByIdAndProblemId(testCaseId, problemId)
 				.orElseThrow(() -> new ResourceNotFoundException("Test case not found for this problem."));
@@ -330,6 +330,11 @@ public class AdminProblemService {
 		if (Boolean.TRUE.equals(problem.getPublished()) && totalForProblem <= 1) {
 			throw new IllegalArgumentException(
 					"A published problem must retain at least one test case. Unpublish the problem before deleting its final test case.");
+		}
+		if (Boolean.TRUE.equals(problem.getPublished()) && Boolean.TRUE.equals(tc.getSample())
+				&& testCaseRepository.countByProblemIdAndSampleTrue(problemId) <= 1) {
+			throw new IllegalArgumentException(
+					"A published problem must retain at least one sample test case. Unpublish the problem before deleting its final sample test case.");
 		}
 
 		testCaseRepository.delete(tc);

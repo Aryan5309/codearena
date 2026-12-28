@@ -55,6 +55,11 @@ export default function NotificationBell({ isAuthenticated }) {
     }
   }, [isAuthenticated]);
 
+  const openRef = useRef(open);
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
+
   useEffect(() => {
     if (!isAuthenticated) {
       return undefined;
@@ -68,11 +73,12 @@ export default function NotificationBell({ isAuthenticated }) {
       .catch(() => {});
 
     const timer = window.setInterval(() => {
+      if (document.hidden) return;
       loadUnreadCount();
     }, 45000);
     const handleUpdate = () => {
       loadUnreadCount();
-      if (open) loadRecent();
+      if (openRef.current) loadRecent();
     };
     window.addEventListener(NOTIFICATIONS_UPDATED_EVENT, handleUpdate);
 
@@ -81,7 +87,7 @@ export default function NotificationBell({ isAuthenticated }) {
       window.clearInterval(timer);
       window.removeEventListener(NOTIFICATIONS_UPDATED_EVENT, handleUpdate);
     };
-  }, [isAuthenticated, open, loadUnreadCount, loadRecent]);
+  }, [isAuthenticated, loadUnreadCount, loadRecent]);
 
   useEffect(() => {
     if (!open) return undefined;

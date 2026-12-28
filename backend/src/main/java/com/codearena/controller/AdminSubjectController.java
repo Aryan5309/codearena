@@ -59,7 +59,7 @@ public class AdminSubjectController {
 	@PatchMapping("/{id}/status")
 	public ResponseEntity<AdminSubjectResponse> updateSubjectStatus(
 			@PathVariable Long id,
-			@RequestBody AdminSubjectStatusRequest request,
+			@Valid @RequestBody AdminSubjectStatusRequest request,
 			Authentication authentication
 	) {
 		return ResponseEntity.ok(subjectService.updateSubjectStatus(authentication.getName(), id, request));

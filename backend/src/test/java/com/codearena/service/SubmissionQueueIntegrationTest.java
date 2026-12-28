@@ -79,6 +79,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 		"spring.flyway.enabled=true",
 		"spring.jpa.hibernate.ddl-auto=validate",
 		"spring.jpa.database-platform=org.hibernate.dialect.H2Dialect",
+		"judge0.enabled=true",
+		"app.execution.queue.worker-enabled=true",
 		"app.execution.queue.max-concurrency=3",
 		"app.execution.queue.max-submit-concurrency=2",
 		"app.execution.queue.max-run-concurrency=2",
@@ -95,12 +97,15 @@ class SubmissionQueueIntegrationTest {
 	static class TestConfig {
 		@Bean
 		Judge0Properties judge0Properties() {
-			return new Judge0Properties();
+			Judge0Properties props = new Judge0Properties();
+			props.setEnabled(true);
+			return props;
 		}
 
 		@Bean
 		SubmissionQueueProperties submissionQueueProperties() {
 			SubmissionQueueProperties props = new SubmissionQueueProperties();
+			props.setWorkerEnabled(true);
 			props.setMaxConcurrency(3);
 			props.setMaxSubmitConcurrency(2);
 			props.setMaxRunConcurrency(2);

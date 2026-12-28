@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, CheckCircle2, Eye, EyeOff, Loader2, MailCheck } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
 import { requestPasswordResetOtp, resetPasswordWithOtp } from '../services/authService';
+import { sanitizeNotificationTargetUrl } from '../utils/notificationUtils';
 import {
   BottomGradient,
   BoxReveal,
@@ -18,10 +19,15 @@ export default function AuthPage() {
   const location = useLocation();
   const { isAuthenticated, isLoading, login, register } = useAuth();
 
-  // Sync active tab with URL query (?mode=signup -> Create Account, ?mode=forgot -> Forgot Password, default -> Sign In)
+  // Sync active tab with route path and URL query (?mode=signup | /signup -> Create Account, ?mode=forgot -> Forgot Password)
   const rawMode = searchParams.get('mode');
-  const mode = rawMode === 'signup' ? 'signup' : rawMode === 'forgot' ? 'forgot' : 'signin';
-  const redirectTarget = location.state?.from || '/home';
+  const mode =
+    rawMode === 'forgot'
+      ? 'forgot'
+      : rawMode === 'signup' || (rawMode == null && location.pathname === '/signup')
+        ? 'signup'
+        : 'signin';
+  const redirectTarget = sanitizeNotificationTargetUrl(location.state?.from) || '/home';
 
   const [fullName, setFullName] = useState('');
   const [username, setUsername] = useState('');
@@ -85,7 +91,7 @@ export default function AuthPage() {
       const res = await requestPasswordResetOtp({ email });
       setStatusMessage(
         res?.message ||
-          "We've sent a 6-digit verification code from CodeArena to your email address.",
+          "If an active account exists for that email address, we've sent a 6-digit verification code from CodeArena.",
       );
       setResendCooldown(
         typeof res?.resendCooldownSeconds === 'number' ? res.resendCooldownSeconds : 60,

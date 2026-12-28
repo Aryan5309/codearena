@@ -167,7 +167,7 @@ public class AdminSqlChallengeService {
 				"SQL_CHALLENGE_CREATED",
 				"SQL_CHALLENGE",
 				saved.getId(),
-				"{\"slug\":\"" + saved.getSlug() + "\",\"mode\":\"" + saved.getChallengeMode().name() + "\"}"
+				toAuditJson(Map.of("slug", saved.getSlug(), "mode", saved.getChallengeMode().name()))
 		);
 		return toDetail(saved, List.of());
 	}
@@ -202,7 +202,7 @@ public class AdminSqlChallengeService {
 				"SQL_CHALLENGE_UPDATED",
 				"SQL_CHALLENGE",
 				saved.getId(),
-				"{\"slug\":\"" + saved.getSlug() + "\"}"
+				toAuditJson(Map.of("slug", saved.getSlug()))
 		);
 		List<SqlTestCase> testCases = testCaseRepository.findByChallengeIdOrderByOrderIndexAscIdAsc(saved.getId());
 		return toDetail(saved, testCases);
@@ -243,7 +243,7 @@ public class AdminSqlChallengeService {
 				published ? "SQL_CHALLENGE_PUBLISHED" : "SQL_CHALLENGE_UNPUBLISHED",
 				"SQL_CHALLENGE",
 				saved.getId(),
-				"{\"slug\":\"" + saved.getSlug() + "\",\"published\":" + published + "}"
+				toAuditJson(Map.of("slug", saved.getSlug(), "published", published))
 		);
 		List<SqlTestCase> testCases = testCaseRepository.findByChallengeIdOrderByOrderIndexAscIdAsc(id);
 		return toDetail(saved, testCases);
@@ -275,7 +275,7 @@ public class AdminSqlChallengeService {
 				"SQL_TEST_CASE_CREATED",
 				"SQL_TEST_CASE",
 				saved.getId(),
-				"{\"challengeId\":" + challengeId + ",\"sample\":" + Boolean.TRUE.equals(saved.getSample()) + "}"
+				toAuditJson(Map.of("challengeId", challengeId, "sample", Boolean.TRUE.equals(saved.getSample())))
 		);
 		return toTestCaseResponse(saved);
 	}
@@ -307,7 +307,7 @@ public class AdminSqlChallengeService {
 				"SQL_TEST_CASE_UPDATED",
 				"SQL_TEST_CASE",
 				saved.getId(),
-				"{\"challengeId\":" + challengeId + ",\"sample\":" + Boolean.TRUE.equals(saved.getSample()) + "}"
+				toAuditJson(Map.of("challengeId", challengeId, "sample", Boolean.TRUE.equals(saved.getSample())))
 		);
 		return toTestCaseResponse(saved);
 	}
@@ -323,7 +323,7 @@ public class AdminSqlChallengeService {
 				"SQL_TEST_CASE_DELETED",
 				"SQL_TEST_CASE",
 				testCaseId,
-				"{\"challengeId\":" + challengeId + "}"
+				toAuditJson(Map.of("challengeId", challengeId))
 		);
 	}
 
@@ -360,7 +360,7 @@ public class AdminSqlChallengeService {
 				"SQL_CHALLENGE_VALIDATION_ATTEMPTED",
 				"SQL_CHALLENGE",
 				id,
-				"{\"slug\":\"" + challenge.getSlug() + "\",\"testCases\":" + cases.size() + "}"
+				toAuditJson(Map.of("slug", challenge.getSlug(), "testCases", cases.size()))
 		);
 
 		if (!sqlRunnerEnabled || sqlRunnerClient == null) {
@@ -393,12 +393,22 @@ public class AdminSqlChallengeService {
 		}
 
 		if (response.status() != SqlRunnerExecutionStatus.SUCCEEDED) {
+			int passedCount = (int) response.results().stream()
+					.filter(r -> r.status() == SqlRunnerExecutionStatus.SUCCEEDED)
+					.count();
+			Integer failedCaseOrder = response.results().stream()
+					.filter(r -> r.status() != SqlRunnerExecutionStatus.SUCCEEDED)
+					.map(SqlRunnerTestCaseResult::orderIndex)
+					.findFirst()
+					.orElse(response.results().isEmpty()
+							? null
+							: response.results().get(response.results().size() - 1).orderIndex());
 			return new AdminSqlValidationResponse(
 					false,
 					response.status().name(),
-					0,
+					passedCount,
 					cases.size(),
-					response.results().isEmpty() ? null : response.results().get(0).orderIndex(),
+					failedCaseOrder,
 					response.totalExecutionTimeMs(),
 					response.errorMessage() != null ? response.errorMessage() : "Reference solution failed execution."
 			);
@@ -595,5 +605,13 @@ public class AdminSqlChallengeService {
 		if (value == null) return null;
 		String trimmed = value.trim();
 		return trimmed.isEmpty() ? null : trimmed;
+	}
+
+	private String toAuditJson(Map<String, Object> metadata) {
+		try {
+			return objectMapper.writeValueAsString(metadata);
+		} catch (Exception ex) {
+			return "{}";
+		}
 	}
 }

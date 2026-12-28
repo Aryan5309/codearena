@@ -185,7 +185,7 @@ public class AdminUserService {
 			throw new IllegalArgumentException("You cannot deactivate your own active administrator account.");
 		}
 		if (!active && target.getRole() == UserRole.ADMIN
-				&& userRepository.countByRoleAndActiveTrue(UserRole.ADMIN) <= 1) {
+				&& userRepository.findActiveByRoleForUpdate(UserRole.ADMIN).size() <= 1) {
 			throw new IllegalArgumentException("Cannot deactivate the only active administrator account.");
 		}
 

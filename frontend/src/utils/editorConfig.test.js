@@ -281,9 +281,11 @@ test('buildSafePreviewDoc strips scripts, inline handlers, and adds strict CSP +
   const cssDoc = buildSafePreviewDoc({
     language: 'css',
     code: '.box { color: #d95d24; }',
-    previewHtml: '<div class="box" onmouseover="bad()">Box</div>',
+    previewHtml: '<div class="box" onmouseover="bad()" onclick=bad2()><a href="javascript:alert(1)">Box</a></div>',
   });
   assert.doesNotMatch(cssDoc, /onmouseover=/i);
+  assert.doesNotMatch(cssDoc, /onclick=/i);
+  assert.doesNotMatch(cssDoc, /javascript:/i);
   assert.match(cssDoc, /\.box \{ color: #d95d24; \}/);
   assert.match(cssDoc, /Content-Security-Policy/);
   assert.match(cssDoc, /name="viewport" content="width=device-width, initial-scale=1"/i);

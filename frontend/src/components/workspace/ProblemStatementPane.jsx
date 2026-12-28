@@ -37,6 +37,9 @@ export default function ProblemStatementPane({ problem }) {
   const isPracticalFrontend =
     isPracticalFrontendProblem(problem) ||
     String(problem.statement || '').includes('Practical Frontend Challenge');
+  const visibleSampleCases = isPracticalFrontend
+    ? sampleCases.filter((sample) => !/^PRACTICAL_CHECKLIST_\d+$/i.test(String(sample?.inputData || '').trim()))
+    : sampleCases;
   const safeSourceUrl = isSafeHttpUrl(problem.sourceUrl) ? problem.sourceUrl.trim() : null;
 
   const hasMetadata = Boolean(
@@ -173,9 +176,9 @@ export default function ProblemStatementPane({ problem }) {
       </section>
 
       {/* Clean LeetCode-style Examples */}
-      {sampleCases.length > 0 && (
+      {visibleSampleCases.length > 0 && (
         <section aria-label="Sample examples" className="space-y-4">
-          {sampleCases.map((sample, idx) => {
+          {visibleSampleCases.map((sample, idx) => {
             const isCopied = copiedId === sample.id;
             const sampleNote =
               sampleExplanations[sample.orderIndex - 1] ?? sampleExplanations[idx] ?? null;

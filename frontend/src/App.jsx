@@ -4,6 +4,8 @@ import { Loader2 } from 'lucide-react';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/useAuth';
 import Navbar from './components/Navbar';
+import SiteFooter from './components/SiteFooter';
+import RouteErrorBoundary from './components/RouteErrorBoundary';
 
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -81,7 +83,8 @@ function ProtectedRoute({ children }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
+    const from = `${location.pathname}${location.search}${location.hash}`;
+    return <Navigate to="/auth" replace state={{ from }} />;
   }
 
   return children;
@@ -95,18 +98,20 @@ function AppLayout() {
 
   if (isAdminRoute) {
     return (
-      <Suspense fallback={<RouteLoadingFallback />}>
-        <Routes>
-          <Route
-            path="/admin/*"
-            element={
-              <AdminProtectedRoute>
-                <AdminDashboardPage />
-              </AdminProtectedRoute>
-            }
-          />
-        </Routes>
-      </Suspense>
+      <RouteErrorBoundary>
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <Routes>
+            <Route
+              path="/admin/*"
+              element={
+                <AdminProtectedRoute>
+                  <AdminDashboardPage />
+                </AdminProtectedRoute>
+              }
+            />
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
     );
   }
 
@@ -127,8 +132,9 @@ function AppLayout() {
             : 'mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-10'
         }
       >
-        <Suspense fallback={<RouteLoadingFallback />}>
-          <Routes>
+        <RouteErrorBoundary>
+          <Suspense fallback={<RouteLoadingFallback />}>
+            <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/home" element={<HomePage />} />
             <Route path="/subjects/:slug" element={<SubjectProblemsPage />} />
@@ -185,7 +191,9 @@ function AppLayout() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
+        </RouteErrorBoundary>
       </main>
+      {!isWorkspace && <SiteFooter variant={isLanding ? 'landing' : 'default'} />}
     </div>
   );
 }

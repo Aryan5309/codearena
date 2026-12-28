@@ -406,13 +406,15 @@ export default function SubjectProblemsPage() {
                     <h2 className="text-sm font-bold">Coding Practice</h2>
                   </div>
                   <p className="text-xs text-[#57534E]">
-                    {problems.length > 0
-                      ? `${problems.length} published problem${problems.length === 1 ? '' : 's'} available.`
-                      : 'Challenges coming soon for this track.'}
+                    {loading
+                      ? 'Loading challenges for this track...'
+                      : problems.length > 0
+                        ? `${problems.length} published problem${problems.length === 1 ? '' : 's'} available.`
+                        : 'Challenges coming soon for this track.'}
                   </p>
                 </div>
                 <span className="font-mono text-xs font-semibold uppercase tracking-wide text-[#57534E]">
-                  {problems.length > 0 ? 'Active Below' : 'Coming Soon'}
+                  {loading ? 'Loading' : problems.length > 0 ? 'Active Below' : 'Coming Soon'}
                 </span>
               </div>
 

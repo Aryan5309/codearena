@@ -2,6 +2,8 @@ package com.codearena.exception;
 
 import com.codearena.dto.ApiErrorResponse;
 import java.util.stream.Collectors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -16,6 +18,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+	private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
 	@ExceptionHandler(ResourceNotFoundException.class)
 	public ResponseEntity<ApiErrorResponse> handleNotFound(ResourceNotFoundException ex) {
@@ -44,9 +48,8 @@ public class GlobalExceptionHandler {
 		String message = "The requested operation conflicts with an existing record.";
 		if (detail != null) {
 			String normalized = detail.toLowerCase();
-			if (normalized.contains("uq_users_") || normalized.contains("users.email")
-					|| normalized.contains("users.username") || normalized.contains("email")
-					|| normalized.contains("username")) {
+			if (normalized.contains("uq_users_email") || normalized.contains("uq_users_username")
+					|| normalized.contains("users.email") || normalized.contains("users.username")) {
 				message = "An account with this email or username already exists.";
 			}
 		}
@@ -134,6 +137,17 @@ public class GlobalExceptionHandler {
 						HttpStatus.BAD_REQUEST.value(),
 						HttpStatus.BAD_REQUEST.getReasonPhrase(),
 						details.isBlank() ? "Validation failed" : details
+				));
+	}
+
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<ApiErrorResponse> handleUnexpectedError(Exception ex) {
+		log.error("Unhandled server exception ({})", ex.getClass().getSimpleName());
+		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+				.body(new ApiErrorResponse(
+						HttpStatus.INTERNAL_SERVER_ERROR.value(),
+						HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(),
+						"An unexpected server error occurred. Please try again later."
 				));
 	}
 }

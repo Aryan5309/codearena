@@ -52,13 +52,7 @@ export default function NotificationPage() {
     let active = true;
     const listPromise =
       filter === 'updates'
-        ? fetchPublicUpdates({ page, size: 12 }).catch((err) => {
-            const status = err?.response?.status;
-            if (status === 404 || status === 401) {
-              return { items: [], page: 0, totalPages: 0, hasNext: false, hasPrevious: false };
-            }
-            throw err;
-          })
+        ? fetchPublicUpdates({ page, size: 12 })
         : fetchNotifications({ filter, page, size: 12 });
 
     Promise.all([

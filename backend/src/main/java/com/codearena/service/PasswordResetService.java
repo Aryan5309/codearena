@@ -3,7 +3,6 @@ package com.codearena.service;
 import com.codearena.entity.PasswordResetOtp;
 import com.codearena.entity.User;
 import com.codearena.exception.ExecutionUnavailableException;
-import com.codearena.exception.ResourceNotFoundException;
 import com.codearena.repository.PasswordResetOtpRepository;
 import com.codearena.repository.RefreshTokenRepository;
 import com.codearena.repository.UserRepository;
@@ -24,12 +23,16 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * Implements secure, non-enumerating email OTP password reset with HMAC-SHA256 hashed OTPs,
- * 10-minute expiry, 60-second resend cooldown, brute-force lockout (5 attempts), single-use
- * enforcement, and full refresh-session revocation on password change.
+ * 10-minute expiry, 60-second resend cooldown, per-account hourly/daily send caps,
+ * brute-force lockout (5 attempts), single-use enforcement, and full refresh-session revocation
+ * on password change.
  */
 @Service
 public class PasswordResetService {
@@ -38,13 +41,13 @@ public class PasswordResetService {
 	public static final int OTP_EXPIRATION_SECONDS = OTP_EXPIRATION_MINUTES * 60;
 	public static final int RESEND_COOLDOWN_SECONDS = 60;
 	public static final int MAX_ATTEMPTS = 5;
+	public static final int MAX_OTP_PER_HOUR = 5;
+	public static final int MAX_OTP_PER_DAY = 10;
 
 	private static final String HMAC_ALGORITHM = "HmacSHA256";
 	private static final String HMAC_DOMAIN = "codearena:password-reset-otp:";
 	private static final String GENERIC_SENT_MESSAGE =
-			"We've sent a 6-digit verification code from CodeArena to your email address.";
-	private static final String ACCOUNT_NOT_FOUND_MESSAGE =
-			"No CodeArena account was found with this email address. Please sign up first to create an account.";
+			"If an active account exists for that email address, we've sent a 6-digit verification code from CodeArena.";
 	private static final String INVALID_CODE_MESSAGE =
 			"Invalid or expired verification code. Please check the code or request a new one.";
 
@@ -56,6 +59,7 @@ public class PasswordResetService {
 	private final PasswordEncoder passwordEncoder;
 	private final EmailDeliveryService emailDeliveryService;
 	private final byte[] hmacKeyBytes;
+	private final TransactionTemplate writeTx;
 
 	public PasswordResetService(
 			UserRepository userRepository,
@@ -63,7 +67,8 @@ public class PasswordResetService {
 			RefreshTokenRepository refreshTokenRepository,
 			PasswordEncoder passwordEncoder,
 			EmailDeliveryService emailDeliveryService,
-			@Value("${app.jwt.secret}") String jwtSecret
+			@Value("${app.jwt.secret}") String jwtSecret,
+			PlatformTransactionManager transactionManager
 	) {
 		this.userRepository = userRepository;
 		this.otpRepository = otpRepository;
@@ -71,9 +76,15 @@ public class PasswordResetService {
 		this.passwordEncoder = passwordEncoder;
 		this.emailDeliveryService = emailDeliveryService;
 		this.hmacKeyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
+		this.writeTx = new TransactionTemplate(transactionManager);
+		this.writeTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
 	}
 
-	@Transactional
+	/**
+	 * Deliberately NOT annotated {@code @Transactional} so the outbound HTTPS email call never
+	 * holds a HikariCP database connection open. Short {@code REQUIRES_NEW} transactions handle
+	 * user-row locking, cooldown/quota checks, OTP creation, and rollback-on-send-failure.
+	 */
 	public ForgotPasswordResult requestResetOtp(String rawEmail) {
 		if (!emailDeliveryService.isEnabled()) {
 			throw new ExecutionUnavailableException(
@@ -82,14 +93,46 @@ public class PasswordResetService {
 		}
 
 		String normalizedEmail = normalizeEmail(rawEmail);
-		Optional<User> userOpt = userRepository.findByEmailIgnoreCase(normalizedEmail)
-				.filter(u -> Boolean.TRUE.equals(u.getActive()));
-
-		if (userOpt.isEmpty()) {
-			throw new ResourceNotFoundException(ACCOUNT_NOT_FOUND_MESSAGE);
+		PendingOtpDispatch dispatch = writeTx.execute(status -> prepareResetOtp(normalizedEmail));
+		if (dispatch == null) {
+			return new ForgotPasswordResult(GENERIC_SENT_MESSAGE, OTP_EXPIRATION_SECONDS, RESEND_COOLDOWN_SECONDS);
 		}
 
-		User user = userOpt.get();
+		try {
+			emailDeliveryService.sendPasswordResetOtpEmail(
+					normalizedEmail,
+					dispatch.fullName(),
+					dispatch.otp(),
+					OTP_EXPIRATION_MINUTES
+			);
+		} catch (RuntimeException ex) {
+			writeTx.executeWithoutResult(status -> otpRepository.findById(dispatch.otpRecordId())
+					.ifPresent(record -> {
+						if (record.getUsedAt() == null && record.getInvalidatedAt() == null) {
+							record.setInvalidatedAt(Instant.now());
+							otpRepository.save(record);
+						}
+					}));
+			throw ex;
+		}
+
+		return new ForgotPasswordResult(GENERIC_SENT_MESSAGE, OTP_EXPIRATION_SECONDS, RESEND_COOLDOWN_SECONDS);
+	}
+
+	private PendingOtpDispatch prepareResetOtp(String normalizedEmail) {
+		Optional<User> userOpt = userRepository.findByEmailIgnoreCase(normalizedEmail)
+				.filter(u -> Boolean.TRUE.equals(u.getActive()));
+		if (userOpt.isEmpty()) {
+			// Non-enumerating: return silently with generic 200 OK response.
+			return null;
+		}
+
+		// Lock the active user row so concurrent forgot-password requests cannot bypass cooldown/caps.
+		User user = userRepository.findActiveByIdForUpdate(userOpt.get().getId()).orElse(null);
+		if (user == null) {
+			return null;
+		}
+
 		Instant now = Instant.now();
 
 		// Enforce 60-second resend cooldown per account silently.
@@ -97,8 +140,15 @@ public class PasswordResetService {
 		if (latestOpt.isPresent() && latestOpt.get().getCreatedAt() != null) {
 			Duration sinceLast = Duration.between(latestOpt.get().getCreatedAt(), now);
 			if (sinceLast.getSeconds() < RESEND_COOLDOWN_SECONDS) {
-				return new ForgotPasswordResult(GENERIC_SENT_MESSAGE, OTP_EXPIRATION_SECONDS, RESEND_COOLDOWN_SECONDS);
+				return null;
 			}
+		}
+
+		// Enforce per-account hourly and daily OTP email caps silently to prevent email bombing/quota exhaustion.
+		long sentLastHour = otpRepository.countByUserIdAndCreatedAtAfter(user.getId(), now.minus(Duration.ofHours(1)));
+		long sentLastDay = otpRepository.countByUserIdAndCreatedAtAfter(user.getId(), now.minus(Duration.ofHours(24)));
+		if (sentLastHour >= MAX_OTP_PER_HOUR || sentLastDay >= MAX_OTP_PER_DAY) {
+			return null;
 		}
 
 		otpRepository.invalidateActiveByUserId(user.getId(), now);
@@ -112,20 +162,10 @@ public class PasswordResetService {
 		record.setExpiresAt(now.plusSeconds(OTP_EXPIRATION_SECONDS));
 		PasswordResetOtp saved = otpRepository.save(record);
 
-		try {
-			emailDeliveryService.sendPasswordResetOtpEmail(
-					normalizedEmail,
-					user.getFullName(),
-					otp,
-					OTP_EXPIRATION_MINUTES
-			);
-		} catch (RuntimeException ex) {
-			saved.setInvalidatedAt(Instant.now());
-			otpRepository.save(saved);
-			throw ex;
-		}
+		return new PendingOtpDispatch(saved.getId(), user.getFullName(), otp);
+	}
 
-		return new ForgotPasswordResult(GENERIC_SENT_MESSAGE, OTP_EXPIRATION_SECONDS, RESEND_COOLDOWN_SECONDS);
+	private record PendingOtpDispatch(Long otpRecordId, String fullName, String otp) {
 	}
 
 	@Transactional(noRollbackFor = IllegalArgumentException.class)

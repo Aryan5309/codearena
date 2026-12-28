@@ -52,15 +52,9 @@ export default function UpdatesPage() {
         setErrorMessage('');
         setLoadedKey(requestKey);
       })
-      .catch((error) => {
+      .catch(() => {
         if (!active) return;
-        const status = error?.response?.status;
-        if (status === 404 || status === 401) {
-          setData({ items: [], page: 0, totalPages: 0, hasNext: false, hasPrevious: false });
-          setErrorMessage('');
-        } else {
-          setErrorMessage('Could not load platform updates right now. Please try again.');
-        }
+        setErrorMessage('Could not load platform updates right now. Please try again.');
         setLoadedKey(requestKey);
       });
 

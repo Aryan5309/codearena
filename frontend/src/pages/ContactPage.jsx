@@ -57,10 +57,10 @@ export default function ContactPage() {
             <a
               href={issuesUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="break-all underline underline-offset-4 hover:text-[#18181B]"
             >
-              {repositoryUrl}
+              {issuesUrl || repositoryUrl}
             </a>
           </p>
           <p className="mt-2 font-sans text-[13.5px] leading-[1.65] text-[#57534E]">
@@ -76,9 +76,13 @@ export default function ContactPage() {
           <span>Note on Password Recovery</span>
         </div>
         <p className="mt-2">
-          Automated email password recovery is not currently enabled on this zero-budget
-          build. If you lose access to a test account, please contact the maintainer listed
-          above or register a fresh student account on{' '}
+          If you forget your password, use the{' '}
+          <Link to="/auth?mode=forgot" className="font-semibold text-[#D95D24] underline underline-offset-4 hover:text-[#18181B]">
+            Forgot Password
+          </Link>{' '}
+          flow to request a 6-digit verification code by email. If email delivery is temporarily
+          unavailable on this server, contact the maintainer listed above for assistance or register a
+          fresh student account on{' '}
           <Link to="/auth?mode=signup" className="font-semibold text-[#D95D24] underline underline-offset-4 hover:text-[#18181B]">
             Create Account
           </Link>
