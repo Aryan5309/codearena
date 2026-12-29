@@ -1,0 +1,1373 @@
+[
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-01",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-try-catch-safe-calculator",
+    "title": "Basic Try-Catch Safe Arithmetic Batch Calculator",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "Basic `try-catch`",
+    "syllabusSubtopic": "`ArithmeticException`, `NumberFormatException` & Exact Math",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "Basic `try-catch` - `ArithmeticException`, `NumberFormatException` & Exact Math",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Defensive Exception Recovery per Record",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "try-catch",
+      "arithmetic-exception",
+      "number-format-exception",
+      "validation"
+    ],
+    "hints": [
+      "Use `Integer.parseInt(token)` inside `try` to trigger `NumberFormatException` on bad numbers.",
+      "Use `Math.addExact`, `Math.subtractExact`, and `Math.multiplyExact` to throw `ArithmeticException` on overflow.",
+      "Check `a == Integer.MIN_VALUE && b == -1` before `/` to avoid silent wraparound."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Parse each `lhs op rhs` record inside a `try` block, use `Math.addExact` / `Math.subtractExact` / `Math.multiplyExact` to catch 32-bit overflow, and catch each failure cleanly without aborting remaining rows.",
+    "statement": "Evaluate `q` integer arithmetic lines `<lhs> <op> <rhs>` using 32-bit `int` arithmetic inside a **`try-catch`** block so a bad line never crashes the batch.\n\nSupported operators: `+`, `-`, `*`, `/`, `%`.\nError mapping:\n- Non-integer operand -> `ERR_FORMAT` (`NumberFormatException`)\n- Division or modulo by `0` -> `ERR_DIV_ZERO` (`ArithmeticException`)\n- Integer overflow (`+`, `-`, `*`, or `Integer.MIN_VALUE / -1`) -> `ERR_OVERFLOW` (`ArithmeticException`)\n- Unsupported operator -> `ERR_OP` (`IllegalArgumentException`)\n\nAlways print a final summary line: `SUMMARY: OK=<okCount> ERR=<errCount>`.",
+    "constraintsText": "1 <= q <= 200; single-token lhs, op, rhs.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: `<lhs> <op> <rhs>`.",
+    "outputFormat": "q lines with integer result or error code, followed by `SUMMARY: OK=<ok> ERR=<err>`.",
+    "sampleInput": "4\n12 + 8\n10 / 0\nabc + 5\n9 ^ 2",
+    "sampleOutput": "20\nERR_DIV_ZERO\nERR_FORMAT\nERR_OP\nSUMMARY: OK=1 ERR=3",
+    "sampleExplanations": [
+      "10 / 0 throws ArithmeticException (ERR_DIV_ZERO), abc + 5 throws NumberFormatException (ERR_FORMAT), and valid rows still execute.",
+      "2147483647 + 1 caught via Math.addExact produces ERR_OVERFLOW instead of wrapping silently."
+    ],
+    "explanation": "Wrapping each independent input record in its own `try-catch` keeps the batch fault-tolerant. Checking `lhs == Integer.MIN_VALUE && rhs == -1` catches the lone Java integer division overflow case.",
+    "edgeCases": [
+      "Division and modulo by 0",
+      "Integer.MIN_VALUE / -1 overflow",
+      "Math.addExact/multiplyExact overflow",
+      "Malformed integer tokens like 12.5 or abc",
+      "Unsupported operator ^"
+    ],
+    "xpReward": 10,
+    "displayOrder": 66,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        int ok = 0, err = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String rawA = sc.next(), op = sc.next(), rawB = sc.next();\n            try {\n                int a = Integer.parseInt(rawA);\n                int b = Integer.parseInt(rawB);\n                int res;\n                switch (op) {\n                    case \"+\" -> res = Math.addExact(a, b);\n                    case \"-\" -> res = Math.subtractExact(a, b);\n                    case \"*\" -> res = Math.multiplyExact(a, b);\n                    case \"/\" -> {\n                        if (b == 0) throw new ArithmeticException(\"DIV_ZERO\");\n                        if (a == Integer.MIN_VALUE && b == -1) throw new ArithmeticException(\"OVERFLOW\");\n                        res = a / b;\n                    }\n                    case \"%\" -> {\n                        if (b == 0) throw new ArithmeticException(\"DIV_ZERO\");\n                        res = a % b;\n                    }\n                    default -> throw new IllegalArgumentException(\"OP\");\n                }\n                ok++;\n                sb.append(res).append('\\n');\n            } catch (NumberFormatException ex) {\n                err++;\n                sb.append(\"ERR_FORMAT\\n\");\n            } catch (ArithmeticException ex) {\n                err++;\n                sb.append(\"OVERFLOW\".equals(ex.getMessage()) || \"integer overflow\".equals(ex.getMessage())\n                        || \"long overflow\".equals(ex.getMessage())\n                        ? \"ERR_OVERFLOW\\n\" : \"ERR_DIV_ZERO\\n\");\n            } catch (IllegalArgumentException ex) {\n                err++;\n                sb.append(\"ERR_OP\\n\");\n            }\n        }\n        sb.append(\"SUMMARY: OK=\").append(ok).append(\" ERR=\").append(err).append('\\n');\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        int ok = 0, err = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String rawA = sc.next(), op = sc.next(), rawB = sc.next();\n            try {\n                int a = Integer.parseInt(rawA);\n                int b = Integer.parseInt(rawB);\n                int res;\n                switch (op) {\n                    case \"+\" -> res = Math.addExact(a, b);\n                    case \"-\" -> res = Math.subtractExact(a, b);\n                    case \"*\" -> res = Math.multiplyExact(a, b);\n                    case \"/\" -> {\n                        if (b == 0) throw new ArithmeticException(\"DIV_ZERO\");\n                        if (a == Integer.MIN_VALUE && b == -1) throw new ArithmeticException(\"OVERFLOW\");\n                        res = a / b;\n                    }\n                    case \"%\" -> {\n                        if (b == 0) throw new ArithmeticException(\"DIV_ZERO\");\n                        res = a % b;\n                    }\n                    default -> throw new IllegalArgumentException(\"OP\");\n                }\n                ok++;\n                sb.append(res).append('\\n');\n            } catch (NumberFormatException ex) {\n                err++;\n                sb.append(\"ERR_FORMAT\\n\");\n            } catch (ArithmeticException ex) {\n                err++;\n                sb.append(\"OVERFLOW\".equals(ex.getMessage()) || \"integer overflow\".equals(ex.getMessage())\n                        || \"long overflow\".equals(ex.getMessage())\n                        ? \"ERR_OVERFLOW\\n\" : \"ERR_DIV_ZERO\\n\");\n            } catch (IllegalArgumentException ex) {\n                err++;\n                sb.append(\"ERR_OP\\n\");\n            }\n        }\n        sb.append(\"SUMMARY: OK=\").append(ok).append(\" ERR=\").append(err).append('\\n');\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\n12 + 8\n10 / 0\nabc + 5\n9 ^ 2",
+        "expectedOutput": "20\nERR_DIV_ZERO\nERR_FORMAT\nERR_OP\nSUMMARY: OK=1 ERR=3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n2147483647 + 1\n-2147483648 / -1\n17 % 5",
+        "expectedOutput": "ERR_OVERFLOW\nERR_OVERFLOW\n2\nSUMMARY: OK=1 ERR=2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\n12.5 + 1\n100000 * 100000\n-2147483648 - 1",
+        "expectedOutput": "ERR_FORMAT\nERR_OVERFLOW\nERR_OVERFLOW\nSUMMARY: OK=0 ERR=3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n0 / 5\n5 % 0\n-7 / 2",
+        "expectedOutput": "0\nERR_DIV_ZERO\n-3\nSUMMARY: OK=2 ERR=1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\n-2147483648 % -1\n1000 * -2000",
+        "expectedOutput": "0\n-2000000\nSUMMARY: OK=2 ERR=0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\n42 ** 2\n42 / 6",
+        "expectedOutput": "ERR_OP\n7\nSUMMARY: OK=1 ERR=1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n+15 - -5\n-100 / 25\n9999999999 + 1",
+        "expectedOutput": "20\n-4\nERR_FORMAT\nSUMMARY: OK=2 ERR=1",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3\n0 % 1\n0 * -2147483648\n-2147483648 * -1",
+        "expectedOutput": "0\n0\nERR_OVERFLOW\nSUMMARY: OK=2 ERR=1",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-02",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-multiple-catch-specificity",
+    "title": "Multiple Catch Blocks Order and Specificity",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "Multiple `catch` Blocks",
+    "syllabusSubtopic": "Ordered Specific-to-General Catch Routing",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "Multiple `catch` Blocks - Ordered Specific-to-General Catch Routing",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Exception Type Classification & Counters",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "multiple-catch",
+      "null-pointer",
+      "index-out-of-bounds",
+      "exceptions"
+    ],
+    "hints": [
+      "Place specific `catch` blocks before broader ones (never catch `RuntimeException` first).",
+      "Call `ex.getClass().getSimpleName()` inside each catch block to log the exact exception name.",
+      "Track counts in a `TreeMap<String, Integer>` so summary lines are alphabetically sorted."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(N)",
+    "approachSummary": "Operate on a `String[] slots` initialized to `null`, route failures through ordered `catch` clauses (specific runtime exceptions before `Exception`), and track counts in a `TreeMap<String, Integer>`.",
+    "statement": "Maintain an array `String[] slots = new String[n]` (all initially `null`). Execute `q` commands inside a `try` block with **multiple ordered `catch` blocks** (most specific subclass first):\n- `SET idx val` (`NULL` literal stores Java `null`)\n- `CHAR idx pos`: prints `slots[idx].charAt(pos)`\n- `PARSE_DIV idx div`: parses `Integer.parseInt(slots[idx]) / div` and prints result\n- `LEN idx`: prints `slots[idx].length()`\n\nCatch and print the **exact simple exception class name** when thrown:\n- `ArrayIndexOutOfBoundsException`\n- `StringIndexOutOfBoundsException`\n- `NullPointerException`\n- `NumberFormatException`\n- `ArithmeticException`\n\nAt the end, print `ERRORS:` followed by `<ClassName>=<count>` sorted alphabetically, or `ERRORS: NONE` if zero exceptions occurred.",
+    "constraintsText": "1 <= n <= 30; 1 <= q <= 200; single-token values.",
+    "inputFormat": "Line 1: n q.\nNext q lines: one command per line.",
+    "outputFormat": "Outputs for `CHAR`/`PARSE_DIV`/`LEN` (value or simple exception name), and `SET` only if it throws. Final line(s): `ERRORS: ...`.",
+    "sampleInput": "3 5\nLEN 0\nSET 0 100\nPARSE_DIV 0 0\nSET 5 hi\nCHAR 0 9",
+    "sampleOutput": "NullPointerException\nArithmeticException\nArrayIndexOutOfBoundsException\nStringIndexOutOfBoundsException\nERRORS: ArithmeticException=1 ArrayIndexOutOfBoundsException=1 NullPointerException=1 StringIndexOutOfBoundsException=1",
+    "sampleExplanations": [
+      "Accessing an unset slot throws NullPointerException, bad index throws ArrayIndexOutOfBoundsException, and dividing by 0 throws ArithmeticException.",
+      "Remember StringIndexOutOfBoundsException and ArrayIndexOutOfBoundsException both extend IndexOutOfBoundsException — catch specific classes separately so exact diagnostics remain intact."
+    ],
+    "explanation": "In Java, placing a superclass `catch` (like `IndexOutOfBoundsException` or `Exception`) before its subclass causes a compile-time 'exception has already been caught' error. Always order catches from most specific to most general.",
+    "edgeCases": [
+      "Setting a slot back to NULL explicitly",
+      "ArrayIndex vs StringIndex out-of-bounds distinction",
+      "Zero errors prints ERRORS: NONE",
+      "Negative indices"
+    ],
+    "xpReward": 10,
+    "displayOrder": 67,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), q = sc.nextInt();\n        String[] slots = new String[n];\n        Map<String, Integer> counts = new TreeMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            try {\n                switch (op) {\n                    case \"SET\" -> {\n                        int idx = sc.nextInt();\n                        String val = sc.next();\n                        slots[idx] = val.equals(\"NULL\") ? null : val;\n                    }\n                    case \"CHAR\" -> {\n                        int idx = sc.nextInt(), pos = sc.nextInt();\n                        sb.append(slots[idx].charAt(pos)).append('\\n');\n                    }\n                    case \"PARSE_DIV\" -> {\n                        int idx = sc.nextInt(), div = sc.nextInt();\n                        int num = Integer.parseInt(slots[idx]);\n                        sb.append(num / div).append('\\n');\n                    }\n                    case \"LEN\" -> {\n                        int idx = sc.nextInt();\n                        sb.append(slots[idx].length()).append('\\n');\n                    }\n                    default -> { }\n                }\n            } catch (ArrayIndexOutOfBoundsException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            } catch (StringIndexOutOfBoundsException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            } catch (NullPointerException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            } catch (NumberFormatException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            } catch (ArithmeticException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            }\n        }\n        if (counts.isEmpty()) {\n            sb.append(\"ERRORS: NONE\\n\");\n        } else {\n            sb.append(\"ERRORS:\");\n            for (var e : counts.entrySet()) {\n                sb.append(' ').append(e.getKey()).append('=').append(e.getValue());\n            }\n            sb.append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), q = sc.nextInt();\n        String[] slots = new String[n];\n        Map<String, Integer> counts = new TreeMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            try {\n                switch (op) {\n                    case \"SET\" -> {\n                        int idx = sc.nextInt();\n                        String val = sc.next();\n                        slots[idx] = val.equals(\"NULL\") ? null : val;\n                    }\n                    case \"CHAR\" -> {\n                        int idx = sc.nextInt(), pos = sc.nextInt();\n                        sb.append(slots[idx].charAt(pos)).append('\\n');\n                    }\n                    case \"PARSE_DIV\" -> {\n                        int idx = sc.nextInt(), div = sc.nextInt();\n                        int num = Integer.parseInt(slots[idx]);\n                        sb.append(num / div).append('\\n');\n                    }\n                    case \"LEN\" -> {\n                        int idx = sc.nextInt();\n                        sb.append(slots[idx].length()).append('\\n');\n                    }\n                    default -> { }\n                }\n            } catch (ArrayIndexOutOfBoundsException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            } catch (StringIndexOutOfBoundsException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            } catch (NullPointerException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            } catch (NumberFormatException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            } catch (ArithmeticException ex) {\n                String k = ex.getClass().getSimpleName();\n                counts.merge(k, 1, Integer::sum);\n                sb.append(k).append('\\n');\n            }\n        }\n        if (counts.isEmpty()) {\n            sb.append(\"ERRORS: NONE\\n\");\n        } else {\n            sb.append(\"ERRORS:\");\n            for (var e : counts.entrySet()) {\n                sb.append(' ').append(e.getKey()).append('=').append(e.getValue());\n            }\n            sb.append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 5\nLEN 0\nSET 0 100\nPARSE_DIV 0 0\nSET 5 hi\nCHAR 0 9",
+        "expectedOutput": "NullPointerException\nArithmeticException\nArrayIndexOutOfBoundsException\nStringIndexOutOfBoundsException\nERRORS: ArithmeticException=1 ArrayIndexOutOfBoundsException=1 NullPointerException=1 StringIndexOutOfBoundsException=1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 4\nSET 0 42\nLEN 0\nCHAR 0 1\nPARSE_DIV 0 6",
+        "expectedOutput": "2\n2\n7\nERRORS: NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 4\nSET 0 abc\nPARSE_DIV 0 2\nSET 0 NULL\nLEN 0",
+        "expectedOutput": "NumberFormatException\nNullPointerException\nERRORS: NullPointerException=1 NumberFormatException=1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 3\nCHAR -1 0\nSET 0 ok\nCHAR 0 -1",
+        "expectedOutput": "ArrayIndexOutOfBoundsException\nStringIndexOutOfBoundsException\nERRORS: ArrayIndexOutOfBoundsException=1 StringIndexOutOfBoundsException=1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 4\nSET 0 123\nPARSE_DIV 0 0\nPARSE_DIV 0 10\nCHAR 0 2",
+        "expectedOutput": "ArithmeticException\n12\n3\nERRORS: ArithmeticException=1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3 4\nSET 1 Java\nSET 2 99\nPARSE_DIV 1 1\nPARSE_DIV 2 0",
+        "expectedOutput": "NumberFormatException\nArithmeticException\nERRORS: ArithmeticException=1 NumberFormatException=1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 3\nLEN 1\nLEN 1\nLEN 2",
+        "expectedOutput": "NullPointerException\nNullPointerException\nArrayIndexOutOfBoundsException\nERRORS: ArrayIndexOutOfBoundsException=1 NullPointerException=2",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3 5\nSET 0 x\nCHAR 0 0\nSET 0 NULL\nPARSE_DIV 0 5\nSET 3 ok",
+        "expectedOutput": "x\nNumberFormatException\nArrayIndexOutOfBoundsException\nERRORS: ArrayIndexOutOfBoundsException=1 NumberFormatException=1",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-03",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-throw-throws-age-eligibility",
+    "title": "`throw` and `throws` Exam Eligibility Validator",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "`throw` and `throws`",
+    "syllabusSubtopic": "Declaring Checked Exceptions With `throws`",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "`throw` and `throws` - Declaring Checked Exceptions With `throws`",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Ordered Domain Rule Validation",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "throw",
+      "throws",
+      "checked-exception",
+      "validation"
+    ],
+    "hints": [
+      "Extend `Exception` (not `RuntimeException`) so the compiler enforces `throws EligibilityException`.",
+      "Carry a `final String code` field inside `EligibilityException`.",
+      "Order `if (...) throw new EligibilityException(...);` checks strictly from rule 1 to rule 4."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Define a custom checked `EligibilityException extends Exception`, declare `validateCandidate(...) throws EligibilityException`, throw the exact first failing rule code, and handle it in `main`.",
+    "statement": "Build a BEU semester exam registration validator using explicit **`throw`** and **`throws`** with a custom checked exception `EligibilityException extends Exception`.\n\nMethod `validateCandidate(int age, double attendance, int backlogs, String feeStatus) throws EligibilityException` checks rules in **strict order** and throws on the first violation:\n1. `age < 17 || age > 60` -> `AGE_RANGE`\n2. `feeStatus` is not `PAID` -> `FEE_DUE`\n3. `attendance < 75.0` -> `LOW_ATTENDANCE`\n4. `backlogs > 4` -> `TOO_MANY_BACKLOGS`\n\nFor each candidate `<roll> <age> <attendance> <backlogs> <feeStatus>`, print `<roll>: ELIGIBLE` or `<roll>: REJECTED:<CODE>`, plus final line `COUNTS: ELIGIBLE=<e> REJECTED=<r>`.",
+    "constraintsText": "1 <= q <= 100; 0 <= age <= 100; 0.0 <= attendance <= 100.0; 0 <= backlogs <= 20.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: `<roll> <age> <attendance> <backlogs> <feeStatus>`.",
+    "outputFormat": "q lines plus final `COUNTS:` line.",
+    "sampleInput": "2\nR101 20 82.5 0 PAID\nR102 19 60.0 2 UNPAID",
+    "sampleOutput": "R101: ELIGIBLE\nR102: REJECTED:FEE_DUE\nCOUNTS: ELIGIBLE=1 REJECTED=1",
+    "sampleExplanations": [
+      "R101 passes all 4 checks -> ELIGIBLE; R102 violates FEE_DUE before LOW_ATTENDANCE, so FEE_DUE is thrown first.",
+      "Boundary values age=17, attendance=75.0, backlogs=4, PAID are all ELIGIBLE."
+    ],
+    "explanation": "`throws` in a method signature warns callers that a checked exception may leave the method, forcing the caller to either handle it with `try-catch` or propagate it further.",
+    "edgeCases": [
+      "Multiple simultaneous violations report strictly the FIRST rule in order",
+      "Exact boundaries: age 17 and 60, attendance 75.0, backlogs 4",
+      "Fee status UNPAID/PARTIAL/PENDING all trigger FEE_DUE"
+    ],
+    "xpReward": 10,
+    "displayOrder": 68,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class EligibilityException extends Exception {\n        final String code;\n        EligibilityException(String code) {\n            super(code);\n            this.code = code;\n        }\n    }\n\n    static void validateCandidate(int age, double attendance, int backlogs, String feeStatus)\n            throws EligibilityException {\n        if (age < 17 || age > 60) throw new EligibilityException(\"AGE_RANGE\");\n        if (!\"PAID\".equals(feeStatus)) throw new EligibilityException(\"FEE_DUE\");\n        if (attendance + 1e-9 < 75.0) throw new EligibilityException(\"LOW_ATTENDANCE\");\n        if (backlogs > 4) throw new EligibilityException(\"TOO_MANY_BACKLOGS\");\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        int elig = 0, rej = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String roll = sc.next();\n            int age = sc.nextInt();\n            double att = sc.nextDouble();\n            int back = sc.nextInt();\n            String fee = sc.next();\n            try {\n                validateCandidate(age, att, back, fee);\n                elig++;\n                sb.append(roll).append(\": ELIGIBLE\\n\");\n            } catch (EligibilityException ex) {\n                rej++;\n                sb.append(roll).append(\": REJECTED:\").append(ex.code).append('\\n');\n            }\n        }\n        sb.append(\"COUNTS: ELIGIBLE=\").append(elig).append(\" REJECTED=\").append(rej).append('\\n');\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class EligibilityException extends Exception {\n        final String code;\n        EligibilityException(String code) {\n            super(code);\n            this.code = code;\n        }\n    }\n\n    static void validateCandidate(int age, double attendance, int backlogs, String feeStatus)\n            throws EligibilityException {\n        if (age < 17 || age > 60) throw new EligibilityException(\"AGE_RANGE\");\n        if (!\"PAID\".equals(feeStatus)) throw new EligibilityException(\"FEE_DUE\");\n        if (attendance + 1e-9 < 75.0) throw new EligibilityException(\"LOW_ATTENDANCE\");\n        if (backlogs > 4) throw new EligibilityException(\"TOO_MANY_BACKLOGS\");\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        int elig = 0, rej = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String roll = sc.next();\n            int age = sc.nextInt();\n            double att = sc.nextDouble();\n            int back = sc.nextInt();\n            String fee = sc.next();\n            try {\n                validateCandidate(age, att, back, fee);\n                elig++;\n                sb.append(roll).append(\": ELIGIBLE\\n\");\n            } catch (EligibilityException ex) {\n                rej++;\n                sb.append(roll).append(\": REJECTED:\").append(ex.code).append('\\n');\n            }\n        }\n        sb.append(\"COUNTS: ELIGIBLE=\").append(elig).append(\" REJECTED=\").append(rej).append('\\n');\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\nR101 20 82.5 0 PAID\nR102 19 60.0 2 UNPAID",
+        "expectedOutput": "R101: ELIGIBLE\nR102: REJECTED:FEE_DUE\nCOUNTS: ELIGIBLE=1 REJECTED=1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nR201 17 75.0 4 PAID\nR202 60 74.9 0 PAID",
+        "expectedOutput": "R201: ELIGIBLE\nR202: REJECTED:LOW_ATTENDANCE\nCOUNTS: ELIGIBLE=1 REJECTED=1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nR1 16 90 0 PAID\nR2 61 90 0 PAID\nR3 21 80 5 PAID",
+        "expectedOutput": "R1: REJECTED:AGE_RANGE\nR2: REJECTED:AGE_RANGE\nR3: REJECTED:TOO_MANY_BACKLOGS\nCOUNTS: ELIGIBLE=0 REJECTED=3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nA1 15 10 10 UNPAID\nA2 22 50 9 PENDING",
+        "expectedOutput": "A1: REJECTED:AGE_RANGE\nA2: REJECTED:FEE_DUE\nCOUNTS: ELIGIBLE=0 REJECTED=2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nB1 25 100.0 0 PAID\nB2 25 75.0 5 PAID\nB3 25 74.99 5 PAID",
+        "expectedOutput": "B1: ELIGIBLE\nB2: REJECTED:TOO_MANY_BACKLOGS\nB3: REJECTED:LOW_ATTENDANCE\nCOUNTS: ELIGIBLE=1 REJECTED=2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\nC1 18 88.5 1 PARTIAL",
+        "expectedOutput": "C1: REJECTED:FEE_DUE\nCOUNTS: ELIGIBLE=0 REJECTED=1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nD1 17 75 0 PAID\nD2 60 100 4 PAID\nD3 30 95 2 paid\nD4 30 95 2 PAID",
+        "expectedOutput": "D1: ELIGIBLE\nD2: ELIGIBLE\nD3: REJECTED:FEE_DUE\nD4: ELIGIBLE\nCOUNTS: ELIGIBLE=3 REJECTED=1",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\nE1 20 75.00 4 PAID\nE2 20 75.00 4 UNPAID",
+        "expectedOutput": "E1: ELIGIBLE\nE2: REJECTED:FEE_DUE\nCOUNTS: ELIGIBLE=1 REJECTED=1",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-04",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-nested-try-matrix-loader",
+    "title": "Nested Try-Catch Matrix Row Parser and Fallback",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "Nested `try-catch` Statements",
+    "syllabusSubtopic": "Inner Localized Recovery vs Outer Fatal Catch",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "Nested `try-catch` Statements - Inner Localized Recovery vs Outer Fatal Catch",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Two-Tier Nested Exception Scoping",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "nested-try",
+      "exception-handling",
+      "parsing",
+      "fallback"
+    ],
+    "hints": [
+      "Always read the block's `rowCount` lines before throwing `DIV_ZERO` so the input stream stays aligned for the next block.",
+      "Keep the cell-level `NumberFormatException` handler strictly inside the inner loop.",
+      "Track `innerTotal` and `outerTotal` across all blocks."
+    ],
+    "timeComplexity": "O(B * R * C)",
+    "spaceComplexity": "O(C)",
+    "approachSummary": "Use an outer `try` for row-count/header validation and missing-row/divisor errors, and an inner `try` per cell to recover from `NumberFormatException` (defaulting to 0) without aborting the row.",
+    "statement": "Parse `b` dataset blocks using **nested `try-catch` statements**:\n- **Outer `try`**: reads header `<rowCount> <divisor>` (throws `IllegalArgumentException` if `rowCount <= 0` or `ArithmeticException` if `divisor == 0`). For each of the `rowCount` lines, reads the line (if blank/missing tokens, throws `IllegalStateException`). Computes `totalSum / divisor`.\n- **Inner `try`** (inside the per-row token loop): parses each cell token as an `int`. On `NumberFormatException`, recovers locally by substituting `0` and incrementing `innerCatches` — letting the rest of the row finish!\n\nOutput per block:\n- If outer succeeds: `BLOCK <i>: SUM=<s> QUOT=<q> INNER_RECOVERED=<k>`\n- If outer catches: `BLOCK <i>: OUTER_ERROR:<BAD_HEADER|DIV_ZERO|EMPTY_ROW> INNER_RECOVERED=<k>`",
+    "constraintsText": "1 <= b <= 30; each block has 1 header line plus max(0, rowCount) row lines when header rowCount > 0 (or 0 row lines if rowCount <= 0).",
+    "inputFormat": "Line 1: integer b.\nEach block starts with `<rawRowCount> <rawDivisor>`, followed by `rawRowCount` lines (if numeric and > 0).",
+    "outputFormat": "One line per block plus final line `TOTALS: INNER=<innerTotal> OUTER=<outerTotal>`.",
+    "sampleInput": "2\n2 2\n5 bad 5\n10\n1 0\n7 8",
+    "sampleOutput": "BLOCK 1: SUM=20 QUOT=10 INNER_RECOVERED=1\nBLOCK 2: OUTER_ERROR:DIV_ZERO INNER_RECOVERED=0\nTOTALS: INNER=1 OUTER=1",
+    "sampleExplanations": [
+      "In Block 1, token 'bad' is caught by the inner try (substituted with 0, INNER_RECOVERED=1) while the outer try finishes computing SUM=20 QUOT=10.",
+      "In Block 2, divisor 0 triggers the outer catch (OUTER_ERROR:DIV_ZERO) after skipping cleanly."
+    ],
+    "explanation": "Nested `try-catch` lets inner scopes heal minor, recoverable faults (a corrupted cell) while letting structural, unrecoverable faults (bad header, zero divisor) bubble up to the outer handler.",
+    "edgeCases": [
+      "Zero divisor still consumes block row lines cleanly so subsequent blocks stay aligned",
+      "Empty/whitespace row triggers OUTER_ERROR:EMPTY_ROW",
+      "Header with non-integer or rowCount <= 0 triggers OUTER_ERROR:BAD_HEADER",
+      "Mixed valid and bad tokens in the same row"
+    ],
+    "xpReward": 20,
+    "displayOrder": 69,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int blocks = Integer.parseInt(first.trim());\n        int innerTotal = 0, outerTotal = 0;\n        StringBuilder sb = new StringBuilder();\n\n        for (int b = 1; b <= blocks; b++) {\n            int innerCount = 0;\n            try {\n                String hdr = br.readLine();\n                if (hdr == null) throw new IllegalArgumentException(\"BAD_HEADER\");\n                String[] hp = hdr.trim().split(\"\\s+\");\n                if (hp.length != 2) throw new IllegalArgumentException(\"BAD_HEADER\");\n                int rows, div;\n                try {\n                    rows = Integer.parseInt(hp[0]);\n                    div = Integer.parseInt(hp[1]);\n                } catch (NumberFormatException ex) {\n                    throw new IllegalArgumentException(\"BAD_HEADER\");\n                }\n                if (rows <= 0) throw new IllegalArgumentException(\"BAD_HEADER\");\n\n                String[] rawRows = new String[rows];\n                for (int r = 0; r < rows; r++) rawRows[r] = br.readLine();\n                if (div == 0) throw new ArithmeticException(\"DIV_ZERO\");\n\n                long sum = 0;\n                for (int r = 0; r < rows; r++) {\n                    String line = rawRows[r] == null ? \"\" : rawRows[r].trim();\n                    if (line.isEmpty()) throw new IllegalStateException(\"EMPTY_ROW\");\n                    String[] toks = line.split(\"\\s+\");\n                    for (String tok : toks) {\n                        try {\n                            sum += Integer.parseInt(tok);\n                        } catch (NumberFormatException ex) {\n                            innerCount++;\n                        }\n                    }\n                }\n                innerTotal += innerCount;\n                sb.append(\"BLOCK \").append(b).append(\": SUM=\").append(sum)\n                  .append(\" QUOT=\").append(sum / div)\n                  .append(\" INNER_RECOVERED=\").append(innerCount).append('\\n');\n            } catch (IllegalArgumentException ex) {\n                outerTotal++;\n                innerTotal += innerCount;\n                sb.append(\"BLOCK \").append(b).append(\": OUTER_ERROR:BAD_HEADER INNER_RECOVERED=\").append(innerCount).append('\\n');\n            } catch (ArithmeticException ex) {\n                outerTotal++;\n                innerTotal += innerCount;\n                sb.append(\"BLOCK \").append(b).append(\": OUTER_ERROR:DIV_ZERO INNER_RECOVERED=\").append(innerCount).append('\\n');\n            } catch (IllegalStateException ex) {\n                outerTotal++;\n                innerTotal += innerCount;\n                sb.append(\"BLOCK \").append(b).append(\": OUTER_ERROR:EMPTY_ROW INNER_RECOVERED=\").append(innerCount).append('\\n');\n            }\n        }\n        sb.append(\"TOTALS: INNER=\").append(innerTotal).append(\" OUTER=\").append(outerTotal).append('\\n');\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int blocks = Integer.parseInt(first.trim());\n        int innerTotal = 0, outerTotal = 0;\n        StringBuilder sb = new StringBuilder();\n\n        for (int b = 1; b <= blocks; b++) {\n            int innerCount = 0;\n            try {\n                String hdr = br.readLine();\n                if (hdr == null) throw new IllegalArgumentException(\"BAD_HEADER\");\n                String[] hp = hdr.trim().split(\"\\s+\");\n                if (hp.length != 2) throw new IllegalArgumentException(\"BAD_HEADER\");\n                int rows, div;\n                try {\n                    rows = Integer.parseInt(hp[0]);\n                    div = Integer.parseInt(hp[1]);\n                } catch (NumberFormatException ex) {\n                    throw new IllegalArgumentException(\"BAD_HEADER\");\n                }\n                if (rows <= 0) throw new IllegalArgumentException(\"BAD_HEADER\");\n\n                String[] rawRows = new String[rows];\n                for (int r = 0; r < rows; r++) rawRows[r] = br.readLine();\n                if (div == 0) throw new ArithmeticException(\"DIV_ZERO\");\n\n                long sum = 0;\n                for (int r = 0; r < rows; r++) {\n                    String line = rawRows[r] == null ? \"\" : rawRows[r].trim();\n                    if (line.isEmpty()) throw new IllegalStateException(\"EMPTY_ROW\");\n                    String[] toks = line.split(\"\\s+\");\n                    for (String tok : toks) {\n                        try {\n                            sum += Integer.parseInt(tok);\n                        } catch (NumberFormatException ex) {\n                            innerCount++;\n                        }\n                    }\n                }\n                innerTotal += innerCount;\n                sb.append(\"BLOCK \").append(b).append(\": SUM=\").append(sum)\n                  .append(\" QUOT=\").append(sum / div)\n                  .append(\" INNER_RECOVERED=\").append(innerCount).append('\\n');\n            } catch (IllegalArgumentException ex) {\n                outerTotal++;\n                innerTotal += innerCount;\n                sb.append(\"BLOCK \").append(b).append(\": OUTER_ERROR:BAD_HEADER INNER_RECOVERED=\").append(innerCount).append('\\n');\n            } catch (ArithmeticException ex) {\n                outerTotal++;\n                innerTotal += innerCount;\n                sb.append(\"BLOCK \").append(b).append(\": OUTER_ERROR:DIV_ZERO INNER_RECOVERED=\").append(innerCount).append('\\n');\n            } catch (IllegalStateException ex) {\n                outerTotal++;\n                innerTotal += innerCount;\n                sb.append(\"BLOCK \").append(b).append(\": OUTER_ERROR:EMPTY_ROW INNER_RECOVERED=\").append(innerCount).append('\\n');\n            }\n        }\n        sb.append(\"TOTALS: INNER=\").append(innerTotal).append(\" OUTER=\").append(outerTotal).append('\\n');\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\n2 2\n5 bad 5\n10\n1 0\n7 8",
+        "expectedOutput": "BLOCK 1: SUM=20 QUOT=10 INNER_RECOVERED=1\nBLOCK 2: OUTER_ERROR:DIV_ZERO INNER_RECOVERED=0\nTOTALS: INNER=1 OUTER=1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n2 1\n1 x 2\n   \n0 5",
+        "expectedOutput": "BLOCK 1: OUTER_ERROR:EMPTY_ROW INNER_RECOVERED=1\nBLOCK 2: OUTER_ERROR:BAD_HEADER INNER_RECOVERED=0\nTOTALS: INNER=1 OUTER=2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nabc 3\n1 2\n3 4",
+        "expectedOutput": "BLOCK 1: OUTER_ERROR:BAD_HEADER INNER_RECOVERED=0\nBLOCK 2: SUM=7 QUOT=3 INNER_RECOVERED=0\nTOTALS: INNER=0 OUTER=1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\n3 -2\na b c\n10 20\n-4 x",
+        "expectedOutput": "BLOCK 1: SUM=26 QUOT=-13 INNER_RECOVERED=4\nTOTALS: INNER=4 OUTER=0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\n-2 4\n2 5\n10 20 30\n15 bad 25",
+        "expectedOutput": "BLOCK 1: OUTER_ERROR:BAD_HEADER INNER_RECOVERED=0\nBLOCK 2: SUM=100 QUOT=20 INNER_RECOVERED=1\nTOTALS: INNER=1 OUTER=1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\n2 10\n100 200\n300 400",
+        "expectedOutput": "BLOCK 1: SUM=1000 QUOT=100 INNER_RECOVERED=0\nTOTALS: INNER=0 OUTER=0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n1 1\nbad1 bad2 bad3\n1 2\n5",
+        "expectedOutput": "BLOCK 1: SUM=0 QUOT=0 INNER_RECOVERED=3\nBLOCK 2: SUM=5 QUOT=2 INNER_RECOVERED=0\nTOTALS: INNER=3 OUTER=0",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\n2 0\n1 2\n\n1 3\n9",
+        "expectedOutput": "BLOCK 1: OUTER_ERROR:DIV_ZERO INNER_RECOVERED=0\nBLOCK 2: SUM=9 QUOT=3 INNER_RECOVERED=0\nTOTALS: INNER=0 OUTER=1",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-05",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-finally-return-override-trace",
+    "title": "`finally` Cleanup, Return Semantics, and Exception Masking",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "`finally` Block Semantics",
+    "syllabusSubtopic": "Normal Return, Catch, Return Override & Masking",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "`finally` Block Semantics - Normal Return, Catch, Return Override & Masking",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Try-Catch-Finally Control Flow Simulator",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "finally",
+      "exception-masking",
+      "return-semantics",
+      "jls"
+    ],
+    "hints": [
+      "Represent pending state as `(boolean hasReturn, String retVal, String uncaughtEx)` after `try` and `catch`.",
+      "Only enter `CATCH` when `try` threw an exception whose name matches `catchPolicy`.",
+      "If `finallyAction` is `CLEANUP`, keep the pending outcome intact (`MASKED=NO`); otherwise overwrite it (`MASKED=YES`)."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Execute the exact JLS §14.20.2 abrupt-completion model for `try -> catch -> finally`, distinguishing pending return values, pending uncaught exceptions, and `finally` overrides/masking.",
+    "statement": "Java's `finally` block **always executes** when leaving a `try`/`catch` block (except `System.exit` or JVM crash), which creates two famous BEU exam traps: (1) `return` in `finally` silently discards a pending return or **masks** an uncaught exception, and (2) `throw` in `finally` replaces the original exception!\n\nGiven `q` scenarios `<tryOutcome> <catchPolicy> <finallyAction>`:\n- `tryOutcome`: `OK:<val>` or `THROW:<exName>`\n- `catchPolicy`: `NONE`, `HANDLE:<exName>:<retVal>`, or `RETHROW:<exName>`\n- `finallyAction`: `CLEANUP`, `RETURN:<val>`, or `THROW:<exName>`\n\nOutput:\n- Exact execution trace: `TRACE: TRY->[CATCH->]FINALLY`\n- Final outcome: `RESULT:<val>` or `UNCAUGHT:<exName>`\n- Flag `MASKED=<YES|NO>` (`YES` iff `finallyAction` replaced a pending return OR suppressed a pending uncaught exception!)",
+    "constraintsText": "1 <= q <= 100.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: `<tryOutcome> <catchPolicy> <finallyAction>`.",
+    "outputFormat": "q lines: `TRACE: ... RESULT:<v>|UNCAUGHT:<e> MASKED=<YES|NO>`.",
+    "sampleInput": "2\nTHROW:IOEx NONE RETURN:99\nTHROW:E1 HANDLE:E1:10 CLEANUP",
+    "sampleOutput": "TRACE: TRY->FINALLY RESULT:99 MASKED=YES\nTRACE: TRY->CATCH->FINALLY RESULT:10 MASKED=NO",
+    "sampleExplanations": [
+      "TRY throws IOException, catch handles nothing, and finally returns 99 -> MASKED=YES because IOException vanished!",
+      "TRY throws E1, catch handles E1 returning 10, finally only runs CLEANUP -> RESULT:10 MASKED=NO."
+    ],
+    "explanation": "Per JLS §14.20.2, if `finally` completes abruptly (via `return` or `throw`), that abrupt completion supersedes whatever outcome `try` or `catch` produced. Never place `return` or swallow exceptions inside `finally` in production code.",
+    "edgeCases": [
+      "finally RETURN overriding try OK return (MASKED=YES)",
+      "finally RETURN suppressing uncaught exception (MASKED=YES)",
+      "finally THROW replacing earlier exception (MASKED=YES)",
+      "catch mismatch leaves exception uncaught until finally"
+    ],
+    "xpReward": 20,
+    "displayOrder": 70,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String tryTok = sc.next();\n            String catchTok = sc.next();\n            String finTok = sc.next();\n\n            String retVal = null;\n            String uncaught = null;\n            List<String> trace = new ArrayList<>();\n            trace.add(\"TRY\");\n\n            if (tryTok.startsWith(\"OK:\")) {\n                retVal = tryTok.substring(3);\n            } else {\n                uncaught = tryTok.substring(6);\n            }\n\n            if (uncaught != null && !catchTok.equals(\"NONE\")) {\n                String[] cp = catchTok.split(\":\");\n                if (cp[1].equals(uncaught)) {\n                    trace.add(\"CATCH\");\n                    if (cp[0].equals(\"HANDLE\")) {\n                        uncaught = null;\n                        retVal = cp[2];\n                    }\n                    // RETHROW keeps uncaught\n                }\n            }\n\n            trace.add(\"FINALLY\");\n            boolean masked = false;\n            if (finTok.startsWith(\"RETURN:\")) {\n                masked = true;\n                uncaught = null;\n                retVal = finTok.substring(7);\n            } else if (finTok.startsWith(\"THROW:\")) {\n                masked = true;\n                retVal = null;\n                uncaught = finTok.substring(6);\n            }\n\n            sb.append(\"TRACE: \").append(String.join(\"->\", trace)).append(' ');\n            if (uncaught != null) sb.append(\"UNCAUGHT:\").append(uncaught);\n            else sb.append(\"RESULT:\").append(retVal);\n            sb.append(\" MASKED=\").append(masked ? \"YES\" : \"NO\").append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String tryTok = sc.next();\n            String catchTok = sc.next();\n            String finTok = sc.next();\n\n            String retVal = null;\n            String uncaught = null;\n            List<String> trace = new ArrayList<>();\n            trace.add(\"TRY\");\n\n            if (tryTok.startsWith(\"OK:\")) {\n                retVal = tryTok.substring(3);\n            } else {\n                uncaught = tryTok.substring(6);\n            }\n\n            if (uncaught != null && !catchTok.equals(\"NONE\")) {\n                String[] cp = catchTok.split(\":\");\n                if (cp[1].equals(uncaught)) {\n                    trace.add(\"CATCH\");\n                    if (cp[0].equals(\"HANDLE\")) {\n                        uncaught = null;\n                        retVal = cp[2];\n                    }\n                    // RETHROW keeps uncaught\n                }\n            }\n\n            trace.add(\"FINALLY\");\n            boolean masked = false;\n            if (finTok.startsWith(\"RETURN:\")) {\n                masked = true;\n                uncaught = null;\n                retVal = finTok.substring(7);\n            } else if (finTok.startsWith(\"THROW:\")) {\n                masked = true;\n                retVal = null;\n                uncaught = finTok.substring(6);\n            }\n\n            sb.append(\"TRACE: \").append(String.join(\"->\", trace)).append(' ');\n            if (uncaught != null) sb.append(\"UNCAUGHT:\").append(uncaught);\n            else sb.append(\"RESULT:\").append(retVal);\n            sb.append(\" MASKED=\").append(masked ? \"YES\" : \"NO\").append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\nTHROW:IOEx NONE RETURN:99\nTHROW:E1 HANDLE:E1:10 CLEANUP",
+        "expectedOutput": "TRACE: TRY->FINALLY RESULT:99 MASKED=YES\nTRACE: TRY->CATCH->FINALLY RESULT:10 MASKED=NO",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nOK:5 NONE CLEANUP\nTHROW:E1 RETHROW:E1 THROW:E2",
+        "expectedOutput": "TRACE: TRY->FINALLY RESULT:5 MASKED=NO\nTRACE: TRY->CATCH->FINALLY UNCAUGHT:E2 MASKED=YES",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nOK:7 NONE RETURN:8\nTHROW:E1 HANDLE:E2:10 CLEANUP\nOK:1 NONE THROW:FinEx",
+        "expectedOutput": "TRACE: TRY->FINALLY RESULT:8 MASKED=YES\nTRACE: TRY->FINALLY UNCAUGHT:E1 MASKED=NO\nTRACE: TRY->FINALLY UNCAUGHT:FinEx MASKED=YES",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nTHROW:A HANDLE:A:0 RETURN:1\nTHROW:A HANDLE:A:0 THROW:B",
+        "expectedOutput": "TRACE: TRY->CATCH->FINALLY RESULT:1 MASKED=YES\nTRACE: TRY->CATCH->FINALLY UNCAUGHT:B MASKED=YES",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\nTHROW:X RETHROW:X CLEANUP\nTHROW:X RETHROW:Y CLEANUP",
+        "expectedOutput": "TRACE: TRY->CATCH->FINALLY UNCAUGHT:X MASKED=NO\nTRACE: TRY->FINALLY UNCAUGHT:X MASKED=NO",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nTHROW:SqlEx HANDLE:SqlEx:recovered CLEANUP\nOK:done NONE CLEANUP",
+        "expectedOutput": "TRACE: TRY->CATCH->FINALLY RESULT:recovered MASKED=NO\nTRACE: TRY->FINALLY RESULT:done MASKED=NO",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\nTHROW:E1 NONE THROW:E1\nTHROW:E1 HANDLE:E2:5 RETURN:0",
+        "expectedOutput": "TRACE: TRY->FINALLY UNCAUGHT:E1 MASKED=YES\nTRACE: TRY->FINALLY RESULT:0 MASKED=YES",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "1\nOK:42 HANDLE:Any:0 CLEANUP",
+        "expectedOutput": "TRACE: TRY->FINALLY RESULT:42 MASKED=NO",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-06",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-checked-unchecked-policy-audit",
+    "title": "Checked vs Unchecked Exception Compiler Policy Checker",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "Checked vs Unchecked Exceptions",
+    "syllabusSubtopic": "Handle-or-Declare Rule & Override Narrowing",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "Checked vs Unchecked Exceptions - Handle-or-Declare Rule & Override Narrowing",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Java Compile-Time Exception Contract Checker",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "checked-exception",
+      "unchecked-exception",
+      "overriding",
+      "throwable"
+    ],
+    "hints": [
+      "Walk `parent` links upward to implement `isSubtype(ex, ancestor)`.",
+      "Classify as `UNCHECKED` iff `isSubtype(ex, \"RuntimeException\") || isSubtype(ex, \"Error\")`.",
+      "For `OVERRIDE`, if `childThrows` is `NONE` or `UNCHECKED`, it always compiles regardless of `parentThrows`!"
+    ],
+    "timeComplexity": "O(T + Q)",
+    "spaceComplexity": "O(T)",
+    "approachSummary": "Load a `Throwable` inheritance tree, classify each type as `CHECKED` (extends `Exception` and NOT `RuntimeException`) vs `UNCHECKED` (`Error` or `RuntimeException`), and enforce handle-or-declare and overriding narrowing rules.",
+    "statement": "Build a Java compiler policy checker for **checked vs unchecked exceptions**.\n\nThrowable hierarchy is seeded with:\n- `Throwable` (root)\n- `Error -> Throwable` (UNCHECKED)\n- `Exception -> Throwable` (CHECKED)\n- `RuntimeException -> Exception` (UNCHECKED)\n\nPlus `t` custom declarations `<ExName> <ParentExName>`.\n\nQueries (`q` lines):\n1. `CLASSIFY <ExName>`: print `UNCHECKED` (if subclass of `Error` or `RuntimeException`) else `CHECKED`.\n2. `CALL <thrownEx> <methodThrows|NONE> <CAUGHT|UNCAUGHT>`: check whether calling code throwing `thrownEx` compiles! (`UNCHECKED` or `CAUGHT` -> `VALID`; otherwise `thrownEx` must equal or be a subclass of `methodThrows` -> `VALID` else `COMPILE_ERROR:UNHANDLED_CHECKED`.)\n3. `OVERRIDE <parentThrows|NONE> <childThrows|NONE>`: check whether a subclass override's `throws` clause is legal in Java! (`childThrows` `NONE` or `UNCHECKED` -> `VALID`; else `parentThrows` must NOT be `NONE` and `childThrows` must equal or be a subclass of `parentThrows` -> `VALID` else `COMPILE_ERROR:BROADER_CHECKED`.)",
+    "constraintsText": "0 <= t <= 50; 1 <= q <= 100; acyclic Throwable tree.",
+    "inputFormat": "Line 1: t q.\nNext t lines: `<ExName> <ParentExName>`.\nNext q lines: queries.",
+    "outputFormat": "q lines: `CHECKED`, `UNCHECKED`, `VALID`, or `COMPILE_ERROR:<REASON>`.",
+    "sampleInput": "3 4\nIOException Exception\nFileNotFoundException IOException\nIllegalArg RuntimeException\nCLASSIFY IOException\nCLASSIFY IllegalArg\nOVERRIDE IOException FileNotFoundException\nOVERRIDE IOException Exception",
+    "sampleOutput": "CHECKED\nUNCHECKED\nVALID\nCOMPILE_ERROR:BROADER_CHECKED",
+    "sampleExplanations": [
+      "Subclasses of RuntimeException and Error are UNCHECKED and never require try-catch or throws; IOException (extending Exception) is CHECKED.",
+      "An overriding method may narrow FileNotFoundException under IOException (VALID), or throw any RuntimeException, but cannot broaden IOException to Exception (COMPILE_ERROR:BROADER_CHECKED)."
+    ],
+    "explanation": "Checked exceptions enforce explicit failure handling at compile time, while unchecked exceptions represent programming bugs (`NullPointerException`) or fatal JVM conditions (`OutOfMemoryError`).",
+    "edgeCases": [
+      "Subclass of RuntimeException is UNCHECKED even though RuntimeException extends Exception!",
+      "Override adding an unchecked exception when parent declares NONE is VALID",
+      "Override dropping parent's checked exception (NONE) is VALID",
+      "Override throwing broader checked Exception fails"
+    ],
+    "xpReward": 20,
+    "displayOrder": 71,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static Map<String, String> parent = new HashMap<>();\n\n    static boolean isSubtype(String sub, String anc) {\n        String cur = sub;\n        while (cur != null) {\n            if (cur.equals(anc)) return true;\n            cur = parent.get(cur);\n        }\n        return false;\n    }\n\n    static boolean isUnchecked(String ex) {\n        return isSubtype(ex, \"RuntimeException\") || isSubtype(ex, \"Error\");\n    }\n\n    public static void main(String[] args) {\n        parent.put(\"Error\", \"Throwable\");\n        parent.put(\"Exception\", \"Throwable\");\n        parent.put(\"RuntimeException\", \"Exception\");\n\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int t = sc.nextInt(), q = sc.nextInt();\n        for (int i = 0; i < t; i++) {\n            parent.put(sc.next(), sc.next());\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"CLASSIFY\")) {\n                sb.append(isUnchecked(sc.next()) ? \"UNCHECKED\" : \"CHECKED\").append('\\n');\n            } else if (op.equals(\"CALL\")) {\n                String thrown = sc.next(), mThrows = sc.next(), mode = sc.next();\n                if (isUnchecked(thrown) || mode.equals(\"CAUGHT\")\n                        || (!mThrows.equals(\"NONE\") && isSubtype(thrown, mThrows))) {\n                    sb.append(\"VALID\\n\");\n                } else {\n                    sb.append(\"COMPILE_ERROR:UNHANDLED_CHECKED\\n\");\n                }\n            } else if (op.equals(\"OVERRIDE\")) {\n                String pTh = sc.next(), cTh = sc.next();\n                if (cTh.equals(\"NONE\") || isUnchecked(cTh)\n                        || (!pTh.equals(\"NONE\") && isSubtype(cTh, pTh))) {\n                    sb.append(\"VALID\\n\");\n                } else {\n                    sb.append(\"COMPILE_ERROR:BROADER_CHECKED\\n\");\n                }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static Map<String, String> parent = new HashMap<>();\n\n    static boolean isSubtype(String sub, String anc) {\n        String cur = sub;\n        while (cur != null) {\n            if (cur.equals(anc)) return true;\n            cur = parent.get(cur);\n        }\n        return false;\n    }\n\n    static boolean isUnchecked(String ex) {\n        return isSubtype(ex, \"RuntimeException\") || isSubtype(ex, \"Error\");\n    }\n\n    public static void main(String[] args) {\n        parent.put(\"Error\", \"Throwable\");\n        parent.put(\"Exception\", \"Throwable\");\n        parent.put(\"RuntimeException\", \"Exception\");\n\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int t = sc.nextInt(), q = sc.nextInt();\n        for (int i = 0; i < t; i++) {\n            parent.put(sc.next(), sc.next());\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"CLASSIFY\")) {\n                sb.append(isUnchecked(sc.next()) ? \"UNCHECKED\" : \"CHECKED\").append('\\n');\n            } else if (op.equals(\"CALL\")) {\n                String thrown = sc.next(), mThrows = sc.next(), mode = sc.next();\n                if (isUnchecked(thrown) || mode.equals(\"CAUGHT\")\n                        || (!mThrows.equals(\"NONE\") && isSubtype(thrown, mThrows))) {\n                    sb.append(\"VALID\\n\");\n                } else {\n                    sb.append(\"COMPILE_ERROR:UNHANDLED_CHECKED\\n\");\n                }\n            } else if (op.equals(\"OVERRIDE\")) {\n                String pTh = sc.next(), cTh = sc.next();\n                if (cTh.equals(\"NONE\") || isUnchecked(cTh)\n                        || (!pTh.equals(\"NONE\") && isSubtype(cTh, pTh))) {\n                    sb.append(\"VALID\\n\");\n                } else {\n                    sb.append(\"COMPILE_ERROR:BROADER_CHECKED\\n\");\n                }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 4\nIOException Exception\nFileNotFoundException IOException\nIllegalArg RuntimeException\nCLASSIFY IOException\nCLASSIFY IllegalArg\nOVERRIDE IOException FileNotFoundException\nOVERRIDE IOException Exception",
+        "expectedOutput": "CHECKED\nUNCHECKED\nVALID\nCOMPILE_ERROR:BROADER_CHECKED",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 3\nSQLException Exception\nOutOfMemError Error\nCALL SQLException NONE UNCAUGHT\nCALL OutOfMemError NONE UNCAUGHT\nOVERRIDE NONE OutOfMemError",
+        "expectedOutput": "COMPILE_ERROR:UNHANDLED_CHECKED\nVALID\nVALID",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 4\nParseEx Exception\nBadInputEx RuntimeException\nCALL ParseEx Exception UNCAUGHT\nCALL ParseEx NONE CAUGHT\nOVERRIDE ParseEx NONE\nOVERRIDE NONE ParseEx",
+        "expectedOutput": "VALID\nVALID\nVALID\nCOMPILE_ERROR:BROADER_CHECKED",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 4\nA Exception\nB A\nC B\nCALL C A UNCAUGHT\nCALL A C UNCAUGHT\nOVERRIDE A C\nOVERRIDE C A",
+        "expectedOutput": "VALID\nCOMPILE_ERROR:UNHANDLED_CHECKED\nVALID\nCOMPILE_ERROR:BROADER_CHECKED",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 3\nMyErr Error\nSubErr MyErr\nCLASSIFY SubErr\nOVERRIDE NONE SubErr\nCALL SubErr NONE UNCAUGHT",
+        "expectedOutput": "UNCHECKED\nVALID\nVALID",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 3\nMyRT RuntimeException\nSubRT MyRT\nCLASSIFY SubRT\nCALL SubRT NONE UNCAUGHT\nOVERRIDE Exception SubRT",
+        "expectedOutput": "UNCHECKED\nVALID\nVALID",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 3\nIOEx Exception\nOVERRIDE IOEx IOEx\nOVERRIDE Exception IOEx\nCALL IOEx IOEx UNCAUGHT",
+        "expectedOutput": "VALID\nVALID\nVALID",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "1 2\nCustomEx Exception\nCLASSIFY Throwable\nCALL Throwable NONE UNCAUGHT",
+        "expectedOutput": "CHECKED\nCOMPILE_ERROR:UNHANDLED_CHECKED",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-07",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-exception-propagation-callstack",
+    "title": "Multi-Layer Call Stack Unwinding and Catch Matching",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "Exception Propagation",
+    "syllabusSubtopic": "Call-Stack Unwinding With Inheritance Matching",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "Exception Propagation - Call-Stack Unwinding With Inheritance Matching",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Stack-Frame Unwind & `finally` Execution",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "exception-propagation",
+      "call-stack",
+      "finally",
+      "inheritance"
+    ],
+    "hints": [
+      "Loop `i` from `f - 1` down to `0`.",
+      "Notice that when frame `i` catches the exception, `CAUGHT` prints before frame `i`'s `FINALLY` — matching real Java `catch` -> `finally` execution order!",
+      "Only print `RESUMED in <caller>` when `i > 0`."
+    ],
+    "timeComplexity": "O(F * H)",
+    "spaceComplexity": "O(F + T)",
+    "approachSummary": "Walk the call stack frames from deepest callee back to `main`; run each frame's `finally` block only as the frame exits, intercepting when a catch clause names a supertype of the thrown exception.",
+    "statement": "Simulate Java **exception propagation** unwinding a call stack of depth `f` (from `main` at index `0` down to the throwing frame at index `f - 1`).\n\nInput provides:\n- `t` inheritance edges `<ChildEx> <ParentEx>` (rooted at `Throwable`)\n- `f` stack frames ordered caller-to-callee: `<methodName> <catchEx|NONE> <YES|NO>` (whether it has a `finally` block)\n- `<thrownEx>` thrown inside the deepest frame (`f - 1`)\n\nTrace rules (unwind from `i = f - 1` down to `0`):\n- If `thrownEx` is equal to or a subtype of frame `i`'s `catchEx`: print `CAUGHT in <methodName> as <catchEx>`, then if frame `i` has `finally`, print `FINALLY in <methodName>`, and **stop unwinding** (frames above `i` continue normally: print `RESUMED in <methodName>` for `i - 1` if `i > 0`!).\n- Otherwise, if frame `i` has `finally`, print `FINALLY in <methodName>`, then print `PROPAGATED from <methodName>`.\n- If no frame catches it, finish with `UNCAUGHT <thrownEx> at JVM`. ",
+    "constraintsText": "0 <= t <= 30; 1 <= f <= 30.",
+    "inputFormat": "Line 1: t f.\nNext t lines: `<ChildEx> <ParentEx>`.\nNext f lines: `<methodName> <catchEx|NONE> <YES|NO>`.\nLast line: `<thrownEx>`.",
+    "outputFormat": "Exact unwinding trace lines.",
+    "sampleInput": "2 4\nIOException Exception\nFileNotFoundException IOException\nmain NONE NO\ncontroller IOException YES\nservice SQLException YES\nrepo NONE YES\nFileNotFoundException",
+    "sampleOutput": "FINALLY in repo\nPROPAGATED from repo\nFINALLY in service\nPROPAGATED from service\nCAUGHT in controller as IOException\nFINALLY in controller\nRESUMED in main",
+    "sampleExplanations": [
+      "repo throws FileNotFoundException; service has no matching catch (runs FINALLY then propagates); controller catches IOException (supertype!) and resumes main.",
+      "If no frame catches the exception, every frame's finally runs bottom-up and the JVM terminates with UNCAUGHT."
+    ],
+    "explanation": "Exception propagation unwinds frames in LIFO order. `finally` always executes when leaving a frame whether the frame catches the exception or propagates it upward.",
+    "edgeCases": [
+      "Deepest frame catches its own exception",
+      "Subtype caught by superclass catch block",
+      "Uncaught exception runs all finally blocks then prints UNCAUGHT",
+      "main itself catches (no RESUMED line)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 72,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    record Frame(String name, String catchEx, boolean hasFinally) {}\n\n    static Map<String, String> parent = new HashMap<>();\n\n    static boolean matches(String thrown, String target) {\n        if (target.equals(\"NONE\")) return false;\n        String cur = thrown;\n        while (cur != null) {\n            if (cur.equals(target)) return true;\n            cur = parent.get(cur);\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int t = sc.nextInt(), f = sc.nextInt();\n        for (int i = 0; i < t; i++) parent.put(sc.next(), sc.next());\n        List<Frame> stack = new ArrayList<>(f);\n        for (int i = 0; i < f; i++) {\n            stack.add(new Frame(sc.next(), sc.next(), sc.next().equals(\"YES\")));\n        }\n        String thrown = sc.next();\n        StringBuilder sb = new StringBuilder();\n        boolean caught = false;\n        for (int i = f - 1; i >= 0; i--) {\n            Frame fr = stack.get(i);\n            if (matches(thrown, fr.catchEx)) {\n                sb.append(\"CAUGHT in \").append(fr.name).append(\" as \").append(fr.catchEx).append('\\n');\n                if (fr.hasFinally) sb.append(\"FINALLY in \").append(fr.name).append('\\n');\n                if (i > 0) sb.append(\"RESUMED in \").append(stack.get(i - 1).name).append('\\n');\n                caught = true;\n                break;\n            } else {\n                if (fr.hasFinally) sb.append(\"FINALLY in \").append(fr.name).append('\\n');\n                sb.append(\"PROPAGATED from \").append(fr.name).append('\\n');\n            }\n        }\n        if (!caught) {\n            sb.append(\"UNCAUGHT \").append(thrown).append(\" at JVM\\n\");\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    record Frame(String name, String catchEx, boolean hasFinally) {}\n\n    static Map<String, String> parent = new HashMap<>();\n\n    static boolean matches(String thrown, String target) {\n        if (target.equals(\"NONE\")) return false;\n        String cur = thrown;\n        while (cur != null) {\n            if (cur.equals(target)) return true;\n            cur = parent.get(cur);\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int t = sc.nextInt(), f = sc.nextInt();\n        for (int i = 0; i < t; i++) parent.put(sc.next(), sc.next());\n        List<Frame> stack = new ArrayList<>(f);\n        for (int i = 0; i < f; i++) {\n            stack.add(new Frame(sc.next(), sc.next(), sc.next().equals(\"YES\")));\n        }\n        String thrown = sc.next();\n        StringBuilder sb = new StringBuilder();\n        boolean caught = false;\n        for (int i = f - 1; i >= 0; i--) {\n            Frame fr = stack.get(i);\n            if (matches(thrown, fr.catchEx)) {\n                sb.append(\"CAUGHT in \").append(fr.name).append(\" as \").append(fr.catchEx).append('\\n');\n                if (fr.hasFinally) sb.append(\"FINALLY in \").append(fr.name).append('\\n');\n                if (i > 0) sb.append(\"RESUMED in \").append(stack.get(i - 1).name).append('\\n');\n                caught = true;\n                break;\n            } else {\n                if (fr.hasFinally) sb.append(\"FINALLY in \").append(fr.name).append('\\n');\n                sb.append(\"PROPAGATED from \").append(fr.name).append('\\n');\n            }\n        }\n        if (!caught) {\n            sb.append(\"UNCAUGHT \").append(thrown).append(\" at JVM\\n\");\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 4\nIOException Exception\nFileNotFoundException IOException\nmain NONE NO\ncontroller IOException YES\nservice SQLException YES\nrepo NONE YES\nFileNotFoundException",
+        "expectedOutput": "FINALLY in repo\nPROPAGATED from repo\nFINALLY in service\nPROPAGATED from service\nCAUGHT in controller as IOException\nFINALLY in controller\nRESUMED in main",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 3\nSQLException Exception\nmain NONE YES\nservice IOException YES\ndao NONE NO\nSQLException",
+        "expectedOutput": "PROPAGATED from dao\nFINALLY in service\nPROPAGATED from service\nFINALLY in main\nPROPAGATED from main\nUNCAUGHT SQLException at JVM",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "0 2\nmain Exception YES\nleaf LeafEx NO\nLeafEx",
+        "expectedOutput": "CAUGHT in leaf as LeafEx\nRESUMED in main",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 2\nSubEx BaseEx\nmain BaseEx YES\nworker NONE NO\nSubEx",
+        "expectedOutput": "PROPAGATED from worker\nCAUGHT in main as BaseEx\nFINALLY in main",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 4\nA Root\nB A\nC B\nmain Root YES\nmid NONE YES\nlow B NO\nleaf NONE YES\nC",
+        "expectedOutput": "FINALLY in leaf\nPROPAGATED from leaf\nCAUGHT in low as B\nRESUMED in mid",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "0 1\nmain NONE NO\nBoomEx",
+        "expectedOutput": "PROPAGATED from main\nUNCAUGHT BoomEx at JVM",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "0 1\nmain BoomEx YES\nBoomEx",
+        "expectedOutput": "CAUGHT in main as BoomEx\nFINALLY in main",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2 3\nDBEx Exception\nTimeoutEx DBEx\nmain NONE YES\nservice DBEx NO\nconn NONE YES\nTimeoutEx",
+        "expectedOutput": "FINALLY in conn\nPROPAGATED from conn\nCAUGHT in service as DBEx\nRESUMED in main",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-08",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-rethrow-cause-wrapping",
+    "title": "Exception Rethrowing and Root-Cause Wrapping",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "Rethrowing Exceptions",
+    "syllabusSubtopic": "Chained Exceptions (`new DomainEx(msg, cause)`) & `getCause()`",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "Rethrowing Exceptions - Chained Exceptions (`new DomainEx(msg, cause)`) & `getCause()`",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Multi-Layer Rethrow & Cause Chain Traversal",
+    "interviewPatterns": [
+      "Linked Lists"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "rethrow",
+      "exception-chaining",
+      "getcause",
+      "wrapping"
+    ],
+    "hints": [
+      "Define `static class LayerException extends Exception` storing `type` and passing `cause` to `super(msg, cause)`.",
+      "Implement recursion `runLayer(idx)` invoking `runLayer(idx - 1)` inside `try` so real JVM `throw`/`catch` executes!",
+      "Walk `Throwable cur = ex; while (cur != null) { ... cur = cur.getCause(); }` to print `CHAIN:` and `ROOT_CAUSE:`."
+    ],
+    "timeComplexity": "O(L)",
+    "spaceComplexity": "O(L)",
+    "approachSummary": "Execute actual Java exception propagation across nested layers where each layer logs and applies `PASS`, `SWALLOW`, `RETHROW`, or `WRAP:<NewEx>`, then traverse `Throwable.getCause()` to print the exact root-cause chain.",
+    "statement": "Build a real Java **exception rethrowing & wrapping** simulator across a chain of `L` service layers (innermost layer `0` throws the root exception `<RootEx>` with message `<rootMsg>`).\n\nEach layer `0..L-1` specifies `<layerName> <policy>`:\n- `PASS`: does not catch; lets current exception propagate unchanged.\n- `RETHROW`: catches, logs `RETHROW:<layerName>:<exClass>`, and executes `throw e;` (preserving identity and cause chain!).\n- `WRAP:<WrapperEx>`: catches, logs `WRAP:<layerName>:<old>-><WrapperEx>`, and throws `new DomainException(WrapperEx, layerName, e)` linking `e` as `cause`!\n- `SWALLOW`: catches, logs `SWALLOW:<layerName>:<exClass>`, and returns normally (stopping propagation).\n\nAfter execution finishes, print:\n- Either `OUTCOME: RECOVERED`\n- Or `OUTCOME: FAILED` followed by `CHAIN: <OuterEx> -> ... -> <RootEx>` and `ROOT_CAUSE: <RootEx>:<rootMsg>` (computed by walking `Throwable.getCause()`!).",
+    "constraintsText": "1 <= L <= 15; single-token names.",
+    "inputFormat": "Line 1: integer L, rootEx, rootMsg.\nNext L lines: `<layerName> <policy>` from innermost (0) to outermost (L-1).",
+    "outputFormat": "All audit log lines, followed by `OUTCOME: ...` (plus `CHAIN:` and `ROOT_CAUSE:` if failed).",
+    "sampleInput": "3 SocketTimeoutEx ReadTimedOut\nBankAdapter WRAP:PaymentEx\nPaymentService RETHROW\nOrderController WRAP:CheckoutEx",
+    "sampleOutput": "WRAP:BankAdapter:SocketTimeoutEx->PaymentEx\nRETHROW:PaymentService:PaymentEx\nWRAP:OrderController:PaymentEx->CheckoutEx\nOUTCOME: FAILED\nCHAIN: CheckoutEx -> PaymentEx -> SocketTimeoutEx\nROOT_CAUSE: SocketTimeoutEx:ReadTimedOut",
+    "sampleExplanations": [
+      "BankAdapter wraps SocketTimeoutException in PaymentException, PaymentService rethrows it unchanged, and OrderController wraps it in CheckoutException — walking getCause() prints the full 3-link chain!",
+      "If PaymentService uses SWALLOW, propagation terminates and OUTCOME: RECOVERED is printed."
+    ],
+    "explanation": "Wrapping low-level exceptions (`SQLException`, `IOException`) into domain exceptions preserves abstraction boundaries while retaining the original root cause via `Throwable(message, cause)` for debugging.",
+    "edgeCases": [
+      "SWALLOW stops further outer layers from logging/catching",
+      "RETHROW does NOT add a duplicate node to getCause() chain",
+      "PASS produces no log line",
+      "All layers WRAP creates a length-(L+1) cause chain"
+    ],
+    "xpReward": 20,
+    "displayOrder": 73,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class LayerException extends Exception {\n        final String exType;\n        final String detail;\n        LayerException(String exType, String detail, Throwable cause) {\n            super(detail, cause);\n            this.exType = exType;\n            this.detail = detail;\n        }\n    }\n\n    static String[] names;\n    static String[] policies;\n    static String rootType, rootMsg;\n    static StringBuilder log = new StringBuilder();\n\n    static void invoke(int idx) throws LayerException {\n        if (idx < 0) {\n            throw new LayerException(rootType, rootMsg, null);\n        }\n        String pol = policies[idx];\n        try {\n            invoke(idx - 1);\n        } catch (LayerException e) {\n            if (pol.equals(\"PASS\")) {\n                throw e;\n            } else if (pol.equals(\"RETHROW\")) {\n                log.append(\"RETHROW:\").append(names[idx]).append(':').append(e.exType).append('\\n');\n                throw e;\n            } else if (pol.equals(\"SWALLOW\")) {\n                log.append(\"SWALLOW:\").append(names[idx]).append(':').append(e.exType).append('\\n');\n            } else if (pol.startsWith(\"WRAP:\")) {\n                String wType = pol.substring(5);\n                log.append(\"WRAP:\").append(names[idx]).append(':').append(e.exType).append(\"->\").append(wType).append('\\n');\n                throw new LayerException(wType, \"at-\" + names[idx], e);\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int L = sc.nextInt();\n        rootType = sc.next();\n        rootMsg = sc.next();\n        names = new String[L];\n        policies = new String[L];\n        for (int i = 0; i < L; i++) {\n            names[i] = sc.next();\n            policies[i] = sc.next();\n        }\n        try {\n            invoke(L - 1);\n            log.append(\"OUTCOME: RECOVERED\\n\");\n        } catch (LayerException ex) {\n            log.append(\"OUTCOME: FAILED\\n\");\n            List<String> chain = new ArrayList<>();\n            Throwable cur = ex;\n            LayerException root = ex;\n            while (cur instanceof LayerException le) {\n                chain.add(le.exType);\n                root = le;\n                cur = cur.getCause();\n            }\n            log.append(\"CHAIN: \").append(String.join(\" -> \", chain)).append('\\n');\n            log.append(\"ROOT_CAUSE: \").append(root.exType).append(':').append(root.detail).append('\\n');\n        }\n        System.out.print(log);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class LayerException extends Exception {\n        final String exType;\n        final String detail;\n        LayerException(String exType, String detail, Throwable cause) {\n            super(detail, cause);\n            this.exType = exType;\n            this.detail = detail;\n        }\n    }\n\n    static String[] names;\n    static String[] policies;\n    static String rootType, rootMsg;\n    static StringBuilder log = new StringBuilder();\n\n    static void invoke(int idx) throws LayerException {\n        if (idx < 0) {\n            throw new LayerException(rootType, rootMsg, null);\n        }\n        String pol = policies[idx];\n        try {\n            invoke(idx - 1);\n        } catch (LayerException e) {\n            if (pol.equals(\"PASS\")) {\n                throw e;\n            } else if (pol.equals(\"RETHROW\")) {\n                log.append(\"RETHROW:\").append(names[idx]).append(':').append(e.exType).append('\\n');\n                throw e;\n            } else if (pol.equals(\"SWALLOW\")) {\n                log.append(\"SWALLOW:\").append(names[idx]).append(':').append(e.exType).append('\\n');\n            } else if (pol.startsWith(\"WRAP:\")) {\n                String wType = pol.substring(5);\n                log.append(\"WRAP:\").append(names[idx]).append(':').append(e.exType).append(\"->\").append(wType).append('\\n');\n                throw new LayerException(wType, \"at-\" + names[idx], e);\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int L = sc.nextInt();\n        rootType = sc.next();\n        rootMsg = sc.next();\n        names = new String[L];\n        policies = new String[L];\n        for (int i = 0; i < L; i++) {\n            names[i] = sc.next();\n            policies[i] = sc.next();\n        }\n        try {\n            invoke(L - 1);\n            log.append(\"OUTCOME: RECOVERED\\n\");\n        } catch (LayerException ex) {\n            log.append(\"OUTCOME: FAILED\\n\");\n            List<String> chain = new ArrayList<>();\n            Throwable cur = ex;\n            LayerException root = ex;\n            while (cur instanceof LayerException le) {\n                chain.add(le.exType);\n                root = le;\n                cur = cur.getCause();\n            }\n            log.append(\"CHAIN: \").append(String.join(\" -> \", chain)).append('\\n');\n            log.append(\"ROOT_CAUSE: \").append(root.exType).append(':').append(root.detail).append('\\n');\n        }\n        System.out.print(log);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 SocketTimeoutEx ReadTimedOut\nBankAdapter WRAP:PaymentEx\nPaymentService RETHROW\nOrderController WRAP:CheckoutEx",
+        "expectedOutput": "WRAP:BankAdapter:SocketTimeoutEx->PaymentEx\nRETHROW:PaymentService:PaymentEx\nWRAP:OrderController:PaymentEx->CheckoutEx\nOUTCOME: FAILED\nCHAIN: CheckoutEx -> PaymentEx -> SocketTimeoutEx\nROOT_CAUSE: SocketTimeoutEx:ReadTimedOut",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 IOEx DiskFull\nFileDao RETHROW\nReportService SWALLOW\nWebApi WRAP:Http500",
+        "expectedOutput": "RETHROW:FileDao:IOEx\nSWALLOW:ReportService:IOEx\nOUTCOME: RECOVERED",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 SQLEx Deadlock\nRepo PASS\nService PASS",
+        "expectedOutput": "OUTCOME: FAILED\nCHAIN: SQLEx\nROOT_CAUSE: SQLEx:Deadlock",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 NullPtr MissingUser\nGuard SWALLOW",
+        "expectedOutput": "SWALLOW:Guard:NullPtr\nOUTCOME: RECOVERED",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4 E0 boom\nL0 WRAP:E1\nL1 WRAP:E2\nL2 RETHROW\nL3 WRAP:E3",
+        "expectedOutput": "WRAP:L0:E0->E1\nWRAP:L1:E1->E2\nRETHROW:L2:E2\nWRAP:L3:E2->E3\nOUTCOME: FAILED\nCHAIN: E3 -> E2 -> E1 -> E0\nROOT_CAUSE: E0:boom",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 Timeout conn\nA RETHROW\nB RETHROW",
+        "expectedOutput": "RETHROW:A:Timeout\nRETHROW:B:Timeout\nOUTCOME: FAILED\nCHAIN: Timeout\nROOT_CAUSE: Timeout:conn",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 ParseEx badDate\nParser PASS\nLoader WRAP:DataEx\nApi SWALLOW",
+        "expectedOutput": "WRAP:Loader:ParseEx->DataEx\nSWALLOW:Api:DataEx\nOUTCOME: RECOVERED",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3 E0 msg0\nA WRAP:E1\nB PASS\nC WRAP:E2",
+        "expectedOutput": "WRAP:A:E0->E1\nWRAP:C:E1->E2\nOUTCOME: FAILED\nCHAIN: E2 -> E1 -> E0\nROOT_CAUSE: E0:msg0",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-09",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-custom-exception-atm-ledger",
+    "title": "Custom Exception Hierarchy ATM Transaction Ledger",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "Custom Exception Classes",
+    "syllabusSubtopic": "Rich Domain Exception Hierarchy & Atomic Rollback",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "Custom Exception Classes - Rich Domain Exception Hierarchy & Atomic Rollback",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Exact Denomination Dispensing & PIN Lockout",
+    "interviewPatterns": [
+      "Greedy",
+      "Dynamic Programming"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "custom-exception",
+      "atm",
+      "rollback",
+      "exceptions",
+      "oop"
+    ],
+    "hints": [
+      "Create `abstract static class AtmException extends Exception` and 5 concrete subclasses.",
+      "To dispense `amt` maximizing 500s then 200s, loop `c5` downward from `min(n500, amt / 500)` and `c2` downward from `min(n200, rem / 200)` checking if `(rem - c2 * 200) % 100 == 0` and fits in `n100`!",
+      "Only subtract `balance`, `dailyUsed`, and note counts AFTER `dispense()` succeeds."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Define five custom exceptions (`AccountLockedException`, `InvalidPinException`, `InsufficientFundsException`, `DailyLimitExceededException`, `InvalidDenominationException`) carrying rich metadata; check note availability atomically via bounded search before mutating balance or ATM cash tray.",
+    "statement": "Build a realistic ATM controller guarded by a **custom checked exception hierarchy** (base `AtmException extends Exception`):\n- `AccountLockedException`: after **3 consecutive wrong PINs**, account locks permanently (all subsequent `AUTH`/`WITHDRAW` fail with `AccountLockedException`).\n- `InvalidPinException(remaining)`: wrong PIN increments failure count; entering the right PIN resets it to `0`.\n- `DailyLimitExceededException(remainingLimit)`: withdrawal exceeds remaining daily cap.\n- `InsufficientFundsException(shortfall)`: withdrawal leaves balance below `minBalance` (`500`).\n- `InvalidDenominationException`: requested amount `<= 0`, not a multiple of `100`, OR ATM's limited `(₹500, ₹200, ₹100)` note counts **cannot** combine to form the exact amount (watch out — greedy fails for cases like `₹600` when tray has `1×500, 3×200, 0×100`!! Use exact bounded backtracking/search!).\n\nCommands:\n- `AUTH <pin>` -> `AUTH_OK` or `ERR:<ExceptionName>:<detail>`\n- `WITHDRAW <pin> <amt>` -> verifies lock, PIN, daily limit, min balance, and **exact note dispensing** atomically (no partial mutation on failure!). On success prints `DISPENSED 500=<c5> 200=<c2> 100=<c1> BAL=<bal>`. (Maximize 500-notes, then 200-notes, then 100-notes!)\n- `REFILL <n500> <n200> <n100>` -> adds notes to ATM tray.\n- `STATUS` -> prints `BAL=<bal> LOCKED=<YES|NO> CASH=<totalCash> DAILY_LEFT=<left>`.",
+    "constraintsText": "1 <= q <= 100; initial balances/notes >= 0; amounts may be arbitrary integers.",
+    "inputFormat": "Line 1: `correctPin balance dailyLimit n500 n200 n100`.\nLine 2: integer q.\nNext q lines: commands.",
+    "outputFormat": "Outputs for `AUTH`, `WITHDRAW`, and `STATUS`.",
+    "sampleInput": "1234 5000 3000 1 3 0\n3\nWITHDRAW 1234 600\nWITHDRAW 1234 250\nSTATUS",
+    "sampleOutput": "DISPENSED 500=0 200=3 100=0 BAL=4400\nERR:InvalidDenominationException:BAD_MULTIPLE\nBAL=4400 LOCKED=NO CASH=500 DAILY_LEFT=2400",
+    "sampleExplanations": [
+      "For ₹600 with tray (500=1, 200=3, 100=0), greedy takes 500 leaving 100 (impossible!), while exact search picks 3×200 and succeeds!",
+      "3 consecutive wrong PINs lock the account permanently even if the 4th command supplies the correct PIN."
+    ],
+    "explanation": "Rich custom exceptions replace cryptic `-1` return codes with self-documenting, context-carrying types. Atomic rollback ensures that failing at the dispenser step never deducts balance or daily limit.",
+    "edgeCases": [
+      "Greedy trap: 600 with (1x500, 3x200, 0x100) -> must dispense 0x500, 3x200, 0x100!",
+      "PIN lockout resets on successful AUTH before 3rd strike",
+      "Exact minimum balance 500 boundary",
+      "Non-multiple of 100 or <= 0 -> InvalidDenominationException"
+    ],
+    "xpReward": 35,
+    "displayOrder": 74,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    abstract static class AtmException extends Exception {\n        final String detail;\n        AtmException(String detail) { super(detail); this.detail = detail; }\n    }\n    static class AccountLockedException extends AtmException {\n        AccountLockedException() { super(\"LOCKED\"); }\n    }\n    static class InvalidPinException extends AtmException {\n        InvalidPinException(int rem) { super(\"TRIES_LEFT=\" + rem); }\n    }\n    static class DailyLimitExceededException extends AtmException {\n        DailyLimitExceededException(int left) { super(\"LEFT=\" + left); }\n    }\n    static class InsufficientFundsException extends AtmException {\n        InsufficientFundsException(int shortBy) { super(\"SHORT=\" + shortBy); }\n    }\n    static class InvalidDenominationException extends AtmException {\n        InvalidDenominationException(String msg) { super(msg); }\n    }\n\n    static class Atm {\n        final String pin;\n        int balance;\n        final int minBalance = 500;\n        final int dailyLimit;\n        int dailyUsed = 0;\n        int n500, n200, n100;\n        int wrongTries = 0;\n        boolean locked = false;\n\n        Atm(String pin, int balance, int dailyLimit, int n500, int n200, int n100) {\n            this.pin = pin;\n            this.balance = balance;\n            this.dailyLimit = dailyLimit;\n            this.n500 = n500;\n            this.n200 = n200;\n            this.n100 = n100;\n        }\n\n        void authenticate(String attempt) throws AccountLockedException, InvalidPinException {\n            if (locked) throw new AccountLockedException();\n            if (!pin.equals(attempt)) {\n                wrongTries++;\n                if (wrongTries >= 3) {\n                    locked = true;\n                    throw new AccountLockedException();\n                }\n                throw new InvalidPinException(3 - wrongTries);\n            }\n            wrongTries = 0;\n        }\n\n        int[] computeNotes(int amt) {\n            if (amt <= 0 || amt % 100 != 0) return null;\n            int max5 = Math.min(n500, amt / 500);\n            for (int c5 = max5; c5 >= 0; c5--) {\n                int rem5 = amt - c5 * 500;\n                int max2 = Math.min(n200, rem5 / 200);\n                for (int c2 = max2; c2 >= 0; c2--) {\n                    int rem2 = rem5 - c2 * 200;\n                    if (rem2 % 100 == 0) {\n                        int c1 = rem2 / 100;\n                        if (c1 <= n100) return new int[]{c5, c2, c1};\n                    }\n                }\n            }\n            return null;\n        }\n\n        int[] withdraw(String attempt, int amt) throws AtmException {\n            authenticate(attempt);\n            if (amt <= 0 || amt % 100 != 0) throw new InvalidDenominationException(\"BAD_MULTIPLE\");\n            int left = dailyLimit - dailyUsed;\n            if (amt > left) throw new DailyLimitExceededException(left);\n            if (balance - amt < minBalance) throw new InsufficientFundsException(minBalance - (balance - amt));\n            int[] notes = computeNotes(amt);\n            if (notes == null) throw new InvalidDenominationException(\"NO_NOTES\");\n            balance -= amt;\n            dailyUsed += amt;\n            n500 -= notes[0];\n            n200 -= notes[1];\n            n100 -= notes[2];\n            return notes;\n        }\n\n        void refill(int a, int b, int c) { n500 += a; n200 += b; n100 += c; }\n        int totalCash() { return n500 * 500 + n200 * 200 + n100 * 100; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        Atm atm = new Atm(sc.next(), sc.nextInt(), sc.nextInt(), sc.nextInt(), sc.nextInt(), sc.nextInt());\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            try {\n                switch (op) {\n                    case \"AUTH\" -> {\n                        atm.authenticate(sc.next());\n                        sb.append(\"AUTH_OK\\n\");\n                    }\n                    case \"WITHDRAW\" -> {\n                        String p = sc.next();\n                        int amt = sc.nextInt();\n                        int[] notes = atm.withdraw(p, amt);\n                        sb.append(\"DISPENSED 500=\").append(notes[0])\n                          .append(\" 200=\").append(notes[1])\n                          .append(\" 100=\").append(notes[2])\n                          .append(\" BAL=\").append(atm.balance).append('\\n');\n                    }\n                    case \"REFILL\" -> atm.refill(sc.nextInt(), sc.nextInt(), sc.nextInt());\n                    case \"STATUS\" -> sb.append(\"BAL=\").append(atm.balance)\n                            .append(\" LOCKED=\").append(atm.locked ? \"YES\" : \"NO\")\n                            .append(\" CASH=\").append(atm.totalCash())\n                            .append(\" DAILY_LEFT=\").append(atm.dailyLimit - atm.dailyUsed).append('\\n');\n                    default -> { }\n                }\n            } catch (AtmException ex) {\n                sb.append(\"ERR:\").append(ex.getClass().getSimpleName()).append(':').append(ex.detail).append('\\n');\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    abstract static class AtmException extends Exception {\n        final String detail;\n        AtmException(String detail) { super(detail); this.detail = detail; }\n    }\n    static class AccountLockedException extends AtmException {\n        AccountLockedException() { super(\"LOCKED\"); }\n    }\n    static class InvalidPinException extends AtmException {\n        InvalidPinException(int rem) { super(\"TRIES_LEFT=\" + rem); }\n    }\n    static class DailyLimitExceededException extends AtmException {\n        DailyLimitExceededException(int left) { super(\"LEFT=\" + left); }\n    }\n    static class InsufficientFundsException extends AtmException {\n        InsufficientFundsException(int shortBy) { super(\"SHORT=\" + shortBy); }\n    }\n    static class InvalidDenominationException extends AtmException {\n        InvalidDenominationException(String msg) { super(msg); }\n    }\n\n    static class Atm {\n        final String pin;\n        int balance;\n        final int minBalance = 500;\n        final int dailyLimit;\n        int dailyUsed = 0;\n        int n500, n200, n100;\n        int wrongTries = 0;\n        boolean locked = false;\n\n        Atm(String pin, int balance, int dailyLimit, int n500, int n200, int n100) {\n            this.pin = pin;\n            this.balance = balance;\n            this.dailyLimit = dailyLimit;\n            this.n500 = n500;\n            this.n200 = n200;\n            this.n100 = n100;\n        }\n\n        void authenticate(String attempt) throws AccountLockedException, InvalidPinException {\n            if (locked) throw new AccountLockedException();\n            if (!pin.equals(attempt)) {\n                wrongTries++;\n                if (wrongTries >= 3) {\n                    locked = true;\n                    throw new AccountLockedException();\n                }\n                throw new InvalidPinException(3 - wrongTries);\n            }\n            wrongTries = 0;\n        }\n\n        int[] computeNotes(int amt) {\n            if (amt <= 0 || amt % 100 != 0) return null;\n            int max5 = Math.min(n500, amt / 500);\n            for (int c5 = max5; c5 >= 0; c5--) {\n                int rem5 = amt - c5 * 500;\n                int max2 = Math.min(n200, rem5 / 200);\n                for (int c2 = max2; c2 >= 0; c2--) {\n                    int rem2 = rem5 - c2 * 200;\n                    if (rem2 % 100 == 0) {\n                        int c1 = rem2 / 100;\n                        if (c1 <= n100) return new int[]{c5, c2, c1};\n                    }\n                }\n            }\n            return null;\n        }\n\n        int[] withdraw(String attempt, int amt) throws AtmException {\n            authenticate(attempt);\n            if (amt <= 0 || amt % 100 != 0) throw new InvalidDenominationException(\"BAD_MULTIPLE\");\n            int left = dailyLimit - dailyUsed;\n            if (amt > left) throw new DailyLimitExceededException(left);\n            if (balance - amt < minBalance) throw new InsufficientFundsException(minBalance - (balance - amt));\n            int[] notes = computeNotes(amt);\n            if (notes == null) throw new InvalidDenominationException(\"NO_NOTES\");\n            balance -= amt;\n            dailyUsed += amt;\n            n500 -= notes[0];\n            n200 -= notes[1];\n            n100 -= notes[2];\n            return notes;\n        }\n\n        void refill(int a, int b, int c) { n500 += a; n200 += b; n100 += c; }\n        int totalCash() { return n500 * 500 + n200 * 200 + n100 * 100; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        Atm atm = new Atm(sc.next(), sc.nextInt(), sc.nextInt(), sc.nextInt(), sc.nextInt(), sc.nextInt());\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            try {\n                switch (op) {\n                    case \"AUTH\" -> {\n                        atm.authenticate(sc.next());\n                        sb.append(\"AUTH_OK\\n\");\n                    }\n                    case \"WITHDRAW\" -> {\n                        String p = sc.next();\n                        int amt = sc.nextInt();\n                        int[] notes = atm.withdraw(p, amt);\n                        sb.append(\"DISPENSED 500=\").append(notes[0])\n                          .append(\" 200=\").append(notes[1])\n                          .append(\" 100=\").append(notes[2])\n                          .append(\" BAL=\").append(atm.balance).append('\\n');\n                    }\n                    case \"REFILL\" -> atm.refill(sc.nextInt(), sc.nextInt(), sc.nextInt());\n                    case \"STATUS\" -> sb.append(\"BAL=\").append(atm.balance)\n                            .append(\" LOCKED=\").append(atm.locked ? \"YES\" : \"NO\")\n                            .append(\" CASH=\").append(atm.totalCash())\n                            .append(\" DAILY_LEFT=\").append(atm.dailyLimit - atm.dailyUsed).append('\\n');\n                    default -> { }\n                }\n            } catch (AtmException ex) {\n                sb.append(\"ERR:\").append(ex.getClass().getSimpleName()).append(':').append(ex.detail).append('\\n');\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1234 5000 3000 1 3 0\n3\nWITHDRAW 1234 600\nWITHDRAW 1234 250\nSTATUS",
+        "expectedOutput": "DISPENSED 500=0 200=3 100=0 BAL=4400\nERR:InvalidDenominationException:BAD_MULTIPLE\nBAL=4400 LOCKED=NO CASH=500 DAILY_LEFT=2400",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4321 5000 3000 5 5 5\n5\nAUTH 0000\nAUTH 1111\nAUTH 2222\nAUTH 4321\nSTATUS",
+        "expectedOutput": "ERR:InvalidPinException:TRIES_LEFT=2\nERR:InvalidPinException:TRIES_LEFT=1\nERR:AccountLockedException:LOCKED\nERR:AccountLockedException:LOCKED\nBAL=5000 LOCKED=YES CASH=4000 DAILY_LEFT=3000",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "9999 2000 2000 2 0 1\n4\nWITHDRAW 9999 1600\nWITHDRAW 9999 1100\nREFILL 0 2 0\nWITHDRAW 9999 1400",
+        "expectedOutput": "ERR:InsufficientFundsException:SHORT=100\nDISPENSED 500=2 200=0 100=1 BAL=900\nERR:DailyLimitExceededException:LEFT=900",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1111 1000 2000 10 10 10\n4\nWITHDRAW 1111 500\nWITHDRAW 1111 100\nAUTH 2222\nAUTH 1111",
+        "expectedOutput": "DISPENSED 500=1 200=0 100=0 BAL=500\nERR:InsufficientFundsException:SHORT=100\nERR:InvalidPinException:TRIES_LEFT=2\nAUTH_OK",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5555 10000 2000 2 1 1\n4\nWITHDRAW 5555 2100\nWITHDRAW 5555 1300\nWITHDRAW 5555 800\nSTATUS",
+        "expectedOutput": "ERR:DailyLimitExceededException:LEFT=2000\nDISPENSED 500=2 200=1 100=1 BAL=8700\nERR:DailyLimitExceededException:LEFT=700\nBAL=8700 LOCKED=NO CASH=0 DAILY_LEFT=700",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "7777 5000 5000 1 4 0\n3\nWITHDRAW 7777 1100\nWITHDRAW 7777 1300\nSTATUS",
+        "expectedOutput": "DISPENSED 500=1 200=3 100=0 BAL=3900\nERR:InvalidDenominationException:NO_NOTES\nBAL=3900 LOCKED=NO CASH=200 DAILY_LEFT=3900",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2468 3000 3000 0 0 0\n3\nWITHDRAW 2468 100\nREFILL 1 0 1\nWITHDRAW 2468 600",
+        "expectedOutput": "ERR:InvalidDenominationException:NO_NOTES\nDISPENSED 500=1 200=0 100=1 BAL=2400",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "1357 8000 5000 2 2 2\n5\nAUTH 0000\nAUTH 0000\nAUTH 1357\nAUTH 0000\nWITHDRAW 1357 0",
+        "expectedOutput": "ERR:InvalidPinException:TRIES_LEFT=2\nERR:InvalidPinException:TRIES_LEFT=1\nAUTH_OK\nERR:InvalidPinException:TRIES_LEFT=2\nERR:InvalidDenominationException:BAD_MULTIPLE",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U4-10",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u4-validation-pipeline-circuit-breaker",
+    "title": "Real-World Order Ingestion With Exception Aggregation and Circuit Breaker",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 4,
+    "syllabusTopic": "Real-World Exception Handling",
+    "syllabusSubtopic": "Validation Pipeline, Dead-Letter Queue & Circuit Breaker",
+    "topicLabel": "Unit 4 - Exception Handling",
+    "subtopic": "Real-World Exception Handling - Validation Pipeline, Dead-Letter Queue & Circuit Breaker",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Fault-Isolated Ingestion With CLOSED/OPEN/HALF_OPEN FSM",
+    "interviewPatterns": [
+      "Hashing",
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit4",
+      "circuit-breaker",
+      "validation",
+      "real-world",
+      "exceptions",
+      "finally"
+    ],
+    "hints": [
+      "Keep validation (`BAD_FORMAT`, `INVALID_VALUE`, `DUPLICATE_ORDER`) in a helper before touching the circuit breaker.",
+      "When `state == OPEN`, consume 1 cooldown tick on the current valid order and output `DEFERRED:CIRCUIT_OPEN`; if cooldown hits 0, switch `state = HALF_OPEN` for the *next* valid order.",
+      "Update `totalProcessed` metrics inside `finally`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(N)",
+    "approachSummary": "Combine typed domain validation exceptions with a consecutive-transient-failure Circuit Breaker (`CLOSED -> OPEN -> HALF_OPEN -> CLOSED`), always recording metrics inside a `finally` block.",
+    "statement": "Process a real-world CSV order ingestion stream `<orderId>,<sku>,<qty>,<unitPrice>,<gatewayStatus>` (`OK` or `TIMEOUT`).\n\nValidations (throw domain exceptions — do **NOT** trip the circuit breaker!):\n- Malformed CSV (not 5 comma-separated fields or bad numeric qty/price) -> `BAD_FORMAT`\n- `qty <= 0` or `unitPrice <= 0` -> `INVALID_VALUE`\n- Duplicate `orderId` (already accepted) -> `DUPLICATE_ORDER`\n\nCircuit Breaker Rules (parameters: failure threshold `K`, cooldown `C`):\n- Starts `CLOSED`.\n- If state is `OPEN`: decrement cooldown remaining by 1 for each incoming **well-formed non-duplicate valid** order; defer it to dead-letter queue (`DEFERRED:CIRCUIT_OPEN`). When cooldown reaches `0`, transition to `HALF_OPEN` for the next valid order!\n- When state is `HALF_OPEN`: allow the single probe order through! If `gatewayStatus == OK`, close circuit (`CLOSED`, reset consecutive failures to `0`) and accept; if `TIMEOUT`, reopen circuit (`OPEN`, reset cooldown to `C`) and defer (`DEFERRED:PROBE_FAILED`).\n- When state is `CLOSED`: if `OK`, reset consecutive failures to `0` and accept; if `TIMEOUT`, increment consecutive failures, defer (`DEFERRED:TIMEOUT`), and if consecutive failures `== K`, trip circuit to `OPEN` with cooldown `C`!\n- Always track accepted revenue & counts inside a `finally` block.\n\nPrint per-order status and final line:\n`SUMMARY: ACCEPTED=<a> REJECTED=<r> DEFERRED=<d> STATE=<state> REVENUE=<rev>` (2 decimals, `Locale.ROOT`).",
+    "constraintsText": "1 <= q <= 200; 1 <= K, C <= 20.",
+    "inputFormat": "Line 1: `K C q`.\nNext q lines: raw CSV order lines.",
+    "outputFormat": "q status lines (`<id|LINE_i>: ACCEPTED|REJECTED:<reason>|DEFERRED:<reason>`) plus `SUMMARY:` line.",
+    "sampleInput": "2 2 6\nO1,PEN,2,10,TIMEOUT\nO2,PEN,2,10,TIMEOUT\nO3,PEN,2,10,OK\nO4,PEN,2,10,OK\nO5,PEN,2,10,OK\nO5,PEN,1,10,OK",
+    "sampleOutput": "O1: DEFERRED:TIMEOUT\nO2: DEFERRED:TIMEOUT\nO3: DEFERRED:CIRCUIT_OPEN\nO4: DEFERRED:CIRCUIT_OPEN\nO5: ACCEPTED\nO5: REJECTED:DUPLICATE_ORDER\nSUMMARY: ACCEPTED=1 REJECTED=1 DEFERRED=4 STATE=CLOSED REVENUE=20.00",
+    "sampleExplanations": [
+      "Two consecutive TIMEOUTs with K=2 trip the circuit to OPEN (cooldown C=2); the next two valid orders are fast-failed while cooling down, then the probe transitions HALF_OPEN -> CLOSED when OK arrives.",
+      "Validation errors (BAD_FORMAT, INVALID_VALUE, DUPLICATE_ORDER) never increment transient failures or open the circuit breaker."
+    ],
+    "explanation": "Separating **business validation exceptions** (caller's fault) from **transient infrastructure exceptions** (dependency's fault) prevents bad user payloads from tripping your service's circuit breaker while protecting downstream gateways during outages.",
+    "edgeCases": [
+      "Probe failure in HALF_OPEN immediately reopens OPEN with cooldown C",
+      "Malformed rows do not consume OPEN cooldown",
+      "Duplicate ID check happens only against ACCEPTED orders",
+      "Zero accepted orders -> REVENUE=0.00"
+    ],
+    "xpReward": 35,
+    "displayOrder": 75,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    static class ValidationException extends Exception {\n        final String code;\n        ValidationException(String code) { super(code); this.code = code; }\n    }\n    static class GatewayTimeoutException extends Exception {}\n\n    enum CbState { CLOSED, OPEN, HALF_OPEN }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        String[] hdr = first.trim().split(\"\\s+\");\n        int K = Integer.parseInt(hdr[0]);\n        int C = Integer.parseInt(hdr[1]);\n        int q = Integer.parseInt(hdr[2]);\n\n        Set<String> acceptedIds = new HashSet<>();\n        CbState state = CbState.CLOSED;\n        int consecFail = 0;\n        int cooldown = 0;\n        int accepted = 0, rejected = 0, deferred = 0;\n        double revenue = 0.0;\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 1; i <= q; i++) {\n            String raw = br.readLine();\n            if (raw == null) raw = \"\";\n            String label = \"LINE_\" + i;\n            String outcome = \"\";\n            try {\n                String[] parts = raw.split(\",\", -1);\n                if (parts.length != 5) throw new ValidationException(\"BAD_FORMAT\");\n                String id = parts[0].trim();\n                if (!id.isEmpty()) label = id;\n                String sku = parts[1].trim();\n                String gw = parts[4].trim();\n                if (id.isEmpty() || sku.isEmpty() || (!gw.equals(\"OK\") && !gw.equals(\"TIMEOUT\"))) {\n                    throw new ValidationException(\"BAD_FORMAT\");\n                }\n                int qty;\n                double price;\n                try {\n                    qty = Integer.parseInt(parts[2].trim());\n                    price = Double.parseDouble(parts[3].trim());\n                } catch (NumberFormatException ex) {\n                    throw new ValidationException(\"BAD_FORMAT\");\n                }\n                if (qty <= 0 || price <= 0.0) throw new ValidationException(\"INVALID_VALUE\");\n                if (acceptedIds.contains(id)) throw new ValidationException(\"DUPLICATE_ORDER\");\n\n                if (state == CbState.OPEN) {\n                    cooldown--;\n                    if (cooldown <= 0) state = CbState.HALF_OPEN;\n                    deferred++;\n                    outcome = label + \": DEFERRED:CIRCUIT_OPEN\";\n                } else {\n                    if (gw.equals(\"TIMEOUT\")) throw new GatewayTimeoutException();\n                    // Success\n                    acceptedIds.add(id);\n                    accepted++;\n                    revenue += qty * price;\n                    consecFail = 0;\n                    state = CbState.CLOSED;\n                    outcome = label + \": ACCEPTED\";\n                }\n            } catch (ValidationException ex) {\n                rejected++;\n                outcome = label + \": REJECTED:\" + ex.code;\n            } catch (GatewayTimeoutException ex) {\n                deferred++;\n                if (state == CbState.HALF_OPEN) {\n                    state = CbState.OPEN;\n                    cooldown = C;\n                    outcome = label + \": DEFERRED:PROBE_FAILED\";\n                } else {\n                    consecFail++;\n                    if (consecFail >= K) {\n                        state = CbState.OPEN;\n                        cooldown = C;\n                    }\n                    outcome = label + \": DEFERRED:TIMEOUT\";\n                }\n            } finally {\n                sb.append(outcome).append('\\n');\n            }\n        }\n        sb.append(String.format(Locale.ROOT,\n                \"SUMMARY: ACCEPTED=%d REJECTED=%d DEFERRED=%d STATE=%s REVENUE=%.2f%n\",\n                accepted, rejected, deferred, state.name(), revenue));\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    static class ValidationException extends Exception {\n        final String code;\n        ValidationException(String code) { super(code); this.code = code; }\n    }\n    static class GatewayTimeoutException extends Exception {}\n\n    enum CbState { CLOSED, OPEN, HALF_OPEN }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        String[] hdr = first.trim().split(\"\\s+\");\n        int K = Integer.parseInt(hdr[0]);\n        int C = Integer.parseInt(hdr[1]);\n        int q = Integer.parseInt(hdr[2]);\n\n        Set<String> acceptedIds = new HashSet<>();\n        CbState state = CbState.CLOSED;\n        int consecFail = 0;\n        int cooldown = 0;\n        int accepted = 0, rejected = 0, deferred = 0;\n        double revenue = 0.0;\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 1; i <= q; i++) {\n            String raw = br.readLine();\n            if (raw == null) raw = \"\";\n            String label = \"LINE_\" + i;\n            String outcome = \"\";\n            try {\n                String[] parts = raw.split(\",\", -1);\n                if (parts.length != 5) throw new ValidationException(\"BAD_FORMAT\");\n                String id = parts[0].trim();\n                if (!id.isEmpty()) label = id;\n                String sku = parts[1].trim();\n                String gw = parts[4].trim();\n                if (id.isEmpty() || sku.isEmpty() || (!gw.equals(\"OK\") && !gw.equals(\"TIMEOUT\"))) {\n                    throw new ValidationException(\"BAD_FORMAT\");\n                }\n                int qty;\n                double price;\n                try {\n                    qty = Integer.parseInt(parts[2].trim());\n                    price = Double.parseDouble(parts[3].trim());\n                } catch (NumberFormatException ex) {\n                    throw new ValidationException(\"BAD_FORMAT\");\n                }\n                if (qty <= 0 || price <= 0.0) throw new ValidationException(\"INVALID_VALUE\");\n                if (acceptedIds.contains(id)) throw new ValidationException(\"DUPLICATE_ORDER\");\n\n                if (state == CbState.OPEN) {\n                    cooldown--;\n                    if (cooldown <= 0) state = CbState.HALF_OPEN;\n                    deferred++;\n                    outcome = label + \": DEFERRED:CIRCUIT_OPEN\";\n                } else {\n                    if (gw.equals(\"TIMEOUT\")) throw new GatewayTimeoutException();\n                    // Success\n                    acceptedIds.add(id);\n                    accepted++;\n                    revenue += qty * price;\n                    consecFail = 0;\n                    state = CbState.CLOSED;\n                    outcome = label + \": ACCEPTED\";\n                }\n            } catch (ValidationException ex) {\n                rejected++;\n                outcome = label + \": REJECTED:\" + ex.code;\n            } catch (GatewayTimeoutException ex) {\n                deferred++;\n                if (state == CbState.HALF_OPEN) {\n                    state = CbState.OPEN;\n                    cooldown = C;\n                    outcome = label + \": DEFERRED:PROBE_FAILED\";\n                } else {\n                    consecFail++;\n                    if (consecFail >= K) {\n                        state = CbState.OPEN;\n                        cooldown = C;\n                    }\n                    outcome = label + \": DEFERRED:TIMEOUT\";\n                }\n            } finally {\n                sb.append(outcome).append('\\n');\n            }\n        }\n        sb.append(String.format(Locale.ROOT,\n                \"SUMMARY: ACCEPTED=%d REJECTED=%d DEFERRED=%d STATE=%s REVENUE=%.2f%n\",\n                accepted, rejected, deferred, state.name(), revenue));\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 2 6\nO1,PEN,2,10,TIMEOUT\nO2,PEN,2,10,TIMEOUT\nO3,PEN,2,10,OK\nO4,PEN,2,10,OK\nO5,PEN,2,10,OK\nO5,PEN,1,10,OK",
+        "expectedOutput": "O1: DEFERRED:TIMEOUT\nO2: DEFERRED:TIMEOUT\nO3: DEFERRED:CIRCUIT_OPEN\nO4: DEFERRED:CIRCUIT_OPEN\nO5: ACCEPTED\nO5: REJECTED:DUPLICATE_ORDER\nSUMMARY: ACCEPTED=1 REJECTED=1 DEFERRED=4 STATE=CLOSED REVENUE=20.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 1 5\nA1,BOOK,1,100,TIMEOUT\nA2,BOOK,1,100,OK\nA3,BOOK,1,100,TIMEOUT\nA4,BOOK,1,100,OK\nA5,BOOK,1,100,OK",
+        "expectedOutput": "A1: DEFERRED:TIMEOUT\nA2: DEFERRED:CIRCUIT_OPEN\nA3: DEFERRED:PROBE_FAILED\nA4: DEFERRED:CIRCUIT_OPEN\nA5: ACCEPTED\nSUMMARY: ACCEPTED=1 REJECTED=0 DEFERRED=4 STATE=CLOSED REVENUE=100.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 2 5\nbadline\nX1,SKU,-1,10,OK\nX2,SKU,2,0,OK\nX3,SKU,2,abc,OK\nX4,SKU,3,25.5,OK",
+        "expectedOutput": "LINE_1: REJECTED:BAD_FORMAT\nX1: REJECTED:INVALID_VALUE\nX2: REJECTED:INVALID_VALUE\nX3: REJECTED:BAD_FORMAT\nX4: ACCEPTED\nSUMMARY: ACCEPTED=1 REJECTED=4 DEFERRED=0 STATE=CLOSED REVENUE=76.50",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 2 5\nO1,A,1,50,TIMEOUT\nO2,A,1,50,OK\nO3,A,1,50,TIMEOUT\nO4,A,1,50,OK\nO5,A,1,50,TIMEOUT",
+        "expectedOutput": "O1: DEFERRED:TIMEOUT\nO2: ACCEPTED\nO3: DEFERRED:TIMEOUT\nO4: ACCEPTED\nO5: DEFERRED:TIMEOUT\nSUMMARY: ACCEPTED=2 REJECTED=0 DEFERRED=3 STATE=CLOSED REVENUE=100.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 2 4\nO1,A,1,10,TIMEOUT\nbad\nO2,A,1,10,OK\nO3,A,1,10,OK",
+        "expectedOutput": "O1: DEFERRED:TIMEOUT\nLINE_2: REJECTED:BAD_FORMAT\nO2: DEFERRED:CIRCUIT_OPEN\nO3: DEFERRED:CIRCUIT_OPEN\nSUMMARY: ACCEPTED=0 REJECTED=1 DEFERRED=3 STATE=HALF_OPEN REVENUE=0.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 1 3\nO1,A,1,10,TIMEOUT\nO1,A,1,10,OK\nO1,A,1,10,OK",
+        "expectedOutput": "O1: DEFERRED:TIMEOUT\nO1: ACCEPTED\nO1: REJECTED:DUPLICATE_ORDER\nSUMMARY: ACCEPTED=1 REJECTED=1 DEFERRED=1 STATE=CLOSED REVENUE=10.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 3 4\nO1,X,2,15.25,OK\nO2,X,4,10.5,OK\nO1,X,1,10,OK\nO3,X,1,10,BAD",
+        "expectedOutput": "O1: ACCEPTED\nO2: ACCEPTED\nO1: REJECTED:DUPLICATE_ORDER\nO3: REJECTED:BAD_FORMAT\nSUMMARY: ACCEPTED=2 REJECTED=2 DEFERRED=0 STATE=CLOSED REVENUE=72.50",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "1 1 3\nP1,Z,5,20,TIMEOUT\nP2,Z,5,20,OK\nP3,Z,5,20,TIMEOUT",
+        "expectedOutput": "P1: DEFERRED:TIMEOUT\nP2: DEFERRED:CIRCUIT_OPEN\nP3: DEFERRED:PROBE_FAILED\nSUMMARY: ACCEPTED=0 REJECTED=0 DEFERRED=3 STATE=OPEN REVENUE=0.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  }
+]

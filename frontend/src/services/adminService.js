@@ -320,3 +320,66 @@ export async function validateAdminSqlChallenge(challengeId, referenceQuery) {
   );
   return response.data;
 }
+
+// ==========================================
+// Admin Complete Student Profile & Analytics (Read-Only)
+// ==========================================
+
+export async function fetchAdminStudentProfile(userId) {
+  const response = await apiClient.get(`/api/admin/users/${encodeURIComponent(userId)}/profile`);
+  return response.data;
+}
+
+export async function fetchAdminStudentXpHistory(userId, params = {}) {
+  const response = await apiClient.get(
+    `/api/admin/users/${encodeURIComponent(userId)}/xp-history`,
+    { params },
+  );
+  return response.data;
+}
+
+export async function fetchAdminStudentCodingActivity(userId, params = {}) {
+  const response = await apiClient.get(
+    `/api/admin/users/${encodeURIComponent(userId)}/coding-activity`,
+    { params },
+  );
+  return response.data;
+}
+
+export async function fetchAdminStudentMcqHistory(userId, params = {}) {
+  const response = await apiClient.get(
+    `/api/admin/users/${encodeURIComponent(userId)}/mcq-history`,
+    { params },
+  );
+  return response.data;
+}
+
+export async function fetchAdminStudentMcqAttemptDetail(userId, attemptId) {
+  const response = await apiClient.get(
+    `/api/admin/users/${encodeURIComponent(userId)}/mcq-attempts/${encodeURIComponent(attemptId)}`,
+  );
+  return response.data;
+}
+
+export async function fetchAdminStudentMockTests(userId, params = {}) {
+  const response = await apiClient.get(
+    `/api/admin/users/${encodeURIComponent(userId)}/mock-tests`,
+    { params },
+  );
+  return response.data;
+}
+
+export async function fetchAdminStudentSubjectProgress(userId) {
+  const response = await apiClient.get(
+    `/api/admin/users/${encodeURIComponent(userId)}/subject-progress`,
+  );
+  return Array.isArray(response.data) ? response.data : [];
+}
+
+export async function fetchAdminStudentActivity(userId, params = {}) {
+  const response = await apiClient.get(
+    `/api/admin/users/${encodeURIComponent(userId)}/activity`,
+    { params },
+  );
+  return response.data;
+}

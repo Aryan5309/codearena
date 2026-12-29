@@ -31,4 +31,7 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long
 	@Modifying(flushAutomatically = true, clearAutomatically = true)
 	@Query("UPDATE RefreshToken rt SET rt.revokedAt = :revokedAt WHERE rt.user.id = :userId AND rt.revokedAt IS NULL")
 	int revokeAllActiveByUserId(@Param("userId") Long userId, @Param("revokedAt") Instant revokedAt);
+
+	@Query("SELECT MAX(COALESCE(rt.lastUsedAt, rt.createdAt)) FROM RefreshToken rt WHERE rt.user.id = :userId")
+	Instant findLatestSessionActivityByUserId(@Param("userId") Long userId);
 }

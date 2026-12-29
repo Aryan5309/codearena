@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -32,6 +32,8 @@ import {
   getDifficultyBadgeClass,
   getSqlVerdictMeta,
 } from '../utils/sqlPracticeUtils';
+import { computeExecutionGateState } from '../utils/diagnostics/validationGate';
+import { useCodeDiagnostics } from '../hooks/useCodeDiagnostics';
 import SqlEditorPane from '../components/sql/SqlEditorPane';
 import SqlResultPanel from '../components/sql/SqlResultPanel';
 import SqlSampleTablesPanel from '../components/sql/SqlSampleTablesPanel';
@@ -149,6 +151,28 @@ export default function SqlWorkspacePage() {
   const loading = fetchedSlug !== `${challengeId}:${retryToken}`;
   const isDirty = query !== savedQuery;
 
+  const sqlDiagnostics = useCodeDiagnostics({
+    language: 'sql',
+    sourceCode: query,
+    fileName: 'query.sql',
+    schemaSummaryJson: challenge?.schemaSummaryJson || null,
+    enabled: Boolean(challenge) && !loading,
+  });
+
+  const sqlGate = useMemo(
+    () =>
+      computeExecutionGateState({
+        language: 'sql',
+        sourceCode: query,
+        isSql: true,
+        diagnostics: sqlDiagnostics.diagnostics,
+        diagnosticsStatus: sqlDiagnostics.status,
+        capabilities,
+        isExecuting: Boolean(busyAction),
+      }),
+    [busyAction, capabilities, query, sqlDiagnostics.diagnostics, sqlDiagnostics.status],
+  );
+
   // Debounced localStorage draft persistence per SQL challenge
   useEffect(() => {
     if (!challenge || loading || query === savedQuery) return undefined;
@@ -187,6 +211,14 @@ export default function SqlWorkspacePage() {
 
   const handleExecute = async (action) => {
     if (!challenge || busyAction) return;
+    if (sqlGate.validationBlocked) {
+      setResultState({
+        status: 'error',
+        message: sqlGate.runBlockReason || 'Fix SQL syntax errors before running or submitting.',
+      });
+      setMobileTab('results');
+      return;
+    }
     if (!capabilities.sqlExecutionEnabled) {
       setResultState({ status: 'unavailable', message: SQL_UNAVAILABLE_MESSAGE });
       setMobileTab('results');
@@ -420,6 +452,8 @@ export default function SqlWorkspacePage() {
             onSubmit={() => void handleExecute('submit')}
             busyAction={busyAction}
             executionEnabled={capabilities.sqlExecutionEnabled}
+            diagnosticsState={sqlDiagnostics}
+            gateState={sqlGate}
             isDirty={isDirty}
             lastSavedAt={lastSavedAt}
             prefs={prefs}
@@ -495,6 +529,8 @@ export default function SqlWorkspacePage() {
             onSubmit={() => void handleExecute('submit')}
             busyAction={busyAction}
             executionEnabled={capabilities.sqlExecutionEnabled}
+            diagnosticsState={sqlDiagnostics}
+            gateState={sqlGate}
             isDirty={isDirty}
             lastSavedAt={lastSavedAt}
             prefs={prefs}

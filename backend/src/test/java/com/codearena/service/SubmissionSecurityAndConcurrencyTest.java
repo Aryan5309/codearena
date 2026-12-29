@@ -99,7 +99,7 @@ class SubmissionSecurityAndConcurrencyTest {
 			ReflectionTestUtils.setField(s, "id", submissionSeq.incrementAndGet());
 			return s;
 		});
-		when(atomicSolveRepo.save(any(UserProblemSolve.class))).thenAnswer(inv -> {
+		when(atomicSolveRepo.saveAndFlush(any(UserProblemSolve.class))).thenAnswer(inv -> {
 			UserProblemSolve solve = inv.getArgument(0);
 			String pairKey = solve.getUser().getId() + ":" + solve.getProblem().getId();
 			if (!solvedPairs.add(pairKey)) {

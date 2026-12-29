@@ -246,7 +246,7 @@ class SubmissionServiceTest {
 		assertThat(firstOutcome.newlySolved()).isTrue();
 
 		ArgumentCaptor<UserProblemSolve> solveCaptor = ArgumentCaptor.forClass(UserProblemSolve.class);
-		verify(userProblemSolveRepository).save(solveCaptor.capture());
+		verify(userProblemSolveRepository).saveAndFlush(solveCaptor.capture());
 		assertThat(solveCaptor.getValue().getXpAwarded()).isEqualTo(20);
 		verify(userRepository).incrementTotalXp(10L, 20);
 

@@ -11,6 +11,8 @@ import com.codearena.repository.UserProblemSolveRepository;
 import com.codearena.repository.UserRepository;
 import com.codearena.service.execution.ExecutionLanguage;
 import com.codearena.service.execution.ExecutionResult;
+import java.time.Instant;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +27,7 @@ public class SubmissionPersistenceService {
 	private final SubmissionRepository submissionRepository;
 	private final UserProblemSolveRepository userProblemSolveRepository;
 	private final UserRepository userRepository;
+	private XpLedgerService xpLedgerService;
 
 	public SubmissionPersistenceService(
 			SubmissionRepository submissionRepository,
@@ -34,6 +37,11 @@ public class SubmissionPersistenceService {
 		this.submissionRepository = submissionRepository;
 		this.userProblemSolveRepository = userProblemSolveRepository;
 		this.userRepository = userRepository;
+	}
+
+	@Autowired(required = false)
+	public void setXpLedgerService(XpLedgerService xpLedgerService) {
+		this.xpLedgerService = xpLedgerService;
 	}
 
 	@Transactional
@@ -77,9 +85,25 @@ public class SubmissionPersistenceService {
 			solve.setProblem(problem);
 			solve.setAcceptedSubmission(savedSubmission);
 			solve.setXpAwarded(xpAwarded);
-			userProblemSolveRepository.save(solve);
+			UserProblemSolve savedSolve = userProblemSolveRepository.saveAndFlush(solve);
 
 			if (xpAwarded > 0) {
+				if (xpLedgerService != null) {
+					xpLedgerService.recordSolveXp(
+							lockedUser,
+							problem.getSubject(),
+							XpLedgerService.ACTIVITY_CODING_SOLVE,
+							XpLedgerService.SOURCE_PROBLEM_SOLVE,
+							savedSolve.getId(),
+							"SUBMISSION",
+							savedSubmission.getId(),
+							problem.getSlug(),
+							problem.getTitle(),
+							xpAwarded,
+							"First accepted solution for " + problem.getTitle(),
+							savedSolve.getSolvedAt() != null ? savedSolve.getSolvedAt() : Instant.now()
+					);
+				}
 				userRepository.incrementTotalXp(lockedUser.getId(), xpAwarded);
 			}
 		}

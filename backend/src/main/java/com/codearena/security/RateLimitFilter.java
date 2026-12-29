@@ -137,6 +137,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
 		if (MCQ_ATTEMPT_SUBMIT_PATH_PATTERN.matcher(path).matches()) {
 			return RateLimitPolicy.MCQ_ATTEMPT_SUBMIT;
 		}
+		if ("/api/diagnostics/java".equals(path)) {
+			return RateLimitPolicy.DIAGNOSTICS_JAVA;
+		}
 		return null;
 	}
 

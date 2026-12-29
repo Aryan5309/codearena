@@ -49,6 +49,8 @@ import {
   getVerdictDisplay,
   selectActiveExecutionOutcome,
 } from '../utils/workspaceUtils';
+import { computeExecutionGateState } from '../utils/diagnostics/validationGate';
+import { useCodeDiagnostics } from '../hooks/useCodeDiagnostics';
 import ProblemStatementPane from '../components/workspace/ProblemStatementPane';
 import CodeEditorPane from '../components/workspace/CodeEditorPane';
 import OutputConsolePane from '../components/workspace/OutputConsolePane';
@@ -392,6 +394,42 @@ export default function ProblemWorkspacePage() {
     draftMetaStore[codeKey]?.hasTemplateUpdate ?? persistedDraft.hasTemplateUpdate,
   );
 
+  // Real-time debounced static diagnostics (Java uses layered @lezer/java + in-process javac when available)
+  const diagnosticsState = useCodeDiagnostics({
+    language: activeLanguage,
+    sourceCode: currentCode,
+    fileName: editorConfig?.fileName || null,
+    requiredClass: editorConfig?.requiredClass || null,
+    enabled: problemLoaded && !isPractical && Boolean(editorConfig),
+  });
+
+  // Centralized, unbypassable Run / Submit validation gate
+  const gateState = useMemo(
+    () =>
+      computeExecutionGateState({
+        language: activeLanguage,
+        sourceCode: currentCode,
+        isPractical,
+        diagnostics: diagnosticsState.diagnostics,
+        diagnosticsStatus: diagnosticsState.status,
+        capabilities,
+        isExecuting,
+        hasActiveJob: Boolean(activeJob),
+        authLoading,
+      }),
+    [
+      activeJob,
+      activeLanguage,
+      authLoading,
+      capabilities,
+      currentCode,
+      diagnosticsState.diagnostics,
+      diagnosticsState.status,
+      isExecuting,
+      isPractical,
+    ],
+  );
+
   // Gently auto-persist student edits to localStorage so refreshes never wipe progress.
   useEffect(() => {
     if (!editorConfig || !slug || codeStore[codeKey] === undefined) return undefined;
@@ -498,6 +536,19 @@ export default function ProblemWorkspacePage() {
   };
 
   const handleRunCode = async () => {
+    if (gateState.validationBlocked) {
+      setExecutionMode('run');
+      setExecutionError({
+        kind: 'validation_error',
+        status: 400,
+        title: gateState.diagnosticsPending ? 'Diagnostics Pending' : 'Fix Errors Before Running',
+        message: gateState.runBlockReason,
+      });
+      setIsConsoleOpen(true);
+      setConsoleTab('result');
+      setMobileTab('output');
+      return;
+    }
     if (isPractical || !capabilities.runSupported) {
       setExecutionMode('run');
       setExecutionError({
@@ -665,6 +716,19 @@ export default function ProblemWorkspacePage() {
 
   const handleSubmitSolution = async () => {
     if (isExecuting || activeJob) return;
+    if (gateState.validationBlocked) {
+      setExecutionMode('submit');
+      setExecutionError({
+        kind: 'validation_error',
+        status: 400,
+        title: gateState.diagnosticsPending ? 'Diagnostics Pending' : 'Fix Errors Before Submitting',
+        message: gateState.submitBlockReason,
+      });
+      setIsConsoleOpen(true);
+      setConsoleTab('result');
+      setMobileTab('output');
+      return;
+    }
     if (isPractical || !capabilities.submitSupported) {
       setExecutionMode('submit');
       setExecutionError({
@@ -857,14 +921,10 @@ export default function ProblemWorkspacePage() {
               type="button"
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               onClick={handleRunCode}
-              disabled={
-                !capabilities.runSupported || isExecuting || Boolean(activeJob) || authLoading
-              }
+              disabled={!gateState.canRun}
               aria-label="Run Code"
               title={
-                capabilities.runSupported
-                  ? 'Run against sample test cases (Ctrl+Enter)'
-                  : 'Code execution is currently disabled in this environment'
+                gateState.runBlockReason || 'Run against sample test cases (Ctrl+Enter)'
               }
               className="inline-flex min-h-[32px] items-center justify-center gap-1.5 rounded-md border border-[#E6E0D6] bg-[#FAF7F2] px-3 text-xs font-medium text-[#18181B] transition-colors hover:bg-[#F3EFE8] disabled:cursor-not-allowed disabled:opacity-55"
             >
@@ -880,17 +940,11 @@ export default function ProblemWorkspacePage() {
               type="button"
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               onClick={handleSubmitSolution}
-              disabled={
-                !capabilities.submitSupported ||
-                isExecuting ||
-                Boolean(activeJob) ||
-                authLoading
-              }
+              disabled={!gateState.canSubmit}
               aria-label="Submit Solution"
               title={
-                capabilities.submitSupported
-                  ? 'Submit solution for full grading including hidden tests'
-                  : 'Graded submissions are currently disabled in this environment'
+                gateState.submitBlockReason ||
+                'Submit solution for full grading including hidden tests'
               }
               className="inline-flex min-h-[32px] items-center justify-center gap-1.5 rounded-md bg-[#D95D24] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-55"
             >
@@ -1187,6 +1241,9 @@ export default function ProblemWorkspacePage() {
                   onClearCode={handleClearCode}
                   onSaveDraft={handleSaveDraft}
                   onRunCode={handleRunCode}
+                  canRun={gateState.canRun}
+                  diagnosticsState={diagnosticsState}
+                  gateState={gateState}
                   isDirty={isDirty}
                   lastSavedAt={lastSavedAt}
                   hasTemplateUpdate={hasTemplateUpdate}
@@ -1245,14 +1302,10 @@ export default function ProblemWorkspacePage() {
                   type="button"
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   onClick={handleRunCode}
-                  disabled={
-                    !capabilities.runSupported || isExecuting || Boolean(activeJob) || authLoading
-                  }
+                  disabled={!gateState.canRun}
                   aria-label="Run Code"
                   title={
-                    capabilities.runSupported
-                      ? 'Run against visible sample test cases (Ctrl+Enter)'
-                      : 'Code execution is currently disabled in this environment'
+                    gateState.runBlockReason || 'Run against visible sample test cases (Ctrl+Enter)'
                   }
                   className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#E6E0D6] bg-white px-4 py-2 text-xs font-medium text-[#18181B] transition-colors duration-200 hover:bg-[#FAF7F2] disabled:cursor-not-allowed disabled:opacity-55"
                 >
@@ -1268,17 +1321,11 @@ export default function ProblemWorkspacePage() {
                   type="button"
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   onClick={handleSubmitSolution}
-                  disabled={
-                    !capabilities.submitSupported ||
-                    isExecuting ||
-                    Boolean(activeJob) ||
-                    authLoading
-                  }
+                  disabled={!gateState.canSubmit}
                   aria-label="Submit Solution"
                   title={
-                    capabilities.submitSupported
-                      ? 'Submit solution for full grading including hidden tests'
-                      : 'Graded submissions are currently disabled in this environment'
+                    gateState.submitBlockReason ||
+                    'Submit solution for full grading including hidden tests'
                   }
                   className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#D95D24] px-5 py-2 text-xs font-medium text-white transition-colors duration-200 hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-55"
                 >

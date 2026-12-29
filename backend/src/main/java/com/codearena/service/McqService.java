@@ -43,6 +43,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -69,6 +70,12 @@ public class McqService {
 	private final TopicService topicService;
 	private final AdminAuditService adminAuditService;
 	private final TransactionTemplate writeTx;
+	private XpLedgerService xpLedgerService;
+
+	@Autowired(required = false)
+	public void setXpLedgerService(XpLedgerService xpLedgerService) {
+		this.xpLedgerService = xpLedgerService;
+	}
 
 	public McqService(
 			McqQuestionRepository questionRepository,
@@ -211,8 +218,24 @@ public class McqService {
 				solve.setQuestion(question);
 				solve.setXpAwarded(xpAwarded);
 				solve.setSolvedAt(now);
-				solveRepository.saveAndFlush(solve);
+				UserMcqSolve savedSolve = solveRepository.saveAndFlush(solve);
 				if (xpAwarded > 0) {
+					if (xpLedgerService != null) {
+						xpLedgerService.recordSolveXp(
+								lockedUser,
+								question.getSubject(),
+								XpLedgerService.ACTIVITY_MCQ_PRACTICE_SOLVE,
+								XpLedgerService.SOURCE_MCQ_SOLVE,
+								savedSolve.getId(),
+								"MCQ_ATTEMPT",
+								savedAttempt.getId(),
+								"mcq-" + question.getId(),
+								snippet(question.getQuestionText(), 120),
+								xpAwarded,
+								"First correct MCQ practice answer",
+								now
+						);
+					}
 					int currentXp = lockedUser.getTotalXp() != null ? lockedUser.getTotalXp() : 0;
 					lockedUser.setTotalXp(currentXp + xpAwarded);
 					userRepository.saveAndFlush(lockedUser);
@@ -410,7 +433,34 @@ public class McqService {
 			McqAttempt savedAttempt = attemptRepository.saveAndFlush(attempt);
 
 			if (!newSolves.isEmpty()) {
-				solveRepository.saveAllAndFlush(newSolves);
+				List<UserMcqSolve> savedSolves = solveRepository.saveAllAndFlush(newSolves);
+				if (xpLedgerService != null) {
+					String actType = total == 1
+							? XpLedgerService.ACTIVITY_MCQ_PRACTICE_SOLVE
+							: XpLedgerService.ACTIVITY_MCQ_QUIZ_SOLVE;
+					String reasonPrefix = total == 1
+							? "First correct MCQ practice answer"
+							: "First correct answer in MCQ quiz #" + savedAttempt.getId();
+					for (UserMcqSolve s : savedSolves) {
+						if (s.getXpAwarded() != null && s.getXpAwarded() > 0) {
+							McqQuestion sq = s.getQuestion();
+							xpLedgerService.recordSolveXp(
+									lockedUser,
+									sq.getSubject(),
+									actType,
+									XpLedgerService.SOURCE_MCQ_SOLVE,
+									s.getId(),
+									"MCQ_ATTEMPT",
+									savedAttempt.getId(),
+									"mcq-" + sq.getId(),
+									snippet(sq.getQuestionText(), 120),
+									s.getXpAwarded(),
+									reasonPrefix,
+									now
+							);
+						}
+					}
+				}
 			}
 			if (totalXpAwarded > 0) {
 				int currentXp = lockedUser.getTotalXp() != null ? lockedUser.getTotalXp() : 0;
@@ -768,5 +818,11 @@ public class McqService {
 		}
 		String trimmed = value.trim();
 		return trimmed.isEmpty() ? null : trimmed;
+	}
+
+	private String snippet(String text, int maxLen) {
+		if (text == null) return null;
+		String clean = text.replaceAll("\\s+", " ").trim();
+		return clean.length() <= maxLen ? clean : clean.substring(0, maxLen - 3) + "...";
 	}
 }

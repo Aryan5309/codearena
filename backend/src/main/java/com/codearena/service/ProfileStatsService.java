@@ -110,6 +110,15 @@ public class ProfileStatsService {
 	@Transactional(readOnly = true)
 	public ProfileStatsResponse getMyStats(String authenticatedEmail) {
 		User user = requireActiveUser(authenticatedEmail);
+		return computeStatsForUser(user);
+	}
+
+	/**
+	 * Shared read-only profile statistics calculation reused by both the student Profile page
+	 * and the Admin Student Profile Inspect API so metric definitions never diverge.
+	 */
+	@Transactional(readOnly = true)
+	public ProfileStatsResponse computeStatsForUser(User user) {
 		Long userId = user.getId();
 
 		int totalXp = user.getTotalXp() != null ? user.getTotalXp() : 0;

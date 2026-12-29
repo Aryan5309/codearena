@@ -27,4 +27,22 @@ public interface UserMcqSolveRepository extends JpaRepository<UserMcqSolve, Long
 
 	@Query("SELECT COALESCE(SUM(s.xpAwarded), 0) FROM UserMcqSolve s WHERE s.user.id = :userId")
 	int sumXpAwardedByUserId(@Param("userId") Long userId);
+
+	@Query("""
+			SELECT q.subject.id, COUNT(s), COALESCE(SUM(s.xpAwarded), 0)
+			FROM UserMcqSolve s
+			JOIN s.question q
+			WHERE s.user.id = :userId
+			GROUP BY q.subject.id
+			""")
+	java.util.List<Object[]> countAndSumXpBySubjectForUser(@Param("userId") Long userId);
+
+	@Query("""
+			SELECT s FROM UserMcqSolve s
+			JOIN FETCH s.question q
+			JOIN FETCH q.subject sub
+			WHERE s.user.id = :userId
+			ORDER BY s.solvedAt DESC, s.id DESC
+			""")
+	java.util.List<UserMcqSolve> findAllWithDetailsForUser(@Param("userId") Long userId);
 }

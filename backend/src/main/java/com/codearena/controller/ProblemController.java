@@ -32,24 +32,31 @@ public class ProblemController {
 			@RequestParam(required = false) String prep,
 			@RequestParam(required = false) String pattern,
 			@RequestParam(required = false) Integer semester,
-			@RequestParam(required = false) String subjectCode
+			@RequestParam(required = false) String subjectCode,
+			@RequestParam(required = false) Integer unit
 	) {
 		boolean hasTopic = topicSlug != null && !topicSlug.isBlank();
 		boolean hasPrep = prep != null && !prep.isBlank();
 		boolean hasStage21 = (pattern != null && !pattern.isBlank())
 				|| semester != null
 				|| (subjectCode != null && !subjectCode.isBlank());
-		if (!hasTopic && !hasPrep && !hasStage21) {
+		boolean hasUnit = unit != null;
+		if (!hasTopic && !hasPrep && !hasStage21 && !hasUnit) {
 			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty));
 		}
-		if (!hasPrep && !hasStage21) {
+		if (!hasPrep && !hasStage21 && !hasUnit) {
 			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty, topicSlug));
 		}
-		if (!hasStage21) {
+		if (!hasStage21 && !hasUnit) {
 			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(slug, difficulty, topicSlug, prep));
 		}
+		if (!hasUnit) {
+			return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(
+					slug, difficulty, topicSlug, prep, pattern, semester, subjectCode
+			));
+		}
 		return ResponseEntity.ok(problemService.getPublishedProblemsBySubject(
-				slug, difficulty, topicSlug, prep, pattern, semester, subjectCode
+				slug, difficulty, topicSlug, prep, pattern, semester, subjectCode, unit
 		));
 	}
 

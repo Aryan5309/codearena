@@ -27,4 +27,22 @@ public interface UserSqlSolveRepository extends JpaRepository<UserSqlSolve, Long
 
 	@Query("SELECT COALESCE(SUM(s.xpAwarded), 0) FROM UserSqlSolve s WHERE s.user.id = :userId")
 	int sumXpAwardedByUserId(@Param("userId") Long userId);
+
+	@Query("""
+			SELECT c.subject.id, COUNT(s), COALESCE(SUM(s.xpAwarded), 0)
+			FROM UserSqlSolve s
+			JOIN s.challenge c
+			WHERE s.user.id = :userId
+			GROUP BY c.subject.id
+			""")
+	java.util.List<Object[]> countAndSumXpBySubjectForUser(@Param("userId") Long userId);
+
+	@Query("""
+			SELECT s FROM UserSqlSolve s
+			JOIN FETCH s.challenge c
+			JOIN FETCH c.subject sub
+			WHERE s.user.id = :userId
+			ORDER BY s.solvedAt DESC, s.id DESC
+			""")
+	java.util.List<UserSqlSolve> findAllWithDetailsForUser(@Param("userId") Long userId);
 }

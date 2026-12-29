@@ -1,12 +1,13 @@
 import { useRef, useState } from 'react';
 import { AlertTriangle } from 'lucide-react';
 import CodeEditor from '../editor/CodeEditor';
+import DiagnosticsPanel from '../editor/DiagnosticsPanel';
 import EditorToolbar from '../editor/EditorToolbar';
 import StarterCodeGuide from '../editor/StarterCodeGuide';
 
 /**
  * Problem-aware coding editor pane composing shared EditorToolbar, StarterCodeGuide,
- * and centralized CodeMirror 6 CodeEditor.
+ * centralized CodeMirror 6 CodeEditor, and real-time Problems/Diagnostics panel.
  */
 export default function CodeEditorPane({
   config,
@@ -18,6 +19,9 @@ export default function CodeEditorPane({
   onClearCode,
   onSaveDraft,
   onRunCode,
+  canRun = false,
+  diagnosticsState = null,
+  gateState = null,
   isDirty = false,
   lastSavedAt = null,
   hasTemplateUpdate = false,
@@ -109,7 +113,7 @@ export default function CodeEditorPane({
 
       {guideOpen && <StarterCodeGuide config={config} subjectSlug={subjectSlug} defaultOpen />}
 
-      <div className="flex min-h-[240px] flex-1 flex-col overflow-hidden lg:min-h-[360px]">
+      <div className="flex min-h-[240px] flex-1 flex-col overflow-hidden lg:min-h-[300px]">
         <CodeEditor
           ref={editorRef}
           value={code}
@@ -119,14 +123,24 @@ export default function CodeEditorPane({
           wordWrap={prefs.wordWrap}
           lineNumbers={prefs.lineNumbers}
           theme={prefs.theme}
-          minHeight="320px"
+          minHeight="280px"
           ariaLabel={`${config.languageLabel} code editor`}
           mobileQuickKeys={config.mobileQuickKeys}
           onSave={onSaveDraft}
           onRun={onRunCode}
-          canRun={config.canRun}
+          canRun={canRun}
+          diagnostics={diagnosticsState?.diagnostics || []}
+          engineLabel={diagnosticsState?.engineLabel || ''}
         />
       </div>
+
+      {diagnosticsState && (
+        <DiagnosticsPanel
+          diagnosticsState={diagnosticsState}
+          gateState={gateState}
+          onSelectDiagnostic={(item) => editorRef.current?.goToPosition(item.line, item.column)}
+        />
+      )}
     </div>
   );
 }

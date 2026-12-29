@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react';
 import { Loader2, Play, Send } from 'lucide-react';
 import { getLanguageConfig } from '../../utils/editorConfig';
 import CodeEditor from '../editor/CodeEditor';
+import DiagnosticsPanel from '../editor/DiagnosticsPanel';
 import EditorToolbar from '../editor/EditorToolbar';
 import StarterCodeGuide from '../editor/StarterCodeGuide';
 
@@ -19,6 +20,8 @@ export default function SqlEditorPane({
   onSubmit,
   busyAction = null,
   executionEnabled = false,
+  diagnosticsState = null,
+  gateState = null,
   isDirty = false,
   lastSavedAt = null,
   prefs,
@@ -52,6 +55,10 @@ export default function SqlEditorPane({
   };
 
   const isBusy = Boolean(busyAction);
+  const canRun = gateState ? gateState.canRun : executionEnabled && !isBusy;
+  const canSubmit = gateState ? gateState.canSubmit : executionEnabled && !isBusy;
+  const runTitle = gateState?.runBlockReason || 'Run query against sample tables (Ctrl+Enter)';
+  const submitTitle = gateState?.submitBlockReason || 'Submit query for full evaluation';
 
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[#E6E0D6] bg-white">
@@ -89,26 +96,35 @@ export default function SqlEditorPane({
           mobileQuickKeys={sqlConfig.mobileQuickKeys}
           onSave={onSaveDraft}
           onRun={onRun}
-          canRun={executionEnabled && !isBusy}
+          canRun={canRun}
+          diagnostics={diagnosticsState?.diagnostics || []}
+          engineLabel={diagnosticsState?.engineLabel || ''}
         />
       </div>
+
+      {diagnosticsState && (
+        <DiagnosticsPanel
+          diagnosticsState={diagnosticsState}
+          gateState={gateState}
+          compact
+          onSelectDiagnostic={(item) => editorRef.current?.goToPosition(item.line, item.column)}
+        />
+      )}
 
       {/* Honest Action Footer */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E6E0D6] bg-[#FDFBF7] px-3 py-2.5 sm:px-4">
         <span className="text-[11px] text-[#57534E]">
-          {executionEnabled
-            ? 'Queries execute server-side inside an isolated SQL sandbox.'
-            : 'SQL execution is disabled in this environment — drafts save locally.'}
+          {gateState?.validationBlocked
+            ? gateState.runBlockReason
+            : executionEnabled
+              ? 'Queries execute server-side inside an isolated SQL sandbox.'
+              : 'SQL execution is disabled in this environment — drafts save locally.'}
         </span>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            disabled={isBusy || !executionEnabled}
-            title={
-              executionEnabled
-                ? 'Run query against sample tables (Ctrl+Enter)'
-                : 'SQL execution sandbox is currently disabled'
-            }
+            disabled={!canRun}
+            title={runTitle}
             onClick={onRun}
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[#E6E0D6] bg-white px-4 py-1.5 text-xs font-semibold text-[#18181B] transition-colors hover:border-[#18181B] disabled:cursor-not-allowed disabled:opacity-50"
           >
@@ -121,12 +137,8 @@ export default function SqlEditorPane({
           </button>
           <button
             type="button"
-            disabled={isBusy || !executionEnabled}
-            title={
-              executionEnabled
-                ? 'Submit query for full evaluation'
-                : 'SQL execution sandbox is currently disabled'
-            }
+            disabled={!canSubmit}
+            title={submitTitle}
             onClick={onSubmit}
             className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#D95D24] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#C2410C] disabled:cursor-not-allowed disabled:opacity-50"
           >

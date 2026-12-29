@@ -45,6 +45,7 @@ public class RateLimitProperties {
 	private EndpointLimit mcqSubmit = new EndpointLimit(30, 30, 60);
 	private EndpointLimit mcqAttemptCreate = new EndpointLimit(15, 15, 60);
 	private EndpointLimit mcqAttemptSubmit = new EndpointLimit(20, 20, 60);
+	private EndpointLimit diagnosticsJava = new EndpointLimit(30, 30, 60);
 
 	@PostConstruct
 	public void validate() {
@@ -82,6 +83,7 @@ public class RateLimitProperties {
 		validateEndpoint("mcq-submit", mcqSubmit);
 		validateEndpoint("mcq-attempt-create", mcqAttemptCreate);
 		validateEndpoint("mcq-attempt-submit", mcqAttemptSubmit);
+		validateEndpoint("diagnostics-java", diagnosticsJava);
 	}
 
 	private void validateEndpoint(String name, EndpointLimit limit) {
@@ -229,6 +231,14 @@ public class RateLimitProperties {
 
 	public void setMcqAttemptSubmit(EndpointLimit mcqAttemptSubmit) {
 		this.mcqAttemptSubmit = mcqAttemptSubmit;
+	}
+
+	public EndpointLimit getDiagnosticsJava() {
+		return diagnosticsJava;
+	}
+
+	public void setDiagnosticsJava(EndpointLimit diagnosticsJava) {
+		this.diagnosticsJava = diagnosticsJava;
 	}
 
 	public EndpointLimit getRun() {

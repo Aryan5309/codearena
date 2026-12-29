@@ -1,0 +1,1373 @@
+[
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-01",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-thread-subclass-sum-chunks",
+    "title": "Parallel Range Aggregator by Extending `Thread`",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 5,
+    "syllabusTopic": "Thread Creation (`Thread` Class)",
+    "syllabusSubtopic": "Extending `Thread`, Overriding `run()`, `start()` & `join()`",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Thread Creation (`Thread` Class) - Extending `Thread`, Overriding `run()`, `start()` & `join()`",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Disjoint-Slice Parallel Aggregation",
+    "interviewPatterns": [
+      "Divide & Conquer",
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "thread-class",
+      "join",
+      "deterministic"
+    ],
+    "hints": [
+      "Compute `chunkSize = n / k + (id < n % k ? 1 : 0)` and stop when `lo >= n`.",
+      "Store `long sum`, `int min`, `int max`, `int even` as fields inside each `RangeWorker`.",
+      "Start all workers in one loop, then `join()` all workers in a second loop so they actually run concurrently!"
+    ],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n + k)",
+    "approachSummary": "Subclass `Thread` as `RangeWorker`, assign each worker a disjoint `[lo, hi)` slice, call `start()` on all workers, `join()` every worker, and merge partial sum/min/max/evenCount deterministically.",
+    "statement": "Divide an integer array of length `n` across `k` worker threads built by **extending `java.lang.Thread`** (`class RangeWorker extends Thread`).\n\nPartitioning rule: split `n` into `k` contiguous chunks as evenly as possible (first `n % k` chunks receive `n / k + 1` elements; remaining chunks receive `n / k` elements; skip empty workers if `k > n`). Each worker computes strictly its own slice's `sum`, `min`, `max`, and `evenCount` inside `run()` — no shared mutable writes, so zero race conditions!\n\nAfter calling `start()` on every active worker and `join()` on every active worker, print:\n- One line per active worker ordered by worker ID `0..m-1`: `W<id> [lo..hi]: SUM=<s> MIN=<mn> MAX=<mx> EVEN=<e>` (inclusive indices)\n- Final merged line: `TOTAL: WORKERS=<m> SUM=<s> MIN=<mn> MAX=<mx> EVEN=<e>`",
+    "constraintsText": "1 <= n <= 50000; 1 <= k <= 16; -10^6 <= arr[i] <= 10^6.",
+    "inputFormat": "Line 1: integers n and k.\nLine 2: n space-separated integers.",
+    "outputFormat": "Per-worker lines ordered by worker ID, plus final `TOTAL:` line.",
+    "sampleInput": "7 3\n1 2 3 4 5 6 7",
+    "sampleOutput": "W0 [0..2]: SUM=6 MIN=1 MAX=3 EVEN=1\nW1 [3..4]: SUM=9 MIN=4 MAX=5 EVEN=1\nW2 [5..6]: SUM=13 MIN=6 MAX=7 EVEN=1\nTOTAL: WORKERS=3 SUM=28 MIN=1 MAX=7 EVEN=3",
+    "sampleExplanations": [
+      "With n=7 and k=3, sizes are 3, 2, 2: slices [0..2], [3..4], [5..6]; joining before printing guarantees deterministic output regardless of OS scheduling.",
+      "When k > n (e.g., n=2, k=5), only 2 active workers are spawned for [0..0] and [1..1]."
+    ],
+    "explanation": "Always invoke `worker.start()` (not `worker.run()`!) to launch a new OS thread, and call `worker.join()` before reading partial results so Java's happens-before memory visibility guarantee makes all worker writes visible to `main`.",
+    "edgeCases": [
+      "k > n spawns only n active workers",
+      "k = 1 single worker",
+      "n = 1 single element",
+      "All negative values (min/max initialization)",
+      "Even count with negative even numbers and 0"
+    ],
+    "xpReward": 10,
+    "displayOrder": 76,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class RangeWorker extends Thread {\n        final int id, lo, hi;\n        final int[] arr;\n        long sum = 0;\n        int min = Integer.MAX_VALUE;\n        int max = Integer.MIN_VALUE;\n        int even = 0;\n\n        RangeWorker(int id, int[] arr, int lo, int hi) {\n            super(\"range-worker-\" + id);\n            this.id = id;\n            this.arr = arr;\n            this.lo = lo;\n            this.hi = hi;\n        }\n\n        @Override\n        public void run() {\n            for (int i = lo; i <= hi; i++) {\n                int v = arr[i];\n                sum += v;\n                if (v < min) min = v;\n                if (v > max) max = v;\n                if ((v & 1) == 0) even++;\n            }\n        }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n\n        int active = Math.min(n, k);\n        int base = n / active;\n        int rem = n % active;\n        List<RangeWorker> workers = new ArrayList<>(active);\n        int cur = 0;\n        for (int id = 0; id < active; id++) {\n            int size = base + (id < rem ? 1 : 0);\n            workers.add(new RangeWorker(id, arr, cur, cur + size - 1));\n            cur += size;\n        }\n        for (RangeWorker w : workers) w.start();\n        for (RangeWorker w : workers) w.join();\n\n        long totSum = 0;\n        int totMin = Integer.MAX_VALUE, totMax = Integer.MIN_VALUE, totEven = 0;\n        StringBuilder sb = new StringBuilder();\n        for (RangeWorker w : workers) {\n            totSum += w.sum;\n            if (w.min < totMin) totMin = w.min;\n            if (w.max > totMax) totMax = w.max;\n            totEven += w.even;\n            sb.append(\"W\").append(w.id).append(\" [\").append(w.lo).append(\"..\").append(w.hi).append(\"]: \")\n              .append(\"SUM=\").append(w.sum).append(\" MIN=\").append(w.min)\n              .append(\" MAX=\").append(w.max).append(\" EVEN=\").append(w.even).append('\\n');\n        }\n        sb.append(\"TOTAL: WORKERS=\").append(active)\n          .append(\" SUM=\").append(totSum).append(\" MIN=\").append(totMin)\n          .append(\" MAX=\").append(totMax).append(\" EVEN=\").append(totEven).append('\\n');\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class RangeWorker extends Thread {\n        final int id, lo, hi;\n        final int[] arr;\n        long sum = 0;\n        int min = Integer.MAX_VALUE;\n        int max = Integer.MIN_VALUE;\n        int even = 0;\n\n        RangeWorker(int id, int[] arr, int lo, int hi) {\n            super(\"range-worker-\" + id);\n            this.id = id;\n            this.arr = arr;\n            this.lo = lo;\n            this.hi = hi;\n        }\n\n        @Override\n        public void run() {\n            for (int i = lo; i <= hi; i++) {\n                int v = arr[i];\n                sum += v;\n                if (v < min) min = v;\n                if (v > max) max = v;\n                if ((v & 1) == 0) even++;\n            }\n        }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), k = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n\n        int active = Math.min(n, k);\n        int base = n / active;\n        int rem = n % active;\n        List<RangeWorker> workers = new ArrayList<>(active);\n        int cur = 0;\n        for (int id = 0; id < active; id++) {\n            int size = base + (id < rem ? 1 : 0);\n            workers.add(new RangeWorker(id, arr, cur, cur + size - 1));\n            cur += size;\n        }\n        for (RangeWorker w : workers) w.start();\n        for (RangeWorker w : workers) w.join();\n\n        long totSum = 0;\n        int totMin = Integer.MAX_VALUE, totMax = Integer.MIN_VALUE, totEven = 0;\n        StringBuilder sb = new StringBuilder();\n        for (RangeWorker w : workers) {\n            totSum += w.sum;\n            if (w.min < totMin) totMin = w.min;\n            if (w.max > totMax) totMax = w.max;\n            totEven += w.even;\n            sb.append(\"W\").append(w.id).append(\" [\").append(w.lo).append(\"..\").append(w.hi).append(\"]: \")\n              .append(\"SUM=\").append(w.sum).append(\" MIN=\").append(w.min)\n              .append(\" MAX=\").append(w.max).append(\" EVEN=\").append(w.even).append('\\n');\n        }\n        sb.append(\"TOTAL: WORKERS=\").append(active)\n          .append(\" SUM=\").append(totSum).append(\" MIN=\").append(totMin)\n          .append(\" MAX=\").append(totMax).append(\" EVEN=\").append(totEven).append('\\n');\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7 3\n1 2 3 4 5 6 7",
+        "expectedOutput": "W0 [0..2]: SUM=6 MIN=1 MAX=3 EVEN=1\nW1 [3..4]: SUM=9 MIN=4 MAX=5 EVEN=1\nW2 [5..6]: SUM=13 MIN=6 MAX=7 EVEN=1\nTOTAL: WORKERS=3 SUM=28 MIN=1 MAX=7 EVEN=3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 5\n-4 9",
+        "expectedOutput": "W0 [0..0]: SUM=-4 MIN=-4 MAX=-4 EVEN=1\nW1 [1..1]: SUM=9 MIN=9 MAX=9 EVEN=0\nTOTAL: WORKERS=2 SUM=5 MIN=-4 MAX=9 EVEN=1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n0",
+        "expectedOutput": "W0 [0..0]: SUM=0 MIN=0 MAX=0 EVEN=1\nTOTAL: WORKERS=1 SUM=0 MIN=0 MAX=0 EVEN=1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6 2\n-10 -20 -30 -5 -15 -25",
+        "expectedOutput": "W0 [0..2]: SUM=-60 MIN=-30 MAX=-10 EVEN=3\nW1 [3..5]: SUM=-45 MIN=-25 MAX=-5 EVEN=0\nTOTAL: WORKERS=2 SUM=-105 MIN=-30 MAX=-5 EVEN=3",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "8 4\n10 11 12 13 14 15 16 17",
+        "expectedOutput": "W0 [0..1]: SUM=21 MIN=10 MAX=11 EVEN=1\nW1 [2..3]: SUM=25 MIN=12 MAX=13 EVEN=1\nW2 [4..5]: SUM=29 MIN=14 MAX=15 EVEN=1\nW3 [6..7]: SUM=33 MIN=16 MAX=17 EVEN=1\nTOTAL: WORKERS=4 SUM=108 MIN=10 MAX=17 EVEN=4",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "10 3\n1000000 1000000 1000000 -1000000 0 2 3 5 8 13",
+        "expectedOutput": "W0 [0..3]: SUM=2000000 MIN=-1000000 MAX=1000000 EVEN=4\nW1 [4..6]: SUM=5 MIN=0 MAX=3 EVEN=2\nW2 [7..9]: SUM=26 MIN=5 MAX=13 EVEN=1\nTOTAL: WORKERS=3 SUM=2000031 MIN=-1000000 MAX=1000000 EVEN=7",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 1\n9 7 5 3 1",
+        "expectedOutput": "W0 [0..4]: SUM=25 MIN=1 MAX=9 EVEN=0\nTOTAL: WORKERS=1 SUM=25 MIN=1 MAX=9 EVEN=0",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "9 4\n2 4 6 8 10 12 14 16 18",
+        "expectedOutput": "W0 [0..2]: SUM=12 MIN=2 MAX=6 EVEN=3\nW1 [3..4]: SUM=18 MIN=8 MAX=10 EVEN=2\nW2 [5..6]: SUM=26 MIN=12 MAX=14 EVEN=2\nW3 [7..8]: SUM=34 MIN=16 MAX=18 EVEN=2\nTOTAL: WORKERS=4 SUM=90 MIN=2 MAX=18 EVEN=9",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-02",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-runnable-task-dispatcher",
+    "title": "Multi-Task Pipeline Using `Runnable` Interface",
+    "subjectSlug": "java",
+    "topicSlug": "interfaces",
+    "unitNumber": 5,
+    "syllabusTopic": "Thread Creation (`Runnable` Interface)",
+    "syllabusSubtopic": "Implementing `Runnable` & Named Worker Threads",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Thread Creation (`Runnable` Interface) - Implementing `Runnable` & Named Worker Threads",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Decoupled Task Submission With `Runnable`",
+    "interviewPatterns": [
+      "Strings",
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "runnable",
+      "thread-name",
+      "join"
+    ],
+    "hints": [
+      "Declare `static class AnalysisTask implements Runnable` and store `String threadName` and `int result` fields.",
+      "Inside `run()`, record `this.threadName = Thread.currentThread().getName();`.",
+      "Start all threads first, then call `t.join()` on each before printing."
+    ],
+    "timeComplexity": "O(T * L)",
+    "spaceComplexity": "O(T)",
+    "approachSummary": "Define `class AnalysisTask implements Runnable` keeping task logic decoupled from `Thread`, run each inside `new Thread(task, \"worker-\" + id)`, `join()` all threads, and print ordered by task ID.",
+    "statement": "Build a task dispatcher using the **`Runnable` interface** (preferred over extending `Thread` when your class should remain free to extend another class).\n\nGiven `m` tasks, execute each inside its own named thread `new Thread(task, \"worker-\" + i)` (1-based `i`), `join()` all threads, and print results strictly ordered `1..m`:\n- `WORD_COUNT <text>`: counts whitespace-separated words.\n- `PRIME_COUNT <a b>`: counts prime integers in inclusive `[a, b]`.\n- `PALINDROME_COUNT <text>`: counts case-insensitive words that are palindromes (length >= 1).\n- `DIGIT_SUM <text>`: sums all ASCII digits `'0'..'9'` inside `<text>`.\n\nEach `Runnable` must capture `Thread.currentThread().getName()` inside `run()` so output verifies execution occurred on the assigned worker thread.",
+    "constraintsText": "1 <= m <= 20; 0 <= a <= b <= 50000; text length <= 200.",
+    "inputFormat": "Line 1: integer m.\nNext m lines: `<TASK_TYPE> <payload>`.",
+    "outputFormat": "m lines ordered `1..m`: `[worker-<i>] <TASK_TYPE>=<result>`.",
+    "sampleInput": "3\nWORD_COUNT Java OOP BEU\nPRIME_COUNT 1 10\nPALINDROME_COUNT Madam level code RaceCar",
+    "sampleOutput": "[worker-1] WORD_COUNT=3\n[worker-2] PRIME_COUNT=4\n[worker-3] PALINDROME_COUNT=3",
+    "sampleExplanations": [
+      "Every task runs on its own Thread(\"worker-i\") via Runnable; joining all threads ensures outputs print deterministically in task order 1..m.",
+      "Implementing Runnable separates *what* work runs from *how* a Thread executes it."
+    ],
+    "explanation": "Implementing `Runnable` follows composition over inheritance, avoids Java's single-inheritance limitation, and matches modern `ExecutorService` / `ThreadFactory` APIs.",
+    "edgeCases": [
+      "PRIME_COUNT with a=0, b=1 (returns 0)",
+      "PALINDROME_COUNT case-insensitive",
+      "Empty or digit-free text in DIGIT_SUM",
+      "Order preserved strictly 1..m regardless of task speed"
+    ],
+    "xpReward": 10,
+    "displayOrder": 77,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    static boolean isPrime(int x) {\n        if (x < 2) return false;\n        if (x == 2) return true;\n        if (x % 2 == 0) return false;\n        for (int d = 3; d * d <= x; d += 2) {\n            if (x % d == 0) return false;\n        }\n        return true;\n    }\n\n    static boolean isPalindrome(String s) {\n        String lo = s.toLowerCase(Locale.ROOT);\n        int l = 0, r = lo.length() - 1;\n        while (l < r) {\n            if (lo.charAt(l++) != lo.charAt(r--)) return false;\n        }\n        return !lo.isEmpty();\n    }\n\n    static class AnalysisTask implements Runnable {\n        final String type;\n        final String payload;\n        volatile String threadName;\n        volatile int result;\n\n        AnalysisTask(String type, String payload) {\n            this.type = type;\n            this.payload = payload;\n        }\n\n        @Override\n        public void run() {\n            this.threadName = Thread.currentThread().getName();\n            switch (type) {\n                case \"WORD_COUNT\": {\n                    String t = payload.trim();\n                    result = t.isEmpty() ? 0 : t.split(\"\\s+\").length;\n                    break;\n                }\n                case \"PRIME_COUNT\": {\n                    String[] p = payload.trim().split(\"\\s+\");\n                    int a = Integer.parseInt(p[0]), b = Integer.parseInt(p[1]);\n                    int cnt = 0;\n                    for (int x = a; x <= b; x++) if (isPrime(x)) cnt++;\n                    result = cnt;\n                    break;\n                }\n                case \"PALINDROME_COUNT\": {\n                    String t = payload.trim();\n                    if (t.isEmpty()) { result = 0; break; }\n                    int cnt = 0;\n                    for (String w : t.split(\"\\s+\")) if (isPalindrome(w)) cnt++;\n                    result = cnt;\n                    break;\n                }\n                case \"DIGIT_SUM\": {\n                    int sum = 0;\n                    for (int i = 0; i < payload.length(); i++) {\n                        char c = payload.charAt(i);\n                        if (c >= '0' && c <= '9') sum += c - '0';\n                    }\n                    result = sum;\n                    break;\n                }\n                default:\n                    result = 0;\n            }\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int m = Integer.parseInt(first.trim());\n        AnalysisTask[] tasks = new AnalysisTask[m];\n        Thread[] threads = new Thread[m];\n        for (int i = 0; i < m; i++) {\n            String line = br.readLine();\n            String[] parts = line.split(\" \", 2);\n            tasks[i] = new AnalysisTask(parts[0], parts.length > 1 ? parts[1] : \"\");\n            threads[i] = new Thread(tasks[i], \"worker-\" + (i + 1));\n        }\n        for (Thread t : threads) t.start();\n        for (Thread t : threads) t.join();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < m; i++) {\n            sb.append('[').append(tasks[i].threadName).append(\"] \")\n              .append(tasks[i].type).append('=').append(tasks[i].result).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    static boolean isPrime(int x) {\n        if (x < 2) return false;\n        if (x == 2) return true;\n        if (x % 2 == 0) return false;\n        for (int d = 3; d * d <= x; d += 2) {\n            if (x % d == 0) return false;\n        }\n        return true;\n    }\n\n    static boolean isPalindrome(String s) {\n        String lo = s.toLowerCase(Locale.ROOT);\n        int l = 0, r = lo.length() - 1;\n        while (l < r) {\n            if (lo.charAt(l++) != lo.charAt(r--)) return false;\n        }\n        return !lo.isEmpty();\n    }\n\n    static class AnalysisTask implements Runnable {\n        final String type;\n        final String payload;\n        volatile String threadName;\n        volatile int result;\n\n        AnalysisTask(String type, String payload) {\n            this.type = type;\n            this.payload = payload;\n        }\n\n        @Override\n        public void run() {\n            this.threadName = Thread.currentThread().getName();\n            switch (type) {\n                case \"WORD_COUNT\": {\n                    String t = payload.trim();\n                    result = t.isEmpty() ? 0 : t.split(\"\\s+\").length;\n                    break;\n                }\n                case \"PRIME_COUNT\": {\n                    String[] p = payload.trim().split(\"\\s+\");\n                    int a = Integer.parseInt(p[0]), b = Integer.parseInt(p[1]);\n                    int cnt = 0;\n                    for (int x = a; x <= b; x++) if (isPrime(x)) cnt++;\n                    result = cnt;\n                    break;\n                }\n                case \"PALINDROME_COUNT\": {\n                    String t = payload.trim();\n                    if (t.isEmpty()) { result = 0; break; }\n                    int cnt = 0;\n                    for (String w : t.split(\"\\s+\")) if (isPalindrome(w)) cnt++;\n                    result = cnt;\n                    break;\n                }\n                case \"DIGIT_SUM\": {\n                    int sum = 0;\n                    for (int i = 0; i < payload.length(); i++) {\n                        char c = payload.charAt(i);\n                        if (c >= '0' && c <= '9') sum += c - '0';\n                    }\n                    result = sum;\n                    break;\n                }\n                default:\n                    result = 0;\n            }\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int m = Integer.parseInt(first.trim());\n        AnalysisTask[] tasks = new AnalysisTask[m];\n        Thread[] threads = new Thread[m];\n        for (int i = 0; i < m; i++) {\n            String line = br.readLine();\n            String[] parts = line.split(\" \", 2);\n            tasks[i] = new AnalysisTask(parts[0], parts.length > 1 ? parts[1] : \"\");\n            threads[i] = new Thread(tasks[i], \"worker-\" + (i + 1));\n        }\n        for (Thread t : threads) t.start();\n        for (Thread t : threads) t.join();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < m; i++) {\n            sb.append('[').append(tasks[i].threadName).append(\"] \")\n              .append(tasks[i].type).append('=').append(tasks[i].result).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nWORD_COUNT Java OOP BEU\nPRIME_COUNT 1 10\nPALINDROME_COUNT Madam level code RaceCar",
+        "expectedOutput": "[worker-1] WORD_COUNT=3\n[worker-2] PRIME_COUNT=4\n[worker-3] PALINDROME_COUNT=3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nDIGIT_SUM BEU-105303-2026\nPRIME_COUNT 0 1",
+        "expectedOutput": "[worker-1] DIGIT_SUM=22\n[worker-2] PRIME_COUNT=0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nPRIME_COUNT 2 2\nDIGIT_SUM noDigitsHere",
+        "expectedOutput": "[worker-1] PRIME_COUNT=1\n[worker-2] DIGIT_SUM=0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nWORD_COUNT    single   \nPALINDROME_COUNT a b cc dd ef\nDIGIT_SUM 99999",
+        "expectedOutput": "[worker-1] WORD_COUNT=1\n[worker-2] PALINDROME_COUNT=4\n[worker-3] DIGIT_SUM=45",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\nPRIME_COUNT 1 100\nPRIME_COUNT 1 1000",
+        "expectedOutput": "[worker-1] PRIME_COUNT=25\n[worker-2] PRIME_COUNT=168",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\nPALINDROME_COUNT Java Python Cpp",
+        "expectedOutput": "[worker-1] PALINDROME_COUNT=0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nWORD_COUNT one two three four five\nDIGIT_SUM 0 1 2 3 4 5\nPRIME_COUNT 100 120",
+        "expectedOutput": "[worker-1] WORD_COUNT=5\n[worker-2] DIGIT_SUM=15\n[worker-3] PRIME_COUNT=5",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\nPALINDROME_COUNT Noon civic radar stats rotor\nPRIME_COUNT 10 50",
+        "expectedOutput": "[worker-1] PALINDROME_COUNT=5\n[worker-2] PRIME_COUNT=11",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-03",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-thread-priority-validator",
+    "title": "Thread Priority Clamping and Dispatch Queue",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 5,
+    "syllabusTopic": "Thread Priorities",
+    "syllabusSubtopic": "`MIN_PRIORITY (1)`, `NORM_PRIORITY (5)`, `MAX_PRIORITY (10)`",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Thread Priorities - `MIN_PRIORITY (1)`, `NORM_PRIORITY (5)`, `MAX_PRIORITY (10)`",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Validated Priority-Then-FIFO Dispatch Model",
+    "interviewPatterns": [
+      "Heaps"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "thread-priority",
+      "deterministic",
+      "queue"
+    ],
+    "hints": [
+      "Call `t.setPriority(prio)` on a real `Thread` instance inside `try { ... } catch (IllegalArgumentException e)`.",
+      "Keep an insertion counter `seq` per task and sort by `priority DESC, seq ASC` on dispatch.",
+      "Don't forget `UPDATE` leaves `seq` unchanged so tie-breaking stays stable."
+    ],
+    "timeComplexity": "O(Q log Q)",
+    "spaceComplexity": "O(Q)",
+    "approachSummary": "Validate priorities strictly against `[Thread.MIN_PRIORITY, Thread.MAX_PRIORITY]` (`1..10`), configure actual `Thread.setPriority(...)` metadata (catching `IllegalArgumentException` when out-of-range), and simulate deterministic highest-priority-then-FIFO dispatch.",
+    "statement": "Java thread priorities range from **`Thread.MIN_PRIORITY` (1)** to **`Thread.MAX_PRIORITY` (10)** (default **`Thread.NORM_PRIORITY` (5)**); passing anything outside `[1, 10]` to `Thread.setPriority()` throws `IllegalArgumentException`.\n\n*(Note: Real OS schedulers treat Java thread priorities only as hints. To ensure 100% deterministic evaluation, this problem validates priorities using real `Thread` objects and then drains tasks in strict **highest priority first, FIFO on ties** order.)*\n\nCommands:\n- `ADD name priority`: creates a `Thread(name)`, calls `t.setPriority(priority)` inside `try-catch(IllegalArgumentException)`. Prints `ADDED <name> PRIO=<p>` or `INVALID_PRIORITY`.\n- `ADD_DEFAULT name`: creates a `Thread(name)` keeping default `NORM_PRIORITY` (5). Prints `ADDED <name> PRIO=5`.\n- `UPDATE name newPriority`: updates an existing queued thread's priority (prints `UPDATED <name> PRIO=<p>`, `INVALID_PRIORITY`, or `NOT_FOUND`).\n- `DISPATCH_NEXT`: removes and prints the highest-priority task (FIFO tie-break by original insertion sequence): `DISPATCHED <name> PRIO=<p>` or `EMPTY`.\n- `DISPATCH_ALL`: drains all remaining tasks in priority-FIFO order (or `EMPTY`).",
+    "constraintsText": "1 <= q <= 200; priority can be any 32-bit int.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One status line per command (multiple for `DISPATCH_ALL`).",
+    "sampleInput": "6\nADD T1 3\nADD_DEFAULT T2\nADD T3 10\nADD T4 11\nADD T5 0\nDISPATCH_ALL",
+    "sampleOutput": "ADDED T1 PRIO=3\nADDED T2 PRIO=5\nADDED T3 PRIO=10\nINVALID_PRIORITY\nINVALID_PRIORITY\nDISPATCHED T3 PRIO=10\nDISPATCHED T2 PRIO=5\nDISPATCHED T1 PRIO=3",
+    "sampleExplanations": [
+      "Passing 0 or 11 to setPriority throws IllegalArgumentException (INVALID_PRIORITY); ADD_DEFAULT uses Thread.NORM_PRIORITY = 5.",
+      "DISPATCH_ALL breaks ties strictly by original insertion order (FIFO)."
+    ],
+    "explanation": "Never rely on OS thread priority preemption for program correctness — Java's specification explicitly marks priorities as scheduler hints. Validating `[1, 10]` prevents runtime `IllegalArgumentException` crashes.",
+    "edgeCases": [
+      "Priority 0 and 11 rejected",
+      "Negative priority rejected",
+      "Priority updated dynamically keeps original FIFO tie-break seq",
+      "DISPATCH_NEXT on empty queue prints EMPTY"
+    ],
+    "xpReward": 10,
+    "displayOrder": 78,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class Job {\n        final String name;\n        final int seq;\n        final Thread thread;\n\n        Job(String name, int seq, Thread thread) {\n            this.name = name;\n            this.seq = seq;\n            this.thread = thread;\n        }\n        int prio() { return thread.getPriority(); }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        List<Job> jobs = new ArrayList<>();\n        int nextSeq = 0;\n        StringBuilder sb = new StringBuilder();\n\n        Comparator<Job> cmp = (a, b) -> {\n            int c = Integer.compare(b.prio(), a.prio());\n            return c != 0 ? c : Integer.compare(a.seq, b.seq);\n        };\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\" -> {\n                    String name = sc.next();\n                    int p = sc.nextInt();\n                    Thread t = new Thread(name);\n                    try {\n                        t.setPriority(p);\n                        jobs.add(new Job(name, nextSeq++, t));\n                        sb.append(\"ADDED \").append(name).append(\" PRIO=\").append(t.getPriority()).append('\\n');\n                    } catch (IllegalArgumentException ex) {\n                        sb.append(\"INVALID_PRIORITY\\n\");\n                    }\n                }\n                case \"ADD_DEFAULT\" -> {\n                    String name = sc.next();\n                    Thread t = new Thread(name);\n                    jobs.add(new Job(name, nextSeq++, t));\n                    sb.append(\"ADDED \").append(name).append(\" PRIO=\").append(t.getPriority()).append('\\n');\n                }\n                case \"UPDATE\" -> {\n                    String name = sc.next();\n                    int np = sc.nextInt();\n                    Job found = null;\n                    for (Job j : jobs) { if (j.name.equals(name)) { found = j; break; } }\n                    if (found == null) sb.append(\"NOT_FOUND\\n\");\n                    else {\n                        try {\n                            found.thread.setPriority(np);\n                            sb.append(\"UPDATED \").append(name).append(\" PRIO=\").append(found.prio()).append('\\n');\n                        } catch (IllegalArgumentException ex) {\n                            sb.append(\"INVALID_PRIORITY\\n\");\n                        }\n                    }\n                }\n                case \"DISPATCH_NEXT\" -> {\n                    if (jobs.isEmpty()) sb.append(\"EMPTY\\n\");\n                    else {\n                        jobs.sort(cmp);\n                        Job j = jobs.remove(0);\n                        sb.append(\"DISPATCHED \").append(j.name).append(\" PRIO=\").append(j.prio()).append('\\n');\n                    }\n                }\n                case \"DISPATCH_ALL\" -> {\n                    if (jobs.isEmpty()) sb.append(\"EMPTY\\n\");\n                    else {\n                        jobs.sort(cmp);\n                        for (Job j : jobs) {\n                            sb.append(\"DISPATCHED \").append(j.name).append(\" PRIO=\").append(j.prio()).append('\\n');\n                        }\n                        jobs.clear();\n                    }\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class Job {\n        final String name;\n        final int seq;\n        final Thread thread;\n\n        Job(String name, int seq, Thread thread) {\n            this.name = name;\n            this.seq = seq;\n            this.thread = thread;\n        }\n        int prio() { return thread.getPriority(); }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        List<Job> jobs = new ArrayList<>();\n        int nextSeq = 0;\n        StringBuilder sb = new StringBuilder();\n\n        Comparator<Job> cmp = (a, b) -> {\n            int c = Integer.compare(b.prio(), a.prio());\n            return c != 0 ? c : Integer.compare(a.seq, b.seq);\n        };\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\" -> {\n                    String name = sc.next();\n                    int p = sc.nextInt();\n                    Thread t = new Thread(name);\n                    try {\n                        t.setPriority(p);\n                        jobs.add(new Job(name, nextSeq++, t));\n                        sb.append(\"ADDED \").append(name).append(\" PRIO=\").append(t.getPriority()).append('\\n');\n                    } catch (IllegalArgumentException ex) {\n                        sb.append(\"INVALID_PRIORITY\\n\");\n                    }\n                }\n                case \"ADD_DEFAULT\" -> {\n                    String name = sc.next();\n                    Thread t = new Thread(name);\n                    jobs.add(new Job(name, nextSeq++, t));\n                    sb.append(\"ADDED \").append(name).append(\" PRIO=\").append(t.getPriority()).append('\\n');\n                }\n                case \"UPDATE\" -> {\n                    String name = sc.next();\n                    int np = sc.nextInt();\n                    Job found = null;\n                    for (Job j : jobs) { if (j.name.equals(name)) { found = j; break; } }\n                    if (found == null) sb.append(\"NOT_FOUND\\n\");\n                    else {\n                        try {\n                            found.thread.setPriority(np);\n                            sb.append(\"UPDATED \").append(name).append(\" PRIO=\").append(found.prio()).append('\\n');\n                        } catch (IllegalArgumentException ex) {\n                            sb.append(\"INVALID_PRIORITY\\n\");\n                        }\n                    }\n                }\n                case \"DISPATCH_NEXT\" -> {\n                    if (jobs.isEmpty()) sb.append(\"EMPTY\\n\");\n                    else {\n                        jobs.sort(cmp);\n                        Job j = jobs.remove(0);\n                        sb.append(\"DISPATCHED \").append(j.name).append(\" PRIO=\").append(j.prio()).append('\\n');\n                    }\n                }\n                case \"DISPATCH_ALL\" -> {\n                    if (jobs.isEmpty()) sb.append(\"EMPTY\\n\");\n                    else {\n                        jobs.sort(cmp);\n                        for (Job j : jobs) {\n                            sb.append(\"DISPATCHED \").append(j.name).append(\" PRIO=\").append(j.prio()).append('\\n');\n                        }\n                        jobs.clear();\n                    }\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\nADD T1 3\nADD_DEFAULT T2\nADD T3 10\nADD T4 11\nADD T5 0\nDISPATCH_ALL",
+        "expectedOutput": "ADDED T1 PRIO=3\nADDED T2 PRIO=5\nADDED T3 PRIO=10\nINVALID_PRIORITY\nINVALID_PRIORITY\nDISPATCHED T3 PRIO=10\nDISPATCHED T2 PRIO=5\nDISPATCHED T1 PRIO=3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "6\nADD A 5\nADD B 5\nADD C 1\nUPDATE C 5\nDISPATCH_NEXT\nDISPATCH_ALL",
+        "expectedOutput": "ADDED A PRIO=5\nADDED B PRIO=5\nADDED C PRIO=1\nUPDATED C PRIO=5\nDISPATCHED A PRIO=5\nDISPATCHED B PRIO=5\nDISPATCHED C PRIO=5",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nDISPATCH_NEXT\nUPDATE Missing 5\nADD Bad -3",
+        "expectedOutput": "EMPTY\nNOT_FOUND\nINVALID_PRIORITY",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nADD X 1\nADD Y 10\nUPDATE X 10\nDISPATCH_ALL\nDISPATCH_ALL",
+        "expectedOutput": "ADDED X PRIO=1\nADDED Y PRIO=10\nUPDATED X PRIO=10\nDISPATCHED X PRIO=10\nDISPATCHED Y PRIO=10\nEMPTY",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nADD A 7\nUPDATE A 0\nUPDATE A 11\nUPDATE A 8\nDISPATCH_NEXT",
+        "expectedOutput": "ADDED A PRIO=7\nINVALID_PRIORITY\nINVALID_PRIORITY\nUPDATED A PRIO=8\nDISPATCHED A PRIO=8",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\nADD_DEFAULT D1\nADD_DEFAULT D2\nADD H 10\nADD L 1\nDISPATCH_ALL",
+        "expectedOutput": "ADDED D1 PRIO=5\nADDED D2 PRIO=5\nADDED H PRIO=10\nADDED L PRIO=1\nDISPATCHED H PRIO=10\nDISPATCHED D1 PRIO=5\nDISPATCHED D2 PRIO=5\nDISPATCHED L PRIO=1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "6\nADD P1 4\nADD P2 8\nADD P3 8\nUPDATE P2 2\nDISPATCH_NEXT\nDISPATCH_ALL",
+        "expectedOutput": "ADDED P1 PRIO=4\nADDED P2 PRIO=8\nADDED P3 PRIO=8\nUPDATED P2 PRIO=2\nDISPATCHED P3 PRIO=8\nDISPATCHED P1 PRIO=4\nDISPATCHED P2 PRIO=2",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "4\nADD Min 1\nADD Max 10\nADD Norm 5\nDISPATCH_ALL",
+        "expectedOutput": "ADDED Min PRIO=1\nADDED Max PRIO=10\nADDED Norm PRIO=5\nDISPATCHED Max PRIO=10\nDISPATCHED Norm PRIO=5\nDISPATCHED Min PRIO=1",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-04",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-thread-lifecycle-state-fsm",
+    "title": "JVM `Thread.State` Lifecycle Transition Verifier",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 5,
+    "syllabusTopic": "Thread Lifecycle",
+    "syllabusSubtopic": "6 JVM `Thread.State` Values & Legal Transitions",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Thread Lifecycle - 6 JVM `Thread.State` Values & Legal Transitions",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Deterministic `Thread.State` State Machine",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "thread-lifecycle",
+      "thread-state",
+      "fsm"
+    ],
+    "hints": [
+      "Use the real `java.lang.Thread.State` enum in your solution!",
+      "Check `event.equals(\"START\")` first: any state other than `NEW` yields `ERR_DOUBLE_START`.",
+      "Remember `NOTIFY` requires `WAITING -> BLOCKED`, followed by `LOCK_ACQUIRE` (`BLOCKED -> RUNNABLE`)."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(T)",
+    "approachSummary": "Track each thread's `Thread.State` (`NEW`, `RUNNABLE`, `BLOCKED`, `WAITING`, `TIMED_WAITING`, `TERMINATED`) against exact JVM transition rules, flagging illegal transitions like double `start()`.",
+    "statement": "Validate sequences of lifecycle events against the **6 exact Java `Thread.State` values**:\n`NEW`, `RUNNABLE`, `BLOCKED`, `WAITING`, `TIMED_WAITING`, `TERMINATED`.\n\nSupported Events (per thread `t`, starting in `NEW` on first `CREATE t`):\n- `START`: `NEW -> RUNNABLE` (from `TERMINATED` or any active state -> `ERR_DOUBLE_START` = `IllegalThreadStateException`!)\n- `SLEEP`: `RUNNABLE -> TIMED_WAITING` (else `ERR_INVALID_STATE`)\n- `WAKE`: `TIMED_WAITING -> RUNNABLE` (else `ERR_INVALID_STATE`)\n- `LOCK_CONTEND`: `RUNNABLE -> BLOCKED` (else `ERR_INVALID_STATE`)\n- `LOCK_ACQUIRE`: `BLOCKED -> RUNNABLE` (else `ERR_INVALID_STATE`)\n- `WAIT`: `RUNNABLE -> WAITING` (else `ERR_INVALID_STATE`)\n- `NOTIFY`: `WAITING -> BLOCKED` (note: in Java, `notify()` moves a thread to **`BLOCKED`** while it re-acquires the monitor before becoming `RUNNABLE`!)\n- `WAIT_TIMEOUT`: `TIMED_WAITING -> BLOCKED` (timed wait wakes to re-acquire monitor)\n- `FINISH`: `RUNNABLE -> TERMINATED` (else `ERR_INVALID_STATE`)\n- `STATE`: prints `<t>:<STATE>`.\n\nEvery valid transition prints `OK:<t>:<NEW_STATE>`; invalid ones leave state unchanged and print the error token.",
+    "constraintsText": "1 <= q <= 200.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: `CREATE <t>` or `<t> <EVENT>`.",
+    "outputFormat": "One output line per event (except `CREATE` which prints `OK:<t>:NEW`).",
+    "sampleInput": "7\nCREATE t1\nt1 START\nt1 WAIT\nt1 NOTIFY\nt1 LOCK_ACQUIRE\nt1 FINISH\nt1 START",
+    "sampleOutput": "OK:t1:NEW\nOK:t1:RUNNABLE\nOK:t1:WAITING\nOK:t1:BLOCKED\nOK:t1:RUNNABLE\nOK:t1:TERMINATED\nERR_DOUBLE_START",
+    "sampleExplanations": [
+      "In Java, a thread woken by notify() does NOT jump straight to RUNNABLE; it moves WAITING -> BLOCKED until it re-acquires the monitor lock (LOCK_ACQUIRE -> RUNNABLE).",
+      "Calling START on a TERMINATED or already-RUNNABLE thread raises ERR_DOUBLE_START (IllegalThreadStateException)."
+    ],
+    "explanation": "This exact 6-state machine matches `java.lang.Thread.State` and tests the classic BEU exam trap: `TERMINATED` threads can never be restarted, and `notify()` moves a waiting thread through `BLOCKED` to re-enter its `synchronized` block.",
+    "edgeCases": [
+      "Double start from RUNNABLE and from TERMINATED",
+      "NOTIFY transitions WAITING -> BLOCKED (not directly RUNNABLE!)",
+      "FINISH allowed only from RUNNABLE",
+      "Event on non-RUNNABLE thread rejected without corrupting state"
+    ],
+    "xpReward": 20,
+    "displayOrder": 79,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Thread.State> states = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String first = sc.next();\n            if (first.equals(\"CREATE\")) {\n                String t = sc.next();\n                states.put(t, Thread.State.NEW);\n                sb.append(\"OK:\").append(t).append(\":NEW\\n\");\n                continue;\n            }\n            String t = first;\n            String ev = sc.next();\n            Thread.State cur = states.get(t);\n            if (cur == null) {\n                sb.append(\"ERR_UNKNOWN\\n\");\n                continue;\n            }\n            if (ev.equals(\"STATE\")) {\n                sb.append(t).append(':').append(cur.name()).append('\\n');\n                continue;\n            }\n            Thread.State next = null;\n            String err = \"ERR_INVALID_STATE\";\n            switch (ev) {\n                case \"START\" -> {\n                    if (cur == Thread.State.NEW) next = Thread.State.RUNNABLE;\n                    else err = \"ERR_DOUBLE_START\";\n                }\n                case \"SLEEP\" -> {\n                    if (cur == Thread.State.RUNNABLE) next = Thread.State.TIMED_WAITING;\n                }\n                case \"WAKE\" -> {\n                    if (cur == Thread.State.TIMED_WAITING) next = Thread.State.RUNNABLE;\n                }\n                case \"LOCK_CONTEND\" -> {\n                    if (cur == Thread.State.RUNNABLE) next = Thread.State.BLOCKED;\n                }\n                case \"LOCK_ACQUIRE\" -> {\n                    if (cur == Thread.State.BLOCKED) next = Thread.State.RUNNABLE;\n                }\n                case \"WAIT\" -> {\n                    if (cur == Thread.State.RUNNABLE) next = Thread.State.WAITING;\n                }\n                case \"NOTIFY\" -> {\n                    if (cur == Thread.State.WAITING) next = Thread.State.BLOCKED;\n                }\n                case \"WAIT_TIMEOUT\" -> {\n                    if (cur == Thread.State.TIMED_WAITING) next = Thread.State.BLOCKED;\n                }\n                case \"FINISH\" -> {\n                    if (cur == Thread.State.RUNNABLE) next = Thread.State.TERMINATED;\n                }\n                default -> err = \"ERR_INVALID_STATE\";\n            }\n            if (next != null) {\n                states.put(t, next);\n                sb.append(\"OK:\").append(t).append(':').append(next.name()).append('\\n');\n            } else {\n                sb.append(err).append('\\n');\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Thread.State> states = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String first = sc.next();\n            if (first.equals(\"CREATE\")) {\n                String t = sc.next();\n                states.put(t, Thread.State.NEW);\n                sb.append(\"OK:\").append(t).append(\":NEW\\n\");\n                continue;\n            }\n            String t = first;\n            String ev = sc.next();\n            Thread.State cur = states.get(t);\n            if (cur == null) {\n                sb.append(\"ERR_UNKNOWN\\n\");\n                continue;\n            }\n            if (ev.equals(\"STATE\")) {\n                sb.append(t).append(':').append(cur.name()).append('\\n');\n                continue;\n            }\n            Thread.State next = null;\n            String err = \"ERR_INVALID_STATE\";\n            switch (ev) {\n                case \"START\" -> {\n                    if (cur == Thread.State.NEW) next = Thread.State.RUNNABLE;\n                    else err = \"ERR_DOUBLE_START\";\n                }\n                case \"SLEEP\" -> {\n                    if (cur == Thread.State.RUNNABLE) next = Thread.State.TIMED_WAITING;\n                }\n                case \"WAKE\" -> {\n                    if (cur == Thread.State.TIMED_WAITING) next = Thread.State.RUNNABLE;\n                }\n                case \"LOCK_CONTEND\" -> {\n                    if (cur == Thread.State.RUNNABLE) next = Thread.State.BLOCKED;\n                }\n                case \"LOCK_ACQUIRE\" -> {\n                    if (cur == Thread.State.BLOCKED) next = Thread.State.RUNNABLE;\n                }\n                case \"WAIT\" -> {\n                    if (cur == Thread.State.RUNNABLE) next = Thread.State.WAITING;\n                }\n                case \"NOTIFY\" -> {\n                    if (cur == Thread.State.WAITING) next = Thread.State.BLOCKED;\n                }\n                case \"WAIT_TIMEOUT\" -> {\n                    if (cur == Thread.State.TIMED_WAITING) next = Thread.State.BLOCKED;\n                }\n                case \"FINISH\" -> {\n                    if (cur == Thread.State.RUNNABLE) next = Thread.State.TERMINATED;\n                }\n                default -> err = \"ERR_INVALID_STATE\";\n            }\n            if (next != null) {\n                states.put(t, next);\n                sb.append(\"OK:\").append(t).append(':').append(next.name()).append('\\n');\n            } else {\n                sb.append(err).append('\\n');\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nCREATE t1\nt1 START\nt1 WAIT\nt1 NOTIFY\nt1 LOCK_ACQUIRE\nt1 FINISH\nt1 START",
+        "expectedOutput": "OK:t1:NEW\nOK:t1:RUNNABLE\nOK:t1:WAITING\nOK:t1:BLOCKED\nOK:t1:RUNNABLE\nOK:t1:TERMINATED\nERR_DOUBLE_START",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nCREATE t2\nt2 START\nt2 SLEEP\nt2 FINISH\nt2 WAKE",
+        "expectedOutput": "OK:t2:NEW\nOK:t2:RUNNABLE\nOK:t2:TIMED_WAITING\nERR_INVALID_STATE\nOK:t2:RUNNABLE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nCREATE a\na WAIT\na START\na START\na STATE",
+        "expectedOutput": "OK:a:NEW\nERR_INVALID_STATE\nOK:a:RUNNABLE\nERR_DOUBLE_START\na:RUNNABLE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6\nCREATE w\nw START\nw LOCK_CONTEND\nw NOTIFY\nw LOCK_ACQUIRE\nw FINISH",
+        "expectedOutput": "OK:w:NEW\nOK:w:RUNNABLE\nOK:w:BLOCKED\nERR_INVALID_STATE\nOK:w:RUNNABLE\nOK:w:TERMINATED",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nCREATE x\nx START\nx SLEEP\nx WAIT_TIMEOUT\nx LOCK_ACQUIRE",
+        "expectedOutput": "OK:x:NEW\nOK:x:RUNNABLE\nOK:x:TIMED_WAITING\nOK:x:BLOCKED\nOK:x:RUNNABLE",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nCREATE p\np FINISH\np SLEEP\np STATE",
+        "expectedOutput": "OK:p:NEW\nERR_INVALID_STATE\nERR_INVALID_STATE\np:NEW",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "7\nCREATE t1\nCREATE t2\nt1 START\nt2 START\nt1 WAIT\nt2 LOCK_CONTEND\nt1 NOTIFY",
+        "expectedOutput": "OK:t1:NEW\nOK:t2:NEW\nOK:t1:RUNNABLE\nOK:t2:RUNNABLE\nOK:t1:WAITING\nOK:t2:BLOCKED\nOK:t1:BLOCKED",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3\nghost START\nCREATE g\ng WAKE",
+        "expectedOutput": "ERR_UNKNOWN\nOK:g:NEW\nERR_INVALID_STATE",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-05",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-sleep-join-interrupt-chain",
+    "title": "Coordinated `join()`, `sleep()`, and `interrupt()` Protocol",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 5,
+    "syllabusTopic": "`sleep()`, `join()` & `interrupt()`",
+    "syllabusSubtopic": "Cooperative Cancellation & Interrupt Flag Restoration",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "`sleep()`, `join()` & `interrupt()` - Cooperative Cancellation & Interrupt Flag Restoration",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Deterministic Interrupt Handshake via Latch + `join()`",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "interrupt",
+      "sleep",
+      "join",
+      "countdownlatch"
+    ],
+    "hints": [
+      "Signal `ready.countDown()` right before entering `Thread.sleep(60_000)` in `CANCEL` workers.",
+      "Inside `catch (InterruptedException ex)`, capture `boolean cleared = !Thread.currentThread().isInterrupted();` then call `Thread.currentThread().interrupt();` and capture `boolean restored = Thread.currentThread().isInterrupted();`.",
+      "Wait for `ready.await()` before calling `thread.interrupt()`, then call `thread.join()`."
+    ],
+    "timeComplexity": "O(W)",
+    "spaceComplexity": "O(W)",
+    "approachSummary": "Run real Java worker threads that wait on a `CountDownLatch` readiness barrier before calling `Thread.sleep(60000)` when marked `CANCEL`, letting `main` deterministically trigger `t.interrupt()` + `t.join()` with zero wall-clock flakiness.",
+    "statement": "Build a cooperative cancellation pipeline exercising **`Thread.sleep()`**, **`Thread.join()`**, and **`Thread.interrupt()`** on **real Java threads** with 100% deterministic behavior.\n\nEach worker `<id> <workload> <RUN|CANCEL>`:\n- Signals readiness using a `CountDownLatch` so `main` never races ahead.\n- If `RUN`: computes `sum = 1 + 2 + ... + workload`, finishes normally with status `COMPLETED` and `FLAG_AFTER=false`.\n- If `CANCEL`: enters `Thread.sleep(60_000)` waiting for `main` to call `worker.interrupt()`. Inside `catch (InterruptedException ex)`, verifies JVM cleared the interrupt flag (`isInterrupted() == false` right on catch!), restores it via `Thread.currentThread().interrupt()`, records `FLAG_RESTORED=true`, skips the workload, and terminates with status `INTERRUPTED`.\n\n`main` interrupts every `CANCEL` worker only after its latch opens, calls `join()` on every worker, and prints results strictly in input order.",
+    "constraintsText": "1 <= w <= 16; 1 <= workload <= 100000.",
+    "inputFormat": "Line 1: integer w.\nNext w lines: `<id> <workload> <RUN|CANCEL>`.",
+    "outputFormat": "w lines in input order:\n`<id>: COMPLETED SUM=<s> FLAG_AFTER=false` or `<id>: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true`",
+    "sampleInput": "2\nJ1 100 RUN\nJ2 5000 CANCEL",
+    "sampleOutput": "J1: COMPLETED SUM=5050 FLAG_AFTER=false\nJ2: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true",
+    "sampleExplanations": [
+      "Catching InterruptedException automatically clears the thread's interrupt flag (true on entry check == false), so best practice calls Thread.currentThread().interrupt() to restore it.",
+      "Using CountDownLatch(1) ensures main interrupts the worker reliably without flaky Thread.sleep(10) guesses."
+    ],
+    "explanation": "Never swallow `InterruptedException` silently — doing so clears the interrupt signal and prevents outer callers from noticing cancellation. Re-interrupting the current thread preserves cooperative cancellation.",
+    "edgeCases": [
+      "All workers CANCEL",
+      "All workers RUN",
+      "Mixed RUN and CANCEL in arbitrary order",
+      "Large workload uses long sum formula / loop safely"
+    ],
+    "xpReward": 20,
+    "displayOrder": 80,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nimport java.util.concurrent.CountDownLatch;\n\npublic class Main {\n    static class JobWorker extends Thread {\n        final String id;\n        final long workload;\n        final boolean shouldCancel;\n        final CountDownLatch ready = new CountDownLatch(1);\n        volatile String output = \"\";\n\n        JobWorker(String id, long workload, boolean shouldCancel) {\n            super(id);\n            this.id = id;\n            this.workload = workload;\n            this.shouldCancel = shouldCancel;\n        }\n\n        @Override\n        public void run() {\n            if (shouldCancel) {\n                try {\n                    ready.countDown();\n                    Thread.sleep(60_000L);\n                    output = id + \": UNEXPECTED_WAKE\";\n                } catch (InterruptedException ex) {\n                    boolean cleared = !Thread.currentThread().isInterrupted();\n                    Thread.currentThread().interrupt();\n                    boolean restored = Thread.currentThread().isInterrupted();\n                    output = id + \": INTERRUPTED FLAG_CLEARED_ON_CATCH=\" + cleared + \" FLAG_RESTORED=\" + restored;\n                }\n            } else {\n                ready.countDown();\n                long sum = 0;\n                for (long x = 1; x <= workload; x++) sum += x;\n                output = id + \": COMPLETED SUM=\" + sum + \" FLAG_AFTER=\" + Thread.currentThread().isInterrupted();\n            }\n        }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int w = sc.nextInt();\n        JobWorker[] workers = new JobWorker[w];\n        for (int i = 0; i < w; i++) {\n            workers[i] = new JobWorker(sc.next(), sc.nextLong(), sc.next().equals(\"CANCEL\"));\n        }\n        for (JobWorker jw : workers) jw.start();\n        for (JobWorker jw : workers) {\n            jw.ready.await();\n            if (jw.shouldCancel) jw.interrupt();\n        }\n        for (JobWorker jw : workers) jw.join();\n        StringBuilder sb = new StringBuilder();\n        for (JobWorker jw : workers) sb.append(jw.output).append('\\n');\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\nimport java.util.concurrent.CountDownLatch;\n\npublic class Main {\n    static class JobWorker extends Thread {\n        final String id;\n        final long workload;\n        final boolean shouldCancel;\n        final CountDownLatch ready = new CountDownLatch(1);\n        volatile String output = \"\";\n\n        JobWorker(String id, long workload, boolean shouldCancel) {\n            super(id);\n            this.id = id;\n            this.workload = workload;\n            this.shouldCancel = shouldCancel;\n        }\n\n        @Override\n        public void run() {\n            if (shouldCancel) {\n                try {\n                    ready.countDown();\n                    Thread.sleep(60_000L);\n                    output = id + \": UNEXPECTED_WAKE\";\n                } catch (InterruptedException ex) {\n                    boolean cleared = !Thread.currentThread().isInterrupted();\n                    Thread.currentThread().interrupt();\n                    boolean restored = Thread.currentThread().isInterrupted();\n                    output = id + \": INTERRUPTED FLAG_CLEARED_ON_CATCH=\" + cleared + \" FLAG_RESTORED=\" + restored;\n                }\n            } else {\n                ready.countDown();\n                long sum = 0;\n                for (long x = 1; x <= workload; x++) sum += x;\n                output = id + \": COMPLETED SUM=\" + sum + \" FLAG_AFTER=\" + Thread.currentThread().isInterrupted();\n            }\n        }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int w = sc.nextInt();\n        JobWorker[] workers = new JobWorker[w];\n        for (int i = 0; i < w; i++) {\n            workers[i] = new JobWorker(sc.next(), sc.nextLong(), sc.next().equals(\"CANCEL\"));\n        }\n        for (JobWorker jw : workers) jw.start();\n        for (JobWorker jw : workers) {\n            jw.ready.await();\n            if (jw.shouldCancel) jw.interrupt();\n        }\n        for (JobWorker jw : workers) jw.join();\n        StringBuilder sb = new StringBuilder();\n        for (JobWorker jw : workers) sb.append(jw.output).append('\\n');\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\nJ1 100 RUN\nJ2 5000 CANCEL",
+        "expectedOutput": "J1: COMPLETED SUM=5050 FLAG_AFTER=false\nJ2: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nA 1000 CANCEL\nB 10 RUN",
+        "expectedOutput": "A: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true\nB: COMPLETED SUM=55 FLAG_AFTER=false",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nW1 50 CANCEL\nW2 50 CANCEL\nW3 50 CANCEL",
+        "expectedOutput": "W1: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true\nW2: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true\nW3: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nSolo 1 RUN",
+        "expectedOutput": "Solo: COMPLETED SUM=1 FLAG_AFTER=false",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nX 100000 RUN\nY 100000 CANCEL\nZ 200 RUN",
+        "expectedOutput": "X: COMPLETED SUM=5000050000 FLAG_AFTER=false\nY: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true\nZ: COMPLETED SUM=20100 FLAG_AFTER=false",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nM1 42 RUN\nM2 42 RUN",
+        "expectedOutput": "M1: COMPLETED SUM=903 FLAG_AFTER=false\nM2: COMPLETED SUM=903 FLAG_AFTER=false",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nT1 5 RUN\nT2 5 CANCEL\nT3 10 RUN\nT4 10 CANCEL",
+        "expectedOutput": "T1: COMPLETED SUM=15 FLAG_AFTER=false\nT2: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true\nT3: COMPLETED SUM=55 FLAG_AFTER=false\nT4: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "1\nOnly 999 CANCEL",
+        "expectedOutput": "Only: INTERRUPTED FLAG_CLEARED_ON_CATCH=true FLAG_RESTORED=true",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-06",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-race-condition-lost-update",
+    "title": "Race Condition Lost-Update Interleaving Analyzer",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 5,
+    "syllabusTopic": "Shared Resources & Race Conditions",
+    "syllabusSubtopic": "Non-Atomic Read-Modify-Write Interleaving Trace",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Shared Resources & Race Conditions - Non-Atomic Read-Modify-Write Interleaving Trace",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Deterministic Lost-Update & Stale-Store Detection",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "race-condition",
+      "lost-update",
+      "shared-resource"
+    ],
+    "hints": [
+      "Maintain `int sharedVersion = 0;` incremented on every `STORE`.",
+      "On `LOAD`, save `reg.put(t, shared); loadVer.put(t, sharedVersion); pending.put(t, 0L);`.",
+      "On `STORE`, check `if (loadVer.get(t) < sharedVersion) stale++;`, then update `shared = reg.get(t); sharedVersion++; atomic += pending.get(t); pending.put(t, 0L);`."
+    ],
+    "timeComplexity": "O(S)",
+    "spaceComplexity": "O(T)",
+    "approachSummary": "Simulate an explicit schedule of micro-operations (`LOAD`, `ADD`, `SUB`, `STORE`) across threads sharing one integer register, computing both the corrupted unsynchronized outcome and the atomic synchronized baseline.",
+    "statement": "A **race condition** occurs when multiple threads perform a non-atomic read-modify-write (`LOAD -> ADD/SUB -> STORE`) on a shared variable without synchronization.\n\nGiven initial shared variable `shared = initVal` and an exact deterministic interleaving of `s` micro-operations `<threadId> <op> [arg]`:\n- `LOAD`: copies current `shared` value into thread's local CPU register `reg[t]`.\n- `ADD x`: adds `x` to `reg[t]` (and adds `x` to expected atomic delta).\n- `SUB x`: subtracts `x` from `reg[t]` (and subtracts `x` from expected atomic delta).\n- `STORE`: writes `reg[t]` back to `shared`! A **lost update** is detected whenever the thread's register was loaded before some **other** thread performed a `STORE` (i.e., `loadVersion[t] < sharedVersion`).\n\nCompute:\n- `UNSYNC_FINAL=<shared>`\n- `ATOMIC_FINAL=<initVal + sum of all committed ADD/SUB deltas from threads that executed STORE>`\n  *(More precisely: track each thread's `pendingDelta[t]` added since its last `LOAD`/`STORE`; on `STORE`, commit `pendingDelta[t]` to `expectedAtomic` and reset `pendingDelta[t]=0`!)*\n- `STALE_STORES=<count>` (number of `STORE` steps with `loadVersion[t] < sharedVersion`)\n- `LOST_DELTA=<ATOMIC_FINAL - UNSYNC_FINAL>`",
+    "constraintsText": "1 <= s <= 200; -10^6 <= initVal, arg <= 10^6.",
+    "inputFormat": "Line 1: initVal s.\nNext s lines: `<threadId> <LOAD|ADD|SUB|STORE> [arg]`.",
+    "outputFormat": "One line: `UNSYNC_FINAL=<u> ATOMIC_FINAL=<a> STALE_STORES=<c> LOST_DELTA=<d>`.",
+    "sampleInput": "100 6\nT1 LOAD\nT2 LOAD\nT1 ADD 50\nT1 STORE\nT2 ADD 30\nT2 STORE",
+    "sampleOutput": "UNSYNC_FINAL=130 ATOMIC_FINAL=180 STALE_STORES=1 LOST_DELTA=50",
+    "sampleExplanations": [
+      "T1 and T2 both LOAD 100 (version 0). T1 ADDs 50 and STOREs 150 (version 1). T2 ADDs 30 and STOREs 130 (stale! version 0 < 1) — losing T1's +50 delta!",
+      "When T1 completes LOAD -> ADD -> STORE before T2 executes LOAD, STALE_STORES=0 and LOST_DELTA=0."
+    ],
+    "explanation": "Statements like `count++` look atomic in Java source code but compile to three bytecode steps (read, increment, write). Without `synchronized` or `AtomicInteger`, overlapping schedules silently overwrite updates.",
+    "edgeCases": [
+      "Non-overlapping serialized schedule (STALE_STORES=0)",
+      "Both threads subtract (negative LOST_DELTA)",
+      "Thread stores same value twice without reloading",
+      "Three-way interleaving T1/T2/T3"
+    ],
+    "xpReward": 20,
+    "displayOrder": 81,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLong()) return;\n        long shared = sc.nextLong();\n        long atomic = shared;\n        int s = sc.nextInt();\n        int sharedVer = 0;\n        int staleStores = 0;\n\n        Map<String, Long> reg = new HashMap<>();\n        Map<String, Integer> loadVer = new HashMap<>();\n        Map<String, Long> pending = new HashMap<>();\n\n        for (int i = 0; i < s; i++) {\n            String t = sc.next();\n            String op = sc.next();\n            switch (op) {\n                case \"LOAD\" -> {\n                    reg.put(t, shared);\n                    loadVer.put(t, sharedVer);\n                    pending.put(t, 0L);\n                }\n                case \"ADD\" -> {\n                    long x = sc.nextLong();\n                    reg.put(t, reg.getOrDefault(t, 0L) + x);\n                    pending.put(t, pending.getOrDefault(t, 0L) + x);\n                }\n                case \"SUB\" -> {\n                    long x = sc.nextLong();\n                    reg.put(t, reg.getOrDefault(t, 0L) - x);\n                    pending.put(t, pending.getOrDefault(t, 0L) - x);\n                }\n                case \"STORE\" -> {\n                    if (loadVer.getOrDefault(t, -1) < sharedVer) {\n                        staleStores++;\n                    }\n                    shared = reg.getOrDefault(t, 0L);\n                    sharedVer++;\n                    atomic += pending.getOrDefault(t, 0L);\n                    pending.put(t, 0L);\n                }\n                default -> { }\n            }\n        }\n        System.out.println(\"UNSYNC_FINAL=\" + shared\n                + \" ATOMIC_FINAL=\" + atomic\n                + \" STALE_STORES=\" + staleStores\n                + \" LOST_DELTA=\" + (atomic - shared));\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLong()) return;\n        long shared = sc.nextLong();\n        long atomic = shared;\n        int s = sc.nextInt();\n        int sharedVer = 0;\n        int staleStores = 0;\n\n        Map<String, Long> reg = new HashMap<>();\n        Map<String, Integer> loadVer = new HashMap<>();\n        Map<String, Long> pending = new HashMap<>();\n\n        for (int i = 0; i < s; i++) {\n            String t = sc.next();\n            String op = sc.next();\n            switch (op) {\n                case \"LOAD\" -> {\n                    reg.put(t, shared);\n                    loadVer.put(t, sharedVer);\n                    pending.put(t, 0L);\n                }\n                case \"ADD\" -> {\n                    long x = sc.nextLong();\n                    reg.put(t, reg.getOrDefault(t, 0L) + x);\n                    pending.put(t, pending.getOrDefault(t, 0L) + x);\n                }\n                case \"SUB\" -> {\n                    long x = sc.nextLong();\n                    reg.put(t, reg.getOrDefault(t, 0L) - x);\n                    pending.put(t, pending.getOrDefault(t, 0L) - x);\n                }\n                case \"STORE\" -> {\n                    if (loadVer.getOrDefault(t, -1) < sharedVer) {\n                        staleStores++;\n                    }\n                    shared = reg.getOrDefault(t, 0L);\n                    sharedVer++;\n                    atomic += pending.getOrDefault(t, 0L);\n                    pending.put(t, 0L);\n                }\n                default -> { }\n            }\n        }\n        System.out.println(\"UNSYNC_FINAL=\" + shared\n                + \" ATOMIC_FINAL=\" + atomic\n                + \" STALE_STORES=\" + staleStores\n                + \" LOST_DELTA=\" + (atomic - shared));\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "100 6\nT1 LOAD\nT2 LOAD\nT1 ADD 50\nT1 STORE\nT2 ADD 30\nT2 STORE",
+        "expectedOutput": "UNSYNC_FINAL=130 ATOMIC_FINAL=180 STALE_STORES=1 LOST_DELTA=50",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "100 6\nT1 LOAD\nT1 ADD 50\nT1 STORE\nT2 LOAD\nT2 ADD 30\nT2 STORE",
+        "expectedOutput": "UNSYNC_FINAL=180 ATOMIC_FINAL=180 STALE_STORES=0 LOST_DELTA=0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "500 6\nT1 LOAD\nT2 LOAD\nT1 SUB 100\nT2 SUB 200\nT1 STORE\nT2 STORE",
+        "expectedOutput": "UNSYNC_FINAL=300 ATOMIC_FINAL=200 STALE_STORES=1 LOST_DELTA=-100",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 9\nT1 LOAD\nT2 LOAD\nT3 LOAD\nT1 ADD 1\nT2 ADD 1\nT3 ADD 1\nT1 STORE\nT2 STORE\nT3 STORE",
+        "expectedOutput": "UNSYNC_FINAL=1 ATOMIC_FINAL=3 STALE_STORES=2 LOST_DELTA=2",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1000 8\nA LOAD\nB LOAD\nA ADD 250\nA STORE\nB SUB 100\nB STORE\nA LOAD\nA STORE",
+        "expectedOutput": "UNSYNC_FINAL=900 ATOMIC_FINAL=1150 STALE_STORES=1 LOST_DELTA=250",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "10 6\nT1 LOAD\nT1 ADD 5\nT1 ADD 5\nT1 STORE\nT2 LOAD\nT2 STORE",
+        "expectedOutput": "UNSYNC_FINAL=20 ATOMIC_FINAL=20 STALE_STORES=0 LOST_DELTA=0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "250 9\nT1 LOAD\nT2 LOAD\nT1 ADD 100\nT1 STORE\nT3 LOAD\nT3 SUB 50\nT2 ADD 20\nT2 STORE\nT3 STORE",
+        "expectedOutput": "UNSYNC_FINAL=300 ATOMIC_FINAL=320 STALE_STORES=2 LOST_DELTA=20",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "0 4\nT1 LOAD\nT1 SUB 50\nT1 ADD 50\nT1 STORE",
+        "expectedOutput": "UNSYNC_FINAL=0 ATOMIC_FINAL=0 STALE_STORES=0 LOST_DELTA=0",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-07",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-synchronized-method-bank-pool",
+    "title": "Thread-Safe Bank Account Pool With `synchronized` Methods",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 5,
+    "syllabusTopic": "Synchronization (`synchronized` Methods)",
+    "syllabusSubtopic": "Intrinsic Monitor Mutual Exclusion on Shared Vault",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Synchronization (`synchronized` Methods) - Intrinsic Monitor Mutual Exclusion on Shared Vault",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Order-Independent Synchronized Ledger Verification",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "synchronized-method",
+      "monitor-lock",
+      "deterministic"
+    ],
+    "hints": [
+      "Mark `deposit`, `withdraw`, and `getStats` methods `synchronized` on `BankVault`.",
+      "Keep `accepted`, `rejected`, `depTotal`, and `wdTotal` inside `BankVault` and update them under the same monitor lock.",
+      "Always `join()` all worker threads before printing the summary."
+    ],
+    "timeComplexity": "O(M)",
+    "spaceComplexity": "O(K)",
+    "approachSummary": "Protect `deposit(long)`, `withdraw(long)`, and `getBalance()` with `synchronized` instance methods on a shared `BankVault`. Reject invalid non-positive amounts so every valid outcome is mathematically order-independent and 100% deterministic!",
+    "statement": "Create a thread-safe `BankVault` using **`synchronized` methods** (acquiring the intrinsic monitor lock on `this`).\n\nGiven an `initialBalance`, `k` worker threads, and `m` transactions (`DEP amount` or `WD amount`):\n- Transactions are partitioned round-robin across `k` worker threads (`i % k`).\n- Inside `BankVault`, `synchronized boolean deposit(long amt)` accepts iff `amt > 0`; `synchronized boolean withdraw(long amt)` accepts iff `amt > 0` (credit line allowed so concurrent execution order never changes which requests are accepted vs rejected!).\n- Every worker increments accepted/rejected counters safely inside its own instance (or via synchronized helpers) and calls `join()` before reporting.\n\nPrint:\n- `FINAL_BALANCE=<bal>`\n- `ACCEPTED=<cnt> REJECTED=<cnt>`\n- `DEPOSITS_TOTAL=<sum> WITHDRAWS_TOTAL=<sum>`\n- `INVARIANT_OK=<YES|NO>` (verifying `finalBalance == initial + depositsTotal - withdrawsTotal`)",
+    "constraintsText": "1 <= k <= 16; 1 <= m <= 2000; -10^6 <= initialBalance, amount <= 10^6.",
+    "inputFormat": "Line 1: `initialBalance k m`.\nNext m lines: `DEP <amount>` or `WD <amount>`.",
+    "outputFormat": "Four summary lines as specified above.",
+    "sampleInput": "1000 4 5\nDEP 200\nWD 150\nDEP 0\nWD -50\nDEP 300",
+    "sampleOutput": "FINAL_BALANCE=1350\nACCEPTED=3 REJECTED=2\nDEPOSITS_TOTAL=500 WITHDRAWS_TOTAL=150\nINVARIANT_OK=YES",
+    "sampleExplanations": [
+      "Even with 4 threads calling deposit/withdraw thousands of times concurrently, `synchronized` serializes every read-modify-write so FINAL_BALANCE never loses updates and INVARIANT_OK=YES.",
+      "Non-positive amounts (0 or -50) are rejected independently of thread scheduling, guaranteeing identical outputs on every run."
+    ],
+    "explanation": "Without `synchronized`, concurrent updates to `balance += amt` and `balance -= amt` suffer lost updates. Putting `synchronized` on the vault's mutating methods acquires the object's intrinsic monitor lock atomically.",
+    "edgeCases": [
+      "Zero and negative amounts rejected",
+      "Final negative balance allowed cleanly (credit vault)",
+      "k = 1 vs k = 16 workers produce identical totals",
+      "64-bit long prevents overflow"
+    ],
+    "xpReward": 20,
+    "displayOrder": 82,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class BankVault {\n        private long balance;\n        private long depositsTotal = 0;\n        private long withdrawsTotal = 0;\n        private int accepted = 0;\n        private int rejected = 0;\n\n        BankVault(long initial) { this.balance = initial; }\n\n        synchronized void deposit(long amt) {\n            if (amt <= 0) { rejected++; return; }\n            balance += amt;\n            depositsTotal += amt;\n            accepted++;\n        }\n\n        synchronized void withdraw(long amt) {\n            if (amt <= 0) { rejected++; return; }\n            balance -= amt;\n            withdrawsTotal += amt;\n            accepted++;\n        }\n\n        synchronized long getBalance() { return balance; }\n        synchronized long getDepositsTotal() { return depositsTotal; }\n        synchronized long getWithdrawsTotal() { return withdrawsTotal; }\n        synchronized int getAccepted() { return accepted; }\n        synchronized int getRejected() { return rejected; }\n    }\n\n    record Tx(boolean isDep, long amt) {}\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLong()) return;\n        long init = sc.nextLong();\n        int k = sc.nextInt(), m = sc.nextInt();\n        List<List<Tx>> buckets = new ArrayList<>();\n        for (int i = 0; i < k; i++) buckets.add(new ArrayList<>());\n        for (int i = 0; i < m; i++) {\n            boolean isDep = sc.next().equals(\"DEP\");\n            long amt = sc.nextLong();\n            buckets.get(i % k).add(new Tx(isDep, amt));\n        }\n\n        BankVault vault = new BankVault(init);\n        Thread[] threads = new Thread[k];\n        for (int i = 0; i < k; i++) {\n            final List<Tx> list = buckets.get(i);\n            threads[i] = new Thread(() -> {\n                for (Tx tx : list) {\n                    if (tx.isDep) vault.deposit(tx.amt);\n                    else vault.withdraw(tx.amt);\n                }\n            }, \"vault-worker-\" + i);\n            threads[i].start();\n        }\n        for (Thread t : threads) t.join();\n\n        long fin = vault.getBalance();\n        long dep = vault.getDepositsTotal();\n        long wd = vault.getWithdrawsTotal();\n        boolean ok = (fin == init + dep - wd);\n        System.out.println(\"FINAL_BALANCE=\" + fin);\n        System.out.println(\"ACCEPTED=\" + vault.getAccepted() + \" REJECTED=\" + vault.getRejected());\n        System.out.println(\"DEPOSITS_TOTAL=\" + dep + \" WITHDRAWS_TOTAL=\" + wd);\n        System.out.println(\"INVARIANT_OK=\" + (ok ? \"YES\" : \"NO\"));\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class BankVault {\n        private long balance;\n        private long depositsTotal = 0;\n        private long withdrawsTotal = 0;\n        private int accepted = 0;\n        private int rejected = 0;\n\n        BankVault(long initial) { this.balance = initial; }\n\n        synchronized void deposit(long amt) {\n            if (amt <= 0) { rejected++; return; }\n            balance += amt;\n            depositsTotal += amt;\n            accepted++;\n        }\n\n        synchronized void withdraw(long amt) {\n            if (amt <= 0) { rejected++; return; }\n            balance -= amt;\n            withdrawsTotal += amt;\n            accepted++;\n        }\n\n        synchronized long getBalance() { return balance; }\n        synchronized long getDepositsTotal() { return depositsTotal; }\n        synchronized long getWithdrawsTotal() { return withdrawsTotal; }\n        synchronized int getAccepted() { return accepted; }\n        synchronized int getRejected() { return rejected; }\n    }\n\n    record Tx(boolean isDep, long amt) {}\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLong()) return;\n        long init = sc.nextLong();\n        int k = sc.nextInt(), m = sc.nextInt();\n        List<List<Tx>> buckets = new ArrayList<>();\n        for (int i = 0; i < k; i++) buckets.add(new ArrayList<>());\n        for (int i = 0; i < m; i++) {\n            boolean isDep = sc.next().equals(\"DEP\");\n            long amt = sc.nextLong();\n            buckets.get(i % k).add(new Tx(isDep, amt));\n        }\n\n        BankVault vault = new BankVault(init);\n        Thread[] threads = new Thread[k];\n        for (int i = 0; i < k; i++) {\n            final List<Tx> list = buckets.get(i);\n            threads[i] = new Thread(() -> {\n                for (Tx tx : list) {\n                    if (tx.isDep) vault.deposit(tx.amt);\n                    else vault.withdraw(tx.amt);\n                }\n            }, \"vault-worker-\" + i);\n            threads[i].start();\n        }\n        for (Thread t : threads) t.join();\n\n        long fin = vault.getBalance();\n        long dep = vault.getDepositsTotal();\n        long wd = vault.getWithdrawsTotal();\n        boolean ok = (fin == init + dep - wd);\n        System.out.println(\"FINAL_BALANCE=\" + fin);\n        System.out.println(\"ACCEPTED=\" + vault.getAccepted() + \" REJECTED=\" + vault.getRejected());\n        System.out.println(\"DEPOSITS_TOTAL=\" + dep + \" WITHDRAWS_TOTAL=\" + wd);\n        System.out.println(\"INVARIANT_OK=\" + (ok ? \"YES\" : \"NO\"));\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1000 4 5\nDEP 200\nWD 150\nDEP 0\nWD -50\nDEP 300",
+        "expectedOutput": "FINAL_BALANCE=1350\nACCEPTED=3 REJECTED=2\nDEPOSITS_TOTAL=500 WITHDRAWS_TOTAL=150\nINVARIANT_OK=YES",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 8 4\nWD 100\nWD 250\nDEP 50\nDEP 300",
+        "expectedOutput": "FINAL_BALANCE=0\nACCEPTED=4 REJECTED=0\nDEPOSITS_TOTAL=350 WITHDRAWS_TOTAL=350\nINVARIANT_OK=YES",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "500 2 3\nDEP 0\nWD 0\nWD -1",
+        "expectedOutput": "FINAL_BALANCE=500\nACCEPTED=0 REJECTED=3\nDEPOSITS_TOTAL=0 WITHDRAWS_TOTAL=0\nINVARIANT_OK=YES",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10000 1 6\nDEP 500\nDEP 500\nWD 200\nWD 300\nDEP 1000\nWD 1500",
+        "expectedOutput": "FINAL_BALANCE=10000\nACCEPTED=6 REJECTED=0\nDEPOSITS_TOTAL=2000 WITHDRAWS_TOTAL=2000\nINVARIANT_OK=YES",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "-200 4 4\nDEP 500\nWD 100\nDEP 200\nWD 400",
+        "expectedOutput": "FINAL_BALANCE=0\nACCEPTED=4 REJECTED=0\nDEPOSITS_TOTAL=700 WITHDRAWS_TOTAL=500\nINVARIANT_OK=YES",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "100 16 10\nDEP 10\nDEP 20\nDEP 30\nDEP 40\nDEP 50\nWD 5\nWD 15\nWD 25\nWD 35\nWD 45",
+        "expectedOutput": "FINAL_BALANCE=125\nACCEPTED=10 REJECTED=0\nDEPOSITS_TOTAL=150 WITHDRAWS_TOTAL=125\nINVARIANT_OK=YES",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1000000 8 4\nDEP 1000000\nDEP 1000000\nWD 500000\nWD 1000000",
+        "expectedOutput": "FINAL_BALANCE=1500000\nACCEPTED=4 REJECTED=0\nDEPOSITS_TOTAL=2000000 WITHDRAWS_TOTAL=1500000\nINVARIANT_OK=YES",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "50 3 5\nDEP -10\nDEP 100\nWD 200\nWD -20\nDEP 50",
+        "expectedOutput": "FINAL_BALANCE=0\nACCEPTED=3 REJECTED=2\nDEPOSITS_TOTAL=150 WITHDRAWS_TOTAL=200\nINVARIANT_OK=YES",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-08",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-synchronized-block-striped-inventory",
+    "title": "Fine-Grained `synchronized` Block Multi-Lock Transfer Engine",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 5,
+    "syllabusTopic": "Synchronization (`synchronized` Blocks & Lock Ordering)",
+    "syllabusSubtopic": "Ordered Nested `synchronized(lock)` Avoiding AB-BA Deadlock",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Synchronization (`synchronized` Blocks & Lock Ordering) - Ordered Nested `synchronized(lock)` Avoiding AB-BA Deadlock",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Deadlock-Free Bidirectional Bin Transfers",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "synchronized-block",
+      "deadlock-prevention",
+      "lock-ordering"
+    ],
+    "hints": [
+      "Give each `Bin` its own `final Object lock = new Object();`.",
+      "Compute `Bin first = bins[Math.min(u, v)], second = bins[Math.max(u, v)];` and nest `synchronized (first.lock) { synchronized (second.lock) { ... } }`.",
+      "Aggregate `applied` and `ignored` counts per worker (or via `AtomicInteger`) and sum after `join()`."
+    ],
+    "timeComplexity": "O(T + B)",
+    "spaceComplexity": "O(B)",
+    "approachSummary": "Use per-bin lock objects inside nested `synchronized (firstLock) { synchronized (secondLock) { ... } }` acquired strictly in ascending bin-ID order (`Math.min(u,v)` then `Math.max(u,v)`) to prevent AB-BA deadlocks across concurrent workers.",
+    "statement": "Manage `b` warehouse bins (indexed `0..b-1`) with initial stock levels and execute `m` bidirectional transfer orders `<fromBin> <toBin> <qty>` concurrently across `k` worker threads.\n\n**Requirements:**\n- Use **fine-grained `synchronized` blocks** on each bin's dedicated monitor object (NOT a single global lock!).\n- When transferring between `u` and `v` (`u != v`), ALWAYS acquire locks in **ascending bin-ID order** (`first = min(u, v)`, `second = max(u, v)`) so two opposite transfers `u->v` and `v->u` can **never** deadlock!\n- Skip self-transfers (`u == v`) or non-positive quantities (`qty <= 0`) as `IGNORED`.\n- All valid transfers (`u != v && qty > 0`) are unconditionally applied to the ledger (`stock[u] -= qty; stock[v] += qty;`), so final per-bin stock is **100% deterministic** regardless of thread interleaving!\n\nPrint:\n- `BINS: <s0 s1 ... s_{b-1}>`\n- `TRANSFERS=<applied> IGNORED=<ignored>`\n- `TOTAL_STOCK=<sum> CONSERVED=<YES|NO>`",
+    "constraintsText": "2 <= b <= 30; 1 <= k <= 16; 1 <= m <= 500; 0 <= from, to < b.",
+    "inputFormat": "Line 1: `b k m`.\nLine 2: b space-separated initial stock integers.\nNext m lines: `<from> <to> <qty>`.",
+    "outputFormat": "Three summary lines as defined above.",
+    "sampleInput": "3 4 4\n100 100 100\n0 1 30\n1 0 10\n1 1 50\n2 0 20",
+    "sampleOutput": "BINS: 100 120 80\nTRANSFERS=3 IGNORED=1\nTOTAL_STOCK=300 CONSERVED=YES",
+    "sampleExplanations": [
+      "Acquiring lock(min(u,v)) before lock(max(u,v)) guarantees a strict total lock ordering — eliminating circular wait (deadlock) even when Thread 1 transfers 0->1 while Thread 2 transfers 1->0!",
+      "Self-transfers (0->0) and non-positive quantities are counted as IGNORED."
+    ],
+    "explanation": "Nested `synchronized` blocks with inconsistent lock order (`0 then 1` vs `1 then 0`) are the textbook cause of AB-BA deadlocks in Java. Canonical ID ordering eliminates the Coffman circular-wait condition completely.",
+    "edgeCases": [
+      "Simultaneous opposite transfers 0->1 and 1->0 (deadlock-free!)",
+      "Self-transfer u == v ignored",
+      "Negative/zero qty ignored",
+      "Stock conservation invariant across all bins"
+    ],
+    "xpReward": 20,
+    "displayOrder": 83,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\nimport java.util.concurrent.atomic.AtomicInteger;\n\npublic class Main {\n    static class Bin {\n        final int id;\n        final Object lock = new Object();\n        long stock;\n\n        Bin(int id, long stock) {\n            this.id = id;\n            this.stock = stock;\n        }\n    }\n\n    record Transfer(int from, int to, long qty) {}\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int b = sc.nextInt(), k = sc.nextInt(), m = sc.nextInt();\n        Bin[] bins = new Bin[b];\n        long initialTotal = 0;\n        for (int i = 0; i < b; i++) {\n            long val = sc.nextLong();\n            bins[i] = new Bin(i, val);\n            initialTotal += val;\n        }\n        List<List<Transfer>> work = new ArrayList<>();\n        for (int i = 0; i < k; i++) work.add(new ArrayList<>());\n        for (int i = 0; i < m; i++) {\n            work.get(i % k).add(new Transfer(sc.nextInt(), sc.nextInt(), sc.nextLong()));\n        }\n\n        AtomicInteger applied = new AtomicInteger();\n        AtomicInteger ignored = new AtomicInteger();\n        Thread[] threads = new Thread[k];\n        for (int i = 0; i < k; i++) {\n            final List<Transfer> batch = work.get(i);\n            threads[i] = new Thread(() -> {\n                for (Transfer tx : batch) {\n                    if (tx.from == tx.to || tx.qty <= 0) {\n                        ignored.incrementAndGet();\n                        continue;\n                    }\n                    Bin first = bins[Math.min(tx.from, tx.to)];\n                    Bin second = bins[Math.max(tx.from, tx.to)];\n                    synchronized (first.lock) {\n                        synchronized (second.lock) {\n                            bins[tx.from].stock -= tx.qty;\n                            bins[tx.to].stock += tx.qty;\n                        }\n                    }\n                    applied.incrementAndGet();\n                }\n            }, \"inv-worker-\" + i);\n            threads[i].start();\n        }\n        for (Thread t : threads) t.join();\n\n        long finalTotal = 0;\n        StringBuilder binStr = new StringBuilder();\n        for (int i = 0; i < b; i++) {\n            if (i > 0) binStr.append(' ');\n            binStr.append(bins[i].stock);\n            finalTotal += bins[i].stock;\n        }\n        System.out.println(\"BINS: \" + binStr);\n        System.out.println(\"TRANSFERS=\" + applied.get() + \" IGNORED=\" + ignored.get());\n        System.out.println(\"TOTAL_STOCK=\" + finalTotal + \" CONSERVED=\" + (finalTotal == initialTotal ? \"YES\" : \"NO\"));\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\nimport java.util.concurrent.atomic.AtomicInteger;\n\npublic class Main {\n    static class Bin {\n        final int id;\n        final Object lock = new Object();\n        long stock;\n\n        Bin(int id, long stock) {\n            this.id = id;\n            this.stock = stock;\n        }\n    }\n\n    record Transfer(int from, int to, long qty) {}\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int b = sc.nextInt(), k = sc.nextInt(), m = sc.nextInt();\n        Bin[] bins = new Bin[b];\n        long initialTotal = 0;\n        for (int i = 0; i < b; i++) {\n            long val = sc.nextLong();\n            bins[i] = new Bin(i, val);\n            initialTotal += val;\n        }\n        List<List<Transfer>> work = new ArrayList<>();\n        for (int i = 0; i < k; i++) work.add(new ArrayList<>());\n        for (int i = 0; i < m; i++) {\n            work.get(i % k).add(new Transfer(sc.nextInt(), sc.nextInt(), sc.nextLong()));\n        }\n\n        AtomicInteger applied = new AtomicInteger();\n        AtomicInteger ignored = new AtomicInteger();\n        Thread[] threads = new Thread[k];\n        for (int i = 0; i < k; i++) {\n            final List<Transfer> batch = work.get(i);\n            threads[i] = new Thread(() -> {\n                for (Transfer tx : batch) {\n                    if (tx.from == tx.to || tx.qty <= 0) {\n                        ignored.incrementAndGet();\n                        continue;\n                    }\n                    Bin first = bins[Math.min(tx.from, tx.to)];\n                    Bin second = bins[Math.max(tx.from, tx.to)];\n                    synchronized (first.lock) {\n                        synchronized (second.lock) {\n                            bins[tx.from].stock -= tx.qty;\n                            bins[tx.to].stock += tx.qty;\n                        }\n                    }\n                    applied.incrementAndGet();\n                }\n            }, \"inv-worker-\" + i);\n            threads[i].start();\n        }\n        for (Thread t : threads) t.join();\n\n        long finalTotal = 0;\n        StringBuilder binStr = new StringBuilder();\n        for (int i = 0; i < b; i++) {\n            if (i > 0) binStr.append(' ');\n            binStr.append(bins[i].stock);\n            finalTotal += bins[i].stock;\n        }\n        System.out.println(\"BINS: \" + binStr);\n        System.out.println(\"TRANSFERS=\" + applied.get() + \" IGNORED=\" + ignored.get());\n        System.out.println(\"TOTAL_STOCK=\" + finalTotal + \" CONSERVED=\" + (finalTotal == initialTotal ? \"YES\" : \"NO\"));\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 4 4\n100 100 100\n0 1 30\n1 0 10\n1 1 50\n2 0 20",
+        "expectedOutput": "BINS: 100 120 80\nTRANSFERS=3 IGNORED=1\nTOTAL_STOCK=300 CONSERVED=YES",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 8 4\n50 50\n0 1 25\n1 0 25\n0 1 0\n1 0 -5",
+        "expectedOutput": "BINS: 50 50\nTRANSFERS=2 IGNORED=2\nTOTAL_STOCK=100 CONSERVED=YES",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4 4 6\n10 20 30 40\n0 3 10\n3 2 15\n2 1 20\n1 0 25\n0 0 99\n3 1 5",
+        "expectedOutput": "BINS: 25 20 25 30\nTRANSFERS=5 IGNORED=1\nTOTAL_STOCK=100 CONSERVED=YES",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 16 10\n0 0\n0 1 5\n1 0 3\n0 1 5\n1 0 3\n0 1 5\n1 0 3\n0 1 5\n1 0 3\n0 1 5\n1 0 3",
+        "expectedOutput": "BINS: -10 10\nTRANSFERS=10 IGNORED=0\nTOTAL_STOCK=0 CONSERVED=YES",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 2 3\n100 200 300\n0 0 10\n1 1 0\n2 2 -1",
+        "expectedOutput": "BINS: 100 200 300\nTRANSFERS=0 IGNORED=3\nTOTAL_STOCK=600 CONSERVED=YES",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5 5 5\n1000 1000 1000 1000 1000\n0 4 100\n4 3 100\n3 2 100\n2 1 100\n1 0 100",
+        "expectedOutput": "BINS: 1000 1000 1000 1000 1000\nTRANSFERS=5 IGNORED=0\nTOTAL_STOCK=5000 CONSERVED=YES",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 4 2\n10 20\n0 1 50\n1 0 10",
+        "expectedOutput": "BINS: -30 60\nTRANSFERS=2 IGNORED=0\nTOTAL_STOCK=30 CONSERVED=YES",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "4 8 4\n5 10 15 20\n3 0 5\n0 3 5\n2 1 7\n1 2 2",
+        "expectedOutput": "BINS: 5 15 10 20\nTRANSFERS=4 IGNORED=0\nTOTAL_STOCK=50 CONSERVED=YES",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-09",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-wait-notify-bounded-buffer",
+    "title": "Producer-Consumer With `wait()` and `notifyAll()`",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 5,
+    "syllabusTopic": "Inter-Thread Communication (`wait`/`notifyAll`)",
+    "syllabusSubtopic": "Bounded Circular Buffer Producer-Consumer",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Inter-Thread Communication (`wait`/`notifyAll`) - Bounded Circular Buffer Producer-Consumer",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Classic Monitor Guard Loop (`while` + `wait` + `notifyAll`)",
+    "interviewPatterns": [
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "wait-notify",
+      "producer-consumer",
+      "bounded-buffer"
+    ],
+    "hints": [
+      "Maintain `int[] buf = new int[cap]; int head = 0, tail = 0, count = 0;`.",
+      "Use `while (count == cap) wait();` in `put` and `while (count == 0) wait();` in `take`.",
+      "Call `notifyAll();` after updating `count` and ring indices."
+    ],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(C + n)",
+    "approachSummary": "Implement a bounded circular buffer guarded by `synchronized` `put(int)` and `take()` using `while (full) wait();` and `while (empty) wait();` plus `notifyAll()`, driving real Producer and Consumer threads with 100% deterministic FIFO output.",
+    "statement": "Implement the classic **Producer-Consumer bounded buffer** using Java's low-level monitor primitives: **`synchronized`**, **`wait()`**, and **`notifyAll()`** (without `BlockingQueue`!).\n\nGiven ring buffer capacity `cap` and `n` integer items:\n- A **Producer thread** pushes every item `0..n-1` into the buffer in order via `put(int x)`, blocking with `while (count == cap) wait();` whenever full and calling `notifyAll()` after inserting.\n- A **Consumer thread** pulls exactly `n` items via `take()`, blocking with `while (count == 0) wait();` whenever empty and calling `notifyAll()` after removing.\n\nBecause there is a single producer and a single consumer over a FIFO circular buffer, the consumed sequence is **100% mathematically deterministic**!\n\nPrint:\n- `CONSUMED: <v0 v1 ... v_{n-1}>`\n- `SUM=<s> MIN=<mn> MAX=<mx> FIFO_OK=<YES|NO> FINAL_BUF_COUNT=0`",
+    "constraintsText": "1 <= cap <= 64; 1 <= n <= 5000; -10^6 <= item <= 10^6.",
+    "inputFormat": "Line 1: integers cap and n.\nLine 2: n space-separated integers.",
+    "outputFormat": "Two lines as specified above.",
+    "sampleInput": "2 5\n10 20 30 40 50",
+    "sampleOutput": "CONSUMED: 10 20 30 40 50\nSUM=150 MIN=10 MAX=50 FIFO_OK=YES FINAL_BUF_COUNT=0",
+    "sampleExplanations": [
+      "Even when cap=1 (strict alternating handoff), Producer and Consumer never deadlock because both use while-loops around wait() and call notifyAll() after mutating count.",
+      "FIFO_OK=YES verifies every consumed item matched the exact produced order."
+    ],
+    "explanation": "Always check wait conditions inside a `while` loop (never `if`!) to defend against spurious wakeups and multiple waiting threads, and prefer `notifyAll()` over `notify()` so a producer never accidentally wakes another producer instead of a consumer.",
+    "edgeCases": [
+      "cap = 1 tightest possible handoff",
+      "n = 1 single item",
+      "cap > n buffer never fills",
+      "Negative values and zeros"
+    ],
+    "xpReward": 35,
+    "displayOrder": 84,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class BoundedBuffer {\n        private final int[] buf;\n        private int head = 0, tail = 0, count = 0;\n\n        BoundedBuffer(int cap) { this.buf = new int[cap]; }\n\n        synchronized void put(int x) throws InterruptedException {\n            while (count == buf.length) wait();\n            buf[tail] = x;\n            tail = (tail + 1) % buf.length;\n            count++;\n            notifyAll();\n        }\n\n        synchronized int take() throws InterruptedException {\n            while (count == 0) wait();\n            int val = buf[head];\n            head = (head + 1) % buf.length;\n            count--;\n            notifyAll();\n            return val;\n        }\n\n        synchronized int size() { return count; }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int cap = sc.nextInt(), n = sc.nextInt();\n        int[] input = new int[n];\n        for (int i = 0; i < n; i++) input[i] = sc.nextInt();\n        int[] output = new int[n];\n        BoundedBuffer buffer = new BoundedBuffer(cap);\n\n        Thread producer = new Thread(() -> {\n            try {\n                for (int x : input) buffer.put(x);\n            } catch (InterruptedException ex) {\n                Thread.currentThread().interrupt();\n            }\n        }, \"producer\");\n\n        Thread consumer = new Thread(() -> {\n            try {\n                for (int i = 0; i < n; i++) output[i] = buffer.take();\n            } catch (InterruptedException ex) {\n                Thread.currentThread().interrupt();\n            }\n        }, \"consumer\");\n\n        producer.start();\n        consumer.start();\n        producer.join();\n        consumer.join();\n\n        long sum = 0;\n        int mn = Integer.MAX_VALUE, mx = Integer.MIN_VALUE;\n        boolean fifoOk = true;\n        StringBuilder seq = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) seq.append(' ');\n            seq.append(output[i]);\n            sum += output[i];\n            if (output[i] < mn) mn = output[i];\n            if (output[i] > mx) mx = output[i];\n            if (output[i] != input[i]) fifoOk = false;\n        }\n        System.out.println(\"CONSUMED: \" + seq);\n        System.out.println(\"SUM=\" + sum + \" MIN=\" + mn + \" MAX=\" + mx\n                + \" FIFO_OK=\" + (fifoOk ? \"YES\" : \"NO\")\n                + \" FINAL_BUF_COUNT=\" + buffer.size());\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class BoundedBuffer {\n        private final int[] buf;\n        private int head = 0, tail = 0, count = 0;\n\n        BoundedBuffer(int cap) { this.buf = new int[cap]; }\n\n        synchronized void put(int x) throws InterruptedException {\n            while (count == buf.length) wait();\n            buf[tail] = x;\n            tail = (tail + 1) % buf.length;\n            count++;\n            notifyAll();\n        }\n\n        synchronized int take() throws InterruptedException {\n            while (count == 0) wait();\n            int val = buf[head];\n            head = (head + 1) % buf.length;\n            count--;\n            notifyAll();\n            return val;\n        }\n\n        synchronized int size() { return count; }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int cap = sc.nextInt(), n = sc.nextInt();\n        int[] input = new int[n];\n        for (int i = 0; i < n; i++) input[i] = sc.nextInt();\n        int[] output = new int[n];\n        BoundedBuffer buffer = new BoundedBuffer(cap);\n\n        Thread producer = new Thread(() -> {\n            try {\n                for (int x : input) buffer.put(x);\n            } catch (InterruptedException ex) {\n                Thread.currentThread().interrupt();\n            }\n        }, \"producer\");\n\n        Thread consumer = new Thread(() -> {\n            try {\n                for (int i = 0; i < n; i++) output[i] = buffer.take();\n            } catch (InterruptedException ex) {\n                Thread.currentThread().interrupt();\n            }\n        }, \"consumer\");\n\n        producer.start();\n        consumer.start();\n        producer.join();\n        consumer.join();\n\n        long sum = 0;\n        int mn = Integer.MAX_VALUE, mx = Integer.MIN_VALUE;\n        boolean fifoOk = true;\n        StringBuilder seq = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            if (i > 0) seq.append(' ');\n            seq.append(output[i]);\n            sum += output[i];\n            if (output[i] < mn) mn = output[i];\n            if (output[i] > mx) mx = output[i];\n            if (output[i] != input[i]) fifoOk = false;\n        }\n        System.out.println(\"CONSUMED: \" + seq);\n        System.out.println(\"SUM=\" + sum + \" MIN=\" + mn + \" MAX=\" + mx\n                + \" FIFO_OK=\" + (fifoOk ? \"YES\" : \"NO\")\n                + \" FINAL_BUF_COUNT=\" + buffer.size());\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 5\n10 20 30 40 50",
+        "expectedOutput": "CONSUMED: 10 20 30 40 50\nSUM=150 MIN=10 MAX=50 FIFO_OK=YES FINAL_BUF_COUNT=0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "1 4\n-5 0 7 -2",
+        "expectedOutput": "CONSUMED: -5 0 7 -2\nSUM=0 MIN=-5 MAX=7 FIFO_OK=YES FINAL_BUF_COUNT=0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n99",
+        "expectedOutput": "CONSUMED: 99\nSUM=99 MIN=99 MAX=99 FIFO_OK=YES FINAL_BUF_COUNT=0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10 4\n4 3 2 1",
+        "expectedOutput": "CONSUMED: 4 3 2 1\nSUM=10 MIN=1 MAX=4 FIFO_OK=YES FINAL_BUF_COUNT=0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 12\n1 2 3 4 5 6 7 8 9 10 11 12",
+        "expectedOutput": "CONSUMED: 1 2 3 4 5 6 7 8 9 10 11 12\nSUM=78 MIN=1 MAX=12 FIFO_OK=YES FINAL_BUF_COUNT=0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 15\n-1 -2 -3 -4 -5 -6 -7 -8 -9 -10 10 20 30 40 50",
+        "expectedOutput": "CONSUMED: -1 -2 -3 -4 -5 -6 -7 -8 -9 -10 10 20 30 40 50\nSUM=95 MIN=-10 MAX=50 FIFO_OK=YES FINAL_BUF_COUNT=0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4 10\n1000000 -1000000 500000 0 1 2 3 4 5 6",
+        "expectedOutput": "CONSUMED: 1000000 -1000000 500000 0 1 2 3 4 5 6\nSUM=500021 MIN=-1000000 MAX=1000000 FIFO_OK=YES FINAL_BUF_COUNT=0",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2 8\n8 8 8 8 0 0 0 0",
+        "expectedOutput": "CONSUMED: 8 8 8 8 0 0 0 0\nSUM=32 MIN=0 MAX=8 FIFO_OK=YES FINAL_BUF_COUNT=0",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U5-10",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u5-odd-even-wait-notifyall-barrier",
+    "title": "Deterministic `N`-Thread Round-Robin Turn Coordinator (`wait`/`notifyAll`)",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 5,
+    "syllabusTopic": "Inter-Thread Communication (`wait`/`notifyAll`)",
+    "syllabusSubtopic": "Generalized Odd-Even Multi-Thread Turn Passing",
+    "topicLabel": "Unit 5 - Multithreading",
+    "subtopic": "Inter-Thread Communication (`wait`/`notifyAll`) - Generalized Odd-Even Multi-Thread Turn Passing",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Condition-Predicate Barrier With `notifyAll()`",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit5",
+      "multithreading",
+      "wait-notifyall",
+      "odd-even",
+      "deadlock-free"
+    ],
+    "hints": [
+      "Check `while (current <= n && (current - 1) % k != myId) wait();` inside a `synchronized` method.",
+      "Immediately check `if (current > n) return false;` after waking so idle threads exit cleanly once `N` is reached!",
+      "Call `notifyAll();` both when advancing `current` AND when finishing."
+    ],
+    "timeComplexity": "O(N * K)",
+    "spaceComplexity": "O(N + K)",
+    "approachSummary": "Spawn `K` real worker threads sharing a monitor `TurnCoordinator`. Each thread loops `while (current <= N && (current - 1) % K != myId) wait();`, appends `T<myId>:<current>`, increments `current`, and calls `notifyAll()`.",
+    "statement": "Generalize the classic **Odd-Even two-thread printing** problem to **`K` coordinated worker threads** (`T0, T1, ..., T_{K-1}`) using `synchronized`, `wait()`, and `notifyAll()`.\n\nPrint the integers `1..N` in exact ascending order, where integer `x` **must** be emitted by thread **`T<myId>`** with `myId = (x - 1) % K` (so for `K=2`, `T0` prints odd numbers and `T1` prints even numbers!).\n\nAlso apply an optional label rule when printing `x`:\n- Multiple of both `3` and `5` -> `FIZZBUZZ`\n- Multiple of `3` only -> `FIZZ`\n- Multiple of `5` only -> `BUZZ`\n- Otherwise -> the integer `x` itself\n\nBecause the shared monitor enforces exact turn ownership via `while (current <= N && (current - 1) % K != myId) wait();` + `notifyAll()`, output order is **100% mathematically deterministic** on every run!\n\nPrint:\n- Line 1: space-separated tokens `T<id>:<label>` for `x = 1..N`\n- Line 2: per-thread emitted counts `COUNTS: T0=<c0> T1=<c1> ... T{K-1}=<c_{K-1}>`",
+    "constraintsText": "2 <= K <= 8; 1 <= N <= 60.",
+    "inputFormat": "A single line with two integers K and N.",
+    "outputFormat": "Two lines as specified above.",
+    "sampleInput": "2 6",
+    "sampleOutput": "T0:1 T1:2 T0:FIZZ T1:4 T0:BUZZ T1:FIZZ\nCOUNTS: T0=3 T1=3",
+    "sampleExplanations": [
+      "For K=2, N=6: T0 prints odd steps (1, FIZZ=3, BUZZ=5) and T1 prints even steps (2, 4, FIZZ=6).",
+      "For K=3, N=5: turns cycle cleanly T0 -> T1 -> T2 -> T0 -> T1 using notifyAll() so no thread gets stranded waiting."
+    ],
+    "explanation": "Using `notify()` instead of `notifyAll()` with `K >= 3` threads causes instant deadlock because the notified thread might not match `(current - 1) % K` and goes right back to sleep! `notifyAll()` ensures the true owner wakes and advances the sequence.",
+    "edgeCases": [
+      "K = 2 classic Odd-Even",
+      "K = 3, 5, 8 multi-thread wakeups (requires notifyAll!)",
+      "N < K (some threads emit 0 items and must still exit cleanly!)",
+      "N >= 15 hits FIZZBUZZ"
+    ],
+    "xpReward": 35,
+    "displayOrder": 85,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class TurnCoordinator {\n        private final int k, n;\n        private int current = 1;\n        private final int[] counts;\n        private final StringBuilder out = new StringBuilder();\n\n        TurnCoordinator(int k, int n) {\n            this.k = k;\n            this.n = n;\n            this.counts = new int[k];\n        }\n\n        private String formatVal(int x) {\n            if (x % 15 == 0) return \"FIZZBUZZ\";\n            if (x % 3 == 0) return \"FIZZ\";\n            if (x % 5 == 0) return \"BUZZ\";\n            return Integer.toString(x);\n        }\n\n        synchronized boolean emitNext(int myId) throws InterruptedException {\n            while (current <= n && (current - 1) % k != myId) {\n                wait();\n            }\n            if (current > n) {\n                notifyAll();\n                return false;\n            }\n            if (current > 1) out.append(' ');\n            out.append('T').append(myId).append(':').append(formatVal(current));\n            counts[myId]++;\n            current++;\n            notifyAll();\n            return true;\n        }\n\n        synchronized String renderResult() {\n            StringBuilder c = new StringBuilder(\"COUNTS:\");\n            for (int i = 0; i < k; i++) {\n                c.append(\" T\").append(i).append('=').append(counts[i]);\n            }\n            return out.toString() + \"\\n\" + c.toString();\n        }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int k = sc.nextInt(), n = sc.nextInt();\n        TurnCoordinator coord = new TurnCoordinator(k, n);\n        Thread[] threads = new Thread[k];\n        for (int i = 0; i < k; i++) {\n            final int id = i;\n            threads[i] = new Thread(() -> {\n                try {\n                    while (coord.emitNext(id)) {\n                        // continue until sequence completes\n                    }\n                } catch (InterruptedException ex) {\n                    Thread.currentThread().interrupt();\n                }\n            }, \"turn-T\" + id);\n            threads[i].start();\n        }\n        for (Thread t : threads) t.join();\n        System.out.println(coord.renderResult());\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class TurnCoordinator {\n        private final int k, n;\n        private int current = 1;\n        private final int[] counts;\n        private final StringBuilder out = new StringBuilder();\n\n        TurnCoordinator(int k, int n) {\n            this.k = k;\n            this.n = n;\n            this.counts = new int[k];\n        }\n\n        private String formatVal(int x) {\n            if (x % 15 == 0) return \"FIZZBUZZ\";\n            if (x % 3 == 0) return \"FIZZ\";\n            if (x % 5 == 0) return \"BUZZ\";\n            return Integer.toString(x);\n        }\n\n        synchronized boolean emitNext(int myId) throws InterruptedException {\n            while (current <= n && (current - 1) % k != myId) {\n                wait();\n            }\n            if (current > n) {\n                notifyAll();\n                return false;\n            }\n            if (current > 1) out.append(' ');\n            out.append('T').append(myId).append(':').append(formatVal(current));\n            counts[myId]++;\n            current++;\n            notifyAll();\n            return true;\n        }\n\n        synchronized String renderResult() {\n            StringBuilder c = new StringBuilder(\"COUNTS:\");\n            for (int i = 0; i < k; i++) {\n                c.append(\" T\").append(i).append('=').append(counts[i]);\n            }\n            return out.toString() + \"\\n\" + c.toString();\n        }\n    }\n\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int k = sc.nextInt(), n = sc.nextInt();\n        TurnCoordinator coord = new TurnCoordinator(k, n);\n        Thread[] threads = new Thread[k];\n        for (int i = 0; i < k; i++) {\n            final int id = i;\n            threads[i] = new Thread(() -> {\n                try {\n                    while (coord.emitNext(id)) {\n                        // continue until sequence completes\n                    }\n                } catch (InterruptedException ex) {\n                    Thread.currentThread().interrupt();\n                }\n            }, \"turn-T\" + id);\n            threads[i].start();\n        }\n        for (Thread t : threads) t.join();\n        System.out.println(coord.renderResult());\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 6",
+        "expectedOutput": "T0:1 T1:2 T0:FIZZ T1:4 T0:BUZZ T1:FIZZ\nCOUNTS: T0=3 T1=3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 5",
+        "expectedOutput": "T0:1 T1:2 T2:FIZZ T0:4 T1:BUZZ\nCOUNTS: T0=2 T1=2 T2=1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5 2",
+        "expectedOutput": "T0:1 T1:2\nCOUNTS: T0=1 T1=1 T2=0 T3=0 T4=0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 15",
+        "expectedOutput": "T0:1 T1:2 T2:FIZZ T0:4 T1:BUZZ T2:FIZZ T0:7 T1:8 T2:FIZZ T0:BUZZ T1:11 T2:FIZZ T0:13 T1:14 T2:FIZZBUZZ\nCOUNTS: T0=5 T1=5 T2=5",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4 16",
+        "expectedOutput": "T0:1 T1:2 T2:FIZZ T3:4 T0:BUZZ T1:FIZZ T2:7 T3:8 T0:FIZZ T1:BUZZ T2:11 T3:FIZZ T0:13 T1:14 T2:FIZZBUZZ T3:16\nCOUNTS: T0=4 T1=4 T2=4 T3=4",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "8 20",
+        "expectedOutput": "T0:1 T1:2 T2:FIZZ T3:4 T4:BUZZ T5:FIZZ T6:7 T7:8 T0:FIZZ T1:BUZZ T2:11 T3:FIZZ T4:13 T5:14 T6:FIZZBUZZ T7:16 T0:17 T1:FIZZ T2:19 T3:BUZZ\nCOUNTS: T0=3 T1=3 T2=3 T3=3 T4=2 T5=2 T6=2 T7=2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 1",
+        "expectedOutput": "T0:1\nCOUNTS: T0=1 T1=0",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "6 30",
+        "expectedOutput": "T0:1 T1:2 T2:FIZZ T3:4 T4:BUZZ T5:FIZZ T0:7 T1:8 T2:FIZZ T3:BUZZ T4:11 T5:FIZZ T0:13 T1:14 T2:FIZZBUZZ T3:16 T4:17 T5:FIZZ T0:19 T1:BUZZ T2:FIZZ T3:22 T4:23 T5:FIZZ T0:BUZZ T1:26 T2:FIZZ T3:28 T4:29 T5:FIZZBUZZ\nCOUNTS: T0=5 T1=5 T2=5 T3=5 T4=5 T5=5",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  }
+]

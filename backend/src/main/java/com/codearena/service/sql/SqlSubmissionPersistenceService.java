@@ -10,8 +10,10 @@ import com.codearena.repository.SqlSubmissionRepository;
 import com.codearena.repository.UserRepository;
 import com.codearena.repository.UserSqlSolveRepository;
 import com.codearena.service.DbConflictRetry;
+import com.codearena.service.XpLedgerService;
 import java.time.Instant;
 import java.util.Objects;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
@@ -37,6 +39,12 @@ public class SqlSubmissionPersistenceService {
 	private final UserSqlSolveRepository solveRepository;
 	private final UserRepository userRepository;
 	private final TransactionTemplate writeTx;
+	private XpLedgerService xpLedgerService;
+
+	@Autowired(required = false)
+	public void setXpLedgerService(XpLedgerService xpLedgerService) {
+		this.xpLedgerService = xpLedgerService;
+	}
 
 	public SqlSubmissionPersistenceService(
 			SqlSubmissionRepository submissionRepository,
@@ -108,9 +116,25 @@ public class SqlSubmissionPersistenceService {
 				solve.setAcceptedSubmission(savedSubmission);
 				solve.setXpAwarded(xpAwarded);
 				solve.setSolvedAt(Instant.now());
-				solveRepository.saveAndFlush(solve);
+				UserSqlSolve savedSolve = solveRepository.saveAndFlush(solve);
 
 				if (xpAwarded > 0) {
+					if (xpLedgerService != null) {
+						xpLedgerService.recordSolveXp(
+								lockedUser,
+								challenge.getSubject(),
+								XpLedgerService.ACTIVITY_SQL_SOLVE,
+								XpLedgerService.SOURCE_SQL_SOLVE,
+								savedSolve.getId(),
+								"SQL_SUBMISSION",
+								savedSubmission.getId(),
+								challenge.getSlug(),
+								challenge.getTitle(),
+								xpAwarded,
+								"First accepted SQL solution for " + challenge.getTitle(),
+								savedSolve.getSolvedAt()
+						);
+					}
 					int currentXp = lockedUser.getTotalXp() != null ? lockedUser.getTotalXp() : 0;
 					lockedUser.setTotalXp(currentXp + xpAwarded);
 					userRepository.saveAndFlush(lockedUser);

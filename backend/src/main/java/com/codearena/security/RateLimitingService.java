@@ -82,6 +82,7 @@ public class RateLimitingService {
 			case MCQ_SUBMIT -> properties.getMcqSubmit();
 			case MCQ_ATTEMPT_CREATE -> properties.getMcqAttemptCreate();
 			case MCQ_ATTEMPT_SUBMIT -> properties.getMcqAttemptSubmit();
+			case DIAGNOSTICS_JAVA -> properties.getDiagnosticsJava();
 		};
 	}
 
@@ -150,7 +151,8 @@ public class RateLimitingService {
 		SQL_SUBMIT("Too many SQL submissions."),
 		MCQ_SUBMIT("Too many MCQ answer submissions."),
 		MCQ_ATTEMPT_CREATE("Too many MCQ quiz creation requests."),
-		MCQ_ATTEMPT_SUBMIT("Too many MCQ quiz submissions.");
+		MCQ_ATTEMPT_SUBMIT("Too many MCQ quiz submissions."),
+		DIAGNOSTICS_JAVA("Too many Java diagnostic requests.");
 
 		private final String rejectionPrefix;
 

@@ -7,8 +7,10 @@ import {
   saveChecklistState,
 } from '../../utils/editorConfig';
 import CodeEditor from './CodeEditor';
+import DiagnosticsPanel from './DiagnosticsPanel';
 import EditorToolbar from './EditorToolbar';
 import StarterCodeGuide from './StarterCodeGuide';
+import { useCodeDiagnostics } from '../../hooks/useCodeDiagnostics';
 
 /**
  * Dedicated workspace for HTML and CSS practical exercises.
@@ -39,6 +41,12 @@ export default function PracticalFrontendWorkspace({
 
   const isCss = config?.language === 'css';
   const activeLanguage = config?.language || 'html';
+  const frontendDiagnostics = useCodeDiagnostics({
+    language: activeLanguage,
+    sourceCode: code,
+    fileName: config?.fileName || null,
+    enabled: Boolean(config),
+  });
   const referencePreviewHtml = config?.previewHtml || '';
   const checklistItems = useMemo(() => extractChecklistItems(problem), [problem]);
   const completedCount = checklistItems.filter((_, idx) => Boolean(checklistState[idx])).length;
@@ -116,6 +124,13 @@ export default function PracticalFrontendWorkspace({
             mobileQuickKeys={config.mobileQuickKeys}
             onSave={onSave}
             canRun={false}
+            diagnostics={frontendDiagnostics.diagnostics}
+            engineLabel={frontendDiagnostics.engineLabel}
+          />
+          <DiagnosticsPanel
+            diagnosticsState={frontendDiagnostics}
+            compact
+            onSelectDiagnostic={(item) => editorRef.current?.goToPosition(item.line, item.column)}
           />
         </div>
 

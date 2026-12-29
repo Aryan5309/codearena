@@ -55,8 +55,9 @@ export default function SubjectProblemsPage() {
   const prepFilter = (searchParams.get('prep') || 'ALL').toUpperCase();
   const patternFilter = searchParams.get('pattern') || '';
   const semesterFilter = searchParams.get('semester') || '';
+  const unitFilter = searchParams.get('unit') || '';
   const statusFilter = (searchParams.get('status') || 'ALL').toUpperCase();
-  const requestKey = `${slug}:${difficultyFilter}:${topicFilter}:${prepFilter}:${patternFilter}:${semesterFilter}`;
+  const requestKey = `${slug}:${difficultyFilter}:${topicFilter}:${prepFilter}:${patternFilter}:${semesterFilter}:${unitFilter}`;
 
   const [allSubjects, setAllSubjects] = useState([]);
   const [topics, setTopics] = useState([]);
@@ -141,6 +142,7 @@ export default function SubjectProblemsPage() {
     fetchSubjectProblems(slug, difficultyFilter, topicFilter, prepFilter, {
       pattern: patternFilter,
       semester: semesterFilter,
+      unit: unitFilter,
     })
       .then((data) => {
         if (!active) return;
@@ -175,7 +177,7 @@ export default function SubjectProblemsPage() {
     return () => {
       active = false;
     };
-  }, [slug, difficultyFilter, topicFilter, prepFilter, patternFilter, semesterFilter, requestKey]);
+  }, [slug, difficultyFilter, topicFilter, prepFilter, patternFilter, semesterFilter, unitFilter, requestKey]);
 
   const handleRetry = async () => {
     if (!slug) return;
@@ -187,6 +189,7 @@ export default function SubjectProblemsPage() {
       const data = await fetchSubjectProblems(slug, difficultyFilter, topicFilter, prepFilter, {
         pattern: patternFilter,
         semester: semesterFilter,
+        unit: unitFilter,
       });
       setProblems(data);
       setFetchedKey(requestKey);
@@ -207,6 +210,7 @@ export default function SubjectProblemsPage() {
       prep: prepFilter,
       pattern: patternFilter,
       semester: semesterFilter,
+      unit: unitFilter,
       status: statusFilter,
       ...overrides,
     };
@@ -216,6 +220,7 @@ export default function SubjectProblemsPage() {
     if (merged.prep && merged.prep !== 'ALL') next.prep = merged.prep;
     if (merged.pattern) next.pattern = merged.pattern;
     if (merged.semester) next.semester = merged.semester;
+    if (merged.unit) next.unit = merged.unit;
     if (merged.status && merged.status !== 'ALL') next.status = merged.status;
     setSearchParams(next, { replace: true });
   };
@@ -226,10 +231,12 @@ export default function SubjectProblemsPage() {
     updateFilterParams({
       prep: nextPrep,
       semester: nextPrep === 'BEU' ? semesterFilter : '',
+      unit: nextPrep === 'BEU' || slug === 'java' ? unitFilter : '',
       pattern: nextPrep === 'INTERVIEW' || nextPrep === 'ALL' ? patternFilter : '',
     });
   const handlePatternFilterChange = (nextPattern) => updateFilterParams({ pattern: nextPattern });
   const handleSemesterFilterChange = (nextSem) => updateFilterParams({ semester: nextSem });
+  const handleUnitFilterChange = (nextUnit) => updateFilterParams({ unit: nextUnit });
   const handleStatusFilterChange = (nextStatus) => updateFilterParams({ status: nextStatus });
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -266,6 +273,7 @@ export default function SubjectProblemsPage() {
     prepFilter !== 'ALL' ||
     Boolean(patternFilter) ||
     Boolean(semesterFilter) ||
+    Boolean(unitFilter) ||
     statusFilter !== 'ALL' ||
     Boolean(searchQuery.trim());
   const availablePatterns = useMemo(() => {
@@ -632,6 +640,23 @@ export default function SubjectProblemsPage() {
                 <option value="">All</option>
                 {[1, 2, 3, 4, 5, 6].map((sem) => (
                   <option key={sem} value={String(sem)}>Sem {sem}</option>
+                ))}
+              </select>
+            </label>
+          )}
+
+          {(prepFilter === 'BEU' || slug === 'java' || unitFilter) && (
+            <label className="inline-flex items-center gap-2 font-mono text-[11px] text-[#57534E]">
+              <span>Unit:</span>
+              <select
+                value={unitFilter}
+                onChange={(e) => handleUnitFilterChange(e.target.value)}
+                aria-label="Filter by syllabus unit"
+                className="min-h-[34px] rounded-md border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-1 text-xs text-[#18181B] focus:border-[#D95D24] focus:outline-none"
+              >
+                <option value="">All Units</option>
+                {[1, 2, 3, 4, 5, 6].map((u) => (
+                  <option key={u} value={String(u)}>Unit {u}</option>
                 ))}
               </select>
             </label>

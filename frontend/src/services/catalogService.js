@@ -31,7 +31,7 @@ export async function fetchSubjectProblems(
   difficulty = 'ALL',
   topicSlug = '',
   prep = 'ALL',
-  { pattern = '', semester = '', subjectCode = '' } = {},
+  { pattern = '', semester = '', subjectCode = '', unit = '' } = {},
 ) {
   const normalizedDifficulty = normalizeDifficultyFilter(difficulty);
   const params = {};
@@ -52,6 +52,9 @@ export async function fetchSubjectProblems(
   }
   if (subjectCode && String(subjectCode).trim()) {
     params.subjectCode = String(subjectCode).trim();
+  }
+  if (unit && String(unit).trim()) {
+    params.unit = String(unit).trim();
   }
 
   try {

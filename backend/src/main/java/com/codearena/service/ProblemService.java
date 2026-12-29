@@ -109,6 +109,22 @@ public class ProblemService {
 			Integer semesterParam,
 			String subjectCodeParam
 	) {
+		return getPublishedProblemsBySubject(
+				subjectSlug, difficultyParam, topicSlugParam, prepParam, patternParam, semesterParam, subjectCodeParam, null
+		);
+	}
+
+	@Transactional(readOnly = true)
+	public List<ProblemResponse> getPublishedProblemsBySubject(
+			String subjectSlug,
+			String difficultyParam,
+			String topicSlugParam,
+			String prepParam,
+			String patternParam,
+			Integer semesterParam,
+			String subjectCodeParam,
+			Integer unitParam
+	) {
 		Subject subject = subjectRepository.findBySlugAndActiveTrue(subjectSlug)
 				.orElseThrow(() -> new ResourceNotFoundException("Subject not found: " + subjectSlug));
 
@@ -121,6 +137,7 @@ public class ProblemService {
 		String prepMarker = resolvePrepMarker(normalizedPrep);
 		String normalizedPattern = normalizeOptional(patternParam);
 		String normalizedSubjectCode = normalizeOptional(subjectCodeParam);
+		Integer validatedUnit = validateUnit(unitParam);
 
 		if (Boolean.TRUE.equals(subject.getComingSoon())) {
 			return List.of();
@@ -146,6 +163,7 @@ public class ProblemService {
 				.filter(p -> matchesPattern(metadataMap.get(p.getId()), normalizedPattern))
 				.filter(p -> matchesBeuSemester(metadataMap.get(p.getId()), semesterParam))
 				.filter(p -> matchesBeuSubjectCode(metadataMap.get(p.getId()), normalizedSubjectCode))
+				.filter(p -> matchesUnit(metadataMap.get(p.getId()), validatedUnit))
 				.sorted(Comparator.comparingInt(p -> p.getDisplayOrder() != null ? p.getDisplayOrder() : 0))
 				.map(problem -> toResponse(problem, subject, metadataMap.get(problem.getId())))
 				.toList();
@@ -228,6 +246,37 @@ public class ProblemService {
 		}
 		return meta != null && meta.getBeuSubjectCode() != null
 				&& meta.getBeuSubjectCode().equalsIgnoreCase(normalizedCode);
+	}
+
+	private Integer validateUnit(Integer unitParam) {
+		if (unitParam == null) {
+			return null;
+		}
+		if (unitParam < 1 || unitParam > 6) {
+			throw new IllegalArgumentException(
+					"Invalid unit '" + unitParam + "'. Allowed values: 1 to 6."
+			);
+		}
+		return unitParam;
+	}
+
+	private boolean matchesUnit(ProblemMetadata meta, Integer unitParam) {
+		if (unitParam == null) {
+			return true;
+		}
+		if (meta == null || meta.getTopicLabel() == null || meta.getTopicLabel().isBlank()) {
+			return false;
+		}
+		String label = meta.getTopicLabel().trim();
+		String prefix = "unit " + unitParam;
+		String lower = label.toLowerCase(Locale.ROOT);
+		if (!lower.startsWith(prefix)) {
+			return false;
+		}
+		if (lower.length() == prefix.length()) {
+			return true;
+		}
+		return !Character.isDigit(lower.charAt(prefix.length()));
 	}
 
 	private String normalizePrep(String prepParam) {

@@ -1,0 +1,1375 @@
+[
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-01",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-multilevel-employee-super",
+    "title": "Multilevel Inheritance Payroll With `super`",
+    "subjectSlug": "java",
+    "topicSlug": "inheritance",
+    "unitNumber": 3,
+    "syllabusTopic": "Inheritance Hierarchies & `super`",
+    "syllabusSubtopic": "Multilevel Chain Person -> Employee -> Manager",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "Inheritance Hierarchies & `super` - Multilevel Chain Person -> Employee -> Manager",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Constructor Chaining & Overridden super Calls",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "inheritance",
+      "multilevel",
+      "super",
+      "overriding"
+    ],
+    "hints": [
+      "Place `super(...)` as the very first statement inside each subclass constructor.",
+      "Store created objects in a `Person p` variable and invoke `p.describe()` and `p.computePay()`.",
+      "Reuse `super.computePay()` inside `Manager.computePay()` before adding the team bonus."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Extend Person -> Employee -> Manager, chain constructors upward using `super(...)`, and extend base payroll/description logic via `super.computePay()` and `super.describe()`.",
+    "statement": "Build a **multilevel inheritance** hierarchy:\n- `Person(name, age)` — `computePay()` returns `0.00`, `describe()` returns `PERSON:<name>(<age>)`.\n- `Employee extends Person(name, age, baseSalary, allowance)` — calls `super(name, age)`, `computePay()` returns `baseSalary + allowance`, `describe()` returns `super.describe() + \"->EMP\"`.\n- `Manager extends Employee(name, age, baseSalary, allowance, teamSize, bonusPerMember)` — calls `super(...)`, `computePay()` returns `super.computePay() + teamSize * bonusPerMember` plus an extra `5000.00` leadership stipend if `teamSize >= 5`, `describe()` returns `super.describe() + \"->MGR(\" + teamSize + \")\"`.\n\nRead `q` records, instantiate the concrete class, hold it in a **`Person` reference**, and print `<describe> PAY=<computePay>` (2 decimal places, `Locale.ROOT`).",
+    "constraintsText": "1 <= q <= 100; 18 <= age <= 75; baseSalary, allowance, bonusPerMember >= 0; teamSize >= 0.",
+    "inputFormat": "Line 1: integer q.\nNext q lines:\n- `PERSON name age`\n- `EMPLOYEE name age baseSalary allowance`\n- `MANAGER name age baseSalary allowance teamSize bonusPerMember`",
+    "outputFormat": "q lines: `<describe> PAY=<pay>`.",
+    "sampleInput": "3\nPERSON Asha 21\nEMPLOYEE Ravi 28 30000 5000\nMANAGER Neha 35 60000 10000 5 1000",
+    "sampleOutput": "PERSON:Asha(21) PAY=0.00\nPERSON:Ravi(28)->EMP PAY=35000.00\nPERSON:Neha(35)->EMP->MGR(5) PAY=80000.00",
+    "sampleExplanations": [
+      "EMPLOYEE calls super(name, age) then adds base + allowance; MANAGER calls super.computePay() then adds teamSize * bonusPerMember (and +5000 when teamSize >= 5).",
+      "Holding every instance in a `Person` reference demonstrates dynamic dispatch of overridden `describe()` and `computePay()`."
+    ],
+    "explanation": "Calling `super.computePay()` reuses parent calculation logic cleanly instead of duplicating formulas across subclasses. Any rule update in `Employee` automatically propagates to `Manager`.",
+    "edgeCases": [
+      "Manager with teamSize == 4 (no stipend) vs teamSize == 5 (+5000 stipend)",
+      "teamSize == 0",
+      "Base Person record PAY=0.00",
+      "Zero allowance and bonus"
+    ],
+    "xpReward": 10,
+    "displayOrder": 56,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class Person {\n        private final String name;\n        private final int age;\n\n        Person(String name, int age) {\n            this.name = name;\n            this.age = age;\n        }\n\n        double computePay() { return 0.0; }\n        String describe() { return \"PERSON:\" + name + \"(\" + age + \")\"; }\n    }\n\n    static class Employee extends Person {\n        private final double baseSalary;\n        private final double allowance;\n\n        Employee(String name, int age, double baseSalary, double allowance) {\n            super(name, age);\n            this.baseSalary = baseSalary;\n            this.allowance = allowance;\n        }\n\n        @Override\n        double computePay() { return baseSalary + allowance; }\n\n        @Override\n        String describe() { return super.describe() + \"->EMP\"; }\n    }\n\n    static class Manager extends Employee {\n        private final int teamSize;\n        private final double bonusPerMember;\n\n        Manager(String name, int age, double baseSalary, double allowance, int teamSize, double bonusPerMember) {\n            super(name, age, baseSalary, allowance);\n            this.teamSize = teamSize;\n            this.bonusPerMember = bonusPerMember;\n        }\n\n        @Override\n        double computePay() {\n            double stipend = teamSize >= 5 ? 5000.0 : 0.0;\n            return super.computePay() + teamSize * bonusPerMember + stipend;\n        }\n\n        @Override\n        String describe() { return super.describe() + \"->MGR(\" + teamSize + \")\"; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String type = sc.next();\n            Person p;\n            if (type.equals(\"PERSON\")) {\n                p = new Person(sc.next(), sc.nextInt());\n            } else if (type.equals(\"EMPLOYEE\")) {\n                p = new Employee(sc.next(), sc.nextInt(), sc.nextDouble(), sc.nextDouble());\n            } else {\n                p = new Manager(sc.next(), sc.nextInt(), sc.nextDouble(), sc.nextDouble(), sc.nextInt(), sc.nextDouble());\n            }\n            sb.append(String.format(Locale.ROOT, \"%s PAY=%.2f%n\", p.describe(), p.computePay()));\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class Person {\n        private final String name;\n        private final int age;\n\n        Person(String name, int age) {\n            this.name = name;\n            this.age = age;\n        }\n\n        double computePay() { return 0.0; }\n        String describe() { return \"PERSON:\" + name + \"(\" + age + \")\"; }\n    }\n\n    static class Employee extends Person {\n        private final double baseSalary;\n        private final double allowance;\n\n        Employee(String name, int age, double baseSalary, double allowance) {\n            super(name, age);\n            this.baseSalary = baseSalary;\n            this.allowance = allowance;\n        }\n\n        @Override\n        double computePay() { return baseSalary + allowance; }\n\n        @Override\n        String describe() { return super.describe() + \"->EMP\"; }\n    }\n\n    static class Manager extends Employee {\n        private final int teamSize;\n        private final double bonusPerMember;\n\n        Manager(String name, int age, double baseSalary, double allowance, int teamSize, double bonusPerMember) {\n            super(name, age, baseSalary, allowance);\n            this.teamSize = teamSize;\n            this.bonusPerMember = bonusPerMember;\n        }\n\n        @Override\n        double computePay() {\n            double stipend = teamSize >= 5 ? 5000.0 : 0.0;\n            return super.computePay() + teamSize * bonusPerMember + stipend;\n        }\n\n        @Override\n        String describe() { return super.describe() + \"->MGR(\" + teamSize + \")\"; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String type = sc.next();\n            Person p;\n            if (type.equals(\"PERSON\")) {\n                p = new Person(sc.next(), sc.nextInt());\n            } else if (type.equals(\"EMPLOYEE\")) {\n                p = new Employee(sc.next(), sc.nextInt(), sc.nextDouble(), sc.nextDouble());\n            } else {\n                p = new Manager(sc.next(), sc.nextInt(), sc.nextDouble(), sc.nextDouble(), sc.nextInt(), sc.nextDouble());\n            }\n            sb.append(String.format(Locale.ROOT, \"%s PAY=%.2f%n\", p.describe(), p.computePay()));\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nPERSON Asha 21\nEMPLOYEE Ravi 28 30000 5000\nMANAGER Neha 35 60000 10000 5 1000",
+        "expectedOutput": "PERSON:Asha(21) PAY=0.00\nPERSON:Ravi(28)->EMP PAY=35000.00\nPERSON:Neha(35)->EMP->MGR(5) PAY=80000.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nMANAGER Aman 40 50000 8000 4 1500\nMANAGER Priya 38 50000 8000 0 2000",
+        "expectedOutput": "PERSON:Aman(40)->EMP->MGR(4) PAY=64000.00\nPERSON:Priya(38)->EMP->MGR(0) PAY=58000.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nEMPLOYEE K 22 0 0\nMANAGER M 50 100000 25000 10 500",
+        "expectedOutput": "PERSON:K(22)->EMP PAY=0.00\nPERSON:M(50)->EMP->MGR(10) PAY=135000.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nPERSON Guest 60",
+        "expectedOutput": "PERSON:Guest(60) PAY=0.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nMANAGER A 30 40000 5000 5 0\nMANAGER B 30 40000 5000 6 100\nEMPLOYEE C 25 22500.5 1499.5",
+        "expectedOutput": "PERSON:A(30)->EMP->MGR(5) PAY=50000.00\nPERSON:B(30)->EMP->MGR(6) PAY=50600.00\nPERSON:C(25)->EMP PAY=24000.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nEMPLOYEE Dev 26 18000.75 2500.25\nMANAGER Zoya 33 70000 12000 3 2500.5",
+        "expectedOutput": "PERSON:Dev(26)->EMP PAY=20501.00\nPERSON:Zoya(33)->EMP->MGR(3) PAY=89501.50",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nPERSON P1 18\nPERSON P2 75\nMANAGER M1 45 55000 5000 12 750",
+        "expectedOutput": "PERSON:P1(18) PAY=0.00\nPERSON:P2(75) PAY=0.00\nPERSON:M1(45)->EMP->MGR(12) PAY=74000.00",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\nMANAGER X 29 30000 0 4 0\nMANAGER Y 29 30000 0 5 0",
+        "expectedOutput": "PERSON:X(29)->EMP->MGR(4) PAY=30000.00\nPERSON:Y(29)->EMP->MGR(5) PAY=35000.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-02",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-final-tax-policy-enforcement",
+    "title": "`final` Class, `final` Method, and `final` Fields Audit",
+    "subjectSlug": "java",
+    "topicSlug": "inheritance",
+    "unitNumber": 3,
+    "syllabusTopic": "`final` Classes, Methods & Variables",
+    "syllabusSubtopic": "Template Policy Enforcement & `final` Rule Checker",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "`final` Classes, Methods & Variables - Template Policy Enforcement & `final` Rule Checker",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Immutable Policy Enforcement With `final`",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "final",
+      "inheritance",
+      "immutability",
+      "oop"
+    ],
+    "hints": [
+      "Declare `final class TaxPolicy` and `final String computeNetCredit(...)` (or returning `double[]`).",
+      "Remember the classic BEU exam distinction: a `final` method CANNOT be overridden, but CAN be overloaded!",
+      "Only tax the excess above `exemptThreshold`: `Math.max(0.0, gross - policy.exemptThreshold)`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Use a `final class TaxPolicy` holding `final` tax rate fields, an `abstract class InterestAccount` exposing a `final` `computeNetCredit(policy)` method, and answer `CHECK_RULE` queries on Java `final` modifiers.",
+    "statement": "Implement a bank interest engine demonstrating all three uses of **`final`** in Java:\n1. **`final class TaxPolicy`** (cannot be subclassed) containing `final` fields `tdsRatePct` and `exemptThreshold` (assigned once in constructor).\n2. **`abstract class InterestAccount`** with a **`final` method** `computeNetCredit(TaxPolicy policy)` that calls subclass `grossInterest()` and enforces TDS tax strictly if `gross > exemptThreshold` (`tax = (gross - exemptThreshold) * tdsRatePct / 100.0`).\n3. Subclasses `SAVINGS` (`principal * 0.04`), `FD` (`principal * 0.07`), and `SENIOR_FD` (`principal * 0.0775`) override `grossInterest()` only.\n\nCommands:\n- `CALC <SAVINGS|FD|SENIOR_FD> <principal>` -> prints `GROSS=<g> TAX=<t> NET=<n>` (2 decimals).\n- `CHECK_RULE <EXTEND_FINAL_CLASS|OVERRIDE_FINAL_METHOD|REASSIGN_FINAL_FIELD|SUBCLASS_NONFINAL|OVERLOAD_FINAL_METHOD>` -> prints `COMPILE_ERROR` if Java forbids it, or `ALLOWED` if Java permits it!",
+    "constraintsText": "1 <= q <= 100; principal >= 0; 0 <= tdsRatePct <= 50; exemptThreshold >= 0.",
+    "inputFormat": "Line 1: tdsRatePct exemptThreshold.\nLine 2: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One output line per command.",
+    "sampleInput": "10 5000\n3\nCALC FD 100000\nCALC SAVINGS 50000\nCHECK_RULE OVERRIDE_FINAL_METHOD",
+    "sampleOutput": "GROSS=7000.00 TAX=200.00 NET=6800.00\nGROSS=2000.00 TAX=0.00 NET=2000.00\nCOMPILE_ERROR",
+    "sampleExplanations": [
+      "For FD 100000 with 10% TDS above 5000 exempt threshold: gross = 7000.00, tax = (7000-5000)*0.10 = 200.00, net = 6800.00.",
+      "Java forbids extending a final class, overriding a final method, or reassigning a final field, while OVERLOAD_FINAL_METHOD (different parameter list) IS allowed!"
+    ],
+    "explanation": "`final` communicates invariants to both the compiler and teammates: `final class` seals inheritance (like `java.lang.String`), `final method` prevents tampering with core security/tax formulas, and note that overloading a `final` method with a different signature is legal!",
+    "edgeCases": [
+      "Gross interest <= exemptThreshold (TAX=0.00)",
+      "Overloading a final method IS allowed",
+      "Principal = 0",
+      "Boundary gross == exemptThreshold"
+    ],
+    "xpReward": 10,
+    "displayOrder": 57,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static final class TaxPolicy {\n        private final double tdsRatePct;\n        private final double exemptThreshold;\n\n        TaxPolicy(double tdsRatePct, double exemptThreshold) {\n            this.tdsRatePct = tdsRatePct;\n            this.exemptThreshold = exemptThreshold;\n        }\n\n        double calculateTax(double gross) {\n            double taxable = Math.max(0.0, gross - exemptThreshold);\n            return taxable * tdsRatePct / 100.0;\n        }\n    }\n\n    abstract static class InterestAccount {\n        protected final double principal;\n\n        InterestAccount(double principal) {\n            this.principal = principal;\n        }\n\n        abstract double grossInterest();\n\n        final double[] computeSummary(TaxPolicy policy) {\n            double gross = grossInterest();\n            double tax = policy.calculateTax(gross);\n            return new double[]{gross, tax, gross - tax};\n        }\n    }\n\n    static class SavingsAccount extends InterestAccount {\n        SavingsAccount(double p) { super(p); }\n        @Override double grossInterest() { return principal * 0.04; }\n    }\n\n    static class FdAccount extends InterestAccount {\n        FdAccount(double p) { super(p); }\n        @Override double grossInterest() { return principal * 0.07; }\n    }\n\n    static class SeniorFdAccount extends InterestAccount {\n        SeniorFdAccount(double p) { super(p); }\n        @Override double grossInterest() { return principal * 0.0775; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextDouble()) return;\n        TaxPolicy policy = new TaxPolicy(sc.nextDouble(), sc.nextDouble());\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"CALC\")) {\n                String type = sc.next();\n                double principal = sc.nextDouble();\n                InterestAccount acc = switch (type) {\n                    case \"SAVINGS\" -> new SavingsAccount(principal);\n                    case \"FD\" -> new FdAccount(principal);\n                    default -> new SeniorFdAccount(principal);\n                };\n                double[] res = acc.computeSummary(policy);\n                sb.append(String.format(Locale.ROOT, \"GROSS=%.2f TAX=%.2f NET=%.2f%n\", res[0], res[1], res[2]));\n            } else {\n                String rule = sc.next();\n                boolean allowed = rule.equals(\"SUBCLASS_NONFINAL\") || rule.equals(\"OVERLOAD_FINAL_METHOD\");\n                sb.append(allowed ? \"ALLOWED\" : \"COMPILE_ERROR\").append('\\n');\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static final class TaxPolicy {\n        private final double tdsRatePct;\n        private final double exemptThreshold;\n\n        TaxPolicy(double tdsRatePct, double exemptThreshold) {\n            this.tdsRatePct = tdsRatePct;\n            this.exemptThreshold = exemptThreshold;\n        }\n\n        double calculateTax(double gross) {\n            double taxable = Math.max(0.0, gross - exemptThreshold);\n            return taxable * tdsRatePct / 100.0;\n        }\n    }\n\n    abstract static class InterestAccount {\n        protected final double principal;\n\n        InterestAccount(double principal) {\n            this.principal = principal;\n        }\n\n        abstract double grossInterest();\n\n        final double[] computeSummary(TaxPolicy policy) {\n            double gross = grossInterest();\n            double tax = policy.calculateTax(gross);\n            return new double[]{gross, tax, gross - tax};\n        }\n    }\n\n    static class SavingsAccount extends InterestAccount {\n        SavingsAccount(double p) { super(p); }\n        @Override double grossInterest() { return principal * 0.04; }\n    }\n\n    static class FdAccount extends InterestAccount {\n        FdAccount(double p) { super(p); }\n        @Override double grossInterest() { return principal * 0.07; }\n    }\n\n    static class SeniorFdAccount extends InterestAccount {\n        SeniorFdAccount(double p) { super(p); }\n        @Override double grossInterest() { return principal * 0.0775; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextDouble()) return;\n        TaxPolicy policy = new TaxPolicy(sc.nextDouble(), sc.nextDouble());\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"CALC\")) {\n                String type = sc.next();\n                double principal = sc.nextDouble();\n                InterestAccount acc = switch (type) {\n                    case \"SAVINGS\" -> new SavingsAccount(principal);\n                    case \"FD\" -> new FdAccount(principal);\n                    default -> new SeniorFdAccount(principal);\n                };\n                double[] res = acc.computeSummary(policy);\n                sb.append(String.format(Locale.ROOT, \"GROSS=%.2f TAX=%.2f NET=%.2f%n\", res[0], res[1], res[2]));\n            } else {\n                String rule = sc.next();\n                boolean allowed = rule.equals(\"SUBCLASS_NONFINAL\") || rule.equals(\"OVERLOAD_FINAL_METHOD\");\n                sb.append(allowed ? \"ALLOWED\" : \"COMPILE_ERROR\").append('\\n');\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "10 5000\n3\nCALC FD 100000\nCALC SAVINGS 50000\nCHECK_RULE OVERRIDE_FINAL_METHOD",
+        "expectedOutput": "GROSS=7000.00 TAX=200.00 NET=6800.00\nGROSS=2000.00 TAX=0.00 NET=2000.00\nCOMPILE_ERROR",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "15 4000\n4\nCHECK_RULE EXTEND_FINAL_CLASS\nCHECK_RULE OVERLOAD_FINAL_METHOD\nCHECK_RULE REASSIGN_FINAL_FIELD\nCHECK_RULE SUBCLASS_NONFINAL",
+        "expectedOutput": "COMPILE_ERROR\nALLOWED\nCOMPILE_ERROR\nALLOWED",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "10 2000\n3\nCALC SAVINGS 50000\nCALC SENIOR_FD 100000\nCALC FD 0",
+        "expectedOutput": "GROSS=2000.00 TAX=0.00 NET=2000.00\nGROSS=7750.00 TAX=575.00 NET=7175.00\nGROSS=0.00 TAX=0.00 NET=0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 0\n2\nCALC FD 50000\nCALC SENIOR_FD 200000",
+        "expectedOutput": "GROSS=3500.00 TAX=0.00 NET=3500.00\nGROSS=15500.00 TAX=0.00 NET=15500.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "20 1000\n2\nCALC SAVINGS 25000\nCALC SENIOR_FD 80000",
+        "expectedOutput": "GROSS=1000.00 TAX=0.00 NET=1000.00\nGROSS=6200.00 TAX=1040.00 NET=5160.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "12.5 3000\n3\nCALC FD 60000\nCALC SAVINGS 100000\nCALC SENIOR_FD 120000",
+        "expectedOutput": "GROSS=4200.00 TAX=150.00 NET=4050.00\nGROSS=4000.00 TAX=125.00 NET=3875.00\nGROSS=9300.00 TAX=787.50 NET=8512.50",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "10 100000\n2\nCALC FD 500000\nCALC SENIOR_FD 2000000",
+        "expectedOutput": "GROSS=35000.00 TAX=0.00 NET=35000.00\nGROSS=155000.00 TAX=5500.00 NET=149500.00",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "30 0\n3\nCALC SAVINGS 1000\nCALC FD 1000\nCHECK_RULE EXTEND_FINAL_CLASS",
+        "expectedOutput": "GROSS=40.00 TAX=12.00 NET=28.00\nGROSS=70.00 TAX=21.00 NET=49.00\nCOMPILE_ERROR",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-03",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-object-tostring-clone-equals",
+    "title": "`Object` Class `toString`, `equals`, and Shallow vs Deep `clone`",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 3,
+    "syllabusTopic": "`java.lang.Object` Methods",
+    "syllabusSubtopic": "`toString()`, `equals()`, `hashCode()` & `clone()`",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "`java.lang.Object` Methods - `toString()`, `equals()`, `hashCode()` & `clone()`",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Shallow vs Deep Copy Reference Sharing",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "object-class",
+      "clone",
+      "equals",
+      "hashcode",
+      "tostring"
+    ],
+    "hints": [
+      "Check `this == o` first in `equals`, then `if (!(o instanceof StudentProfile other)) return false;`.",
+      "Remember `Arrays.equals` and `Arrays.hashCode` for `int[]` (never `Objects.equals` which compares array identity!).",
+      "Use `scores.clone()` inside `deepClone()` after calling `super.clone()`."
+    ],
+    "timeComplexity": "O(Q * m)",
+    "spaceComplexity": "O(N * m)",
+    "approachSummary": "Override `toString()`, `equals(Object)`, `hashCode()`, and `clone()` in `StudentProfile implements Cloneable`; expose both `shallowClone()` (`super.clone()`) and `deepClone()` (`Arrays.copyOf` on `scores`).",
+    "statement": "Implement `StudentProfile implements Cloneable` overriding key **`java.lang.Object`** methods:\n- Fields: `int roll`, `String name`, `int[] scores`.\n- `equals(Object o)`: compares `roll`, `name`, and `Arrays.equals(scores, other.scores)`.\n- `hashCode()`: consistent with `equals` using `Objects.hash(roll, name) * 31 + Arrays.hashCode(scores)`.\n- `toString()`: `Profile[roll=<r>,name=<n>,scores=[s1,s2,...]]`.\n- `shallowClone()`: returns `(StudentProfile) super.clone()` (**shares** the `scores` array!).\n- `deepClone()`: clones the `scores` array via `scores.clone()` (**isolated** copy!).\n\nCommands:\n- `CREATE id roll name k s1 ... sk`\n- `SHALLOW_CLONE dst src`\n- `DEEP_CLONE dst src`\n- `SET_SCORE id idx val`\n- `EQ a b` -> prints `EQUALS=<YES|NO> HASH_MATCH=<YES|NO> SAME_REF=<YES|NO> SAME_ARR=<YES|NO>`\n- `DESCRIBE id` -> prints `toString()`",
+    "constraintsText": "1 <= q <= 100; 1 <= k <= 20; valid indices and IDs.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One output line for each `EQ` and `DESCRIBE` command.",
+    "sampleInput": "5\nCREATE a 101 Asha 2 80 90\nSHALLOW_CLONE b a\nSET_SCORE b 0 99\nEQ a b\nDESCRIBE a",
+    "sampleOutput": "EQUALS=YES HASH_MATCH=YES SAME_REF=NO SAME_ARR=YES\nProfile[roll=101,name=Asha,scores=[99,90]]",
+    "sampleExplanations": [
+      "After SHALLOW_CLONE b a, mutating b.scores[0] mutates a.scores[0] too because SAME_ARR=YES, so a.equals(b) stays YES!",
+      "After DEEP_CLONE c a, mutating c.scores[0] leaves a unchanged, so EQUALS=NO and SAME_ARR=NO."
+    ],
+    "explanation": "The default `Object.clone()` performs a field-by-field bitwise (shallow) copy, which shares mutable array/object references between original and clone. Deep cloning breaks that aliasing cleanly.",
+    "edgeCases": [
+      "Shallow clone mutation leaks to original",
+      "Deep clone mutation stays isolated",
+      "hashCode() matches whenever equals() is true",
+      "Self-comparison SAME_REF=YES"
+    ],
+    "xpReward": 10,
+    "displayOrder": 58,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class StudentProfile implements Cloneable {\n        final int roll;\n        final String name;\n        int[] scores;\n\n        StudentProfile(int roll, String name, int[] scores) {\n            this.roll = roll;\n            this.name = name;\n            this.scores = scores;\n        }\n\n        StudentProfile shallowClone() {\n            try {\n                return (StudentProfile) super.clone();\n            } catch (CloneNotSupportedException e) {\n                throw new AssertionError(e);\n            }\n        }\n\n        StudentProfile deepClone() {\n            StudentProfile copy = shallowClone();\n            copy.scores = this.scores.clone();\n            return copy;\n        }\n\n        @Override\n        public boolean equals(Object o) {\n            if (this == o) return true;\n            if (!(o instanceof StudentProfile other)) return false;\n            return roll == other.roll\n                    && Objects.equals(name, other.name)\n                    && Arrays.equals(scores, other.scores);\n        }\n\n        @Override\n        public int hashCode() {\n            return 31 * Objects.hash(roll, name) + Arrays.hashCode(scores);\n        }\n\n        @Override\n        public String toString() {\n            StringBuilder arr = new StringBuilder(\"[\");\n            for (int i = 0; i < scores.length; i++) {\n                if (i > 0) arr.append(',');\n                arr.append(scores[i]);\n            }\n            arr.append(']');\n            return \"Profile[roll=\" + roll + \",name=\" + name + \",scores=\" + arr + \"]\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, StudentProfile> map = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"CREATE\": {\n                    String id = sc.next();\n                    int roll = sc.nextInt();\n                    String name = sc.next();\n                    int k = sc.nextInt();\n                    int[] scArr = new int[k];\n                    for (int j = 0; j < k; j++) scArr[j] = sc.nextInt();\n                    map.put(id, new StudentProfile(roll, name, scArr));\n                    break;\n                }\n                case \"SHALLOW_CLONE\": {\n                    String dst = sc.next(), src = sc.next();\n                    map.put(dst, map.get(src).shallowClone());\n                    break;\n                }\n                case \"DEEP_CLONE\": {\n                    String dst = sc.next(), src = sc.next();\n                    map.put(dst, map.get(src).deepClone());\n                    break;\n                }\n                case \"SET_SCORE\": {\n                    StudentProfile p = map.get(sc.next());\n                    p.scores[sc.nextInt()] = sc.nextInt();\n                    break;\n                }\n                case \"EQ\": {\n                    StudentProfile a = map.get(sc.next());\n                    StudentProfile b = map.get(sc.next());\n                    boolean eq = a.equals(b);\n                    boolean hm = a.hashCode() == b.hashCode();\n                    sb.append(\"EQUALS=\").append(eq ? \"YES\" : \"NO\")\n                      .append(\" HASH_MATCH=\").append(hm ? \"YES\" : \"NO\")\n                      .append(\" SAME_REF=\").append(a == b ? \"YES\" : \"NO\")\n                      .append(\" SAME_ARR=\").append(a.scores == b.scores ? \"YES\" : \"NO\")\n                      .append('\\n');\n                    break;\n                }\n                case \"DESCRIBE\":\n                    sb.append(map.get(sc.next()).toString()).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class StudentProfile implements Cloneable {\n        final int roll;\n        final String name;\n        int[] scores;\n\n        StudentProfile(int roll, String name, int[] scores) {\n            this.roll = roll;\n            this.name = name;\n            this.scores = scores;\n        }\n\n        StudentProfile shallowClone() {\n            try {\n                return (StudentProfile) super.clone();\n            } catch (CloneNotSupportedException e) {\n                throw new AssertionError(e);\n            }\n        }\n\n        StudentProfile deepClone() {\n            StudentProfile copy = shallowClone();\n            copy.scores = this.scores.clone();\n            return copy;\n        }\n\n        @Override\n        public boolean equals(Object o) {\n            if (this == o) return true;\n            if (!(o instanceof StudentProfile other)) return false;\n            return roll == other.roll\n                    && Objects.equals(name, other.name)\n                    && Arrays.equals(scores, other.scores);\n        }\n\n        @Override\n        public int hashCode() {\n            return 31 * Objects.hash(roll, name) + Arrays.hashCode(scores);\n        }\n\n        @Override\n        public String toString() {\n            StringBuilder arr = new StringBuilder(\"[\");\n            for (int i = 0; i < scores.length; i++) {\n                if (i > 0) arr.append(',');\n                arr.append(scores[i]);\n            }\n            arr.append(']');\n            return \"Profile[roll=\" + roll + \",name=\" + name + \",scores=\" + arr + \"]\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, StudentProfile> map = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"CREATE\": {\n                    String id = sc.next();\n                    int roll = sc.nextInt();\n                    String name = sc.next();\n                    int k = sc.nextInt();\n                    int[] scArr = new int[k];\n                    for (int j = 0; j < k; j++) scArr[j] = sc.nextInt();\n                    map.put(id, new StudentProfile(roll, name, scArr));\n                    break;\n                }\n                case \"SHALLOW_CLONE\": {\n                    String dst = sc.next(), src = sc.next();\n                    map.put(dst, map.get(src).shallowClone());\n                    break;\n                }\n                case \"DEEP_CLONE\": {\n                    String dst = sc.next(), src = sc.next();\n                    map.put(dst, map.get(src).deepClone());\n                    break;\n                }\n                case \"SET_SCORE\": {\n                    StudentProfile p = map.get(sc.next());\n                    p.scores[sc.nextInt()] = sc.nextInt();\n                    break;\n                }\n                case \"EQ\": {\n                    StudentProfile a = map.get(sc.next());\n                    StudentProfile b = map.get(sc.next());\n                    boolean eq = a.equals(b);\n                    boolean hm = a.hashCode() == b.hashCode();\n                    sb.append(\"EQUALS=\").append(eq ? \"YES\" : \"NO\")\n                      .append(\" HASH_MATCH=\").append(hm ? \"YES\" : \"NO\")\n                      .append(\" SAME_REF=\").append(a == b ? \"YES\" : \"NO\")\n                      .append(\" SAME_ARR=\").append(a.scores == b.scores ? \"YES\" : \"NO\")\n                      .append('\\n');\n                    break;\n                }\n                case \"DESCRIBE\":\n                    sb.append(map.get(sc.next()).toString()).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nCREATE a 101 Asha 2 80 90\nSHALLOW_CLONE b a\nSET_SCORE b 0 99\nEQ a b\nDESCRIBE a",
+        "expectedOutput": "EQUALS=YES HASH_MATCH=YES SAME_REF=NO SAME_ARR=YES\nProfile[roll=101,name=Asha,scores=[99,90]]",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "6\nCREATE a 102 Ravi 2 70 75\nDEEP_CLONE c a\nSET_SCORE c 1 100\nEQ a c\nDESCRIBE a\nDESCRIBE c",
+        "expectedOutput": "EQUALS=NO HASH_MATCH=NO SAME_REF=NO SAME_ARR=NO\nProfile[roll=102,name=Ravi,scores=[70,75]]\nProfile[roll=102,name=Ravi,scores=[70,100]]",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nCREATE x 1 Dev 1 50\nEQ x x\nDESCRIBE x",
+        "expectedOutput": "EQUALS=YES HASH_MATCH=YES SAME_REF=YES SAME_ARR=YES\nProfile[roll=1,name=Dev,scores=[50]]",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nCREATE a 5 Maya 3 10 20 30\nCREATE b 5 Maya 3 10 20 30\nEQ a b\nDEEP_CLONE c a\nEQ b c",
+        "expectedOutput": "EQUALS=YES HASH_MATCH=YES SAME_REF=NO SAME_ARR=NO\nEQUALS=YES HASH_MATCH=YES SAME_REF=NO SAME_ARR=NO",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nCREATE a 7 Z 2 1 2\nSHALLOW_CLONE b a\nDEEP_CLONE c b\nSET_SCORE a 0 9\nEQ a c",
+        "expectedOutput": "EQUALS=NO HASH_MATCH=NO SAME_REF=NO SAME_ARR=NO",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nCREATE a 1 A 2 5 6\nCREATE b 2 A 2 5 6\nEQ a b\nDESCRIBE b",
+        "expectedOutput": "EQUALS=NO HASH_MATCH=NO SAME_REF=NO SAME_ARR=NO\nProfile[roll=2,name=A,scores=[5,6]]",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nCREATE a 9 K 3 0 0 0\nDEEP_CLONE b a\nSET_SCORE b 2 1\nSET_SCORE a 2 1\nEQ a b",
+        "expectedOutput": "EQUALS=YES HASH_MATCH=YES SAME_REF=NO SAME_ARR=NO",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "4\nCREATE s 42 Riya 4 88 91 79 95\nSHALLOW_CLONE t s\nSET_SCORE s 3 100\nDESCRIBE t",
+        "expectedOutput": "Profile[roll=42,name=Riya,scores=[88,91,79,100]]",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-04",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-runtime-polymorphism-notifications",
+    "title": "Dynamic Binding Notification Dispatch Router",
+    "subjectSlug": "java",
+    "topicSlug": "polymorphism",
+    "unitNumber": 3,
+    "syllabusTopic": "Method Overriding & Dynamic Binding",
+    "syllabusSubtopic": "Upcasting & Runtime Method Dispatch",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "Method Overriding & Dynamic Binding - Upcasting & Runtime Method Dispatch",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Polymorphic Dispatch Without Type-Switching",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "polymorphism",
+      "dynamic-binding",
+      "overriding",
+      "upcasting"
+    ],
+    "hints": [
+      "Create a base `Notification` class and override `formatBody(String)`, `cost(String)`, and `tag()` in subclasses.",
+      "Make `UrgentEmailNotification extends EmailNotification` and call `super.formatBody(\"[URGENT] \" + msg)`.",
+      "Parse lines with `split(\" \", 3)` so spaces inside `<message>` are preserved."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(N)",
+    "approachSummary": "Store heterogeneous EmailNotification, SmsNotification, PushNotification, and UrgentEmailNotification instances inside `Notification[]` and dispatch solely via overridden methods.",
+    "statement": "Build a notification router using **runtime polymorphism and dynamic binding** (`Notification` superclass reference invoking overridden methods at runtime):\n- **`EMAIL`**: cost `0.50`, max length `100` (truncate longer messages to first 97 chars + `...`), tag `EMAIL`.\n- **`URGENT_EMAIL extends EmailNotification`**: inherits length rule from `EmailNotification` (max `100`), overrides cost to `super.unitCost() + 1.50` = `2.00`, prefixes `[URGENT] ` before truncation check, tag `URGENT_EMAIL`.\n- **`SMS`**: cost `1.20` **per 16-char segment** (`segments = (len + 15) / 16`, minimum 1), no truncation, tag `SMS`.\n- **`PUSH`**: cost `0.10` if `len <= 40` else `0.25`, tag `PUSH`.\n\nRead `q` dispatch lines `<TYPE> <recipient> <message>` (message may contain spaces). Store objects in a `List<Notification>`, iterate through superclass references, print each dispatch line and the grand total cost (2 decimals, `Locale.ROOT`).",
+    "constraintsText": "1 <= q <= 100; 1 <= message length <= 250.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: `<TYPE> <recipient> <message...>`.",
+    "outputFormat": "q lines: `[<tag>] TO=<recipient> COST=<cost> BODY=<finalBody>`\nFinal line: `TOTAL_COST=<sum>`",
+    "sampleInput": "3\nEMAIL a@x.com Hello World\nURGENT_EMAIL b@x.com Server down\nSMS 9999999999 OTP is 123456 now!",
+    "sampleOutput": "[EMAIL] TO=a@x.com COST=0.50 BODY=Hello World\n[URGENT_EMAIL] TO=b@x.com COST=2.00 BODY=[URGENT] Server down\n[SMS] TO=9999999999 COST=2.40 BODY=OTP is 123456 now!\nTOTAL_COST=4.90",
+    "sampleExplanations": [
+      "An UrgentEmailNotification stored in a Notification reference dynamically invokes UrgentEmailNotification.unitCost() (2.00) and prefixes [URGENT] before truncation.",
+      "SMS splits cost by 16-char segments using ceiling division (len + 15) / 16."
+    ],
+    "explanation": "In Java, instance methods use **dynamic (late) binding**: the JVM checks the actual heap object type — not the declared `Notification` reference type — when dispatching overridden methods.",
+    "edgeCases": [
+      "Long email truncated at 97 chars + '...'",
+      "Urgent email prefix pushes message past 100 chars",
+      "SMS exact multiple of 16 vs 17 chars",
+      "Push boundary 40 vs 41 chars"
+    ],
+    "xpReward": 20,
+    "displayOrder": 59,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    abstract static class Notification {\n        final String recipient;\n        final String rawMessage;\n\n        Notification(String recipient, String rawMessage) {\n            this.recipient = recipient;\n            this.rawMessage = rawMessage;\n        }\n\n        abstract String tag();\n        abstract String renderBody();\n        abstract double cost();\n    }\n\n    static class EmailNotification extends Notification {\n        EmailNotification(String r, String m) { super(r, m); }\n        @Override String tag() { return \"EMAIL\"; }\n        double baseUnitCost() { return 0.50; }\n        protected String truncate100(String s) {\n            return s.length() <= 100 ? s : s.substring(0, 97) + \"...\";\n        }\n        @Override String renderBody() { return truncate100(rawMessage); }\n        @Override double cost() { return baseUnitCost(); }\n    }\n\n    static class UrgentEmailNotification extends EmailNotification {\n        UrgentEmailNotification(String r, String m) { super(r, m); }\n        @Override String tag() { return \"URGENT_EMAIL\"; }\n        @Override String renderBody() { return truncate100(\"[URGENT] \" + rawMessage); }\n        @Override double cost() { return super.baseUnitCost() + 1.50; }\n    }\n\n    static class SmsNotification extends Notification {\n        SmsNotification(String r, String m) { super(r, m); }\n        @Override String tag() { return \"SMS\"; }\n        @Override String renderBody() { return rawMessage; }\n        @Override double cost() {\n            int segments = Math.max(1, (rawMessage.length() + 15) / 16);\n            return segments * 1.20;\n        }\n    }\n\n    static class PushNotification extends Notification {\n        PushNotification(String r, String m) { super(r, m); }\n        @Override String tag() { return \"PUSH\"; }\n        @Override String renderBody() { return rawMessage; }\n        @Override double cost() { return rawMessage.length() <= 40 ? 0.10 : 0.25; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int q = Integer.parseInt(first.trim());\n        List<Notification> list = new ArrayList<>(q);\n        for (int i = 0; i < q; i++) {\n            String line = br.readLine();\n            String[] parts = line.split(\" \", 3);\n            String type = parts[0], rec = parts[1], msg = parts.length > 2 ? parts[2] : \"\";\n            Notification n = switch (type) {\n                case \"EMAIL\" -> new EmailNotification(rec, msg);\n                case \"URGENT_EMAIL\" -> new UrgentEmailNotification(rec, msg);\n                case \"SMS\" -> new SmsNotification(rec, msg);\n                default -> new PushNotification(rec, msg);\n            };\n            list.add(n);\n        }\n        double total = 0.0;\n        StringBuilder sb = new StringBuilder();\n        for (Notification n : list) {\n            double c = n.cost();\n            total += c;\n            sb.append(String.format(Locale.ROOT, \"[%s] TO=%s COST=%.2f BODY=%s%n\",\n                    n.tag(), n.recipient, c, n.renderBody()));\n        }\n        sb.append(String.format(Locale.ROOT, \"TOTAL_COST=%.2f%n\", total));\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    abstract static class Notification {\n        final String recipient;\n        final String rawMessage;\n\n        Notification(String recipient, String rawMessage) {\n            this.recipient = recipient;\n            this.rawMessage = rawMessage;\n        }\n\n        abstract String tag();\n        abstract String renderBody();\n        abstract double cost();\n    }\n\n    static class EmailNotification extends Notification {\n        EmailNotification(String r, String m) { super(r, m); }\n        @Override String tag() { return \"EMAIL\"; }\n        double baseUnitCost() { return 0.50; }\n        protected String truncate100(String s) {\n            return s.length() <= 100 ? s : s.substring(0, 97) + \"...\";\n        }\n        @Override String renderBody() { return truncate100(rawMessage); }\n        @Override double cost() { return baseUnitCost(); }\n    }\n\n    static class UrgentEmailNotification extends EmailNotification {\n        UrgentEmailNotification(String r, String m) { super(r, m); }\n        @Override String tag() { return \"URGENT_EMAIL\"; }\n        @Override String renderBody() { return truncate100(\"[URGENT] \" + rawMessage); }\n        @Override double cost() { return super.baseUnitCost() + 1.50; }\n    }\n\n    static class SmsNotification extends Notification {\n        SmsNotification(String r, String m) { super(r, m); }\n        @Override String tag() { return \"SMS\"; }\n        @Override String renderBody() { return rawMessage; }\n        @Override double cost() {\n            int segments = Math.max(1, (rawMessage.length() + 15) / 16);\n            return segments * 1.20;\n        }\n    }\n\n    static class PushNotification extends Notification {\n        PushNotification(String r, String m) { super(r, m); }\n        @Override String tag() { return \"PUSH\"; }\n        @Override String renderBody() { return rawMessage; }\n        @Override double cost() { return rawMessage.length() <= 40 ? 0.10 : 0.25; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int q = Integer.parseInt(first.trim());\n        List<Notification> list = new ArrayList<>(q);\n        for (int i = 0; i < q; i++) {\n            String line = br.readLine();\n            String[] parts = line.split(\" \", 3);\n            String type = parts[0], rec = parts[1], msg = parts.length > 2 ? parts[2] : \"\";\n            Notification n = switch (type) {\n                case \"EMAIL\" -> new EmailNotification(rec, msg);\n                case \"URGENT_EMAIL\" -> new UrgentEmailNotification(rec, msg);\n                case \"SMS\" -> new SmsNotification(rec, msg);\n                default -> new PushNotification(rec, msg);\n            };\n            list.add(n);\n        }\n        double total = 0.0;\n        StringBuilder sb = new StringBuilder();\n        for (Notification n : list) {\n            double c = n.cost();\n            total += c;\n            sb.append(String.format(Locale.ROOT, \"[%s] TO=%s COST=%.2f BODY=%s%n\",\n                    n.tag(), n.recipient, c, n.renderBody()));\n        }\n        sb.append(String.format(Locale.ROOT, \"TOTAL_COST=%.2f%n\", total));\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nEMAIL a@x.com Hello World\nURGENT_EMAIL b@x.com Server down\nSMS 9999999999 OTP is 123456 now!",
+        "expectedOutput": "[EMAIL] TO=a@x.com COST=0.50 BODY=Hello World\n[URGENT_EMAIL] TO=b@x.com COST=2.00 BODY=[URGENT] Server down\n[SMS] TO=9999999999 COST=2.40 BODY=OTP is 123456 now!\nTOTAL_COST=4.90",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nPUSH u1 AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\nPUSH u2 BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "expectedOutput": "[PUSH] TO=u1 COST=0.10 BODY=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n[PUSH] TO=u2 COST=0.25 BODY=BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB\nTOTAL_COST=0.35",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\nSMS 111 xxxxxxxxxxxxxxxx\nSMS 222 yyyyyyyyyyyyyyyyy",
+        "expectedOutput": "[SMS] TO=111 COST=1.20 BODY=xxxxxxxxxxxxxxxx\n[SMS] TO=222 COST=2.40 BODY=yyyyyyyyyyyyyyyyy\nTOTAL_COST=3.60",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nEMAIL long@x.com ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "expectedOutput": "[EMAIL] TO=long@x.com COST=0.50 BODY=ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ...\nTOTAL_COST=0.50",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1\nURGENT_EMAIL edge@x.com MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+        "expectedOutput": "[URGENT_EMAIL] TO=edge@x.com COST=2.00 BODY=[URGENT] MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM...\nTOTAL_COST=2.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1\nEMAIL exact@x.com EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE",
+        "expectedOutput": "[EMAIL] TO=exact@x.com COST=0.50 BODY=EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE\nTOTAL_COST=0.50",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nEMAIL a@b ok\nPUSH p1 hi\nSMS 123 hi\nURGENT_EMAIL boss alert",
+        "expectedOutput": "[EMAIL] TO=a@b COST=0.50 BODY=ok\n[PUSH] TO=p1 COST=0.10 BODY=hi\n[SMS] TO=123 COST=1.20 BODY=hi\n[URGENT_EMAIL] TO=boss COST=2.00 BODY=[URGENT] alert\nTOTAL_COST=3.80",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\nURGENT_EMAIL u@x.com QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ\nURGENT_EMAIL v@x.com RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+        "expectedOutput": "[URGENT_EMAIL] TO=u@x.com COST=2.00 BODY=[URGENT] QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ\n[URGENT_EMAIL] TO=v@x.com COST=2.00 BODY=[URGENT] RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR...\nTOTAL_COST=4.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-05",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-abstract-bank-account-rules",
+    "title": "Abstract Bank Template Method Hierarchy",
+    "subjectSlug": "java",
+    "topicSlug": "abstraction",
+    "unitNumber": 3,
+    "syllabusTopic": "Abstract Classes",
+    "syllabusSubtopic": "Abstract Methods & Shared Template Method",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "Abstract Classes - Abstract Methods & Shared Template Method",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Template Method Pattern in Account Hierarchy",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "abstract-class",
+      "template-method",
+      "abstraction",
+      "oop"
+    ],
+    "hints": [
+      "Evaluate `double interest = calcInterest(); balance += interest;` BEFORE calling `double fee = monthlyFee(); balance -= fee;`.",
+      "Store all accounts in `Map<String, Account>` preserving insertion order with `LinkedHashMap`.",
+      "Use `1e-9` tolerance on balance boundary checks."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(A)",
+    "approachSummary": "Define `abstract class Account` with a concrete `monthEnd()` template method calling abstract `calcInterest()` and `monthlyFee()`, implemented distinctly by Savings, Current, and FixedDeposit subclasses.",
+    "statement": "Implement an **`abstract class Account`** with concrete shared state (`id`, `balance`) and an abstract-backed **`monthEnd()` template method** (`balance += calcInterest(); balance -= monthlyFee();`).\n\nSubclasses:\n- **`SAVINGS`**: min balance `1000.00` (withdraw rejected if below `1000.00`); `calcInterest()` = `balance * 0.005` (0.5%/month); `monthlyFee()` = `50.00` if `balance < 2000.00` else `0.00`.\n- **`CURRENT`**: overdraft allowed down to `-5000.00`; `calcInterest()` = `0.00`; `monthlyFee()` = `250.00` if `balance < 0` else `100.00`.\n- **`FD`**: lock-in! Deposits rejected after creation (`LOCKED`); withdrawals apply a `2%` early-withdrawal penalty on the withdrawn amount (must have `balance >= amt * 1.02`); `calcInterest()` = `balance * 0.01` (1%/month); `monthlyFee()` = `0.00`.\n\nCommands: `OPEN <type> <id> <bal>`, `DEP <id> <amt>`, `WD <id> <amt>`, `MONTH_END` (runs template method on all accounts in creation order and prints each), `BAL <id>`.",
+    "constraintsText": "1 <= q <= 200; initial balance >= 0.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "Status lines for `DEP`/`WD` (`OK <bal>`, `LOCKED`, `REJECTED`), `BAL` (`<id> <bal>`), and `MONTH_END` (`MONTH_END <id> INT=<i> FEE=<f> BAL=<b>`).",
+    "sampleInput": "5\nOPEN SAVINGS S1 1500\nOPEN CURRENT C1 1000\nWD C1 2000\nWD S1 600\nMONTH_END",
+    "sampleOutput": "OK -1000.00\nREJECTED\nMONTH_END S1 INT=7.50 FEE=50.00 BAL=1457.50\nMONTH_END C1 INT=0.00 FEE=250.00 BAL=-1250.00",
+    "sampleExplanations": [
+      "MONTH_END invokes the single concrete Account.monthEnd() template, which dynamically dispatches calcInterest() and monthlyFee() for each concrete subclass.",
+      "FD rejects later deposits with LOCKED and charges a 2% penalty on withdrawals."
+    ],
+    "explanation": "Abstract classes combine shared fields, constructors, and invariant workflows (`monthEnd()`) with subclass-specific hooks (`calcInterest()`, `monthlyFee()`). You cannot instantiate `new Account(...)` directly.",
+    "edgeCases": [
+      "Current account overdraft down to -5000.00",
+      "FD withdrawal exact 2% penalty boundary",
+      "Savings fee triggered strictly below 2000.00",
+      "Interest computed before fee inside MONTH_END"
+    ],
+    "xpReward": 20,
+    "displayOrder": 60,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    abstract static class Account {\n        final String id;\n        double balance;\n\n        Account(String id, double balance) {\n            this.id = id;\n            this.balance = balance;\n        }\n\n        String deposit(double amt) {\n            if (amt <= 0) return \"REJECTED\";\n            balance += amt;\n            return String.format(Locale.ROOT, \"OK %.2f\", balance);\n        }\n\n        abstract String withdraw(double amt);\n        abstract double calcInterest();\n        abstract double monthlyFee();\n\n        final String monthEnd() {\n            double interest = calcInterest();\n            balance += interest;\n            double fee = monthlyFee();\n            balance -= fee;\n            return String.format(Locale.ROOT, \"MONTH_END %s INT=%.2f FEE=%.2f BAL=%.2f\",\n                    id, interest, fee, balance);\n        }\n    }\n\n    static class Savings extends Account {\n        Savings(String id, double b) { super(id, b); }\n        @Override String withdraw(double amt) {\n            if (amt <= 0 || balance - amt + 1e-9 < 1000.0) return \"REJECTED\";\n            balance -= amt;\n            return String.format(Locale.ROOT, \"OK %.2f\", balance);\n        }\n        @Override double calcInterest() { return balance * 0.005; }\n        @Override double monthlyFee() { return balance + 1e-9 < 2000.0 ? 50.0 : 0.0; }\n    }\n\n    static class Current extends Account {\n        Current(String id, double b) { super(id, b); }\n        @Override String withdraw(double amt) {\n            if (amt <= 0 || balance - amt + 1e-9 < -5000.0) return \"REJECTED\";\n            balance -= amt;\n            return String.format(Locale.ROOT, \"OK %.2f\", balance);\n        }\n        @Override double calcInterest() { return 0.0; }\n        @Override double monthlyFee() { return balance < -1e-9 ? 250.0 : 100.0; }\n    }\n\n    static class FixedDeposit extends Account {\n        FixedDeposit(String id, double b) { super(id, b); }\n        @Override String deposit(double amt) { return \"LOCKED\"; }\n        @Override String withdraw(double amt) {\n            if (amt <= 0 || balance + 1e-9 < amt * 1.02) return \"REJECTED\";\n            balance -= amt * 1.02;\n            return String.format(Locale.ROOT, \"OK %.2f\", balance);\n        }\n        @Override double calcInterest() { return balance * 0.01; }\n        @Override double monthlyFee() { return 0.0; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Account> accounts = new LinkedHashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"OPEN\": {\n                    String t = sc.next(), id = sc.next();\n                    double b = sc.nextDouble();\n                    Account a = switch (t) {\n                        case \"SAVINGS\" -> new Savings(id, b);\n                        case \"CURRENT\" -> new Current(id, b);\n                        default -> new FixedDeposit(id, b);\n                    };\n                    accounts.put(id, a);\n                    break;\n                }\n                case \"DEP\":\n                    sb.append(accounts.get(sc.next()).deposit(sc.nextDouble())).append('\\n');\n                    break;\n                case \"WD\":\n                    sb.append(accounts.get(sc.next()).withdraw(sc.nextDouble())).append('\\n');\n                    break;\n                case \"MONTH_END\":\n                    for (Account a : accounts.values()) sb.append(a.monthEnd()).append('\\n');\n                    break;\n                case \"BAL\": {\n                    Account a = accounts.get(sc.next());\n                    sb.append(String.format(Locale.ROOT, \"%s %.2f%n\", a.id, a.balance));\n                    break;\n                }\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    abstract static class Account {\n        final String id;\n        double balance;\n\n        Account(String id, double balance) {\n            this.id = id;\n            this.balance = balance;\n        }\n\n        String deposit(double amt) {\n            if (amt <= 0) return \"REJECTED\";\n            balance += amt;\n            return String.format(Locale.ROOT, \"OK %.2f\", balance);\n        }\n\n        abstract String withdraw(double amt);\n        abstract double calcInterest();\n        abstract double monthlyFee();\n\n        final String monthEnd() {\n            double interest = calcInterest();\n            balance += interest;\n            double fee = monthlyFee();\n            balance -= fee;\n            return String.format(Locale.ROOT, \"MONTH_END %s INT=%.2f FEE=%.2f BAL=%.2f\",\n                    id, interest, fee, balance);\n        }\n    }\n\n    static class Savings extends Account {\n        Savings(String id, double b) { super(id, b); }\n        @Override String withdraw(double amt) {\n            if (amt <= 0 || balance - amt + 1e-9 < 1000.0) return \"REJECTED\";\n            balance -= amt;\n            return String.format(Locale.ROOT, \"OK %.2f\", balance);\n        }\n        @Override double calcInterest() { return balance * 0.005; }\n        @Override double monthlyFee() { return balance + 1e-9 < 2000.0 ? 50.0 : 0.0; }\n    }\n\n    static class Current extends Account {\n        Current(String id, double b) { super(id, b); }\n        @Override String withdraw(double amt) {\n            if (amt <= 0 || balance - amt + 1e-9 < -5000.0) return \"REJECTED\";\n            balance -= amt;\n            return String.format(Locale.ROOT, \"OK %.2f\", balance);\n        }\n        @Override double calcInterest() { return 0.0; }\n        @Override double monthlyFee() { return balance < -1e-9 ? 250.0 : 100.0; }\n    }\n\n    static class FixedDeposit extends Account {\n        FixedDeposit(String id, double b) { super(id, b); }\n        @Override String deposit(double amt) { return \"LOCKED\"; }\n        @Override String withdraw(double amt) {\n            if (amt <= 0 || balance + 1e-9 < amt * 1.02) return \"REJECTED\";\n            balance -= amt * 1.02;\n            return String.format(Locale.ROOT, \"OK %.2f\", balance);\n        }\n        @Override double calcInterest() { return balance * 0.01; }\n        @Override double monthlyFee() { return 0.0; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Account> accounts = new LinkedHashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"OPEN\": {\n                    String t = sc.next(), id = sc.next();\n                    double b = sc.nextDouble();\n                    Account a = switch (t) {\n                        case \"SAVINGS\" -> new Savings(id, b);\n                        case \"CURRENT\" -> new Current(id, b);\n                        default -> new FixedDeposit(id, b);\n                    };\n                    accounts.put(id, a);\n                    break;\n                }\n                case \"DEP\":\n                    sb.append(accounts.get(sc.next()).deposit(sc.nextDouble())).append('\\n');\n                    break;\n                case \"WD\":\n                    sb.append(accounts.get(sc.next()).withdraw(sc.nextDouble())).append('\\n');\n                    break;\n                case \"MONTH_END\":\n                    for (Account a : accounts.values()) sb.append(a.monthEnd()).append('\\n');\n                    break;\n                case \"BAL\": {\n                    Account a = accounts.get(sc.next());\n                    sb.append(String.format(Locale.ROOT, \"%s %.2f%n\", a.id, a.balance));\n                    break;\n                }\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nOPEN SAVINGS S1 1500\nOPEN CURRENT C1 1000\nWD C1 2000\nWD S1 600\nMONTH_END",
+        "expectedOutput": "OK -1000.00\nREJECTED\nMONTH_END S1 INT=7.50 FEE=50.00 BAL=1457.50\nMONTH_END C1 INT=0.00 FEE=250.00 BAL=-1250.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nOPEN FD F1 10000\nDEP F1 500\nWD F1 1000\nMONTH_END\nBAL F1",
+        "expectedOutput": "LOCKED\nOK 8980.00\nMONTH_END F1 INT=89.80 FEE=0.00 BAL=9069.80\nF1 9069.80",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nOPEN SAVINGS S2 1995\nMONTH_END\nOPEN CURRENT C2 0\nMONTH_END",
+        "expectedOutput": "MONTH_END S2 INT=9.98 FEE=0.00 BAL=2004.98\nMONTH_END S2 INT=10.02 FEE=0.00 BAL=2015.00\nMONTH_END C2 INT=0.00 FEE=100.00 BAL=-100.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nOPEN CURRENT C3 0\nWD C3 5000\nWD C3 1\nMONTH_END",
+        "expectedOutput": "OK -5000.00\nREJECTED\nMONTH_END C3 INT=0.00 FEE=250.00 BAL=-5250.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4\nOPEN FD F2 1020\nWD F2 1000\nWD F2 1\nMONTH_END",
+        "expectedOutput": "OK 0.00\nREJECTED\nMONTH_END F2 INT=0.00 FEE=0.00 BAL=0.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\nOPEN SAVINGS S3 1000\nWD S3 0\nDEP S3 -100\nDEP S3 5000\nMONTH_END",
+        "expectedOutput": "REJECTED\nREJECTED\nOK 6000.00\nMONTH_END S3 INT=30.00 FEE=0.00 BAL=6030.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nOPEN FD F3 50000\nMONTH_END\nMONTH_END\nBAL F3",
+        "expectedOutput": "MONTH_END F3 INT=500.00 FEE=0.00 BAL=50500.00\nMONTH_END F3 INT=505.00 FEE=0.00 BAL=51005.00\nF3 51005.00",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "5\nOPEN CURRENT C4 200\nDEP C4 300\nWD C4 500\nMONTH_END\nBAL C4",
+        "expectedOutput": "OK 500.00\nOK 0.00\nMONTH_END C4 INT=0.00 FEE=100.00 BAL=-100.00\nC4 -100.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-06",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-interface-payment-gateway-ref",
+    "title": "Interface Reference Pluggable Payment Gateway",
+    "subjectSlug": "java",
+    "topicSlug": "interfaces",
+    "unitNumber": 3,
+    "syllabusTopic": "Interfaces & Interface References",
+    "syllabusSubtopic": "Programming to an Interface with Fallback",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "Interfaces & Interface References - Programming to an Interface with Fallback",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Pluggable Strategy via Interface Reference",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "interfaces",
+      "interface-reference",
+      "strategy",
+      "default-method"
+    ],
+    "hints": [
+      "Include `default double totalCharge(double amt) { return amt + fee(amt); }` inside `PaymentMethod`.",
+      "Track `dailySpent` per implementation and enforce `dailySpent + amt <= dailyLimit + 1e-9`.",
+      "Check fallback only when primary returns `false`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(M)",
+    "approachSummary": "Define `interface PaymentMethod` with `pay(double)`, `fee(double)`, `name()`, a `default` `totalCharge(double)`, and a `static` currency formatter; hold active gateway solely via a `PaymentMethod` reference.",
+    "statement": "Build a checkout router using an **interface reference** `PaymentMethod` with four interchangeable implementations:\n- **`CARD`**: daily limit `50000`, fee `2.0%`, cashback `1.0%` (capped at `100.00`).\n- **`UPI`**: daily limit `100000`, fee `0.0%`, cashback `0.00`.\n- **`WALLET`**: starts with configurable `walletBalance`, daily limit `20000`, fee `0.5%`, cashback `2.0%` (capped at `50.00`); fails if `walletBalance < amount + fee`.\n- **`NETBANK`**: daily limit `200000`, flat fee `15.00`, cashback `0.00`.\n\nCommands:\n- `PAY <primary> <fallback|NONE> <amount>`: tries paying through `PaymentMethod` reference `primary` (checks amount > 0, daily spent + amount <= limit, and wallet balance). If primary fails and fallback is not `NONE`, retries with `fallback`. Print `PAID via=<M> CHARGE=<amt+fee> CASHBACK=<cb>` or `FAILED`.\n- `RESET_DAY`: resets daily spent counters (does NOT reset wallet balance).\n- `WALLET_TOPUP amt`: adds `amt` to wallet balance.",
+    "constraintsText": "1 <= q <= 200; initial walletBalance >= 0; amount may be <= 0.",
+    "inputFormat": "Line 1: initial walletBalance.\nLine 2: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One line per `PAY` command (and `FAILED` on invalid topup if any).",
+    "sampleInput": "1000\n3\nPAY WALLET UPI 500\nPAY WALLET UPI 600\nPAY CARD NONE 20000",
+    "sampleOutput": "PAID via=WALLET CHARGE=502.50 CASHBACK=10.00\nPAID via=UPI CHARGE=600.00 CASHBACK=0.00\nPAID via=CARD CHARGE=20400.00 CASHBACK=100.00",
+    "sampleExplanations": [
+      "CARD charges 2% fee and gives 1% cashback (capped at 100.00); UPI charges 0% fee as a fallback when WALLET lacks funds.",
+      "Programming the checkout engine against `PaymentMethod` lets you swap or chain gateways with zero duplicated payment logic."
+    ],
+    "explanation": "An interface reference decouples the caller (`CheckoutEngine`) from concrete classes (`CardPayment`, `UpiPayment`, etc.). Default methods share computed rules (`totalCharge`) directly inside the interface.",
+    "edgeCases": [
+      "Wallet balance checked against amount + fee (not just amount)",
+      "Cashback cap at 100.00 (CARD) and 50.00 (WALLET)",
+      "Primary fails -> fallback succeeds",
+      "Daily limit resets while wallet balance persists",
+      "Amount <= 0 -> FAILED"
+    ],
+    "xpReward": 20,
+    "displayOrder": 61,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    interface PaymentMethod {\n        String name();\n        double fee(double amount);\n        double cashback(double amount);\n        boolean tryPay(double amount);\n        void resetDay();\n\n        default double totalCharge(double amount) {\n            return amount + fee(amount);\n        }\n\n        static String fmt(double v) {\n            return String.format(Locale.ROOT, \"%.2f\", v);\n        }\n    }\n\n    abstract static class LimitedMethod implements PaymentMethod {\n        final double dailyLimit;\n        double spentToday = 0.0;\n\n        LimitedMethod(double dailyLimit) { this.dailyLimit = dailyLimit; }\n\n        @Override\n        public boolean tryPay(double amount) {\n            if (amount <= 0 || spentToday + amount > dailyLimit + 1e-9) return false;\n            spentToday += amount;\n            return true;\n        }\n\n        @Override\n        public void resetDay() { spentToday = 0.0; }\n    }\n\n    static class CardPayment extends LimitedMethod {\n        CardPayment() { super(50000.0); }\n        @Override public String name() { return \"CARD\"; }\n        @Override public double fee(double a) { return a * 0.02; }\n        @Override public double cashback(double a) { return Math.min(100.0, a * 0.01); }\n    }\n\n    static class UpiPayment extends LimitedMethod {\n        UpiPayment() { super(100000.0); }\n        @Override public String name() { return \"UPI\"; }\n        @Override public double fee(double a) { return 0.0; }\n        @Override public double cashback(double a) { return 0.0; }\n    }\n\n    static class WalletPayment extends LimitedMethod {\n        double balance;\n        WalletPayment(double balance) { super(20000.0); this.balance = balance; }\n        @Override public String name() { return \"WALLET\"; }\n        @Override public double fee(double a) { return a * 0.005; }\n        @Override public double cashback(double a) { return Math.min(50.0, a * 0.02); }\n        @Override public boolean tryPay(double amount) {\n            double total = totalCharge(amount);\n            if (amount <= 0 || spentToday + amount > dailyLimit + 1e-9 || balance + 1e-9 < total) return false;\n            balance -= total;\n            spentToday += amount;\n            return true;\n        }\n        void topup(double amt) { if (amt > 0) balance += amt; }\n    }\n\n    static class NetBankPayment extends LimitedMethod {\n        NetBankPayment() { super(200000.0); }\n        @Override public String name() { return \"NETBANK\"; }\n        @Override public double fee(double a) { return 15.0; }\n        @Override public double cashback(double a) { return 0.0; }\n    }\n\n    static boolean attempt(PaymentMethod pm, double amt, StringBuilder sb) {\n        if (pm != null && pm.tryPay(amt)) {\n            sb.append(\"PAID via=\").append(pm.name())\n              .append(\" CHARGE=\").append(PaymentMethod.fmt(pm.totalCharge(amt)))\n              .append(\" CASHBACK=\").append(PaymentMethod.fmt(pm.cashback(amt)))\n              .append('\\n');\n            return true;\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextDouble()) return;\n        double walletBal = sc.nextDouble();\n        int q = sc.nextInt();\n        WalletPayment wallet = new WalletPayment(walletBal);\n        Map<String, PaymentMethod> methods = new HashMap<>();\n        methods.put(\"CARD\", new CardPayment());\n        methods.put(\"UPI\", new UpiPayment());\n        methods.put(\"WALLET\", wallet);\n        methods.put(\"NETBANK\", new NetBankPayment());\n\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"PAY\")) {\n                PaymentMethod primary = methods.get(sc.next());\n                String fb = sc.next();\n                PaymentMethod fallback = fb.equals(\"NONE\") ? null : methods.get(fb);\n                double amt = sc.nextDouble();\n                if (!attempt(primary, amt, sb) && !attempt(fallback, amt, sb)) {\n                    sb.append(\"FAILED\\n\");\n                }\n            } else if (op.equals(\"RESET_DAY\")) {\n                for (PaymentMethod pm : methods.values()) pm.resetDay();\n            } else if (op.equals(\"WALLET_TOPUP\")) {\n                wallet.topup(sc.nextDouble());\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    interface PaymentMethod {\n        String name();\n        double fee(double amount);\n        double cashback(double amount);\n        boolean tryPay(double amount);\n        void resetDay();\n\n        default double totalCharge(double amount) {\n            return amount + fee(amount);\n        }\n\n        static String fmt(double v) {\n            return String.format(Locale.ROOT, \"%.2f\", v);\n        }\n    }\n\n    abstract static class LimitedMethod implements PaymentMethod {\n        final double dailyLimit;\n        double spentToday = 0.0;\n\n        LimitedMethod(double dailyLimit) { this.dailyLimit = dailyLimit; }\n\n        @Override\n        public boolean tryPay(double amount) {\n            if (amount <= 0 || spentToday + amount > dailyLimit + 1e-9) return false;\n            spentToday += amount;\n            return true;\n        }\n\n        @Override\n        public void resetDay() { spentToday = 0.0; }\n    }\n\n    static class CardPayment extends LimitedMethod {\n        CardPayment() { super(50000.0); }\n        @Override public String name() { return \"CARD\"; }\n        @Override public double fee(double a) { return a * 0.02; }\n        @Override public double cashback(double a) { return Math.min(100.0, a * 0.01); }\n    }\n\n    static class UpiPayment extends LimitedMethod {\n        UpiPayment() { super(100000.0); }\n        @Override public String name() { return \"UPI\"; }\n        @Override public double fee(double a) { return 0.0; }\n        @Override public double cashback(double a) { return 0.0; }\n    }\n\n    static class WalletPayment extends LimitedMethod {\n        double balance;\n        WalletPayment(double balance) { super(20000.0); this.balance = balance; }\n        @Override public String name() { return \"WALLET\"; }\n        @Override public double fee(double a) { return a * 0.005; }\n        @Override public double cashback(double a) { return Math.min(50.0, a * 0.02); }\n        @Override public boolean tryPay(double amount) {\n            double total = totalCharge(amount);\n            if (amount <= 0 || spentToday + amount > dailyLimit + 1e-9 || balance + 1e-9 < total) return false;\n            balance -= total;\n            spentToday += amount;\n            return true;\n        }\n        void topup(double amt) { if (amt > 0) balance += amt; }\n    }\n\n    static class NetBankPayment extends LimitedMethod {\n        NetBankPayment() { super(200000.0); }\n        @Override public String name() { return \"NETBANK\"; }\n        @Override public double fee(double a) { return 15.0; }\n        @Override public double cashback(double a) { return 0.0; }\n    }\n\n    static boolean attempt(PaymentMethod pm, double amt, StringBuilder sb) {\n        if (pm != null && pm.tryPay(amt)) {\n            sb.append(\"PAID via=\").append(pm.name())\n              .append(\" CHARGE=\").append(PaymentMethod.fmt(pm.totalCharge(amt)))\n              .append(\" CASHBACK=\").append(PaymentMethod.fmt(pm.cashback(amt)))\n              .append('\\n');\n            return true;\n        }\n        return false;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextDouble()) return;\n        double walletBal = sc.nextDouble();\n        int q = sc.nextInt();\n        WalletPayment wallet = new WalletPayment(walletBal);\n        Map<String, PaymentMethod> methods = new HashMap<>();\n        methods.put(\"CARD\", new CardPayment());\n        methods.put(\"UPI\", new UpiPayment());\n        methods.put(\"WALLET\", wallet);\n        methods.put(\"NETBANK\", new NetBankPayment());\n\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"PAY\")) {\n                PaymentMethod primary = methods.get(sc.next());\n                String fb = sc.next();\n                PaymentMethod fallback = fb.equals(\"NONE\") ? null : methods.get(fb);\n                double amt = sc.nextDouble();\n                if (!attempt(primary, amt, sb) && !attempt(fallback, amt, sb)) {\n                    sb.append(\"FAILED\\n\");\n                }\n            } else if (op.equals(\"RESET_DAY\")) {\n                for (PaymentMethod pm : methods.values()) pm.resetDay();\n            } else if (op.equals(\"WALLET_TOPUP\")) {\n                wallet.topup(sc.nextDouble());\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1000\n3\nPAY WALLET UPI 500\nPAY WALLET UPI 600\nPAY CARD NONE 20000",
+        "expectedOutput": "PAID via=WALLET CHARGE=502.50 CASHBACK=10.00\nPAID via=UPI CHARGE=600.00 CASHBACK=0.00\nPAID via=CARD CHARGE=20400.00 CASHBACK=100.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "500\n4\nPAY CARD NETBANK 60000\nPAY WALLET NONE 500\nWALLET_TOPUP 10\nPAY WALLET NONE 500",
+        "expectedOutput": "PAID via=NETBANK CHARGE=60015.00 CASHBACK=0.00\nFAILED\nPAID via=WALLET CHARGE=502.50 CASHBACK=10.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "10000\n4\nPAY CARD NONE 40000\nPAY CARD NONE 15000\nRESET_DAY\nPAY CARD NONE 15000",
+        "expectedOutput": "PAID via=CARD CHARGE=40800.00 CASHBACK=100.00\nFAILED\nPAID via=CARD CHARGE=15300.00 CASHBACK=100.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "50000\n3\nPAY WALLET CARD 15000\nPAY WALLET CARD 6000\nPAY WALLET NONE 100",
+        "expectedOutput": "PAID via=WALLET CHARGE=15075.00 CASHBACK=50.00\nPAID via=CARD CHARGE=6120.00 CASHBACK=60.00\nPAID via=WALLET CHARGE=100.50 CASHBACK=2.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1000\n3\nPAY UPI NONE 0\nPAY UPI NONE -50\nPAY UPI NONE 100000",
+        "expectedOutput": "FAILED\nFAILED\nPAID via=UPI CHARGE=100000.00 CASHBACK=0.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "10000\n3\nPAY WALLET NONE 5000\nPAY NETBANK NONE 200000\nPAY NETBANK NONE 1",
+        "expectedOutput": "PAID via=WALLET CHARGE=5025.00 CASHBACK=50.00\nPAID via=NETBANK CHARGE=200015.00 CASHBACK=0.00\nFAILED",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3000\n4\nPAY WALLET NONE 1000\nRESET_DAY\nPAY WALLET NONE 1000\nPAY WALLET NONE 1000",
+        "expectedOutput": "PAID via=WALLET CHARGE=1005.00 CASHBACK=20.00\nPAID via=WALLET CHARGE=1005.00 CASHBACK=20.00\nFAILED",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "0\n3\nPAY WALLET NETBANK 250\nPAY UPI CARD 100001\nPAY CARD NONE 50000",
+        "expectedOutput": "PAID via=NETBANK CHARGE=265.00 CASHBACK=0.00\nFAILED\nPAID via=CARD CHARGE=51000.00 CASHBACK=100.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-07",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-multiple-interface-smart-device",
+    "title": "Multiple Interface Implementation for Smart Home Devices",
+    "subjectSlug": "java",
+    "topicSlug": "interfaces",
+    "unitNumber": 3,
+    "syllabusTopic": "Multiple Interface Implementation",
+    "syllabusSubtopic": "Capability Interfaces & Pattern-Matching `instanceof`",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "Multiple Interface Implementation - Capability Interfaces & Pattern-Matching `instanceof`",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Interface Segregation & Capability Dispatch",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "multiple-interfaces",
+      "instanceof",
+      "interface-segregation",
+      "oop"
+    ],
+    "hints": [
+      "Store all devices in `Map<String, Object>` (or a minimal marker `SmartDevice` holding `id`).",
+      "Use Java 21 pattern matching: `if (d instanceof Dimmable dim) { dim.setBrightness(pct); cnt++; }`.",
+      "Check `isOn()` inside `Metered.watts()` so turned-off devices draw `0.0`."
+    ],
+    "timeComplexity": "O(Q * D)",
+    "spaceComplexity": "O(D)",
+    "approachSummary": "Compose device classes from fine-grained capability interfaces (`Switchable`, `Dimmable`, `Thermostat`, `Metered`) and apply commands selectively via Java pattern-matching `instanceof`.",
+    "statement": "Model a smart-home controller where devices implement **different subsets of multiple interfaces**:\n- `Switchable`: `turnOn()`, `turnOff()`, `isOn()`\n- `Dimmable`: `setBrightness(int pct)` (clamped `0..100`, only effective when device is ON)\n- `Thermostat`: `setTemp(int c)` (clamped `16..30`)\n- `Metered`: `watts()` returning current instantaneous draw (0 when OFF)\n\nConcrete Devices:\n- `LIGHT id maxWatts` implements `Switchable, Dimmable, Metered` (starts OFF, brightness 100; draw = `maxWatts * brightness / 100.0`)\n- `HEATER id maxWatts` implements `Switchable, Thermostat, Metered` (starts OFF, target 22C; draw = `maxWatts` if ON)\n- `PLUG id maxWatts` implements `Switchable, Metered` (starts OFF; draw = `maxWatts` if ON)\n- `SENSOR id` implements **none** of the actuators (read-only thermometer; counts as `UNSUPPORTED` for actuator commands)\n\nCommands: `ADD ...`, `ON id`, `OFF id`, `DIM_ALL pct` (affects all `Dimmable` devices, prints count updated), `SET_TEMP id c` (prints `OK <clamped>` or `UNSUPPORTED`), `ENERGY` (sums `Metered` watts to 2 decimals).",
+    "constraintsText": "1 <= q <= 200; 1 <= maxWatts <= 5000.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: commands.",
+    "outputFormat": "Outputs for `DIM_ALL` (`DIMMED=<cnt>`), `SET_TEMP` (`TEMP <id>=<c>` or `UNSUPPORTED`), `ON`/`OFF` (`OK` or `UNSUPPORTED`), and `ENERGY` (`WATTS=<sum>`).",
+    "sampleInput": "7\nADD LIGHT L1 100\nADD HEATER H1 1500\nON L1\nON H1\nDIM_ALL 50\nSET_TEMP H1 35\nENERGY",
+    "sampleOutput": "OK\nOK\nDIMMED=1\nTEMP H1=30\nWATTS=1550.00",
+    "sampleExplanations": [
+      "LIGHT implements Switchable + Dimmable + Metered, so DIM_ALL updates only lights while ENERGY sums lights, heaters, and plugs that are currently ON.",
+      "Calling SET_TEMP on a LIGHT or ON on a SENSOR prints UNSUPPORTED because those classes do not implement the required interface."
+    ],
+    "explanation": "Java prevents multiple class inheritance to avoid state ambiguity, but encourages **implementing multiple interfaces** so each device exposes only the capabilities it truly supports (Interface Segregation Principle).",
+    "edgeCases": [
+      "Dimming a light while OFF stores brightness for when it turns ON",
+      "Clamping brightness outside 0..100 and temperature outside 16..30",
+      "Sensor ignores power/temp commands cleanly",
+      "ENERGY with all devices OFF equals 0.00"
+    ],
+    "xpReward": 20,
+    "displayOrder": 62,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    interface Switchable {\n        void turnOn();\n        void turnOff();\n        boolean isOn();\n    }\n    interface Dimmable { void setBrightness(int pct); }\n    interface Thermostat { int setTemp(int c); }\n    interface Metered { double watts(); }\n\n    abstract static class SmartDevice {\n        final String id;\n        SmartDevice(String id) { this.id = id; }\n    }\n\n    static class SmartLight extends SmartDevice implements Switchable, Dimmable, Metered {\n        private final double maxW;\n        private boolean on = false;\n        private int brightness = 100;\n        SmartLight(String id, double maxW) { super(id); this.maxW = maxW; }\n        @Override public void turnOn() { on = true; }\n        @Override public void turnOff() { on = false; }\n        @Override public boolean isOn() { return on; }\n        @Override public void setBrightness(int pct) { brightness = Math.max(0, Math.min(100, pct)); }\n        @Override public double watts() { return on ? maxW * brightness / 100.0 : 0.0; }\n    }\n\n    static class SmartHeater extends SmartDevice implements Switchable, Thermostat, Metered {\n        private final double maxW;\n        private boolean on = false;\n        private int temp = 22;\n        SmartHeater(String id, double maxW) { super(id); this.maxW = maxW; }\n        @Override public void turnOn() { on = true; }\n        @Override public void turnOff() { on = false; }\n        @Override public boolean isOn() { return on; }\n        @Override public int setTemp(int c) { temp = Math.max(16, Math.min(30, c)); return temp; }\n        @Override public double watts() { return on ? maxW : 0.0; }\n    }\n\n    static class SmartPlug extends SmartDevice implements Switchable, Metered {\n        private final double maxW;\n        private boolean on = false;\n        SmartPlug(String id, double maxW) { super(id); this.maxW = maxW; }\n        @Override public void turnOn() { on = true; }\n        @Override public void turnOff() { on = false; }\n        @Override public boolean isOn() { return on; }\n        @Override public double watts() { return on ? maxW : 0.0; }\n    }\n\n    static class TempSensor extends SmartDevice {\n        TempSensor(String id) { super(id); }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, SmartDevice> devices = new LinkedHashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\": {\n                    String type = sc.next(), id = sc.next();\n                    switch (type) {\n                        case \"LIGHT\" -> devices.put(id, new SmartLight(id, sc.nextDouble()));\n                        case \"HEATER\" -> devices.put(id, new SmartHeater(id, sc.nextDouble()));\n                        case \"PLUG\" -> devices.put(id, new SmartPlug(id, sc.nextDouble()));\n                        default -> devices.put(id, new TempSensor(id));\n                    }\n                    break;\n                }\n                case \"ON\": {\n                    SmartDevice d = devices.get(sc.next());\n                    if (d instanceof Switchable sw) { sw.turnOn(); sb.append(\"OK\\n\"); }\n                    else sb.append(\"UNSUPPORTED\\n\");\n                    break;\n                }\n                case \"OFF\": {\n                    SmartDevice d = devices.get(sc.next());\n                    if (d instanceof Switchable sw) { sw.turnOff(); sb.append(\"OK\\n\"); }\n                    else sb.append(\"UNSUPPORTED\\n\");\n                    break;\n                }\n                case \"DIM_ALL\": {\n                    int pct = sc.nextInt();\n                    int cnt = 0;\n                    for (SmartDevice d : devices.values()) {\n                        if (d instanceof Dimmable dim) { dim.setBrightness(pct); cnt++; }\n                    }\n                    sb.append(\"DIMMED=\").append(cnt).append('\\n');\n                    break;\n                }\n                case \"SET_TEMP\": {\n                    String id = sc.next();\n                    int c = sc.nextInt();\n                    SmartDevice d = devices.get(id);\n                    if (d instanceof Thermostat th) {\n                        sb.append(\"TEMP \").append(id).append('=').append(th.setTemp(c)).append('\\n');\n                    } else sb.append(\"UNSUPPORTED\\n\");\n                    break;\n                }\n                case \"ENERGY\": {\n                    double sum = 0.0;\n                    for (SmartDevice d : devices.values()) {\n                        if (d instanceof Metered m) sum += m.watts();\n                    }\n                    sb.append(String.format(Locale.ROOT, \"WATTS=%.2f%n\", sum));\n                    break;\n                }\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    interface Switchable {\n        void turnOn();\n        void turnOff();\n        boolean isOn();\n    }\n    interface Dimmable { void setBrightness(int pct); }\n    interface Thermostat { int setTemp(int c); }\n    interface Metered { double watts(); }\n\n    abstract static class SmartDevice {\n        final String id;\n        SmartDevice(String id) { this.id = id; }\n    }\n\n    static class SmartLight extends SmartDevice implements Switchable, Dimmable, Metered {\n        private final double maxW;\n        private boolean on = false;\n        private int brightness = 100;\n        SmartLight(String id, double maxW) { super(id); this.maxW = maxW; }\n        @Override public void turnOn() { on = true; }\n        @Override public void turnOff() { on = false; }\n        @Override public boolean isOn() { return on; }\n        @Override public void setBrightness(int pct) { brightness = Math.max(0, Math.min(100, pct)); }\n        @Override public double watts() { return on ? maxW * brightness / 100.0 : 0.0; }\n    }\n\n    static class SmartHeater extends SmartDevice implements Switchable, Thermostat, Metered {\n        private final double maxW;\n        private boolean on = false;\n        private int temp = 22;\n        SmartHeater(String id, double maxW) { super(id); this.maxW = maxW; }\n        @Override public void turnOn() { on = true; }\n        @Override public void turnOff() { on = false; }\n        @Override public boolean isOn() { return on; }\n        @Override public int setTemp(int c) { temp = Math.max(16, Math.min(30, c)); return temp; }\n        @Override public double watts() { return on ? maxW : 0.0; }\n    }\n\n    static class SmartPlug extends SmartDevice implements Switchable, Metered {\n        private final double maxW;\n        private boolean on = false;\n        SmartPlug(String id, double maxW) { super(id); this.maxW = maxW; }\n        @Override public void turnOn() { on = true; }\n        @Override public void turnOff() { on = false; }\n        @Override public boolean isOn() { return on; }\n        @Override public double watts() { return on ? maxW : 0.0; }\n    }\n\n    static class TempSensor extends SmartDevice {\n        TempSensor(String id) { super(id); }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, SmartDevice> devices = new LinkedHashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\": {\n                    String type = sc.next(), id = sc.next();\n                    switch (type) {\n                        case \"LIGHT\" -> devices.put(id, new SmartLight(id, sc.nextDouble()));\n                        case \"HEATER\" -> devices.put(id, new SmartHeater(id, sc.nextDouble()));\n                        case \"PLUG\" -> devices.put(id, new SmartPlug(id, sc.nextDouble()));\n                        default -> devices.put(id, new TempSensor(id));\n                    }\n                    break;\n                }\n                case \"ON\": {\n                    SmartDevice d = devices.get(sc.next());\n                    if (d instanceof Switchable sw) { sw.turnOn(); sb.append(\"OK\\n\"); }\n                    else sb.append(\"UNSUPPORTED\\n\");\n                    break;\n                }\n                case \"OFF\": {\n                    SmartDevice d = devices.get(sc.next());\n                    if (d instanceof Switchable sw) { sw.turnOff(); sb.append(\"OK\\n\"); }\n                    else sb.append(\"UNSUPPORTED\\n\");\n                    break;\n                }\n                case \"DIM_ALL\": {\n                    int pct = sc.nextInt();\n                    int cnt = 0;\n                    for (SmartDevice d : devices.values()) {\n                        if (d instanceof Dimmable dim) { dim.setBrightness(pct); cnt++; }\n                    }\n                    sb.append(\"DIMMED=\").append(cnt).append('\\n');\n                    break;\n                }\n                case \"SET_TEMP\": {\n                    String id = sc.next();\n                    int c = sc.nextInt();\n                    SmartDevice d = devices.get(id);\n                    if (d instanceof Thermostat th) {\n                        sb.append(\"TEMP \").append(id).append('=').append(th.setTemp(c)).append('\\n');\n                    } else sb.append(\"UNSUPPORTED\\n\");\n                    break;\n                }\n                case \"ENERGY\": {\n                    double sum = 0.0;\n                    for (SmartDevice d : devices.values()) {\n                        if (d instanceof Metered m) sum += m.watts();\n                    }\n                    sb.append(String.format(Locale.ROOT, \"WATTS=%.2f%n\", sum));\n                    break;\n                }\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nADD LIGHT L1 100\nADD HEATER H1 1500\nON L1\nON H1\nDIM_ALL 50\nSET_TEMP H1 35\nENERGY",
+        "expectedOutput": "OK\nOK\nDIMMED=1\nTEMP H1=30\nWATTS=1550.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "6\nADD SENSOR S1\nADD LIGHT L1 60\nON S1\nSET_TEMP L1 20\nOFF S1\nENERGY",
+        "expectedOutput": "UNSUPPORTED\nUNSUPPORTED\nUNSUPPORTED\nWATTS=0.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "6\nADD LIGHT L1 80\nDIM_ALL 25\nENERGY\nON L1\nENERGY\nDIM_ALL -10",
+        "expectedOutput": "DIMMED=1\nWATTS=0.00\nOK\nWATTS=20.00\nDIMMED=1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6\nADD PLUG P1 250\nADD HEATER H1 1000\nSET_TEMP H1 10\nON P1\nOFF P1\nENERGY",
+        "expectedOutput": "TEMP H1=16\nOK\nOK\nWATTS=0.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "7\nADD LIGHT A 100\nADD LIGHT B 200\nDIM_ALL 150\nON A\nON B\nDIM_ALL 40\nENERGY",
+        "expectedOutput": "DIMMED=2\nOK\nOK\nDIMMED=2\nWATTS=120.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\nADD SENSOR T1\nADD PLUG P1 50\nDIM_ALL 50\nSET_TEMP T1 22\nENERGY",
+        "expectedOutput": "DIMMED=0\nUNSUPPORTED\nWATTS=0.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "6\nADD HEATER H 2000\nON H\nSET_TEMP H 16\nSET_TEMP H 30\nOFF H\nENERGY",
+        "expectedOutput": "OK\nTEMP H=16\nTEMP H=30\nOK\nWATTS=0.00",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "5\nADD LIGHT L 120\nADD PLUG P 80\nON L\nON P\nENERGY",
+        "expectedOutput": "OK\nOK\nWATTS=200.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-08",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-package-access-visibility-checker",
+    "title": "Package Hierarchy and Access Modifier Visibility Rules",
+    "subjectSlug": "java",
+    "topicSlug": "inheritance",
+    "unitNumber": 3,
+    "syllabusTopic": "Packages & Access Control",
+    "syllabusSubtopic": "JLS §6.6 Cross-Package `protected` Visibility Matrix",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "Packages & Access Control - JLS §6.6 Cross-Package `protected` Visibility Matrix",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Package Access Modifier Resolution",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "packages",
+      "access-modifiers",
+      "protected",
+      "visibility"
+    ],
+    "hints": [
+      "Write `boolean isSameOrSubclass(String child, String ancestor)` by walking the `parent` map upward.",
+      "Remember `default` (package-private) NEVER crosses package boundaries even for subclasses!",
+      "For cross-package `protected` instance members, check `isSameOrSubclass(targetStaticType, callerClass)`."
+    ],
+    "timeComplexity": "O(M + Q)",
+    "spaceComplexity": "O(M)",
+    "approachSummary": "Store class-to-package and single-inheritance parent links, then evaluate `public`, `protected`, package-private (`default`), and `private` checks — explicitly implementing Java's cross-package `protected` reference rule.",
+    "statement": "Build a Java **package & access modifier** visibility checker implementing the real Java Language Specification (§6.6) rules.\n\nInput gives:\n- `c` class declarations: `<pkg> <className> <superClass|NONE>`\n- `m` member declarations: `<ownerClass> <memberName> <public|protected|default|private> <STATIC|INSTANCE>`\n- `q` access queries: `<callerClass> <ownerClass> <memberName> <targetStaticType|STATIC>`\n\nRules (evaluated in order):\n1. `public`: always `ALLOWED`.\n2. `private`: `ALLOWED` iff `callerClass == ownerClass`; else `DENIED:PRIVATE`.\n3. `default` (package-private): `ALLOWED` iff `pkg(caller) == pkg(owner)`; else `DENIED:DIFF_PACKAGE`.\n4. `protected`:\n   - If `pkg(caller) == pkg(owner)`: `ALLOWED`.\n   - Else if `callerClass` is NOT a subclass (direct or indirect) of `ownerClass`: `DENIED:NOT_SUBCLASS`.\n   - Else if member is `STATIC`: `ALLOWED`.\n   - Else (**classic BEU exam trap!**): `INSTANCE` access across packages is `ALLOWED` **only** if `targetStaticType` is `callerClass` or a **subclass of `callerClass`** (not a superclass/sibling reference!). Otherwise `DENIED:PROTECTED_REF_TYPE`.",
+    "constraintsText": "1 <= c, m, q <= 100; acyclic single inheritance hierarchy.",
+    "inputFormat": "Line 1: c m q.\nNext c lines: pkg className superClass.\nNext m lines: ownerClass memberName modifier STATIC|INSTANCE.\nNext q lines: callerClass ownerClass memberName targetStaticType.",
+    "outputFormat": "q lines: `ALLOWED` or `DENIED:<REASON>`.",
+    "sampleInput": "2 1 2\np1 Base NONE\np2 Sub Base\nBase secret protected INSTANCE\nSub Base secret Sub\nSub Base secret Base",
+    "sampleOutput": "ALLOWED\nDENIED:PROTECTED_REF_TYPE",
+    "sampleExplanations": [
+      "In package b, Sub (extends p.Base) can access a protected instance field via a Sub reference (ALLOWED), but NOT via a Base reference (DENIED:PROTECTED_REF_TYPE)!",
+      "A static protected field in p.Base IS accessible from subclass b.Sub regardless of targetStaticType."
+    ],
+    "explanation": "The most frequently missed BEU & Java certification question on packages is that across packages, a subclass can access an inherited `protected` instance member only through a reference of its own type (or a subtype), never via a bare superclass reference.",
+    "edgeCases": [
+      "Same-package protected access by unrelated class (ALLOWED)",
+      "Cross-package protected access via superclass ref (DENIED:PROTECTED_REF_TYPE)",
+      "Cross-package protected access via grandchild ref (ALLOWED)",
+      "Cross-package protected static access (ALLOWED)",
+      "Default/package-private inherited across packages (still DENIED:DIFF_PACKAGE!)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 63,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    record Member(String owner, String name, String mod, boolean isStatic) {}\n\n    static Map<String, String> pkgOf = new HashMap<>();\n    static Map<String, String> parentOf = new HashMap<>();\n    static Map<String, Member> members = new HashMap<>();\n\n    static boolean isSameOrSubclass(String cls, String anc) {\n        String cur = cls;\n        while (cur != null && !cur.equals(\"NONE\")) {\n            if (cur.equals(anc)) return true;\n            cur = parentOf.get(cur);\n        }\n        return false;\n    }\n\n    static String check(String caller, String owner, String mName, String targetType) {\n        Member mem = members.get(owner + \"#\" + mName);\n        String pCaller = pkgOf.get(caller);\n        String pOwner = pkgOf.get(owner);\n        switch (mem.mod) {\n            case \"public\":\n                return \"ALLOWED\";\n            case \"private\":\n                return caller.equals(owner) ? \"ALLOWED\" : \"DENIED:PRIVATE\";\n            case \"default\":\n                return pCaller.equals(pOwner) ? \"ALLOWED\" : \"DENIED:DIFF_PACKAGE\";\n            case \"protected\":\n                if (pCaller.equals(pOwner)) return \"ALLOWED\";\n                if (!isSameOrSubclass(caller, owner)) return \"DENIED:NOT_SUBCLASS\";\n                if (mem.isStatic) return \"ALLOWED\";\n                return isSameOrSubclass(targetType, caller) ? \"ALLOWED\" : \"DENIED:PROTECTED_REF_TYPE\";\n            default:\n                return \"DENIED:UNKNOWN\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int c = sc.nextInt(), m = sc.nextInt(), q = sc.nextInt();\n        for (int i = 0; i < c; i++) {\n            String pkg = sc.next(), cls = sc.next(), sup = sc.next();\n            pkgOf.put(cls, pkg);\n            parentOf.put(cls, sup);\n        }\n        for (int i = 0; i < m; i++) {\n            String owner = sc.next(), name = sc.next(), mod = sc.next(), kind = sc.next();\n            members.put(owner + \"#\" + name, new Member(owner, name, mod, kind.equals(\"STATIC\")));\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            sb.append(check(sc.next(), sc.next(), sc.next(), sc.next())).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    record Member(String owner, String name, String mod, boolean isStatic) {}\n\n    static Map<String, String> pkgOf = new HashMap<>();\n    static Map<String, String> parentOf = new HashMap<>();\n    static Map<String, Member> members = new HashMap<>();\n\n    static boolean isSameOrSubclass(String cls, String anc) {\n        String cur = cls;\n        while (cur != null && !cur.equals(\"NONE\")) {\n            if (cur.equals(anc)) return true;\n            cur = parentOf.get(cur);\n        }\n        return false;\n    }\n\n    static String check(String caller, String owner, String mName, String targetType) {\n        Member mem = members.get(owner + \"#\" + mName);\n        String pCaller = pkgOf.get(caller);\n        String pOwner = pkgOf.get(owner);\n        switch (mem.mod) {\n            case \"public\":\n                return \"ALLOWED\";\n            case \"private\":\n                return caller.equals(owner) ? \"ALLOWED\" : \"DENIED:PRIVATE\";\n            case \"default\":\n                return pCaller.equals(pOwner) ? \"ALLOWED\" : \"DENIED:DIFF_PACKAGE\";\n            case \"protected\":\n                if (pCaller.equals(pOwner)) return \"ALLOWED\";\n                if (!isSameOrSubclass(caller, owner)) return \"DENIED:NOT_SUBCLASS\";\n                if (mem.isStatic) return \"ALLOWED\";\n                return isSameOrSubclass(targetType, caller) ? \"ALLOWED\" : \"DENIED:PROTECTED_REF_TYPE\";\n            default:\n                return \"DENIED:UNKNOWN\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int c = sc.nextInt(), m = sc.nextInt(), q = sc.nextInt();\n        for (int i = 0; i < c; i++) {\n            String pkg = sc.next(), cls = sc.next(), sup = sc.next();\n            pkgOf.put(cls, pkg);\n            parentOf.put(cls, sup);\n        }\n        for (int i = 0; i < m; i++) {\n            String owner = sc.next(), name = sc.next(), mod = sc.next(), kind = sc.next();\n            members.put(owner + \"#\" + name, new Member(owner, name, mod, kind.equals(\"STATIC\")));\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            sb.append(check(sc.next(), sc.next(), sc.next(), sc.next())).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 1 2\np1 Base NONE\np2 Sub Base\nBase secret protected INSTANCE\nSub Base secret Sub\nSub Base secret Base",
+        "expectedOutput": "ALLOWED\nDENIED:PROTECTED_REF_TYPE",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 2 3\np1 Base NONE\np2 Sub Base\np2 Other NONE\nBase pkgField default INSTANCE\nBase sProt protected STATIC\nSub Base pkgField Sub\nSub Base sProt STATIC\nOther Base sProt STATIC",
+        "expectedOutput": "DENIED:DIFF_PACKAGE\nALLOWED\nDENIED:NOT_SUBCLASS",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3 1 3\np1 Base NONE\np1 Helper NONE\np2 Sub Base\nBase key protected INSTANCE\nHelper Base key Base\nSub Base key Sub\nSub Base key Helper",
+        "expectedOutput": "ALLOWED\nALLOWED\nDENIED:PROTECTED_REF_TYPE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3 1 3\np1 Base NONE\np2 Mid Base\np3 Leaf Mid\nBase x protected INSTANCE\nMid Base x Leaf\nMid Base x Base\nLeaf Base x Leaf",
+        "expectedOutput": "ALLOWED\nDENIED:PROTECTED_REF_TYPE\nALLOWED",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 2 4\np1 A NONE\np1 B NONE\nA p private INSTANCE\nA pub public INSTANCE\nA A p A\nB A p A\nB A pub A\nB A p B",
+        "expectedOutput": "ALLOWED\nDENIED:PRIVATE\nALLOWED\nDENIED:PRIVATE",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 2 4\np1 Root NONE\np2 Sub1 Root\np2 Sub2 Root\np3 GrandSub Sub1\nRoot val protected INSTANCE\nRoot defVal default INSTANCE\nSub1 Root val Sub2\nSub1 Root val GrandSub\nSub2 Root val Sub2\nGrandSub Root defVal GrandSub",
+        "expectedOutput": "DENIED:PROTECTED_REF_TYPE\nALLOWED\nALLOWED\nDENIED:DIFF_PACKAGE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2 2 3\np1 Base NONE\np1 Friend NONE\nBase d default STATIC\nBase pr private STATIC\nFriend Base d STATIC\nFriend Base pr STATIC\nBase Base pr STATIC",
+        "expectedOutput": "ALLOWED\nDENIED:PRIVATE\nALLOWED",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3 1 3\np1 Base NONE\np2 Sub Base\np2 SubB Base\nBase token protected INSTANCE\nSub Base token SubB\nSubB Base token Sub\nSubB Base token SubB",
+        "expectedOutput": "DENIED:PROTECTED_REF_TYPE\nDENIED:PROTECTED_REF_TYPE\nALLOWED",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-09",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-plugin-pipeline-abstract-interface",
+    "title": "Composable Text Processing Plugin Pipeline",
+    "subjectSlug": "java",
+    "topicSlug": "abstraction",
+    "unitNumber": 3,
+    "syllabusTopic": "Abstract Classes & Multiple Interfaces",
+    "syllabusSubtopic": "Pipeline Stages With Reversible Interface Rollback",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "Abstract Classes & Multiple Interfaces - Pipeline Stages With Reversible Interface Rollback",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Abstract Base + Capability Interface Composition",
+    "interviewPatterns": [
+      "Stacks & Queues",
+      "Strings"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "abstract-class",
+      "interfaces",
+      "pipeline",
+      "reversible",
+      "oop"
+    ],
+    "hints": [
+      "Record the exact list of stages executed and the final output string on each `RUN` so `TOGGLE` after `RUN` does not corrupt rollback.",
+      "Iterate the recorded executed stages from last to first; check `if (!(st instanceof Reversible rev))` first before calling `undo()`.",
+      "Use `Math.floorMod(ch - base + shift, 26)` inside Caesar shift."
+    ],
+    "timeComplexity": "O(Q * S * L)",
+    "spaceComplexity": "O(S * L)",
+    "approachSummary": "Combine an abstract `PipelineStage` base class (holding name, enabled flag, and total char-delta metric) with `Reversible` and `Configurable` interfaces; run stages polymorphically and roll back via a `Deque<String>` / inverse interface dispatch.",
+    "statement": "Build a composable text-processing pipeline combining an **`abstract class PipelineStage`** (tracks `name`, `enabled`, and cumulative `|lenAfter - lenBefore|` delta) with two capability interfaces:\n- **`Reversible`**: `undo(String current)` (perfect inverse of `apply`)\n- **`Configurable`**: `configure(String param)`\n\nStage Types:\n- `TRIM`: strips leading/trailing whitespace (**NOT reversible**)\n- `LOWER`: lowercases ASCII letters (**NOT reversible**)\n- `REDACT_DIGITS`: replaces digits `0-9` with `*` (**NOT reversible**)\n- `REVERSE` (`implements Reversible`): reverses string (inverse is `reverse`)\n- `CAESAR` (`implements Reversible, Configurable`): shifts ASCII letters by integer `param` mod 26 (preserving case; default shift `1`; inverse shifts `-shift`)\n- `PREFIX` (`implements Reversible, Configurable`): prepends `param` (default `\"\"`; inverse strips leading `param`)\n\nCommands:\n- `ADD <id> <TYPE> [param]`\n- `CONFIG <id> <param>` (`OK` or `NOT_CONFIGURABLE`)\n- `TOGGLE <id> <ON|OFF>`\n- `RUN <text>` (runs all enabled stages in insertion order, pushes checkpoint info, prints `OUT:<result>`)\n- `ROLLBACK` (undoes the last `RUN` **strictly by calling `Reversible.undo(...)` in reverse order** on enabled stages; if any enabled stage in that run is NOT `Reversible`, prints `NOT_REVERSIBLE`! Otherwise prints `RESTORED:<text>`)\n- `METRICS` (prints `<id>:<enabled|disabled>:delta=<d>` for each stage in insertion order).",
+    "constraintsText": "1 <= q <= 100; 1 <= text length <= 200; single-token params.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line (`RUN <text>` may contain spaces).",
+    "outputFormat": "Outputs for `CONFIG`, `RUN`, `ROLLBACK`, and `METRICS`.",
+    "sampleInput": "5\nADD s1 CAESAR 3\nADD s2 PREFIX BEU:\nADD s3 REVERSE\nRUN Hello\nROLLBACK",
+    "sampleOutput": "OUT:roohK:UEB\nRESTORED:Hello",
+    "sampleExplanations": [
+      "A pipeline of CAESAR(3) -> PREFIX(BEU:) -> REVERSE is fully reversible, so ROLLBACK recovers the exact original input string via inverse calls.",
+      "Adding TRIM (not Reversible) causes ROLLBACK to report NOT_REVERSIBLE because stripped whitespace cannot be recovered."
+    ],
+    "explanation": "Combining an abstract class (shared identity, toggle state, and metrics) with interfaces (`Reversible`, `Configurable`) models real Java SDKs cleanly — callers test capability via `instanceof Reversible` before attempting undo.",
+    "edgeCases": [
+      "Rollback when no RUN occurred -> NO_HISTORY",
+      "Disabled irreversible stage does NOT block rollback!",
+      "Caesar negative shift and wrap-around Z->C",
+      "Prefix default empty string",
+      "Non-configurable stage rejects CONFIG"
+    ],
+    "xpReward": 35,
+    "displayOrder": 64,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    interface Reversible { String undo(String s); }\n    interface Configurable { void configure(String param); }\n\n    abstract static class PipelineStage {\n        final String id;\n        boolean enabled = true;\n        long totalDelta = 0;\n\n        PipelineStage(String id) { this.id = id; }\n\n        final String execute(String input) {\n            String out = apply(input);\n            totalDelta += Math.abs(out.length() - input.length());\n            return out;\n        }\n\n        abstract String apply(String s);\n    }\n\n    static class TrimStage extends PipelineStage {\n        TrimStage(String id) { super(id); }\n        @Override String apply(String s) { return s.trim(); }\n    }\n\n    static class LowerStage extends PipelineStage {\n        LowerStage(String id) { super(id); }\n        @Override String apply(String s) { return s.toLowerCase(Locale.ROOT); }\n    }\n\n    static class RedactDigitsStage extends PipelineStage {\n        RedactDigitsStage(String id) { super(id); }\n        @Override String apply(String s) {\n            StringBuilder sb = new StringBuilder(s.length());\n            for (int i = 0; i < s.length(); i++) {\n                char c = s.charAt(i);\n                sb.append(c >= '0' && c <= '9' ? '*' : c);\n            }\n            return sb.toString();\n        }\n    }\n\n    static class ReverseStage extends PipelineStage implements Reversible {\n        ReverseStage(String id) { super(id); }\n        @Override String apply(String s) { return new StringBuilder(s).reverse().toString(); }\n        @Override public String undo(String s) { return apply(s); }\n    }\n\n    static class CaesarStage extends PipelineStage implements Reversible, Configurable {\n        int shift = 1;\n        CaesarStage(String id) { super(id); }\n        @Override public void configure(String param) { shift = Integer.parseInt(param); }\n        private String shiftStr(String s, int k) {\n            StringBuilder sb = new StringBuilder(s.length());\n            for (int i = 0; i < s.length(); i++) {\n                char c = s.charAt(i);\n                if (c >= 'a' && c <= 'z') sb.append((char) ('a' + Math.floorMod(c - 'a' + k, 26)));\n                else if (c >= 'A' && c <= 'Z') sb.append((char) ('A' + Math.floorMod(c - 'A' + k, 26)));\n                else sb.append(c);\n            }\n            return sb.toString();\n        }\n        @Override String apply(String s) { return shiftStr(s, shift); }\n        @Override public String undo(String s) { return shiftStr(s, -shift); }\n    }\n\n    static class PrefixStage extends PipelineStage implements Reversible, Configurable {\n        String prefix = \"\";\n        PrefixStage(String id) { super(id); }\n        @Override public void configure(String param) { prefix = param; }\n        @Override String apply(String s) { return prefix + s; }\n        @Override public String undo(String s) {\n            return s.startsWith(prefix) ? s.substring(prefix.length()) : s;\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int q = Integer.parseInt(first.trim());\n        Map<String, PipelineStage> stages = new LinkedHashMap<>();\n        List<PipelineStage> lastExecuted = null;\n        String lastOutput = null;\n        StringBuilder out = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String line = br.readLine();\n            if (line == null) continue;\n            if (line.startsWith(\"RUN \")) {\n                String cur = line.substring(4);\n                List<PipelineStage> ran = new ArrayList<>();\n                for (PipelineStage st : stages.values()) {\n                    if (st.enabled) {\n                        cur = st.execute(cur);\n                        ran.add(st);\n                    }\n                }\n                lastExecuted = ran;\n                lastOutput = cur;\n                out.append(\"OUT:\").append(cur).append('\\n');\n                continue;\n            }\n            String[] p = line.trim().split(\"\\s+\");\n            switch (p[0]) {\n                case \"ADD\": {\n                    String id = p[1], type = p[2];\n                    PipelineStage st = switch (type) {\n                        case \"TRIM\" -> new TrimStage(id);\n                        case \"LOWER\" -> new LowerStage(id);\n                        case \"REDACT_DIGITS\" -> new RedactDigitsStage(id);\n                        case \"REVERSE\" -> new ReverseStage(id);\n                        case \"CAESAR\" -> new CaesarStage(id);\n                        default -> new PrefixStage(id);\n                    };\n                    if (p.length >= 4 && st instanceof Configurable cfg) cfg.configure(p[3]);\n                    stages.put(id, st);\n                    break;\n                }\n                case \"CONFIG\": {\n                    PipelineStage st = stages.get(p[1]);\n                    if (st instanceof Configurable cfg) {\n                        cfg.configure(p[2]);\n                        out.append(\"OK\\n\");\n                    } else {\n                        out.append(\"NOT_CONFIGURABLE\\n\");\n                    }\n                    break;\n                }\n                case \"TOGGLE\":\n                    stages.get(p[1]).enabled = p[2].equals(\"ON\");\n                    break;\n                case \"ROLLBACK\": {\n                    if (lastExecuted == null) {\n                        out.append(\"NO_HISTORY\\n\");\n                        break;\n                    }\n                    boolean ok = true;\n                    for (PipelineStage st : lastExecuted) {\n                        if (!(st instanceof Reversible)) { ok = false; break; }\n                    }\n                    if (!ok) {\n                        out.append(\"NOT_REVERSIBLE\\n\");\n                    } else {\n                        String cur = lastOutput;\n                        for (int k = lastExecuted.size() - 1; k >= 0; k--) {\n                            cur = ((Reversible) lastExecuted.get(k)).undo(cur);\n                        }\n                        out.append(\"RESTORED:\").append(cur).append('\\n');\n                    }\n                    break;\n                }\n                case \"METRICS\":\n                    for (PipelineStage st : stages.values()) {\n                        out.append(st.id).append(':')\n                           .append(st.enabled ? \"enabled\" : \"disabled\")\n                           .append(\":delta=\").append(st.totalDelta).append('\\n');\n                    }\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(out);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    interface Reversible { String undo(String s); }\n    interface Configurable { void configure(String param); }\n\n    abstract static class PipelineStage {\n        final String id;\n        boolean enabled = true;\n        long totalDelta = 0;\n\n        PipelineStage(String id) { this.id = id; }\n\n        final String execute(String input) {\n            String out = apply(input);\n            totalDelta += Math.abs(out.length() - input.length());\n            return out;\n        }\n\n        abstract String apply(String s);\n    }\n\n    static class TrimStage extends PipelineStage {\n        TrimStage(String id) { super(id); }\n        @Override String apply(String s) { return s.trim(); }\n    }\n\n    static class LowerStage extends PipelineStage {\n        LowerStage(String id) { super(id); }\n        @Override String apply(String s) { return s.toLowerCase(Locale.ROOT); }\n    }\n\n    static class RedactDigitsStage extends PipelineStage {\n        RedactDigitsStage(String id) { super(id); }\n        @Override String apply(String s) {\n            StringBuilder sb = new StringBuilder(s.length());\n            for (int i = 0; i < s.length(); i++) {\n                char c = s.charAt(i);\n                sb.append(c >= '0' && c <= '9' ? '*' : c);\n            }\n            return sb.toString();\n        }\n    }\n\n    static class ReverseStage extends PipelineStage implements Reversible {\n        ReverseStage(String id) { super(id); }\n        @Override String apply(String s) { return new StringBuilder(s).reverse().toString(); }\n        @Override public String undo(String s) { return apply(s); }\n    }\n\n    static class CaesarStage extends PipelineStage implements Reversible, Configurable {\n        int shift = 1;\n        CaesarStage(String id) { super(id); }\n        @Override public void configure(String param) { shift = Integer.parseInt(param); }\n        private String shiftStr(String s, int k) {\n            StringBuilder sb = new StringBuilder(s.length());\n            for (int i = 0; i < s.length(); i++) {\n                char c = s.charAt(i);\n                if (c >= 'a' && c <= 'z') sb.append((char) ('a' + Math.floorMod(c - 'a' + k, 26)));\n                else if (c >= 'A' && c <= 'Z') sb.append((char) ('A' + Math.floorMod(c - 'A' + k, 26)));\n                else sb.append(c);\n            }\n            return sb.toString();\n        }\n        @Override String apply(String s) { return shiftStr(s, shift); }\n        @Override public String undo(String s) { return shiftStr(s, -shift); }\n    }\n\n    static class PrefixStage extends PipelineStage implements Reversible, Configurable {\n        String prefix = \"\";\n        PrefixStage(String id) { super(id); }\n        @Override public void configure(String param) { prefix = param; }\n        @Override String apply(String s) { return prefix + s; }\n        @Override public String undo(String s) {\n            return s.startsWith(prefix) ? s.substring(prefix.length()) : s;\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int q = Integer.parseInt(first.trim());\n        Map<String, PipelineStage> stages = new LinkedHashMap<>();\n        List<PipelineStage> lastExecuted = null;\n        String lastOutput = null;\n        StringBuilder out = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String line = br.readLine();\n            if (line == null) continue;\n            if (line.startsWith(\"RUN \")) {\n                String cur = line.substring(4);\n                List<PipelineStage> ran = new ArrayList<>();\n                for (PipelineStage st : stages.values()) {\n                    if (st.enabled) {\n                        cur = st.execute(cur);\n                        ran.add(st);\n                    }\n                }\n                lastExecuted = ran;\n                lastOutput = cur;\n                out.append(\"OUT:\").append(cur).append('\\n');\n                continue;\n            }\n            String[] p = line.trim().split(\"\\s+\");\n            switch (p[0]) {\n                case \"ADD\": {\n                    String id = p[1], type = p[2];\n                    PipelineStage st = switch (type) {\n                        case \"TRIM\" -> new TrimStage(id);\n                        case \"LOWER\" -> new LowerStage(id);\n                        case \"REDACT_DIGITS\" -> new RedactDigitsStage(id);\n                        case \"REVERSE\" -> new ReverseStage(id);\n                        case \"CAESAR\" -> new CaesarStage(id);\n                        default -> new PrefixStage(id);\n                    };\n                    if (p.length >= 4 && st instanceof Configurable cfg) cfg.configure(p[3]);\n                    stages.put(id, st);\n                    break;\n                }\n                case \"CONFIG\": {\n                    PipelineStage st = stages.get(p[1]);\n                    if (st instanceof Configurable cfg) {\n                        cfg.configure(p[2]);\n                        out.append(\"OK\\n\");\n                    } else {\n                        out.append(\"NOT_CONFIGURABLE\\n\");\n                    }\n                    break;\n                }\n                case \"TOGGLE\":\n                    stages.get(p[1]).enabled = p[2].equals(\"ON\");\n                    break;\n                case \"ROLLBACK\": {\n                    if (lastExecuted == null) {\n                        out.append(\"NO_HISTORY\\n\");\n                        break;\n                    }\n                    boolean ok = true;\n                    for (PipelineStage st : lastExecuted) {\n                        if (!(st instanceof Reversible)) { ok = false; break; }\n                    }\n                    if (!ok) {\n                        out.append(\"NOT_REVERSIBLE\\n\");\n                    } else {\n                        String cur = lastOutput;\n                        for (int k = lastExecuted.size() - 1; k >= 0; k--) {\n                            cur = ((Reversible) lastExecuted.get(k)).undo(cur);\n                        }\n                        out.append(\"RESTORED:\").append(cur).append('\\n');\n                    }\n                    break;\n                }\n                case \"METRICS\":\n                    for (PipelineStage st : stages.values()) {\n                        out.append(st.id).append(':')\n                           .append(st.enabled ? \"enabled\" : \"disabled\")\n                           .append(\":delta=\").append(st.totalDelta).append('\\n');\n                    }\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(out);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nADD s1 CAESAR 3\nADD s2 PREFIX BEU:\nADD s3 REVERSE\nRUN Hello\nROLLBACK",
+        "expectedOutput": "OUT:roohK:UEB\nRESTORED:Hello",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "6\nADD s1 TRIM\nADD s2 LOWER\nRUN   Java 21  \nROLLBACK\nCONFIG s1 5\nMETRICS",
+        "expectedOutput": "OUT:java 21\nNOT_REVERSIBLE\nNOT_CONFIGURABLE\ns1:enabled:delta=4\ns2:enabled:delta=0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nADD t TRIM\nTOGGLE t OFF\nADD c CAESAR -2\nRUN AbZ\nROLLBACK",
+        "expectedOutput": "OUT:YzX\nRESTORED:AbZ",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nROLLBACK\nMETRICS",
+        "expectedOutput": "NO_HISTORY",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\nADD r REDACT_DIGITS\nADD p PREFIX ID#\nRUN Roll 105303\nROLLBACK\nTOGGLE r OFF\nRUN Roll 105303",
+        "expectedOutput": "OUT:ID#Roll ******\nNOT_REVERSIBLE\nOUT:ID#Roll 105303",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\nADD c CAESAR 26\nADD rev REVERSE\nRUN CodeArena!\nROLLBACK\nCONFIG c 1\nRUN xyz",
+        "expectedOutput": "OUT:!anerAedoC\nRESTORED:CodeArena!\nOK\nOUT:azy",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nADD t TRIM\nADD p PREFIX HI_\nRUN   abc   \nTOGGLE t OFF\nROLLBACK",
+        "expectedOutput": "OUT:HI_abc\nNOT_REVERSIBLE",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "6\nADD p1 PREFIX [A]\nADD p2 PREFIX [B]\nADD c CAESAR 13\nRUN Secret\nROLLBACK\nMETRICS",
+        "expectedOutput": "OUT:[O][N]Frperg\nRESTORED:Secret\np1:enabled:delta=3\np2:enabled:delta=3\nc:enabled:delta=0",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U3-10",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u3-dispatch-table-diamond-hierarchy",
+    "title": "Multi-Tier Vehicle Fleet Toll and Hierarchy Analyzer",
+    "subjectSlug": "java",
+    "topicSlug": "inheritance",
+    "unitNumber": 3,
+    "syllabusTopic": "Hybrid Inheritance & Diamond Default Resolution",
+    "syllabusSubtopic": "Abstract Hierarchy + Interfaces + Explicit `Interface.super.m()`",
+    "topicLabel": "Unit 3 - Inheritance, Interfaces and Packages",
+    "subtopic": "Hybrid Inheritance & Diamond Default Resolution - Abstract Hierarchy + Interfaces + Explicit `Interface.super.m()`",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Composite Fleet Toll Dispatch Engine",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit3",
+      "diamond-problem",
+      "default-methods",
+      "hybrid-inheritance",
+      "polymorphism"
+    ],
+    "hints": [
+      "Override `public double rebateRate()` inside `EvAmbulance` returning `TollExempt.super.rebateRate();`.",
+      "Keep `totalNet` per vehicle inside `Vehicle` and sort keys using a `TreeMap<String, Vehicle>`.",
+      "Track EV rebate savings specifically when `v instanceof ElectricVehicle && !(v instanceof TollExempt)` or sum all rebates? Wait — sum `rebate` for all `ElectricVehicle` trips that received EV discount vs full total rebates: follow the reference formula (EV-only non-exempt? Let's make the spec crystal clear: `REBATE_TOTAL=<sum of all rebates>`!)."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(V)",
+    "approachSummary": "Combine an abstract `Vehicle` hierarchy with capability interfaces `ElectricVehicle` and `EmergencyExempt` (both declaring a conflicting `default double rebateRate()` resolved via explicit `InterfaceName.super.rebateRate()`), plus dynamic polymorphism for toll calculation.",
+    "statement": "Build an expressway toll system uniting **abstract inheritance, multiple interfaces, and diamond default-method resolution**:\n\nInterfaces:\n- `ElectricVehicle`: `default double rebateRate() { return 0.25; }` (25% EV discount)\n- `TollExempt`: `default double rebateRate() { return 1.00; }` (100% exemption)\n\nConcrete Vehicles (extending `abstract Vehicle(plate, axles)`):\n- `TWO_WHEELER`: base rate `1.00`/km (no surcharge)\n- `CAR`: base rate `2.50`/km\n- `ELECTRIC_CAR extends Car implements ElectricVehicle`: inherits `CAR` rate, applies `ElectricVehicle.super.rebateRate()` (25% off)\n- `TRUCK`: base rate `4.00`/km + `1.50`/km per extra axle beyond 2\n- `EV_AMBULANCE extends Car implements ElectricVehicle, TollExempt`: **diamond default conflict** resolved explicitly with `TollExempt.super.rebateRate()` (100% exempt!)\n\nRules:\n- Peak-hour multiplier (`PEAK` vs `NORMAL`): `1.5x` during `PEAK` (applied **before** rebate!).\n- `CROSS <plate> <distanceKm> <PEAK|NORMAL>`: computes `base = distance * ratePerKm`, `gross = peak ? base * 1.5 : base`, `rebate = gross * rebateRate()`, `net = gross - rebate`. Tracks total revenue and per-type trip counts.\n- `REGISTER <TYPE> <plate> [axles]` (default 2 axles; `TRUCK` requires axles >= 2).\n- `REPORT`: prints `REVENUE=<sum> TRIPS=<cnt> REBATE_TOTAL=<rebateSum>` and per-vehicle cumulative net paid sorted by plate ascending (`<plate>:<type>:<net>`).",
+    "constraintsText": "1 <= q <= 200; 1 <= distanceKm <= 1000; 2 <= axles <= 12.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: `REGISTER`, `CROSS`, or `REPORT` commands.",
+    "outputFormat": "One line per `CROSS` (`<plate> GROSS=<g> REBATE=<r> NET=<n>`) and summary lines for `REPORT`.",
+    "sampleInput": "5\nREGISTER ELECTRIC_CAR BR01E1\nREGISTER EV_AMBULANCE BR01A1\nCROSS BR01E1 10 PEAK\nCROSS BR01A1 10 NORMAL\nREPORT",
+    "sampleOutput": "BR01E1 GROSS=37.50 REBATE=9.38 NET=28.13\nBR01A1 GROSS=25.00 REBATE=25.00 NET=0.00\nREVENUE=28.13 TRIPS=2 REBATE_TOTAL=34.38\nBR01A1:EV_AMBULANCE:0.00\nBR01E1:ELECTRIC_CAR:28.13",
+    "sampleExplanations": [
+      "ELECTRIC_CAR overrides CAR and implements ElectricVehicle, saving 25% of peak-adjusted gross toll.",
+      "EV_AMBULANCE implements both ElectricVehicle and TollExempt and resolves the default-method diamond with TollExempt.super.rebateRate() -> 100% rebate (NET=0.00); REPORT prints REVENUE, TRIPS, and REBATE_TOTAL."
+    ],
+    "explanation": "When a class implements two interfaces defining identical `default` method signatures, javac forces explicit disambiguation via `InterfaceName.super.method()` — preventing silent diamond ambiguity.",
+    "edgeCases": [
+      "Diamond resolution favoring TollExempt over ElectricVehicle",
+      "Truck with exactly 2 axles (no extra surcharge) vs 5 axles",
+      "Peak multiplier applied before rebate",
+      "Zero trips report"
+    ],
+    "xpReward": 35,
+    "displayOrder": 65,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    interface ElectricVehicle {\n        default double rebateRate() { return 0.25; }\n    }\n\n    interface TollExempt {\n        default double rebateRate() { return 1.00; }\n    }\n\n    abstract static class Vehicle {\n        final String plate;\n        final int axles;\n        double totalPaid = 0.0;\n\n        Vehicle(String plate, int axles) {\n            this.plate = plate;\n            this.axles = axles;\n        }\n\n        abstract String typeName();\n        abstract double ratePerKm();\n        public double rebateRate() { return 0.0; }\n\n        final double[] calculateToll(double km, boolean peak) {\n            double gross = km * ratePerKm() * (peak ? 1.5 : 1.0);\n            double rebate = gross * rebateRate();\n            double net = gross - rebate;\n            totalPaid += net;\n            return new double[]{gross, rebate, net};\n        }\n    }\n\n    static class TwoWheeler extends Vehicle {\n        TwoWheeler(String p) { super(p, 2); }\n        @Override String typeName() { return \"TWO_WHEELER\"; }\n        @Override double ratePerKm() { return 1.0; }\n    }\n\n    static class Car extends Vehicle {\n        Car(String p) { super(p, 2); }\n        @Override String typeName() { return \"CAR\"; }\n        @Override double ratePerKm() { return 2.5; }\n    }\n\n    static class ElectricCar extends Car implements ElectricVehicle {\n        ElectricCar(String p) { super(p); }\n        @Override String typeName() { return \"ELECTRIC_CAR\"; }\n        @Override public double rebateRate() { return ElectricVehicle.super.rebateRate(); }\n    }\n\n    static class Truck extends Vehicle {\n        Truck(String p, int axles) { super(p, axles); }\n        @Override String typeName() { return \"TRUCK\"; }\n        @Override double ratePerKm() { return 4.0 + Math.max(0, axles - 2) * 1.5; }\n    }\n\n    static class EvAmbulance extends Car implements ElectricVehicle, TollExempt {\n        EvAmbulance(String p) { super(p); }\n        @Override String typeName() { return \"EV_AMBULANCE\"; }\n        @Override public double rebateRate() { return TollExempt.super.rebateRate(); }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Vehicle> fleet = new TreeMap<>();\n        double totalRev = 0.0, totalRebate = 0.0;\n        int trips = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"REGISTER\")) {\n                String type = sc.next(), plate = sc.next();\n                Vehicle v = switch (type) {\n                    case \"TWO_WHEELER\" -> new TwoWheeler(plate);\n                    case \"CAR\" -> new Car(plate);\n                    case \"ELECTRIC_CAR\" -> new ElectricCar(plate);\n                    case \"TRUCK\" -> new Truck(plate, sc.nextInt());\n                    default -> new EvAmbulance(plate);\n                };\n                fleet.put(plate, v);\n            } else if (op.equals(\"CROSS\")) {\n                String plate = sc.next();\n                double km = sc.nextDouble();\n                boolean peak = sc.next().equals(\"PEAK\");\n                Vehicle v = fleet.get(plate);\n                double[] res = v.calculateToll(km, peak);\n                totalRev += res[2];\n                totalRebate += res[1];\n                trips++;\n                sb.append(String.format(Locale.ROOT, \"%s GROSS=%.2f REBATE=%.2f NET=%.2f%n\",\n                        plate, res[0], res[1], res[2]));\n            } else if (op.equals(\"REPORT\")) {\n                sb.append(String.format(Locale.ROOT, \"REVENUE=%.2f TRIPS=%d REBATE_TOTAL=%.2f%n\",\n                        totalRev, trips, totalRebate));\n                for (Vehicle v : fleet.values()) {\n                    sb.append(String.format(Locale.ROOT, \"%s:%s:%.2f%n\",\n                            v.plate, v.typeName(), v.totalPaid));\n                }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    interface ElectricVehicle {\n        default double rebateRate() { return 0.25; }\n    }\n\n    interface TollExempt {\n        default double rebateRate() { return 1.00; }\n    }\n\n    abstract static class Vehicle {\n        final String plate;\n        final int axles;\n        double totalPaid = 0.0;\n\n        Vehicle(String plate, int axles) {\n            this.plate = plate;\n            this.axles = axles;\n        }\n\n        abstract String typeName();\n        abstract double ratePerKm();\n        public double rebateRate() { return 0.0; }\n\n        final double[] calculateToll(double km, boolean peak) {\n            double gross = km * ratePerKm() * (peak ? 1.5 : 1.0);\n            double rebate = gross * rebateRate();\n            double net = gross - rebate;\n            totalPaid += net;\n            return new double[]{gross, rebate, net};\n        }\n    }\n\n    static class TwoWheeler extends Vehicle {\n        TwoWheeler(String p) { super(p, 2); }\n        @Override String typeName() { return \"TWO_WHEELER\"; }\n        @Override double ratePerKm() { return 1.0; }\n    }\n\n    static class Car extends Vehicle {\n        Car(String p) { super(p, 2); }\n        @Override String typeName() { return \"CAR\"; }\n        @Override double ratePerKm() { return 2.5; }\n    }\n\n    static class ElectricCar extends Car implements ElectricVehicle {\n        ElectricCar(String p) { super(p); }\n        @Override String typeName() { return \"ELECTRIC_CAR\"; }\n        @Override public double rebateRate() { return ElectricVehicle.super.rebateRate(); }\n    }\n\n    static class Truck extends Vehicle {\n        Truck(String p, int axles) { super(p, axles); }\n        @Override String typeName() { return \"TRUCK\"; }\n        @Override double ratePerKm() { return 4.0 + Math.max(0, axles - 2) * 1.5; }\n    }\n\n    static class EvAmbulance extends Car implements ElectricVehicle, TollExempt {\n        EvAmbulance(String p) { super(p); }\n        @Override String typeName() { return \"EV_AMBULANCE\"; }\n        @Override public double rebateRate() { return TollExempt.super.rebateRate(); }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Vehicle> fleet = new TreeMap<>();\n        double totalRev = 0.0, totalRebate = 0.0;\n        int trips = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            if (op.equals(\"REGISTER\")) {\n                String type = sc.next(), plate = sc.next();\n                Vehicle v = switch (type) {\n                    case \"TWO_WHEELER\" -> new TwoWheeler(plate);\n                    case \"CAR\" -> new Car(plate);\n                    case \"ELECTRIC_CAR\" -> new ElectricCar(plate);\n                    case \"TRUCK\" -> new Truck(plate, sc.nextInt());\n                    default -> new EvAmbulance(plate);\n                };\n                fleet.put(plate, v);\n            } else if (op.equals(\"CROSS\")) {\n                String plate = sc.next();\n                double km = sc.nextDouble();\n                boolean peak = sc.next().equals(\"PEAK\");\n                Vehicle v = fleet.get(plate);\n                double[] res = v.calculateToll(km, peak);\n                totalRev += res[2];\n                totalRebate += res[1];\n                trips++;\n                sb.append(String.format(Locale.ROOT, \"%s GROSS=%.2f REBATE=%.2f NET=%.2f%n\",\n                        plate, res[0], res[1], res[2]));\n            } else if (op.equals(\"REPORT\")) {\n                sb.append(String.format(Locale.ROOT, \"REVENUE=%.2f TRIPS=%d REBATE_TOTAL=%.2f%n\",\n                        totalRev, trips, totalRebate));\n                for (Vehicle v : fleet.values()) {\n                    sb.append(String.format(Locale.ROOT, \"%s:%s:%.2f%n\",\n                            v.plate, v.typeName(), v.totalPaid));\n                }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nREGISTER ELECTRIC_CAR BR01E1\nREGISTER EV_AMBULANCE BR01A1\nCROSS BR01E1 10 PEAK\nCROSS BR01A1 10 NORMAL\nREPORT",
+        "expectedOutput": "BR01E1 GROSS=37.50 REBATE=9.38 NET=28.13\nBR01A1 GROSS=25.00 REBATE=25.00 NET=0.00\nREVENUE=28.13 TRIPS=2 REBATE_TOTAL=34.38\nBR01A1:EV_AMBULANCE:0.00\nBR01E1:ELECTRIC_CAR:28.13",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nREGISTER TRUCK TR01 4\nREGISTER TWO_WHEELER TW01\nCROSS TR01 10 NORMAL\nCROSS TW01 20 PEAK\nREPORT",
+        "expectedOutput": "TR01 GROSS=70.00 REBATE=0.00 NET=70.00\nTW01 GROSS=30.00 REBATE=0.00 NET=30.00\nREVENUE=100.00 TRIPS=2 REBATE_TOTAL=0.00\nTR01:TRUCK:70.00\nTW01:TWO_WHEELER:30.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nREGISTER TRUCK T2 2\nCROSS T2 10 NORMAL\nREPORT",
+        "expectedOutput": "T2 GROSS=40.00 REBATE=0.00 NET=40.00\nREVENUE=40.00 TRIPS=1 REBATE_TOTAL=0.00\nT2:TRUCK:40.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nREGISTER CAR C1\nREPORT",
+        "expectedOutput": "REVENUE=0.00 TRIPS=0 REBATE_TOTAL=0.00\nC1:CAR:0.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\nREGISTER CAR C9\nREGISTER ELECTRIC_CAR E2\nREGISTER TRUCK T6 6\nCROSS C9 40 NORMAL\nCROSS E2 40 NORMAL\nCROSS T6 10 PEAK",
+        "expectedOutput": "C9 GROSS=100.00 REBATE=0.00 NET=100.00\nE2 GROSS=100.00 REBATE=25.00 NET=75.00\nT6 GROSS=150.00 REBATE=0.00 NET=150.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\nREGISTER EV_AMBULANCE A1\nCROSS A1 100 PEAK\nCROSS A1 50 NORMAL\nREGISTER TWO_WHEELER B1\nREPORT",
+        "expectedOutput": "A1 GROSS=375.00 REBATE=375.00 NET=0.00\nA1 GROSS=125.00 REBATE=125.00 NET=0.00\nREVENUE=0.00 TRIPS=2 REBATE_TOTAL=500.00\nA1:EV_AMBULANCE:0.00\nB1:TWO_WHEELER:0.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nREGISTER ELECTRIC_CAR E1\nCROSS E1 20 NORMAL\nCROSS E1 20 PEAK\nREPORT\nCROSS E1 10 NORMAL",
+        "expectedOutput": "E1 GROSS=50.00 REBATE=12.50 NET=37.50\nE1 GROSS=75.00 REBATE=18.75 NET=56.25\nREVENUE=93.75 TRIPS=2 REBATE_TOTAL=31.25\nE1:ELECTRIC_CAR:93.75\nE1 GROSS=25.00 REBATE=6.25 NET=18.75",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "4\nREGISTER TRUCK T12 12\nCROSS T12 5 PEAK\nCROSS T12 5 NORMAL\nREPORT",
+        "expectedOutput": "T12 GROSS=142.50 REBATE=0.00 NET=142.50\nT12 GROSS=95.00 REBATE=0.00 NET=95.00\nREVENUE=237.50 TRIPS=2 REBATE_TOTAL=0.00\nT12:TRUCK:237.50",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  }
+]

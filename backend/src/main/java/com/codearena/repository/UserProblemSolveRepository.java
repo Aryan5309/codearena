@@ -69,4 +69,29 @@ public interface UserProblemSolveRepository extends JpaRepository<UserProblemSol
 			@Param("userId") Long userId,
 			Pageable pageable
 	);
+
+	@Query("""
+			SELECT sub.id, COALESCE(SUM(s.xpAwarded), 0)
+			FROM UserProblemSolve s
+			JOIN s.problem p
+			JOIN p.subject sub
+			WHERE s.user.id = :userId
+			GROUP BY sub.id
+			""")
+	List<Object[]> sumXpBySubjectForUser(@Param("userId") Long userId);
+
+	@Query("SELECT s.acceptedSubmission.id FROM UserProblemSolve s WHERE s.user.id = :userId AND s.acceptedSubmission.id IN :submissionIds")
+	java.util.Set<Long> findFirstSolveSubmissionIds(
+			@Param("userId") Long userId,
+			@Param("submissionIds") java.util.Collection<Long> submissionIds
+	);
+
+	@Query("""
+			SELECT s FROM UserProblemSolve s
+			JOIN FETCH s.problem p
+			JOIN FETCH p.subject sub
+			WHERE s.user.id = :userId
+			ORDER BY s.solvedAt DESC, s.id DESC
+			""")
+	List<UserProblemSolve> findAllWithDetailsForUser(@Param("userId") Long userId);
 }

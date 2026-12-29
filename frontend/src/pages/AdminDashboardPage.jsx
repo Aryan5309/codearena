@@ -10,6 +10,7 @@ import SqlChallengeManagement from '../components/admin/SqlChallengeManagement';
 import SubjectManagement from '../components/admin/SubjectManagement';
 import SubmissionManagement from '../components/admin/SubmissionManagement';
 import TopicManagement from '../components/admin/TopicManagement';
+import AdminStudentProfilePage from '../components/admin/AdminStudentProfilePage';
 import UserManagement from '../components/admin/UserManagement';
 
 export default function AdminDashboardPage() {
@@ -23,6 +24,7 @@ export default function AdminDashboardPage() {
         <Route path="mcqs" element={<McqManagement />} />
         <Route path="sql-challenges" element={<SqlChallengeManagement />} />
         <Route path="users" element={<UserManagement />} />
+        <Route path="users/:userId" element={<AdminStudentProfilePage />} />
         <Route path="submissions" element={<SubmissionManagement />} />
         <Route path="notifications" element={<AdminNotificationsPanel />} />
         <Route path="announcements" element={<AnnouncementManagement />} />

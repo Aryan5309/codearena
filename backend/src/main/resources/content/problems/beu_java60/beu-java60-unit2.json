@@ -1,0 +1,1377 @@
+[
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-01",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-bank-account-encapsulation",
+    "title": "Encapsulated Bank Account With Minimum Balance",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 2,
+    "syllabusTopic": "Classes, Objects & Encapsulation",
+    "syllabusSubtopic": "Private Fields, Access Modifiers & Invariants",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "Classes, Objects & Encapsulation - Private Fields, Access Modifiers & Invariants",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Encapsulated State Invariant Enforcement",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "encapsulation",
+      "classes",
+      "private",
+      "this",
+      "oop"
+    ],
+    "hints": [
+      "Keep `balance`, `minBalance`, `accNo`, and `holder` `private` inside `BankAccount`.",
+      "Use `balance - amt + 1e-9 >= minBalance` to avoid false rejection from floating-point drift like `499.99999999999994`.",
+      "Assign fields in the constructor using `this.field = field`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Hide balance and minBalance as private fields inside BankAccount, validate every mutation inside public methods using `this`, and emit deterministic status tokens.",
+    "statement": "Design a `BankAccount` class using strict **encapsulation** (`private` fields, constructor invariant checks, and validating public methods — never allowing callers to directly mutate `balance`).\n\nGiven `accNo holder initialBalance minBalance` and `q` transactions:\n- `DEPOSIT amt`: if `amt > 0`, add to balance and print `OK <bal>`; else `REJECTED`.\n- `WITHDRAW amt`: if `amt > 0` and `balance - amt >= minBalance`, subtract and print `OK <bal>`; else `REJECTED`.\n- `INTEREST ratePct`: if `ratePct >= 0`, add `balance * ratePct / 100.0` and print `OK <bal>`; else `REJECTED`.\n- `INFO`: print `<accNo> <holder> <bal> MIN=<minBalance>`.\n\nFormat all monetary values to 2 decimal places (`Locale.ROOT`).",
+    "constraintsText": "1 <= q <= 200; initialBalance >= minBalance >= 0; -10^7 <= amt <= 10^7; holder has no spaces.",
+    "inputFormat": "Line 1: accNo holder initialBalance minBalance.\nLine 2: integer q.\nNext q lines: one transaction command per line.",
+    "outputFormat": "One output line per command.",
+    "sampleInput": "SB101 Asha 1000 500\n4\nWITHDRAW 400\nWITHDRAW 200\nDEPOSIT 300\nINFO",
+    "sampleOutput": "OK 600.00\nREJECTED\nOK 900.00\nSB101 Asha 900.00 MIN=500.00",
+    "sampleExplanations": [
+      "With balance 1000.00 and minBalance 500.00, withdrawing 400.00 succeeds (600.00) while withdrawing 200.00 is REJECTED because 400.00 < 500.00.",
+      "Negative deposits and interest rates are rejected without mutating the encapsulated balance."
+    ],
+    "explanation": "Encapsulation ensures domain invariants (like minimum balance and non-negative amounts) are enforced in one place regardless of how many callers interact with `BankAccount`.",
+    "edgeCases": [
+      "Withdrawal hitting exact minimum balance (allowed)",
+      "Withdrawal 0.01 below minimum balance (rejected)",
+      "Zero and negative deposit/withdraw/interest",
+      "Epsilon tolerance for floating-point subtraction"
+    ],
+    "xpReward": 10,
+    "displayOrder": 46,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class BankAccount {\n        private final String accNo;\n        private final String holder;\n        private double balance;\n        private final double minBalance;\n\n        BankAccount(String accNo, String holder, double initialBalance, double minBalance) {\n            this.accNo = accNo;\n            this.holder = holder;\n            this.minBalance = Math.max(0.0, minBalance);\n            this.balance = Math.max(this.minBalance, initialBalance);\n        }\n\n        public boolean deposit(double amt) {\n            if (amt <= 0) return false;\n            this.balance += amt;\n            return true;\n        }\n\n        public boolean withdraw(double amt) {\n            if (amt <= 0 || this.balance - amt + 1e-9 < this.minBalance) return false;\n            this.balance = Math.max(this.minBalance, this.balance - amt);\n            return true;\n        }\n\n        public boolean applyInterest(double ratePct) {\n            if (ratePct < 0) return false;\n            this.balance += this.balance * ratePct / 100.0;\n            return true;\n        }\n\n        public double getBalance() { return this.balance; }\n        public String info() {\n            return String.format(Locale.ROOT, \"%s %s %.2f MIN=%.2f\",\n                    this.accNo, this.holder, this.balance, this.minBalance);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNext()) return;\n        BankAccount acc = new BankAccount(sc.next(), sc.next(), sc.nextDouble(), sc.nextDouble());\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"DEPOSIT\":\n                    sb.append(acc.deposit(sc.nextDouble())\n                            ? String.format(Locale.ROOT, \"OK %.2f\", acc.getBalance()) : \"REJECTED\").append('\\n');\n                    break;\n                case \"WITHDRAW\":\n                    sb.append(acc.withdraw(sc.nextDouble())\n                            ? String.format(Locale.ROOT, \"OK %.2f\", acc.getBalance()) : \"REJECTED\").append('\\n');\n                    break;\n                case \"INTEREST\":\n                    sb.append(acc.applyInterest(sc.nextDouble())\n                            ? String.format(Locale.ROOT, \"OK %.2f\", acc.getBalance()) : \"REJECTED\").append('\\n');\n                    break;\n                case \"INFO\":\n                    sb.append(acc.info()).append('\\n');\n                    break;\n                default:\n                    sb.append(\"REJECTED\\n\");\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class BankAccount {\n        private final String accNo;\n        private final String holder;\n        private double balance;\n        private final double minBalance;\n\n        BankAccount(String accNo, String holder, double initialBalance, double minBalance) {\n            this.accNo = accNo;\n            this.holder = holder;\n            this.minBalance = Math.max(0.0, minBalance);\n            this.balance = Math.max(this.minBalance, initialBalance);\n        }\n\n        public boolean deposit(double amt) {\n            if (amt <= 0) return false;\n            this.balance += amt;\n            return true;\n        }\n\n        public boolean withdraw(double amt) {\n            if (amt <= 0 || this.balance - amt + 1e-9 < this.minBalance) return false;\n            this.balance = Math.max(this.minBalance, this.balance - amt);\n            return true;\n        }\n\n        public boolean applyInterest(double ratePct) {\n            if (ratePct < 0) return false;\n            this.balance += this.balance * ratePct / 100.0;\n            return true;\n        }\n\n        public double getBalance() { return this.balance; }\n        public String info() {\n            return String.format(Locale.ROOT, \"%s %s %.2f MIN=%.2f\",\n                    this.accNo, this.holder, this.balance, this.minBalance);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNext()) return;\n        BankAccount acc = new BankAccount(sc.next(), sc.next(), sc.nextDouble(), sc.nextDouble());\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"DEPOSIT\":\n                    sb.append(acc.deposit(sc.nextDouble())\n                            ? String.format(Locale.ROOT, \"OK %.2f\", acc.getBalance()) : \"REJECTED\").append('\\n');\n                    break;\n                case \"WITHDRAW\":\n                    sb.append(acc.withdraw(sc.nextDouble())\n                            ? String.format(Locale.ROOT, \"OK %.2f\", acc.getBalance()) : \"REJECTED\").append('\\n');\n                    break;\n                case \"INTEREST\":\n                    sb.append(acc.applyInterest(sc.nextDouble())\n                            ? String.format(Locale.ROOT, \"OK %.2f\", acc.getBalance()) : \"REJECTED\").append('\\n');\n                    break;\n                case \"INFO\":\n                    sb.append(acc.info()).append('\\n');\n                    break;\n                default:\n                    sb.append(\"REJECTED\\n\");\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "SB101 Asha 1000 500\n4\nWITHDRAW 400\nWITHDRAW 200\nDEPOSIT 300\nINFO",
+        "expectedOutput": "OK 600.00\nREJECTED\nOK 900.00\nSB101 Asha 900.00 MIN=500.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "SB202 Ravi 500 500\n4\nDEPOSIT -50\nINTEREST -2\nINTEREST 10\nWITHDRAW 50",
+        "expectedOutput": "REJECTED\nREJECTED\nOK 550.00\nOK 500.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "SB303 Neha 1000 250\n4\nWITHDRAW 750\nWITHDRAW 0.01\nDEPOSIT 0\nWITHDRAW 0",
+        "expectedOutput": "OK 250.00\nREJECTED\nREJECTED\nREJECTED",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "SB404 Aman 0 0\n3\nINTEREST 5\nDEPOSIT 125.50\nINTEREST 4",
+        "expectedOutput": "OK 0.00\nOK 125.50\nOK 130.52",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "SB505 Priya 2500.75 1000\n4\nWITHDRAW 1500.75\nINFO\nDEPOSIT 200\nINTEREST 5",
+        "expectedOutput": "OK 1000.00\nSB505 Priya 1000.00 MIN=1000.00\nOK 1200.00\nOK 1260.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "SB606 Dev 1000 100\n3\nDEPOSIT 500.25\nWITHDRAW 1400.25\nINFO",
+        "expectedOutput": "OK 1500.25\nOK 100.00\nSB606 Dev 100.00 MIN=100.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "SB707 Zoya 800 500\n4\nWITHDRAW 300\nDEPOSIT 100.5\nWITHDRAW 100.5\nINTEREST 0",
+        "expectedOutput": "OK 500.00\nOK 600.50\nOK 500.00\nOK 500.00",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "SB808 Kabir 1200 300\n3\nINTEREST 12.5\nWITHDRAW 1050\nINFO",
+        "expectedOutput": "OK 1350.00\nOK 300.00\nSB808 Kabir 300.00 MIN=300.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-02",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-rectangle-box-constructor-overload",
+    "title": "Box Class With Overloaded Constructors",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 2,
+    "syllabusTopic": "Constructors & Constructor Overloading",
+    "syllabusSubtopic": "Default, Cube, Parameterized & Copy Constructors",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "Constructors & Constructor Overloading - Default, Cube, Parameterized & Copy Constructors",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Overloaded & Copy Constructors",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "constructors",
+      "overloading",
+      "copy-constructor",
+      "this",
+      "oop"
+    ],
+    "hints": [
+      "Chain `Box()` -> `this(1, 1, 1)` and `Box(int s)` -> `this(s, s, s)`.",
+      "To test rotation-invariant fit, sort `[l, w, h]` of both boxes and check `a[0]<b[0] && a[1]<b[1] && a[2]<b[2]`.",
+      "Use `long` for volume and surface area so scaled boxes never overflow `int`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(B)",
+    "approachSummary": "Define four overloaded Box constructors delegating via `this(...)`, sort dimensions internally for rotation-invariant strict fit checking, and maintain independent copies on copy construction.",
+    "statement": "Create a `Box` class with **four overloaded constructors**:\n1. `Box()` — default unit box `(1, 1, 1)`\n2. `Box(int side)` — cube `(side, side, side)`\n3. `Box(int l, int w, int h)` — rectangular box\n4. `Box(Box other)` — **copy constructor** creating an independent copy\n\nStore boxes by 1-based creation index and process `q` commands:\n- `DEFAULT`: create `new Box()`\n- `CUBE s`: create `new Box(s)`\n- `CUSTOM l w h`: create `new Box(l, w, h)`\n- `COPY id`: create `new Box(boxes.get(id))`\n- `MEASURE id`: print `VOL=<v> AREA=<a>`\n- `FITS id1 id2`: print `YES` if box `id1` can strictly fit inside box `id2` in ANY 90-degree rotation (all sorted dimensions strictly smaller), else `NO`.\n- `SCALE id k`: multiply all dimensions of box `id` by `k` (proving copies stay independent).",
+    "constraintsText": "1 <= q <= 200; 1 <= l, w, h, s, k <= 500; valid 1-based IDs.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One line for each `MEASURE` and `FITS` command.",
+    "sampleInput": "6\nCUSTOM 2 4 6\nCOPY 1\nSCALE 2 2\nMEASURE 1\nMEASURE 2\nFITS 1 2",
+    "sampleOutput": "VOL=48 AREA=88\nVOL=384 AREA=352\nYES",
+    "sampleExplanations": [
+      "Box 1 is (2, 4, 6); Box 2 is copy of 1; scaling Box 2 by 2 leaves Box 1 at VOL=48 AREA=88 while Box 2 becomes VOL=384 AREA=352.",
+      "A (3, 1, 2) box fits strictly inside a (4, 2, 3) box after sorting dimensions to (1,2,3) < (2,3,4)."
+    ],
+    "explanation": "Constructor overloading gives callers ergonomic creation paths while chaining via `this(...)` keeps validation centralized. Copy constructors protect against aliasing bugs when mutating one instance.",
+    "edgeCases": [
+      "Default unit box (1,1,1)",
+      "Cube constructor",
+      "Equal dimensions do NOT strictly fit",
+      "Rotation-invariant 3D fit check",
+      "Mutating copied box does not alter original"
+    ],
+    "xpReward": 10,
+    "displayOrder": 47,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class Box {\n        private int l, w, h;\n\n        Box() { this(1, 1, 1); }\n        Box(int side) { this(side, side, side); }\n        Box(int l, int w, int h) {\n            this.l = l;\n            this.w = w;\n            this.h = h;\n        }\n        Box(Box other) { this(other.l, other.w, other.h); }\n\n        long volume() { return (long) l * w * h; }\n        long surfaceArea() { return 2L * ((long) l * w + (long) w * h + (long) h * l); }\n        void scale(int k) { l *= k; w *= k; h *= k; }\n\n        boolean strictlyFitsIn(Box outer) {\n            int[] a = {l, w, h};\n            int[] b = {outer.l, outer.w, outer.h};\n            Arrays.sort(a);\n            Arrays.sort(b);\n            return a[0] < b[0] && a[1] < b[1] && a[2] < b[2];\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        List<Box> boxes = new ArrayList<>();\n        boxes.add(null); // 1-based\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"DEFAULT\":\n                    boxes.add(new Box());\n                    break;\n                case \"CUBE\":\n                    boxes.add(new Box(sc.nextInt()));\n                    break;\n                case \"CUSTOM\":\n                    boxes.add(new Box(sc.nextInt(), sc.nextInt(), sc.nextInt()));\n                    break;\n                case \"COPY\":\n                    boxes.add(new Box(boxes.get(sc.nextInt())));\n                    break;\n                case \"MEASURE\": {\n                    Box b = boxes.get(sc.nextInt());\n                    sb.append(\"VOL=\").append(b.volume()).append(\" AREA=\").append(b.surfaceArea()).append('\\n');\n                    break;\n                }\n                case \"FITS\": {\n                    Box b1 = boxes.get(sc.nextInt());\n                    Box b2 = boxes.get(sc.nextInt());\n                    sb.append(b1.strictlyFitsIn(b2) ? \"YES\" : \"NO\").append('\\n');\n                    break;\n                }\n                case \"SCALE\":\n                    boxes.get(sc.nextInt()).scale(sc.nextInt());\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class Box {\n        private int l, w, h;\n\n        Box() { this(1, 1, 1); }\n        Box(int side) { this(side, side, side); }\n        Box(int l, int w, int h) {\n            this.l = l;\n            this.w = w;\n            this.h = h;\n        }\n        Box(Box other) { this(other.l, other.w, other.h); }\n\n        long volume() { return (long) l * w * h; }\n        long surfaceArea() { return 2L * ((long) l * w + (long) w * h + (long) h * l); }\n        void scale(int k) { l *= k; w *= k; h *= k; }\n\n        boolean strictlyFitsIn(Box outer) {\n            int[] a = {l, w, h};\n            int[] b = {outer.l, outer.w, outer.h};\n            Arrays.sort(a);\n            Arrays.sort(b);\n            return a[0] < b[0] && a[1] < b[1] && a[2] < b[2];\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        List<Box> boxes = new ArrayList<>();\n        boxes.add(null); // 1-based\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"DEFAULT\":\n                    boxes.add(new Box());\n                    break;\n                case \"CUBE\":\n                    boxes.add(new Box(sc.nextInt()));\n                    break;\n                case \"CUSTOM\":\n                    boxes.add(new Box(sc.nextInt(), sc.nextInt(), sc.nextInt()));\n                    break;\n                case \"COPY\":\n                    boxes.add(new Box(boxes.get(sc.nextInt())));\n                    break;\n                case \"MEASURE\": {\n                    Box b = boxes.get(sc.nextInt());\n                    sb.append(\"VOL=\").append(b.volume()).append(\" AREA=\").append(b.surfaceArea()).append('\\n');\n                    break;\n                }\n                case \"FITS\": {\n                    Box b1 = boxes.get(sc.nextInt());\n                    Box b2 = boxes.get(sc.nextInt());\n                    sb.append(b1.strictlyFitsIn(b2) ? \"YES\" : \"NO\").append('\\n');\n                    break;\n                }\n                case \"SCALE\":\n                    boxes.get(sc.nextInt()).scale(sc.nextInt());\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\nCUSTOM 2 4 6\nCOPY 1\nSCALE 2 2\nMEASURE 1\nMEASURE 2\nFITS 1 2",
+        "expectedOutput": "VOL=48 AREA=88\nVOL=384 AREA=352\nYES",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nCUSTOM 3 1 2\nCUSTOM 4 2 3\nFITS 1 2\nFITS 2 1",
+        "expectedOutput": "YES\nNO",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nDEFAULT\nCUBE 1\nFITS 1 2\nMEASURE 1",
+        "expectedOutput": "NO\nVOL=1 AREA=6",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nCUBE 5\nCUSTOM 4 4 4\nFITS 2 1\nSCALE 2 2\nFITS 1 2",
+        "expectedOutput": "YES\nYES",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nCUSTOM 10 2 5\nCOPY 1\nSCALE 1 3\nMEASURE 1\nMEASURE 2",
+        "expectedOutput": "VOL=2700 AREA=1440\nVOL=100 AREA=160",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nCUSTOM 1 1 100\nCUSTOM 2 2 100\nFITS 1 2\nMEASURE 2",
+        "expectedOutput": "NO\nVOL=400 AREA=808",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nCUBE 100\nSCALE 1 3\nMEASURE 1\nCOPY 1",
+        "expectedOutput": "VOL=27000000 AREA=540000",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "5\nCUSTOM 5 12 13\nCUSTOM 14 6 13\nFITS 1 2\nSCALE 2 2\nFITS 1 2",
+        "expectedOutput": "YES\nYES",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-03",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-method-overloading-area-calc",
+    "title": "Overloaded Geometry Area and Distance Utility",
+    "subjectSlug": "java",
+    "topicSlug": "polymorphism",
+    "unitNumber": 2,
+    "syllabusTopic": "Method Overloading",
+    "syllabusSubtopic": "Compile-Time Overload Resolution by Arity & Type",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "Method Overloading - Compile-Time Overload Resolution by Arity & Type",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Static Method Overloading",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "method-overloading",
+      "compile-time-polymorphism",
+      "oop"
+    ],
+    "hints": [
+      "Declare all four `area` methods with the exact same name `area` inside `GeometryKit`.",
+      "Check `a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a` before calling `Math.sqrt`.",
+      "Use `long` multiplication inside `area(int)` and `area(int, int)` to avoid overflow."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Define overloaded `area(...)` and `distance(...)` methods in `GeometryKit` distinguished by parameter count and primitive types (`int` vs `double`), printing both result and resolved overload signature.",
+    "statement": "Build a `GeometryKit` class demonstrating **method overloading** (same method name, different parameter lists — count and/or types):\n- `area(int side)` -> square area (`side * side`), tag `area(int)`\n- `area(int length, int width)` -> rectangle area (`length * width`), tag `area(int,int)`\n- `area(double radius)` -> circle area (`Math.PI * r * r`), tag `area(double)`\n- `area(double a, double b, double c)` -> triangle area via Heron's formula (or `INVALID` if triangle inequality fails), tag `area(double,double,double)`\n- `distance(double x1, double y1, double x2, double y2)` -> 2D Euclidean distance, tag `distance(4)`\n- `distance(double x1, double y1, double z1, double x2, double y2, double z2)` -> 3D Euclidean distance, tag `distance(6)`\n\nOutput `<tag> -> <value>` (formatted to 2 decimal places with `Locale.ROOT` for floating-point values, exact integer for int square/rect).",
+    "constraintsText": "1 <= q <= 100; non-negative dimensions; triangle sides may violate inequality.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: `SQUARE s`, `RECT l w`, `CIRCLE r`, `TRIANGLE a b c`, `DIST2 x1 y1 x2 y2`, or `DIST3 x1 y1 z1 x2 y2 z2`.",
+    "outputFormat": "One line per command: `<signature> -> <value>` (or `INVALID` for invalid triangles).",
+    "sampleInput": "3\nSQUARE 5\nRECT 4 7\nCIRCLE 2.0",
+    "sampleOutput": "area(int) -> 25\narea(int,int) -> 28\narea(double) -> 12.57",
+    "sampleExplanations": [
+      "area(int) handles SQUARE 5 -> 25; area(double) handles CIRCLE 2.0 -> 12.57; distinct parameter types let javac bind at compile time.",
+      "TRIANGLE 3 4 5 invokes area(double,double,double) -> 6.00; DIST3 computes 3D Euclidean distance."
+    ],
+    "explanation": "Method overloading is resolved at compile time based on the static types and count of arguments — return type alone cannot distinguish overloads in Java.",
+    "edgeCases": [
+      "Degenerate triangle (e.g., 1, 2, 3) -> INVALID",
+      "Zero radius circle",
+      "3D distance with negative coordinates",
+      "Distinguishing int vs double overload"
+    ],
+    "xpReward": 10,
+    "displayOrder": 48,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class GeometryKit {\n        long area(int side) { return (long) side * side; }\n        long area(int l, int w) { return (long) l * w; }\n        double area(double r) { return Math.PI * r * r; }\n        double area(double a, double b, double c) {\n            if (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a) return -1.0;\n            double s = (a + b + c) / 2.0;\n            return Math.sqrt(Math.max(0.0, s * (s - a) * (s - b) * (s - c)));\n        }\n        double distance(double x1, double y1, double x2, double y2) {\n            return Math.hypot(x2 - x1, y2 - y1);\n        }\n        double distance(double x1, double y1, double z1, double x2, double y2, double z2) {\n            double dx = x2 - x1, dy = y2 - y1, dz = z2 - z1;\n            return Math.sqrt(dx * dx + dy * dy + dz * dz);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        GeometryKit kit = new GeometryKit();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"SQUARE\":\n                    sb.append(\"area(int) -> \").append(kit.area(sc.nextInt())).append('\\n');\n                    break;\n                case \"RECT\":\n                    sb.append(\"area(int,int) -> \").append(kit.area(sc.nextInt(), sc.nextInt())).append('\\n');\n                    break;\n                case \"CIRCLE\":\n                    sb.append(String.format(Locale.ROOT, \"area(double) -> %.2f%n\", kit.area(sc.nextDouble())));\n                    break;\n                case \"TRIANGLE\": {\n                    double a = kit.area(sc.nextDouble(), sc.nextDouble(), sc.nextDouble());\n                    sb.append(a < 0 ? \"area(double,double,double) -> INVALID\\n\"\n                            : String.format(Locale.ROOT, \"area(double,double,double) -> %.2f%n\", a));\n                    break;\n                }\n                case \"DIST2\":\n                    sb.append(String.format(Locale.ROOT, \"distance(4) -> %.2f%n\",\n                            kit.distance(sc.nextDouble(), sc.nextDouble(), sc.nextDouble(), sc.nextDouble())));\n                    break;\n                case \"DIST3\":\n                    sb.append(String.format(Locale.ROOT, \"distance(6) -> %.2f%n\",\n                            kit.distance(sc.nextDouble(), sc.nextDouble(), sc.nextDouble(),\n                                         sc.nextDouble(), sc.nextDouble(), sc.nextDouble())));\n                    break;\n                default:\n                    sb.append(\"INVALID\\n\");\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class GeometryKit {\n        long area(int side) { return (long) side * side; }\n        long area(int l, int w) { return (long) l * w; }\n        double area(double r) { return Math.PI * r * r; }\n        double area(double a, double b, double c) {\n            if (a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a) return -1.0;\n            double s = (a + b + c) / 2.0;\n            return Math.sqrt(Math.max(0.0, s * (s - a) * (s - b) * (s - c)));\n        }\n        double distance(double x1, double y1, double x2, double y2) {\n            return Math.hypot(x2 - x1, y2 - y1);\n        }\n        double distance(double x1, double y1, double z1, double x2, double y2, double z2) {\n            double dx = x2 - x1, dy = y2 - y1, dz = z2 - z1;\n            return Math.sqrt(dx * dx + dy * dy + dz * dz);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        GeometryKit kit = new GeometryKit();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"SQUARE\":\n                    sb.append(\"area(int) -> \").append(kit.area(sc.nextInt())).append('\\n');\n                    break;\n                case \"RECT\":\n                    sb.append(\"area(int,int) -> \").append(kit.area(sc.nextInt(), sc.nextInt())).append('\\n');\n                    break;\n                case \"CIRCLE\":\n                    sb.append(String.format(Locale.ROOT, \"area(double) -> %.2f%n\", kit.area(sc.nextDouble())));\n                    break;\n                case \"TRIANGLE\": {\n                    double a = kit.area(sc.nextDouble(), sc.nextDouble(), sc.nextDouble());\n                    sb.append(a < 0 ? \"area(double,double,double) -> INVALID\\n\"\n                            : String.format(Locale.ROOT, \"area(double,double,double) -> %.2f%n\", a));\n                    break;\n                }\n                case \"DIST2\":\n                    sb.append(String.format(Locale.ROOT, \"distance(4) -> %.2f%n\",\n                            kit.distance(sc.nextDouble(), sc.nextDouble(), sc.nextDouble(), sc.nextDouble())));\n                    break;\n                case \"DIST3\":\n                    sb.append(String.format(Locale.ROOT, \"distance(6) -> %.2f%n\",\n                            kit.distance(sc.nextDouble(), sc.nextDouble(), sc.nextDouble(),\n                                         sc.nextDouble(), sc.nextDouble(), sc.nextDouble())));\n                    break;\n                default:\n                    sb.append(\"INVALID\\n\");\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nSQUARE 5\nRECT 4 7\nCIRCLE 2.0",
+        "expectedOutput": "area(int) -> 25\narea(int,int) -> 28\narea(double) -> 12.57",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nTRIANGLE 3 4 5\nDIST2 0 0 3 4\nDIST3 1 2 3 4 6 3",
+        "expectedOutput": "area(double,double,double) -> 6.00\ndistance(4) -> 5.00\ndistance(6) -> 5.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\nTRIANGLE 1 2 3\nTRIANGLE -1 4 4\nCIRCLE 0",
+        "expectedOutput": "area(double,double,double) -> INVALID\narea(double,double,double) -> INVALID\narea(double) -> 0.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nSQUARE 100000\nRECT 100000 50000",
+        "expectedOutput": "area(int) -> 10000000000\narea(int,int) -> 5000000000",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\nDIST2 -3 -4 3 4\nDIST3 -1 -2 -3 1 2 3",
+        "expectedOutput": "distance(4) -> 10.00\ndistance(6) -> 7.48",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nCIRCLE 3.5\nTRIANGLE 5 5 6",
+        "expectedOutput": "area(double) -> 38.48\narea(double,double,double) -> 12.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\nTRIANGLE 7 8 9\nRECT 0 10",
+        "expectedOutput": "area(double,double,double) -> 26.83\narea(int,int) -> 0",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\nSQUARE 0\nDIST3 0 0 0 1 1 1",
+        "expectedOutput": "area(int) -> 0\ndistance(6) -> 1.73",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-04",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-static-id-generator-registry",
+    "title": "Static Members and Auto-Increment Employee Registry",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 2,
+    "syllabusTopic": "Static Members",
+    "syllabusSubtopic": "Static Variables, Static Block & Factory Methods",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "Static Members - Static Variables, Static Block & Factory Methods",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Class-Level Shared State Management",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "static",
+      "static-block",
+      "factory-method",
+      "oop"
+    ],
+    "hints": [
+      "Store `static int nextSeq`, `static int activeCount`, `static double totalGross`, and `static double taxRatePct` on `Employee`.",
+      "Initialize defaults inside a `static { ... }` block.",
+      "Always adjust `totalGross` by the exact delta during `promote` and subtract full salary during `deactivate`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(E)",
+    "approachSummary": "Use static fields (`prefix`, `nextSeq`, `activeCount`, `totalGrossSalary`, `taxRatePct`) initialized in a `static` block and updated cleanly across hire, promote, deactivate, and tax updates.",
+    "statement": "Model an `Employee` class demonstrating **static fields, static initialization blocks, and static methods** shared across every instance.\n\nRules:\n- A `static` block sets `prefix = \"EMP\"`, `nextSeq = 1001`, `taxRatePct = 10.0`.\n- `HIRE name salary`: assigns ID `EMP<nextSeq++>` (IDs are never reused!), increases `activeCount` and `totalGrossSalary`, prints `HIRED <id> <name>`.\n- `PROMOTE id pct`: if `id` exists and is active, increases its salary by `pct%` (updating `totalGrossSalary` delta) and prints `PROMOTED <id> <newSalary>`; else `NOT_FOUND`.\n- `DEACTIVATE id`: if `id` exists and is active, marks inactive, decrements `activeCount`, subtracts its salary from `totalGrossSalary`, prints `DEACTIVATED <id>`; else `NOT_FOUND`.\n- `SET_TAX pct`: updates the `static` `taxRatePct` affecting all employees' net pay.\n- `NET id`: if active, prints `NET <id> <salary * (1 - taxRatePct/100)>`; else `NOT_FOUND`.\n- `STATS`: prints `ACTIVE=<c> ISSUED=<nextSeq-1001> GROSS=<sum> NET_POOL=<sum*(1-taxRatePct/100)> TAX=<taxRatePct>%`.\n\nFormat decimals to 2 places (`Locale.ROOT`).",
+    "constraintsText": "1 <= q <= 200; salary > 0; 0 <= pct <= 100.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One output line per command except `SET_TAX` (silent).",
+    "sampleInput": "5\nHIRE Asha 50000\nHIRE Ravi 60000\nSET_TAX 20\nNET EMP1001\nSTATS",
+    "sampleOutput": "HIRED EMP1001 Asha\nHIRED EMP1002 Ravi\nNET EMP1001 40000.00\nACTIVE=2 ISSUED=2 GROSS=110000.00 NET_POOL=88000.00 TAX=20.00%",
+    "sampleExplanations": [
+      "Hiring Asha and Ravi assigns EMP1001 and EMP1002; changing static taxRatePct to 20.0 immediately updates NET for both employees.",
+      "Deactivating EMP1001 decrements ACTIVE and GROSS while keeping ISSUED=2 (IDs are never reused)."
+    ],
+    "explanation": "Static members belong to the class itself rather than any single instance. Updating a static `taxRatePct` immediately reflects across every object without iterating and copying the value into each employee.",
+    "edgeCases": [
+      "Deactivating twice returns NOT_FOUND",
+      "IDs never reused after deactivation",
+      "Static tax update reflected retroactively on NET",
+      "Zero active employees in STATS"
+    ],
+    "xpReward": 20,
+    "displayOrder": 49,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class Employee {\n        private static final String PREFIX;\n        private static int nextSeq;\n        private static int activeCount;\n        private static double totalGross;\n        private static double taxRatePct;\n\n        static {\n            PREFIX = \"EMP\";\n            nextSeq = 1001;\n            activeCount = 0;\n            totalGross = 0.0;\n            taxRatePct = 10.0;\n        }\n\n        private final String id;\n        private final String name;\n        private double salary;\n        private boolean active;\n\n        private Employee(String id, String name, double salary) {\n            this.id = id;\n            this.name = name;\n            this.salary = salary;\n            this.active = true;\n            activeCount++;\n            totalGross += salary;\n        }\n\n        static Employee hire(String name, double salary) {\n            return new Employee(PREFIX + (nextSeq++), name, salary);\n        }\n\n        static void setTaxRate(double pct) {\n            taxRatePct = pct;\n        }\n\n        static String stats() {\n            double netPool = totalGross * (1.0 - taxRatePct / 100.0);\n            return String.format(Locale.ROOT,\n                    \"ACTIVE=%d ISSUED=%d GROSS=%.2f NET_POOL=%.2f TAX=%.2f%%\",\n                    activeCount, nextSeq - 1001, Math.max(0.0, totalGross), Math.max(0.0, netPool), taxRatePct);\n        }\n\n        boolean promote(double pct) {\n            if (!active) return false;\n            double delta = salary * pct / 100.0;\n            salary += delta;\n            totalGross += delta;\n            return true;\n        }\n\n        boolean deactivate() {\n            if (!active) return false;\n            active = false;\n            activeCount--;\n            totalGross -= salary;\n            if (Math.abs(totalGross) < 1e-9) totalGross = 0.0;\n            return true;\n        }\n\n        double netPay() { return salary * (1.0 - taxRatePct / 100.0); }\n        String getId() { return id; }\n        String getName() { return name; }\n        double getSalary() { return salary; }\n        boolean isActive() { return active; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Employee> map = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"HIRE\": {\n                    Employee e = Employee.hire(sc.next(), sc.nextDouble());\n                    map.put(e.getId(), e);\n                    sb.append(\"HIRED \").append(e.getId()).append(' ').append(e.getName()).append('\\n');\n                    break;\n                }\n                case \"PROMOTE\": {\n                    Employee e = map.get(sc.next());\n                    double pct = sc.nextDouble();\n                    if (e != null && e.promote(pct)) {\n                        sb.append(String.format(Locale.ROOT, \"PROMOTED %s %.2f%n\", e.getId(), e.getSalary()));\n                    } else sb.append(\"NOT_FOUND\\n\");\n                    break;\n                }\n                case \"DEACTIVATE\": {\n                    Employee e = map.get(sc.next());\n                    sb.append(e != null && e.deactivate() ? \"DEACTIVATED \" + e.getId() : \"NOT_FOUND\").append('\\n');\n                    break;\n                }\n                case \"SET_TAX\":\n                    Employee.setTaxRate(sc.nextDouble());\n                    break;\n                case \"NET\": {\n                    Employee e = map.get(sc.next());\n                    sb.append(e != null && e.isActive()\n                            ? String.format(Locale.ROOT, \"NET %s %.2f%n\", e.getId(), e.netPay())\n                            : \"NOT_FOUND\\n\");\n                    break;\n                }\n                case \"STATS\":\n                    sb.append(Employee.stats()).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class Employee {\n        private static final String PREFIX;\n        private static int nextSeq;\n        private static int activeCount;\n        private static double totalGross;\n        private static double taxRatePct;\n\n        static {\n            PREFIX = \"EMP\";\n            nextSeq = 1001;\n            activeCount = 0;\n            totalGross = 0.0;\n            taxRatePct = 10.0;\n        }\n\n        private final String id;\n        private final String name;\n        private double salary;\n        private boolean active;\n\n        private Employee(String id, String name, double salary) {\n            this.id = id;\n            this.name = name;\n            this.salary = salary;\n            this.active = true;\n            activeCount++;\n            totalGross += salary;\n        }\n\n        static Employee hire(String name, double salary) {\n            return new Employee(PREFIX + (nextSeq++), name, salary);\n        }\n\n        static void setTaxRate(double pct) {\n            taxRatePct = pct;\n        }\n\n        static String stats() {\n            double netPool = totalGross * (1.0 - taxRatePct / 100.0);\n            return String.format(Locale.ROOT,\n                    \"ACTIVE=%d ISSUED=%d GROSS=%.2f NET_POOL=%.2f TAX=%.2f%%\",\n                    activeCount, nextSeq - 1001, Math.max(0.0, totalGross), Math.max(0.0, netPool), taxRatePct);\n        }\n\n        boolean promote(double pct) {\n            if (!active) return false;\n            double delta = salary * pct / 100.0;\n            salary += delta;\n            totalGross += delta;\n            return true;\n        }\n\n        boolean deactivate() {\n            if (!active) return false;\n            active = false;\n            activeCount--;\n            totalGross -= salary;\n            if (Math.abs(totalGross) < 1e-9) totalGross = 0.0;\n            return true;\n        }\n\n        double netPay() { return salary * (1.0 - taxRatePct / 100.0); }\n        String getId() { return id; }\n        String getName() { return name; }\n        double getSalary() { return salary; }\n        boolean isActive() { return active; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Employee> map = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"HIRE\": {\n                    Employee e = Employee.hire(sc.next(), sc.nextDouble());\n                    map.put(e.getId(), e);\n                    sb.append(\"HIRED \").append(e.getId()).append(' ').append(e.getName()).append('\\n');\n                    break;\n                }\n                case \"PROMOTE\": {\n                    Employee e = map.get(sc.next());\n                    double pct = sc.nextDouble();\n                    if (e != null && e.promote(pct)) {\n                        sb.append(String.format(Locale.ROOT, \"PROMOTED %s %.2f%n\", e.getId(), e.getSalary()));\n                    } else sb.append(\"NOT_FOUND\\n\");\n                    break;\n                }\n                case \"DEACTIVATE\": {\n                    Employee e = map.get(sc.next());\n                    sb.append(e != null && e.deactivate() ? \"DEACTIVATED \" + e.getId() : \"NOT_FOUND\").append('\\n');\n                    break;\n                }\n                case \"SET_TAX\":\n                    Employee.setTaxRate(sc.nextDouble());\n                    break;\n                case \"NET\": {\n                    Employee e = map.get(sc.next());\n                    sb.append(e != null && e.isActive()\n                            ? String.format(Locale.ROOT, \"NET %s %.2f%n\", e.getId(), e.netPay())\n                            : \"NOT_FOUND\\n\");\n                    break;\n                }\n                case \"STATS\":\n                    sb.append(Employee.stats()).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nHIRE Asha 50000\nHIRE Ravi 60000\nSET_TAX 20\nNET EMP1001\nSTATS",
+        "expectedOutput": "HIRED EMP1001 Asha\nHIRED EMP1002 Ravi\nNET EMP1001 40000.00\nACTIVE=2 ISSUED=2 GROSS=110000.00 NET_POOL=88000.00 TAX=20.00%",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nHIRE Maya 40000\nPROMOTE EMP1001 10\nDEACTIVATE EMP1001\nNET EMP1001\nSTATS",
+        "expectedOutput": "HIRED EMP1001 Maya\nPROMOTED EMP1001 44000.00\nDEACTIVATED EMP1001\nNOT_FOUND\nACTIVE=0 ISSUED=1 GROSS=0.00 NET_POOL=0.00 TAX=10.00%",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nHIRE A 10000\nDEACTIVATE EMP1001\nDEACTIVATE EMP1001\nPROMOTE EMP1001 5",
+        "expectedOutput": "HIRED EMP1001 A\nDEACTIVATED EMP1001\nNOT_FOUND\nNOT_FOUND",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nHIRE A 10000\nDEACTIVATE EMP1001\nHIRE B 20000\nSTATS\nNET EMP1002",
+        "expectedOutput": "HIRED EMP1001 A\nDEACTIVATED EMP1001\nHIRED EMP1002 B\nACTIVE=1 ISSUED=2 GROSS=20000.00 NET_POOL=18000.00 TAX=10.00%\nNET EMP1002 18000.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\nSTATS\nSET_TAX 0",
+        "expectedOutput": "ACTIVE=0 ISSUED=0 GROSS=0.00 NET_POOL=0.00 TAX=10.00%",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\nHIRE X 30000\nHIRE Y 45000\nPROMOTE EMP1002 20\nSET_TAX 12.5\nSTATS",
+        "expectedOutput": "HIRED EMP1001 X\nHIRED EMP1002 Y\nPROMOTED EMP1002 54000.00\nACTIVE=2 ISSUED=2 GROSS=84000.00 NET_POOL=73500.00 TAX=12.50%",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nPROMOTE EMP9999 10\nHIRE Z 12000\nSET_TAX 100\nNET EMP1001",
+        "expectedOutput": "NOT_FOUND\nHIRED EMP1001 Z\nNET EMP1001 0.00",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "6\nHIRE P 25000\nHIRE Q 35000\nHIRE R 40000\nDEACTIVATE EMP1002\nPROMOTE EMP1003 25\nSTATS",
+        "expectedOutput": "HIRED EMP1001 P\nHIRED EMP1002 Q\nHIRED EMP1003 R\nDEACTIVATED EMP1002\nPROMOTED EMP1003 50000.00\nACTIVE=2 ISSUED=3 GROSS=75000.00 NET_POOL=67500.00 TAX=10.00%",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-05",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-array-of-objects-library-catalog",
+    "title": "Array of Book Objects Library Manager",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 2,
+    "syllabusTopic": "Arrays of Objects",
+    "syllabusSubtopic": "Book[] Storage, Search & Multi-Key Sorting",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "Arrays of Objects - Book[] Storage, Search & Multi-Key Sorting",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Fixed-Capacity Object Array Management",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "array-of-objects",
+      "sorting",
+      "searching",
+      "oop"
+    ],
+    "hints": [
+      "Use `int count = 0;` to track how many slots in `Book[] catalog` hold initialized `Book` objects.",
+      "In `LIST_SORTED`, clone only the `count` elements with `Arrays.copyOf(catalog, count)` before sorting so insertion slots stay intact.",
+      "Use `Double.compare(b.rating, a.rating)` for descending rating comparisons."
+    ],
+    "timeComplexity": "O(Q * C)",
+    "spaceComplexity": "O(C)",
+    "approachSummary": "Allocate `Book[] catalog = new Book[cap]`, guard against capacity overflow and duplicate ISBNs, copy populated entries for sorting by available copies desc then ISBN asc.",
+    "statement": "Build a library catalog backed strictly by a fixed-capacity **array of objects** (`Book[] catalog = new Book[cap]`).\n\nEach `Book` holds `isbn`, `title` (single token), `author` (single token), `totalCopies`, `availableCopies`, and `rating`.\n\nCommands:\n- `ADD isbn title author copies rating`: reject duplicate ISBN (`DUPLICATE`) or full array (`FULL`); otherwise insert and print `ADDED <isbn>`.\n- `BORROW isbn`: decrement `availableCopies` if > 0 -> `BORROWED <isbn>`, else `UNAVAILABLE` (or `NOT_FOUND`).\n- `RETURN isbn`: increment `availableCopies` if `< totalCopies` -> `RETURNED <isbn>`, else `FULL_COPIES` (or `NOT_FOUND`).\n- `FIND_AUTHOR author`: print matching ISBNs sorted ascending separated by spaces, or `NONE`.\n- `LIST_SORTED`: print all books ordered by `availableCopies` descending, then `rating` descending, then `isbn` ascending, each as `<isbn>:<title>:<available>/<total>` (or `EMPTY`).",
+    "constraintsText": "1 <= cap <= 50; 1 <= q <= 200; 1 <= copies <= 100; 0.0 <= rating <= 5.0.",
+    "inputFormat": "Line 1: integer cap and integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One line per command (or multiple lines for `LIST_SORTED`).",
+    "sampleInput": "2 4\nADD B2 Java Herbert 2 4.8\nADD B2 Dup Herbert 1 4.0\nADD B1 OOP Gosling 3 4.9\nADD B3 DSA Cormen 1 4.7",
+    "sampleOutput": "ADDED B2\nDUPLICATE\nADDED B1\nFULL",
+    "sampleExplanations": [
+      "Catalog holds up to 2 Book objects; a 3rd ADD prints FULL and duplicate ISBN prints DUPLICATE.",
+      "BORROW decreases availableCopies, changing the order returned by LIST_SORTED."
+    ],
+    "explanation": "Unlike primitive arrays filled with `0`, an object array `Book[]` starts filled with `null` references. Always track `count` so loops never throw `NullPointerException`, and sort only the active slice `[0, count)`.",
+    "edgeCases": [
+      "Full catalog rejects ADD",
+      "Duplicate ISBN rejected",
+      "Returning above totalCopies rejected",
+      "Author with zero matches prints NONE",
+      "Tie-breaking on rating then ISBN"
+    ],
+    "xpReward": 20,
+    "displayOrder": 50,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class Book {\n        private final String isbn;\n        private final String title;\n        private final String author;\n        private final int totalCopies;\n        private int availableCopies;\n        private final double rating;\n\n        Book(String isbn, String title, String author, int copies, double rating) {\n            this.isbn = isbn;\n            this.title = title;\n            this.author = author;\n            this.totalCopies = copies;\n            this.availableCopies = copies;\n            this.rating = rating;\n        }\n\n        boolean borrow() {\n            if (availableCopies <= 0) return false;\n            availableCopies--;\n            return true;\n        }\n\n        boolean returnCopy() {\n            if (availableCopies >= totalCopies) return false;\n            availableCopies++;\n            return true;\n        }\n    }\n\n    static Book findByIsbn(Book[] arr, int count, String isbn) {\n        for (int i = 0; i < count; i++) {\n            if (arr[i].isbn.equals(isbn)) return arr[i];\n        }\n        return null;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int cap = sc.nextInt();\n        int q = sc.nextInt();\n        Book[] catalog = new Book[cap];\n        int count = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\": {\n                    String isbn = sc.next(), title = sc.next(), author = sc.next();\n                    int copies = sc.nextInt();\n                    double rating = sc.nextDouble();\n                    if (findByIsbn(catalog, count, isbn) != null) {\n                        sb.append(\"DUPLICATE\\n\");\n                    } else if (count >= cap) {\n                        sb.append(\"FULL\\n\");\n                    } else {\n                        catalog[count++] = new Book(isbn, title, author, copies, rating);\n                        sb.append(\"ADDED \").append(isbn).append('\\n');\n                    }\n                    break;\n                }\n                case \"BORROW\": {\n                    Book b = findByIsbn(catalog, count, sc.next());\n                    if (b == null) sb.append(\"NOT_FOUND\\n\");\n                    else sb.append(b.borrow() ? \"BORROWED \" + b.isbn : \"UNAVAILABLE\").append('\\n');\n                    break;\n                }\n                case \"RETURN\": {\n                    Book b = findByIsbn(catalog, count, sc.next());\n                    if (b == null) sb.append(\"NOT_FOUND\\n\");\n                    else sb.append(b.returnCopy() ? \"RETURNED \" + b.isbn : \"FULL_COPIES\").append('\\n');\n                    break;\n                }\n                case \"FIND_AUTHOR\": {\n                    String author = sc.next();\n                    List<String> hits = new ArrayList<>();\n                    for (int k = 0; k < count; k++) {\n                        if (catalog[k].author.equals(author)) hits.add(catalog[k].isbn);\n                    }\n                    if (hits.isEmpty()) sb.append(\"NONE\\n\");\n                    else {\n                        Collections.sort(hits);\n                        sb.append(String.join(\" \", hits)).append('\\n');\n                    }\n                    break;\n                }\n                case \"LIST_SORTED\": {\n                    if (count == 0) {\n                        sb.append(\"EMPTY\\n\");\n                    } else {\n                        Book[] copy = Arrays.copyOf(catalog, count);\n                        Arrays.sort(copy, (a, b) -> {\n                            int cmp = Integer.compare(b.availableCopies, a.availableCopies);\n                            if (cmp != 0) return cmp;\n                            cmp = Double.compare(b.rating, a.rating);\n                            if (cmp != 0) return cmp;\n                            return a.isbn.compareTo(b.isbn);\n                        });\n                        for (Book b : copy) {\n                            sb.append(b.isbn).append(':').append(b.title).append(':')\n                              .append(b.availableCopies).append('/').append(b.totalCopies).append('\\n');\n                        }\n                    }\n                    break;\n                }\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class Book {\n        private final String isbn;\n        private final String title;\n        private final String author;\n        private final int totalCopies;\n        private int availableCopies;\n        private final double rating;\n\n        Book(String isbn, String title, String author, int copies, double rating) {\n            this.isbn = isbn;\n            this.title = title;\n            this.author = author;\n            this.totalCopies = copies;\n            this.availableCopies = copies;\n            this.rating = rating;\n        }\n\n        boolean borrow() {\n            if (availableCopies <= 0) return false;\n            availableCopies--;\n            return true;\n        }\n\n        boolean returnCopy() {\n            if (availableCopies >= totalCopies) return false;\n            availableCopies++;\n            return true;\n        }\n    }\n\n    static Book findByIsbn(Book[] arr, int count, String isbn) {\n        for (int i = 0; i < count; i++) {\n            if (arr[i].isbn.equals(isbn)) return arr[i];\n        }\n        return null;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int cap = sc.nextInt();\n        int q = sc.nextInt();\n        Book[] catalog = new Book[cap];\n        int count = 0;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\": {\n                    String isbn = sc.next(), title = sc.next(), author = sc.next();\n                    int copies = sc.nextInt();\n                    double rating = sc.nextDouble();\n                    if (findByIsbn(catalog, count, isbn) != null) {\n                        sb.append(\"DUPLICATE\\n\");\n                    } else if (count >= cap) {\n                        sb.append(\"FULL\\n\");\n                    } else {\n                        catalog[count++] = new Book(isbn, title, author, copies, rating);\n                        sb.append(\"ADDED \").append(isbn).append('\\n');\n                    }\n                    break;\n                }\n                case \"BORROW\": {\n                    Book b = findByIsbn(catalog, count, sc.next());\n                    if (b == null) sb.append(\"NOT_FOUND\\n\");\n                    else sb.append(b.borrow() ? \"BORROWED \" + b.isbn : \"UNAVAILABLE\").append('\\n');\n                    break;\n                }\n                case \"RETURN\": {\n                    Book b = findByIsbn(catalog, count, sc.next());\n                    if (b == null) sb.append(\"NOT_FOUND\\n\");\n                    else sb.append(b.returnCopy() ? \"RETURNED \" + b.isbn : \"FULL_COPIES\").append('\\n');\n                    break;\n                }\n                case \"FIND_AUTHOR\": {\n                    String author = sc.next();\n                    List<String> hits = new ArrayList<>();\n                    for (int k = 0; k < count; k++) {\n                        if (catalog[k].author.equals(author)) hits.add(catalog[k].isbn);\n                    }\n                    if (hits.isEmpty()) sb.append(\"NONE\\n\");\n                    else {\n                        Collections.sort(hits);\n                        sb.append(String.join(\" \", hits)).append('\\n');\n                    }\n                    break;\n                }\n                case \"LIST_SORTED\": {\n                    if (count == 0) {\n                        sb.append(\"EMPTY\\n\");\n                    } else {\n                        Book[] copy = Arrays.copyOf(catalog, count);\n                        Arrays.sort(copy, (a, b) -> {\n                            int cmp = Integer.compare(b.availableCopies, a.availableCopies);\n                            if (cmp != 0) return cmp;\n                            cmp = Double.compare(b.rating, a.rating);\n                            if (cmp != 0) return cmp;\n                            return a.isbn.compareTo(b.isbn);\n                        });\n                        for (Book b : copy) {\n                            sb.append(b.isbn).append(':').append(b.title).append(':')\n                              .append(b.availableCopies).append('/').append(b.totalCopies).append('\\n');\n                        }\n                    }\n                    break;\n                }\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2 4\nADD B2 Java Herbert 2 4.8\nADD B2 Dup Herbert 1 4.0\nADD B1 OOP Gosling 3 4.9\nADD B3 DSA Cormen 1 4.7",
+        "expectedOutput": "ADDED B2\nDUPLICATE\nADDED B1\nFULL",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 5\nADD B1 Java Herbert 1 4.8\nADD B2 Algos Cormen 2 4.9\nBORROW B2\nFIND_AUTHOR Herbert\nLIST_SORTED",
+        "expectedOutput": "ADDED B1\nADDED B2\nBORROWED B2\nB1\nB2:Algos:1/2\nB1:Java:1/1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 4\nADD B1 OS Galvin 1 4.5\nBORROW B1\nBORROW B1\nRETURN B1",
+        "expectedOutput": "ADDED B1\nBORROWED B1\nUNAVAILABLE\nRETURNED B1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 4\nADD B1 CN Tanenbaum 1 4.2\nRETURN B1\nFIND_AUTHOR Unknown\nBORROW B9",
+        "expectedOutput": "ADDED B1\nFULL_COPIES\nNONE\nNOT_FOUND",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "1 1\nLIST_SORTED",
+        "expectedOutput": "EMPTY",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4 6\nADD B9 Z A 2 4.5\nADD B3 Y A 2 4.5\nADD B5 X B 2 4.8\nFIND_AUTHOR A\nBORROW B5\nLIST_SORTED",
+        "expectedOutput": "ADDED B9\nADDED B3\nADDED B5\nB3 B9\nBORROWED B5\nB3:Y:2/2\nB9:Z:2/2\nB5:X:1/2",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 6\nADD I1 C Kernighan 2 4.9\nADD I2 Go Kernighan 1 4.6\nADD I3 Unix Kernighan 3 4.8\nBORROW I3\nBORROW I3\nLIST_SORTED",
+        "expectedOutput": "ADDED I1\nADDED I2\nADDED I3\nBORROWED I3\nBORROWED I3\nI1:C:2/2\nI3:Unix:1/3\nI2:Go:1/1",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2 5\nADD K1 DB Navathe 1 4.4\nADD K2 AI Russell 2 4.7\nBORROW K1\nRETURN K1\nLIST_SORTED",
+        "expectedOutput": "ADDED K1\nADDED K2\nBORROWED K1\nRETURNED K1\nK2:AI:2/2\nK1:DB:1/1",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-06",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-complex-number-object-ops",
+    "title": "Complex Number Object Passing and Returning",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 2,
+    "syllabusTopic": "Object Passing & Returning",
+    "syllabusSubtopic": "Immutable Complex Value Objects & Method Chaining",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "Object Passing & Returning - Immutable Complex Value Objects & Method Chaining",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Object-Returning Arithmetic Algebra",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "object-passing",
+      "object-returning",
+      "immutable",
+      "complex-numbers"
+    ],
+    "hints": [
+      "Make `re` and `im` `private final double` so every arithmetic method must return `new Complex(...)`.",
+      "Complex division formula: `(a+bi)/(c+di) = ((ac+bd) + (bc-ad)i) / (c^2 + d^2)`.",
+      "Normalize `-0.00` in your `toString()` helper before printing."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(N)",
+    "approachSummary": "Implement immutable `Complex` objects where `add`, `sub`, `mul`, `div`, and `conj` accept a `Complex` parameter and return a fresh `Complex` instance without mutating operands.",
+    "statement": "Build an immutable `Complex` class representing `a + bi` where methods accept another `Complex` object as a parameter and **return a new `Complex` object** without mutating `this` or the argument.\n\nMaintain named variables (`Map<String, Complex>`) and execute:\n- `DEF name real imag`\n- `ADD dst a b` -> `dst = a.add(b)`\n- `SUB dst a b` -> `dst = a.subtract(b)`\n- `MUL dst a b` -> `dst = a.multiply(b)`\n- `DIV dst a b` -> `dst = a.divide(b)` (prints `DIV_ZERO` if `|b|^2 < 1e-12` and does not assign)\n- `CONJ dst a` -> `dst = a.conjugate()`\n- `MAG name` -> prints `Math.hypot(re, im)` to 2 decimals\n- `PRINT name` -> prints `<a>+<b>i` or `<a>-<b>i` (2 decimals, normalizing `-0.00` to `0.00`)",
+    "constraintsText": "1 <= q <= 200; -10^4 <= real, imag <= 10^4.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One line for each `PRINT`, `MAG`, and failed `DIV`.",
+    "sampleInput": "7\nDEF a 3 4\nDEF b 1 -2\nADD c a b\nMUL d a b\nPRINT c\nPRINT d\nMAG a",
+    "sampleOutput": "4.00+2.00i\n11.00-2.00i\n5.00",
+    "sampleExplanations": [
+      "For z1 = 3+4i and z2 = 1-2i: z1 + z2 = 4+2i, z1 * z2 = 11-2i, and |z1| = 5.00.",
+      "Dividing by 0+0i prints DIV_ZERO and leaves existing variables untouched."
+    ],
+    "explanation": "Returning new immutable objects prevents accidental aliasing when the same complex object appears on both sides of an expression like `ADD z1 z1 z1`.",
+    "edgeCases": [
+      "Division by zero (0 + 0i)",
+      "Aliasing self-operation (MUL z z z)",
+      "Normalizing -0.00 to 0.00",
+      "Conjugate of purely real / purely imaginary number"
+    ],
+    "xpReward": 20,
+    "displayOrder": 51,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class Complex {\n        private final double re;\n        private final double im;\n\n        Complex(double re, double im) {\n            this.re = re;\n            this.im = im;\n        }\n\n        Complex add(Complex o) { return new Complex(this.re + o.re, this.im + o.im); }\n        Complex subtract(Complex o) { return new Complex(this.re - o.re, this.im - o.im); }\n        Complex multiply(Complex o) {\n            return new Complex(this.re * o.re - this.im * o.im, this.re * o.im + this.im * o.re);\n        }\n        Complex divide(Complex o) {\n            double denom = o.re * o.re + o.im * o.im;\n            if (denom < 1e-12) return null;\n            return new Complex((this.re * o.re + this.im * o.im) / denom,\n                               (this.im * o.re - this.re * o.im) / denom);\n        }\n        Complex conjugate() { return new Complex(this.re, -this.im); }\n        double magnitude() { return Math.hypot(this.re, this.im); }\n\n        private static String fmt(double v) {\n            if (Math.abs(v) < 1e-12) v = 0.0;\n            String s = String.format(Locale.ROOT, \"%.2f\", v);\n            return s.equals(\"-0.00\") ? \"0.00\" : s;\n        }\n\n        @Override\n        public String toString() {\n            String r = fmt(this.re);\n            double imVal = Math.abs(this.im) < 1e-12 ? 0.0 : this.im;\n            String iStr = fmt(Math.abs(imVal));\n            if (iStr.equals(\"0.00\")) return r + \"+0.00i\";\n            return r + (imVal >= 0 ? \"+\" : \"-\") + iStr + \"i\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Complex> vars = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"DEF\":\n                    vars.put(sc.next(), new Complex(sc.nextDouble(), sc.nextDouble()));\n                    break;\n                case \"ADD\": {\n                    String d = sc.next();\n                    vars.put(d, vars.get(sc.next()).add(vars.get(sc.next())));\n                    break;\n                }\n                case \"SUB\": {\n                    String d = sc.next();\n                    vars.put(d, vars.get(sc.next()).subtract(vars.get(sc.next())));\n                    break;\n                }\n                case \"MUL\": {\n                    String d = sc.next();\n                    vars.put(d, vars.get(sc.next()).multiply(vars.get(sc.next())));\n                    break;\n                }\n                case \"DIV\": {\n                    String d = sc.next();\n                    Complex res = vars.get(sc.next()).divide(vars.get(sc.next()));\n                    if (res == null) sb.append(\"DIV_ZERO\\n\");\n                    else vars.put(d, res);\n                    break;\n                }\n                case \"CONJ\": {\n                    String d = sc.next();\n                    vars.put(d, vars.get(sc.next()).conjugate());\n                    break;\n                }\n                case \"MAG\":\n                    sb.append(String.format(Locale.ROOT, \"%.2f%n\", vars.get(sc.next()).magnitude()));\n                    break;\n                case \"PRINT\":\n                    sb.append(vars.get(sc.next()).toString()).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class Complex {\n        private final double re;\n        private final double im;\n\n        Complex(double re, double im) {\n            this.re = re;\n            this.im = im;\n        }\n\n        Complex add(Complex o) { return new Complex(this.re + o.re, this.im + o.im); }\n        Complex subtract(Complex o) { return new Complex(this.re - o.re, this.im - o.im); }\n        Complex multiply(Complex o) {\n            return new Complex(this.re * o.re - this.im * o.im, this.re * o.im + this.im * o.re);\n        }\n        Complex divide(Complex o) {\n            double denom = o.re * o.re + o.im * o.im;\n            if (denom < 1e-12) return null;\n            return new Complex((this.re * o.re + this.im * o.im) / denom,\n                               (this.im * o.re - this.re * o.im) / denom);\n        }\n        Complex conjugate() { return new Complex(this.re, -this.im); }\n        double magnitude() { return Math.hypot(this.re, this.im); }\n\n        private static String fmt(double v) {\n            if (Math.abs(v) < 1e-12) v = 0.0;\n            String s = String.format(Locale.ROOT, \"%.2f\", v);\n            return s.equals(\"-0.00\") ? \"0.00\" : s;\n        }\n\n        @Override\n        public String toString() {\n            String r = fmt(this.re);\n            double imVal = Math.abs(this.im) < 1e-12 ? 0.0 : this.im;\n            String iStr = fmt(Math.abs(imVal));\n            if (iStr.equals(\"0.00\")) return r + \"+0.00i\";\n            return r + (imVal >= 0 ? \"+\" : \"-\") + iStr + \"i\";\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Complex> vars = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"DEF\":\n                    vars.put(sc.next(), new Complex(sc.nextDouble(), sc.nextDouble()));\n                    break;\n                case \"ADD\": {\n                    String d = sc.next();\n                    vars.put(d, vars.get(sc.next()).add(vars.get(sc.next())));\n                    break;\n                }\n                case \"SUB\": {\n                    String d = sc.next();\n                    vars.put(d, vars.get(sc.next()).subtract(vars.get(sc.next())));\n                    break;\n                }\n                case \"MUL\": {\n                    String d = sc.next();\n                    vars.put(d, vars.get(sc.next()).multiply(vars.get(sc.next())));\n                    break;\n                }\n                case \"DIV\": {\n                    String d = sc.next();\n                    Complex res = vars.get(sc.next()).divide(vars.get(sc.next()));\n                    if (res == null) sb.append(\"DIV_ZERO\\n\");\n                    else vars.put(d, res);\n                    break;\n                }\n                case \"CONJ\": {\n                    String d = sc.next();\n                    vars.put(d, vars.get(sc.next()).conjugate());\n                    break;\n                }\n                case \"MAG\":\n                    sb.append(String.format(Locale.ROOT, \"%.2f%n\", vars.get(sc.next()).magnitude()));\n                    break;\n                case \"PRINT\":\n                    sb.append(vars.get(sc.next()).toString()).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nDEF a 3 4\nDEF b 1 -2\nADD c a b\nMUL d a b\nPRINT c\nPRINT d\nMAG a",
+        "expectedOutput": "4.00+2.00i\n11.00-2.00i\n5.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nDEF z 5 0\nDEF zero 0 0\nDIV r z zero\nCONJ c z\nPRINT c",
+        "expectedOutput": "DIV_ZERO\n5.00+0.00i",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nDEF i 0 1\nMUL s i i\nPRINT s\nMUL c s i\nPRINT c",
+        "expectedOutput": "-1.00+0.00i\n0.00-1.00i",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "5\nDEF a 2 3\nCONJ b a\nMUL p a b\nPRINT p\nMAG p",
+        "expectedOutput": "13.00+0.00i\n13.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nDEF x 10 5\nDEF y 2 1\nDIV q x y\nPRINT q\nSUB z x x",
+        "expectedOutput": "5.00+0.00i",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\nDEF a -3 -4\nADD a a a\nPRINT a\nMAG a\nCONJ a a",
+        "expectedOutput": "-6.00-8.00i\n10.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nDEF a 1 1\nDEF b 1 -1\nDIV q a b\nPRINT q",
+        "expectedOutput": "0.00+1.00i",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "5\nDEF u 0 0\nCONJ v u\nPRINT v\nMAG v\nADD w u v",
+        "expectedOutput": "0.00+0.00i\n0.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-07",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-string-anagram-tokenizer-studio",
+    "title": "String Handling, Anagram Grouping, and Normalization",
+    "subjectSlug": "java",
+    "topicSlug": "data-types",
+    "unitNumber": 2,
+    "syllabusTopic": "String Handling",
+    "syllabusSubtopic": "String Normalization, Character Counts & Anagrams",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "String Handling - String Normalization, Character Counts & Anagrams",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Canonical Signature Anagram Grouping",
+    "interviewPatterns": [
+      "Strings",
+      "Hashing"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "strings",
+      "stringbuilder",
+      "anagrams",
+      "tokenization"
+    ],
+    "hints": [
+      "Use `Arrays.sort(word.toCharArray())` to build the canonical anagram key.",
+      "Store distinct words per key in a `TreeSet<String>` so identical words are never double-counted.",
+      "Sort qualifying anagram group lists by `group.get(0)` before printing."
+    ],
+    "timeComplexity": "O(N * L log L)",
+    "spaceComplexity": "O(N * L)",
+    "approachSummary": "Strip non-alphanumeric punctuation, lowercase tokens, count character classes, deduplicate words, and group distinct words by sorted-character canonical keys inside a TreeMap.",
+    "statement": "Given a multi-line text passage, perform Java `String` normalization and analysis:\n1. Count across the entire raw text: `VOWELS` (`a,e,i,o,u`, case-insensitive), `CONSONANTS` (ASCII letters not vowels), and `DIGITS` (`0-9`).\n2. Tokenize into lowercase alphanumeric words (treat any non-`[A-Za-z0-9]` character as a delimiter; ignore empty tokens). Print total word count and unique word count.\n3. Group **distinct** words by sorted-character canonical key (anagram signature). Keep only groups containing **2 or more** distinct words. Sort words inside each group alphabetically, and sort groups by their first word alphabetically. Print each group on its own line as `ANAGRAM: w1 w2 ...`, or `ANAGRAM: NONE` if no anagram group exists.",
+    "constraintsText": "1 <= lines <= 100; total characters <= 10^4.",
+    "inputFormat": "Line 1: integer L.\nNext L lines: arbitrary ASCII text lines.",
+    "outputFormat": "Line 1: `COUNTS: V=<v> C=<c> D=<d>`\nLine 2: `WORDS: TOTAL=<t> UNIQUE=<u>`\nRemaining lines: `ANAGRAM: <w1 w2 ...>` (sorted) or `ANAGRAM: NONE`.",
+    "sampleInput": "1\nListen, silent! Enlist?",
+    "sampleOutput": "COUNTS: V=6 C=12 D=0\nWORDS: TOTAL=3 UNIQUE=3\nANAGRAM: enlist listen silent",
+    "sampleExplanations": [
+      "'Listen, silent! Enlist?' yields 3 distinct anagrams in one group: enlist listen silent.",
+      "Duplicate occurrences of the same word ('java Java JAVA') count toward TOTAL=3 but UNIQUE=1, so they do NOT form an anagram group."
+    ],
+    "explanation": "Sorting a word's `char[]` produces a canonical signature shared by every anagram. Using `TreeSet` removes duplicates and keeps each group alphabetically ordered automatically.",
+    "edgeCases": [
+      "Repeated identical words must not form an anagram group",
+      "Punctuation-only lines",
+      "Mixed case & digits inside tokens",
+      "No anagram groups -> ANAGRAM: NONE",
+      "Multiple groups sorted by first word"
+    ],
+    "xpReward": 20,
+    "displayOrder": 52,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int lines = Integer.parseInt(first.trim());\n        int vowels = 0, consonants = 0, digits = 0;\n        int totalWords = 0;\n        Set<String> unique = new TreeSet<>();\n        Map<String, TreeSet<String>> groups = new HashMap<>();\n\n        for (int i = 0; i < lines; i++) {\n            String line = br.readLine();\n            if (line == null) line = \"\";\n            StringBuilder cur = new StringBuilder();\n            for (int j = 0; j < line.length(); j++) {\n                char ch = line.charAt(j);\n                if (ch >= '0' && ch <= '9') {\n                    digits++;\n                    cur.append(ch);\n                } else if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {\n                    char lo = Character.toLowerCase(ch);\n                    if (lo == 'a' || lo == 'e' || lo == 'i' || lo == 'o' || lo == 'u') vowels++;\n                    else consonants++;\n                    cur.append(lo);\n                } else {\n                    if (cur.length() > 0) {\n                        String w = cur.toString();\n                        totalWords++;\n                        if (unique.add(w)) {\n                            char[] chars = w.toCharArray();\n                            Arrays.sort(chars);\n                            groups.computeIfAbsent(new String(chars), k -> new TreeSet<>()).add(w);\n                        }\n                        cur.setLength(0);\n                    }\n                }\n            }\n            if (cur.length() > 0) {\n                String w = cur.toString();\n                totalWords++;\n                if (unique.add(w)) {\n                    char[] chars = w.toCharArray();\n                    Arrays.sort(chars);\n                    groups.computeIfAbsent(new String(chars), k -> new TreeSet<>()).add(w);\n                }\n            }\n        }\n\n        List<String> anagramLines = new ArrayList<>();\n        for (TreeSet<String> g : groups.values()) {\n            if (g.size() >= 2) anagramLines.add(String.join(\" \", g));\n        }\n        Collections.sort(anagramLines);\n\n        System.out.println(\"COUNTS: V=\" + vowels + \" C=\" + consonants + \" D=\" + digits);\n        System.out.println(\"WORDS: TOTAL=\" + totalWords + \" UNIQUE=\" + unique.size());\n        if (anagramLines.isEmpty()) {\n            System.out.println(\"ANAGRAM: NONE\");\n        } else {\n            for (String al : anagramLines) System.out.println(\"ANAGRAM: \" + al);\n        }\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int lines = Integer.parseInt(first.trim());\n        int vowels = 0, consonants = 0, digits = 0;\n        int totalWords = 0;\n        Set<String> unique = new TreeSet<>();\n        Map<String, TreeSet<String>> groups = new HashMap<>();\n\n        for (int i = 0; i < lines; i++) {\n            String line = br.readLine();\n            if (line == null) line = \"\";\n            StringBuilder cur = new StringBuilder();\n            for (int j = 0; j < line.length(); j++) {\n                char ch = line.charAt(j);\n                if (ch >= '0' && ch <= '9') {\n                    digits++;\n                    cur.append(ch);\n                } else if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {\n                    char lo = Character.toLowerCase(ch);\n                    if (lo == 'a' || lo == 'e' || lo == 'i' || lo == 'o' || lo == 'u') vowels++;\n                    else consonants++;\n                    cur.append(lo);\n                } else {\n                    if (cur.length() > 0) {\n                        String w = cur.toString();\n                        totalWords++;\n                        if (unique.add(w)) {\n                            char[] chars = w.toCharArray();\n                            Arrays.sort(chars);\n                            groups.computeIfAbsent(new String(chars), k -> new TreeSet<>()).add(w);\n                        }\n                        cur.setLength(0);\n                    }\n                }\n            }\n            if (cur.length() > 0) {\n                String w = cur.toString();\n                totalWords++;\n                if (unique.add(w)) {\n                    char[] chars = w.toCharArray();\n                    Arrays.sort(chars);\n                    groups.computeIfAbsent(new String(chars), k -> new TreeSet<>()).add(w);\n                }\n            }\n        }\n\n        List<String> anagramLines = new ArrayList<>();\n        for (TreeSet<String> g : groups.values()) {\n            if (g.size() >= 2) anagramLines.add(String.join(\" \", g));\n        }\n        Collections.sort(anagramLines);\n\n        System.out.println(\"COUNTS: V=\" + vowels + \" C=\" + consonants + \" D=\" + digits);\n        System.out.println(\"WORDS: TOTAL=\" + totalWords + \" UNIQUE=\" + unique.size());\n        if (anagramLines.isEmpty()) {\n            System.out.println(\"ANAGRAM: NONE\");\n        } else {\n            for (String al : anagramLines) System.out.println(\"ANAGRAM: \" + al);\n        }\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "1\nListen, silent! Enlist?",
+        "expectedOutput": "COUNTS: V=6 C=12 D=0\nWORDS: TOTAL=3 UNIQUE=3\nANAGRAM: enlist listen silent",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\nJava JAVA java\n2026!",
+        "expectedOutput": "COUNTS: V=6 C=6 D=4\nWORDS: TOTAL=4 UNIQUE=2\nANAGRAM: NONE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1\n!!! --- ...   ",
+        "expectedOutput": "COUNTS: V=0 C=0 D=0\nWORDS: TOTAL=0 UNIQUE=0\nANAGRAM: NONE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2\nrat tar art\nevil live veil",
+        "expectedOutput": "COUNTS: V=9 C=12 D=0\nWORDS: TOTAL=6 UNIQUE=6\nANAGRAM: art rat tar\nANAGRAM: evil live veil",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\n123 321 213\nfoo bar",
+        "expectedOutput": "COUNTS: V=3 C=3 D=9\nWORDS: TOTAL=5 UNIQUE=5\nANAGRAM: 123 213 321",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\nDusty study!\nNight thing.\nCat dog",
+        "expectedOutput": "COUNTS: V=6 C=20 D=0\nWORDS: TOTAL=6 UNIQUE=6\nANAGRAM: dusty study\nANAGRAM: night thing",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1\nAbC-cBa-bca-1a-a1",
+        "expectedOutput": "COUNTS: V=5 C=6 D=2\nWORDS: TOTAL=5 UNIQUE=5\nANAGRAM: 1a a1\nANAGRAM: abc bca cba",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\nThe quick brown fox\njumps over the lazy dog",
+        "expectedOutput": "COUNTS: V=11 C=24 D=0\nWORDS: TOTAL=9 UNIQUE=8\nANAGRAM: NONE",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-08",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-time-duration-this-chaining",
+    "title": "Normalized TimeDuration With Fluent `this` Chaining",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 2,
+    "syllabusTopic": "`this` Keyword & Fluent APIs",
+    "syllabusSubtopic": "Returning `this` vs Defensive Snapshot",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "`this` Keyword & Fluent APIs - Returning `this` vs Defensive Snapshot",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "24-Hour Clock Modulo Normalization",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "this-keyword",
+      "fluent-api",
+      "method-chaining",
+      "normalization"
+    ],
+    "hints": [
+      "Store total time in a single `int totalSeconds` inside `[0, 86399]`.",
+      "Use `Math.floorMod(val, 86400)` on `long` arithmetic to prevent overflow when adding large hours.",
+      "Each fluent method mutates `totalSeconds` and executes `return this;`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(S)",
+    "approachSummary": "Implement mutable fluent methods (`addHours`, `addMinutes`, `addSeconds`) that normalize seconds modulo 86400 and `return this;`, paired with `snapshot()` returning an independent copy.",
+    "statement": "Design a `TimeDuration` class representing time-of-day on a 24-hour clock (`00:00:00` to `23:59:59`).\n\nMethods `addHours(int)`, `addMinutes(int)`, and `addSeconds(int)` must mutate the instance and **`return this`** for fluent chaining, wrapping cleanly modulo `86400` seconds (handling negative deltas properly too!).\n\nMaintain an active clock `cur` and named snapshots (`Map<String, TimeDuration>`):\n- `ADD_H x`, `ADD_M x`, `ADD_S x`: update `cur` using fluent `this` chaining.\n- `CHAIN h m s`: executes `cur.addHours(h).addMinutes(m).addSeconds(s)`.\n- `SNAPSHOT name`: saves an independent defensive copy `new TimeDuration(cur)`.\n- `DIFF name`: prints shortest clockwise forward delta in seconds from snapshot `name` to `cur` (i.e. `(cur - snap + 86400) % 86400`).\n- `PRINT`: prints `cur` formatted as `HH:MM:SS`.\n- `PRINT_SNAP name`: prints snapshot formatted as `HH:MM:SS`.",
+    "constraintsText": "1 <= q <= 200; -10^6 <= h, m, s <= 10^6; initial time 0 <= H < 24, 0 <= M,S < 60.",
+    "inputFormat": "Line 1: H M S.\nLine 2: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One line per `PRINT`, `PRINT_SNAP`, or `DIFF` command.",
+    "sampleInput": "23 50 30\n5\nSNAPSHOT t0\nCHAIN 0 15 45\nPRINT\nPRINT_SNAP t0\nDIFF t0",
+    "sampleOutput": "00:06:15\n23:50:30\n945",
+    "sampleExplanations": [
+      "23:50:30 chained with (+0h, +15m, +45s) wraps cleanly past midnight to 00:06:15, leaving snapshot t0 at 23:50:30.",
+      "Negative delta ADD_S -10 from 00:00:05 wraps cleanly to 23:59:55."
+    ],
+    "explanation": "Java's `%` operator keeps negative signs (`-5 % 86400 == -5`). Using `Math.floorMod(total, 86400)` guarantees a canonical `[0, 86399]` value for arbitrarily large positive or negative adjustments.",
+    "edgeCases": [
+      "Midnight forward wrap-around",
+      "Negative backward wrap-around",
+      "Very large deltas (1000000 seconds)",
+      "Snapshot immutability after mutating cur"
+    ],
+    "xpReward": 20,
+    "displayOrder": 53,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static final long DAY = 86400L;\n\n    static class TimeDuration {\n        private int totalSeconds;\n\n        TimeDuration(int h, int m, int s) {\n            this.totalSeconds = normalize(h * 3600L + m * 60L + s);\n        }\n\n        TimeDuration(TimeDuration other) {\n            this.totalSeconds = other.totalSeconds;\n        }\n\n        private static int normalize(long secs) {\n            return (int) Math.floorMod(secs, DAY);\n        }\n\n        TimeDuration addHours(long h) {\n            this.totalSeconds = normalize(this.totalSeconds + h * 3600L);\n            return this;\n        }\n\n        TimeDuration addMinutes(long m) {\n            this.totalSeconds = normalize(this.totalSeconds + m * 60L);\n            return this;\n        }\n\n        TimeDuration addSeconds(long s) {\n            this.totalSeconds = normalize(this.totalSeconds + s);\n            return this;\n        }\n\n        TimeDuration snapshot() {\n            return new TimeDuration(this);\n        }\n\n        int forwardDiffSeconds(TimeDuration earlier) {\n            return (int) Math.floorMod((long) this.totalSeconds - earlier.totalSeconds, DAY);\n        }\n\n        @Override\n        public String toString() {\n            int h = totalSeconds / 3600;\n            int m = (totalSeconds % 3600) / 60;\n            int s = totalSeconds % 60;\n            return String.format(Locale.ROOT, \"%02d:%02d:%02d\", h, m, s);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        TimeDuration cur = new TimeDuration(sc.nextInt(), sc.nextInt(), sc.nextInt());\n        int q = sc.nextInt();\n        Map<String, TimeDuration> snaps = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD_H\": cur.addHours(sc.nextLong()); break;\n                case \"ADD_M\": cur.addMinutes(sc.nextLong()); break;\n                case \"ADD_S\": cur.addSeconds(sc.nextLong()); break;\n                case \"CHAIN\":\n                    cur.addHours(sc.nextLong()).addMinutes(sc.nextLong()).addSeconds(sc.nextLong());\n                    break;\n                case \"SNAPSHOT\":\n                    snaps.put(sc.next(), cur.snapshot());\n                    break;\n                case \"DIFF\":\n                    sb.append(cur.forwardDiffSeconds(snaps.get(sc.next()))).append('\\n');\n                    break;\n                case \"PRINT\":\n                    sb.append(cur).append('\\n');\n                    break;\n                case \"PRINT_SNAP\":\n                    sb.append(snaps.get(sc.next())).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static final long DAY = 86400L;\n\n    static class TimeDuration {\n        private int totalSeconds;\n\n        TimeDuration(int h, int m, int s) {\n            this.totalSeconds = normalize(h * 3600L + m * 60L + s);\n        }\n\n        TimeDuration(TimeDuration other) {\n            this.totalSeconds = other.totalSeconds;\n        }\n\n        private static int normalize(long secs) {\n            return (int) Math.floorMod(secs, DAY);\n        }\n\n        TimeDuration addHours(long h) {\n            this.totalSeconds = normalize(this.totalSeconds + h * 3600L);\n            return this;\n        }\n\n        TimeDuration addMinutes(long m) {\n            this.totalSeconds = normalize(this.totalSeconds + m * 60L);\n            return this;\n        }\n\n        TimeDuration addSeconds(long s) {\n            this.totalSeconds = normalize(this.totalSeconds + s);\n            return this;\n        }\n\n        TimeDuration snapshot() {\n            return new TimeDuration(this);\n        }\n\n        int forwardDiffSeconds(TimeDuration earlier) {\n            return (int) Math.floorMod((long) this.totalSeconds - earlier.totalSeconds, DAY);\n        }\n\n        @Override\n        public String toString() {\n            int h = totalSeconds / 3600;\n            int m = (totalSeconds % 3600) / 60;\n            int s = totalSeconds % 60;\n            return String.format(Locale.ROOT, \"%02d:%02d:%02d\", h, m, s);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        TimeDuration cur = new TimeDuration(sc.nextInt(), sc.nextInt(), sc.nextInt());\n        int q = sc.nextInt();\n        Map<String, TimeDuration> snaps = new HashMap<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD_H\": cur.addHours(sc.nextLong()); break;\n                case \"ADD_M\": cur.addMinutes(sc.nextLong()); break;\n                case \"ADD_S\": cur.addSeconds(sc.nextLong()); break;\n                case \"CHAIN\":\n                    cur.addHours(sc.nextLong()).addMinutes(sc.nextLong()).addSeconds(sc.nextLong());\n                    break;\n                case \"SNAPSHOT\":\n                    snaps.put(sc.next(), cur.snapshot());\n                    break;\n                case \"DIFF\":\n                    sb.append(cur.forwardDiffSeconds(snaps.get(sc.next()))).append('\\n');\n                    break;\n                case \"PRINT\":\n                    sb.append(cur).append('\\n');\n                    break;\n                case \"PRINT_SNAP\":\n                    sb.append(snaps.get(sc.next())).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "23 50 30\n5\nSNAPSHOT t0\nCHAIN 0 15 45\nPRINT\nPRINT_SNAP t0\nDIFF t0",
+        "expectedOutput": "00:06:15\n23:50:30\n945",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 0 5\n4\nADD_S -10\nPRINT\nADD_H 24\nPRINT",
+        "expectedOutput": "23:59:55\n23:59:55",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "12 0 0\n4\nSNAPSHOT a\nADD_H -13\nPRINT\nDIFF a",
+        "expectedOutput": "23:00:00\n39600",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 0 0\n3\nADD_S 864000\nADD_M -1\nPRINT",
+        "expectedOutput": "23:59:00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "8 30 0\n5\nSNAPSHOT s1\nADD_H 5\nADD_M -45\nPRINT\nDIFF s1",
+        "expectedOutput": "12:45:00\n15300",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "23 59 59\n4\nADD_S 1\nPRINT\nADD_S -1\nPRINT",
+        "expectedOutput": "00:00:00\n23:59:59",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "1 2 3\n4\nCHAIN -2 -3 -4\nPRINT\nADD_H 100000\nPRINT",
+        "expectedOutput": "22:58:59\n14:58:59",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "6 15 30\n4\nSNAPSHOT x\nCHAIN 17 44 30\nDIFF x\nPRINT",
+        "expectedOutput": "63870\n00:00:00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-09",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-nested-classes-university-builder",
+    "title": "Static Nested Builder and Inner Enrollment Iterator",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 2,
+    "syllabusTopic": "Nested & Inner Classes",
+    "syllabusSubtopic": "Static Nested Builder & Non-Static Inner Class",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "Nested & Inner Classes - Static Nested Builder & Non-Static Inner Class",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Enclosing-Instance Coupling & Waitlist Rules",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "nested-classes",
+      "inner-class",
+      "builder-pattern",
+      "oop"
+    ],
+    "hints": [
+      "Make `Builder` `static class Builder` and `CourseSection` non-static `class CourseSection` inside `Department`.",
+      "Track `Map<String, Integer> enrolledCredits` on `Department` so `CourseSection` reads/updates `Department.this.enrolledCredits`.",
+      "On `DROP` from enrolled, iterate the FIFO waitlist queue and promote the first eligible student whose credits fit."
+    ],
+    "timeComplexity": "O(Q * S)",
+    "spaceComplexity": "O(S)",
+    "approachSummary": "Use `static class Builder` for validated Department creation, non-static inner `class CourseSection` directly reading enclosing `Department.this.maxCreditsPerStudent`, and an anonymous `Comparator` for roster sorting.",
+    "statement": "Build a university enrollment model using Java **nested classes**:\n1. `Department.Builder` (**static nested class**) constructs a `Department` with required `code`, optional `maxCredits` (default `20`), and optional `name`. Calling `build()` without a non-empty `code` or with `maxCredits <= 0` prints `BUILD_ERROR`.\n2. `Department.CourseSection` (**non-static member inner class**) references enclosing `Department.this` credit caps. Supports `ENROLL <studentId> <credits>` (waitlists if seat cap reached; rejects with `CREDIT_LIMIT` if student's total enrolled credits inside `Department.this` would exceed `maxCredits`; rejects duplicate `DUPLICATE`).\n3. `DROP <studentId>`: removes student from enrolled list (freeing credits) and automatically promotes the **earliest waitlisted student** whose credits fit within `Department.this.maxCredits`!\n4. `ROSTER <secCode>`: prints enrolled student IDs sorted alphabetically (via an **anonymous Comparator** or lambda), followed by `WAIT=<waitlistSize>`.\n5. `STUDENT <studentId>`: prints `<studentId>: CREDITS=<c>/<maxCredits>`.",
+    "constraintsText": "1 <= q <= 200; valid section codes and student IDs without spaces; credits in 1..20.",
+    "inputFormat": "Commands:\n- `BUILD_DEPT <code> <name|-> <maxCredits>`\n- `ADD_SECTION <secCode> <capacity> <credits>`\n- `ENROLL <secCode> <studentId>`\n- `DROP <secCode> <studentId>`\n- `ROSTER <secCode>`\n- `STUDENT <studentId>`",
+    "outputFormat": "Status lines for `BUILD_DEPT` (`DEPT_OK <code>` / `BUILD_ERROR`), `ENROLL` (`ENROLLED` / `WAITLISTED` / `DUPLICATE` / `CREDIT_LIMIT`), `DROP` (`DROPPED` / `DROPPED+PROMOTED:<id>` / `NOT_FOUND`), `ROSTER`, and `STUDENT`.",
+    "sampleInput": "7\nBUILD_DEPT CSE ComputerScience 8\nADD_SECTION CS101 2 4\nENROLL CS101 S1\nENROLL CS101 S2\nENROLL CS101 S3\nDROP CS101 S1\nROSTER CS101",
+    "sampleOutput": "DEPT_OK CSE\nENROLLED\nENROLLED\nWAITLISTED\nDROPPED+PROMOTED:S3\nCS101: S2 S3 WAIT=0",
+    "sampleExplanations": [
+      "Enrolling S1 and S2 into CS101 (cap 2) fills the section; S3 gets WAITLISTED. When S1 drops, S3 is immediately promoted.",
+      "If a student already holds 18/20 credits inside the department, trying to enroll in a 4-credit section fails with CREDIT_LIMIT."
+    ],
+    "explanation": "A **static nested class** (`Builder`) needs no outer instance so it constructs `Department` cleanly. A **non-static inner class** (`CourseSection`) automatically carries a hidden reference to `Department.this`, enforcing department-wide credit limits directly.",
+    "edgeCases": [
+      "Missing department code or maxCredits <= 0 -> BUILD_ERROR",
+      "Promoting waitlisted student skips someone who would now exceed credit limit",
+      "Duplicate enrollment across enrolled or waitlisted sets",
+      "Dropping a waitlisted student removes them cleanly"
+    ],
+    "xpReward": 35,
+    "displayOrder": 54,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static class Department {\n        private final String code;\n        private final String name;\n        private final int maxCredits;\n        private final Map<String, Integer> studentCredits = new HashMap<>();\n        private final Map<String, CourseSection> sections = new HashMap<>();\n\n        private Department(Builder b) {\n            this.code = b.code;\n            this.name = b.name;\n            this.maxCredits = b.maxCredits;\n        }\n\n        static class Builder {\n            private String code;\n            private String name = \"General\";\n            private int maxCredits = 20;\n\n            Builder code(String c) { this.code = c; return this; }\n            Builder name(String n) { if (n != null && !n.equals(\"-\")) this.name = n; return this; }\n            Builder maxCredits(int m) { this.maxCredits = m; return this; }\n\n            Department build() {\n                if (code == null || code.isEmpty() || code.equals(\"-\") || maxCredits <= 0) {\n                    throw new IllegalStateException(\"BUILD_ERROR\");\n                }\n                return new Department(this);\n            }\n        }\n\n        class CourseSection {\n            private final String secCode;\n            private final int capacity;\n            private final int credits;\n            private final List<String> enrolled = new ArrayList<>();\n            private final List<String> waitlist = new ArrayList<>();\n\n            CourseSection(String secCode, int capacity, int credits) {\n                this.secCode = secCode;\n                this.capacity = capacity;\n                this.credits = credits;\n            }\n\n            String enroll(String studentId) {\n                if (enrolled.contains(studentId) || waitlist.contains(studentId)) return \"DUPLICATE\";\n                int used = Department.this.studentCredits.getOrDefault(studentId, 0);\n                if (enrolled.size() < capacity) {\n                    if (used + credits > Department.this.maxCredits) return \"CREDIT_LIMIT\";\n                    enrolled.add(studentId);\n                    Department.this.studentCredits.put(studentId, used + credits);\n                    return \"ENROLLED\";\n                }\n                waitlist.add(studentId);\n                return \"WAITLISTED\";\n            }\n\n            String drop(String studentId) {\n                if (enrolled.remove(studentId)) {\n                    int used = Department.this.studentCredits.getOrDefault(studentId, 0);\n                    Department.this.studentCredits.put(studentId, Math.max(0, used - credits));\n                    for (int i = 0; i < waitlist.size(); i++) {\n                        String cand = waitlist.get(i);\n                        int cUsed = Department.this.studentCredits.getOrDefault(cand, 0);\n                        if (cUsed + credits <= Department.this.maxCredits) {\n                            waitlist.remove(i);\n                            enrolled.add(cand);\n                            Department.this.studentCredits.put(cand, cUsed + credits);\n                            return \"DROPPED+PROMOTED:\" + cand;\n                        }\n                    }\n                    return \"DROPPED\";\n                }\n                if (waitlist.remove(studentId)) {\n                    return \"DROPPED\";\n                }\n                return \"NOT_FOUND\";\n            }\n\n            String roster() {\n                List<String> sorted = new ArrayList<>(enrolled);\n                sorted.sort(new Comparator<String>() {\n                    @Override\n                    public int compare(String a, String b) {\n                        return a.compareTo(b);\n                    }\n                });\n                String list = sorted.isEmpty() ? \"NONE\" : String.join(\" \", sorted);\n                return secCode + \": \" + list + \" WAIT=\" + waitlist.size();\n            }\n        }\n\n        CourseSection addSection(String secCode, int cap, int credits) {\n            CourseSection s = new CourseSection(secCode, cap, credits);\n            sections.put(secCode, s);\n            return s;\n        }\n\n        CourseSection getSection(String secCode) { return sections.get(secCode); }\n\n        String studentInfo(String sid) {\n            return sid + \": CREDITS=\" + studentCredits.getOrDefault(sid, 0) + \"/\" + maxCredits;\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Department dept = null;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"BUILD_DEPT\": {\n                    String code = sc.next(), name = sc.next();\n                    int maxC = sc.nextInt();\n                    try {\n                        dept = new Department.Builder().code(code).name(name).maxCredits(maxC).build();\n                        sb.append(\"DEPT_OK \").append(dept.code).append('\\n');\n                    } catch (IllegalStateException ex) {\n                        sb.append(\"BUILD_ERROR\\n\");\n                    }\n                    break;\n                }\n                case \"ADD_SECTION\":\n                    dept.addSection(sc.next(), sc.nextInt(), sc.nextInt());\n                    break;\n                case \"ENROLL\":\n                    sb.append(dept.getSection(sc.next()).enroll(sc.next())).append('\\n');\n                    break;\n                case \"DROP\":\n                    sb.append(dept.getSection(sc.next()).drop(sc.next())).append('\\n');\n                    break;\n                case \"ROSTER\":\n                    sb.append(dept.getSection(sc.next()).roster()).append('\\n');\n                    break;\n                case \"STUDENT\":\n                    sb.append(dept.studentInfo(sc.next())).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static class Department {\n        private final String code;\n        private final String name;\n        private final int maxCredits;\n        private final Map<String, Integer> studentCredits = new HashMap<>();\n        private final Map<String, CourseSection> sections = new HashMap<>();\n\n        private Department(Builder b) {\n            this.code = b.code;\n            this.name = b.name;\n            this.maxCredits = b.maxCredits;\n        }\n\n        static class Builder {\n            private String code;\n            private String name = \"General\";\n            private int maxCredits = 20;\n\n            Builder code(String c) { this.code = c; return this; }\n            Builder name(String n) { if (n != null && !n.equals(\"-\")) this.name = n; return this; }\n            Builder maxCredits(int m) { this.maxCredits = m; return this; }\n\n            Department build() {\n                if (code == null || code.isEmpty() || code.equals(\"-\") || maxCredits <= 0) {\n                    throw new IllegalStateException(\"BUILD_ERROR\");\n                }\n                return new Department(this);\n            }\n        }\n\n        class CourseSection {\n            private final String secCode;\n            private final int capacity;\n            private final int credits;\n            private final List<String> enrolled = new ArrayList<>();\n            private final List<String> waitlist = new ArrayList<>();\n\n            CourseSection(String secCode, int capacity, int credits) {\n                this.secCode = secCode;\n                this.capacity = capacity;\n                this.credits = credits;\n            }\n\n            String enroll(String studentId) {\n                if (enrolled.contains(studentId) || waitlist.contains(studentId)) return \"DUPLICATE\";\n                int used = Department.this.studentCredits.getOrDefault(studentId, 0);\n                if (enrolled.size() < capacity) {\n                    if (used + credits > Department.this.maxCredits) return \"CREDIT_LIMIT\";\n                    enrolled.add(studentId);\n                    Department.this.studentCredits.put(studentId, used + credits);\n                    return \"ENROLLED\";\n                }\n                waitlist.add(studentId);\n                return \"WAITLISTED\";\n            }\n\n            String drop(String studentId) {\n                if (enrolled.remove(studentId)) {\n                    int used = Department.this.studentCredits.getOrDefault(studentId, 0);\n                    Department.this.studentCredits.put(studentId, Math.max(0, used - credits));\n                    for (int i = 0; i < waitlist.size(); i++) {\n                        String cand = waitlist.get(i);\n                        int cUsed = Department.this.studentCredits.getOrDefault(cand, 0);\n                        if (cUsed + credits <= Department.this.maxCredits) {\n                            waitlist.remove(i);\n                            enrolled.add(cand);\n                            Department.this.studentCredits.put(cand, cUsed + credits);\n                            return \"DROPPED+PROMOTED:\" + cand;\n                        }\n                    }\n                    return \"DROPPED\";\n                }\n                if (waitlist.remove(studentId)) {\n                    return \"DROPPED\";\n                }\n                return \"NOT_FOUND\";\n            }\n\n            String roster() {\n                List<String> sorted = new ArrayList<>(enrolled);\n                sorted.sort(new Comparator<String>() {\n                    @Override\n                    public int compare(String a, String b) {\n                        return a.compareTo(b);\n                    }\n                });\n                String list = sorted.isEmpty() ? \"NONE\" : String.join(\" \", sorted);\n                return secCode + \": \" + list + \" WAIT=\" + waitlist.size();\n            }\n        }\n\n        CourseSection addSection(String secCode, int cap, int credits) {\n            CourseSection s = new CourseSection(secCode, cap, credits);\n            sections.put(secCode, s);\n            return s;\n        }\n\n        CourseSection getSection(String secCode) { return sections.get(secCode); }\n\n        String studentInfo(String sid) {\n            return sid + \": CREDITS=\" + studentCredits.getOrDefault(sid, 0) + \"/\" + maxCredits;\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Department dept = null;\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"BUILD_DEPT\": {\n                    String code = sc.next(), name = sc.next();\n                    int maxC = sc.nextInt();\n                    try {\n                        dept = new Department.Builder().code(code).name(name).maxCredits(maxC).build();\n                        sb.append(\"DEPT_OK \").append(dept.code).append('\\n');\n                    } catch (IllegalStateException ex) {\n                        sb.append(\"BUILD_ERROR\\n\");\n                    }\n                    break;\n                }\n                case \"ADD_SECTION\":\n                    dept.addSection(sc.next(), sc.nextInt(), sc.nextInt());\n                    break;\n                case \"ENROLL\":\n                    sb.append(dept.getSection(sc.next()).enroll(sc.next())).append('\\n');\n                    break;\n                case \"DROP\":\n                    sb.append(dept.getSection(sc.next()).drop(sc.next())).append('\\n');\n                    break;\n                case \"ROSTER\":\n                    sb.append(dept.getSection(sc.next()).roster()).append('\\n');\n                    break;\n                case \"STUDENT\":\n                    sb.append(dept.studentInfo(sc.next())).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nBUILD_DEPT CSE ComputerScience 8\nADD_SECTION CS101 2 4\nENROLL CS101 S1\nENROLL CS101 S2\nENROLL CS101 S3\nDROP CS101 S1\nROSTER CS101",
+        "expectedOutput": "DEPT_OK CSE\nENROLLED\nENROLLED\nWAITLISTED\nDROPPED+PROMOTED:S3\nCS101: S2 S3 WAIT=0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "8\nBUILD_DEPT - Bad 20\nBUILD_DEPT ECE Electronics 6\nADD_SECTION EC1 2 4\nADD_SECTION EC2 2 4\nENROLL EC1 S1\nENROLL EC2 S1\nSTUDENT S1\nROSTER EC2",
+        "expectedOutput": "BUILD_ERROR\nDEPT_OK ECE\nENROLLED\nCREDIT_LIMIT\nS1: CREDITS=4/6\nEC2: NONE WAIT=0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "6\nBUILD_DEPT ME Mech 10\nADD_SECTION M1 1 3\nENROLL M1 S1\nENROLL M1 S1\nDROP M1 S9\nDROP M1 S1",
+        "expectedOutput": "DEPT_OK ME\nENROLLED\nDUPLICATE\nNOT_FOUND\nDROPPED",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10\nBUILD_DEPT CSE CS 6\nADD_SECTION A 1 3\nADD_SECTION B 2 4\nENROLL A S1\nENROLL A S2\nENROLL A S3\nENROLL B S2\nDROP A S1\nROSTER A\nSTUDENT S3",
+        "expectedOutput": "DEPT_OK CSE\nENROLLED\nWAITLISTED\nWAITLISTED\nENROLLED\nDROPPED+PROMOTED:S3\nA: S3 WAIT=1\nS3: CREDITS=3/6",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "7\nBUILD_DEPT IT Info 0\nBUILD_DEPT IT Info 8\nADD_SECTION I1 1 4\nENROLL I1 S1\nENROLL I1 S2\nDROP I1 S2\nROSTER I1",
+        "expectedOutput": "BUILD_ERROR\nDEPT_OK IT\nENROLLED\nWAITLISTED\nDROPPED\nI1: S1 WAIT=0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "9\nBUILD_DEPT CSE CS 12\nADD_SECTION S1 3 4\nENROLL S1 Z\nENROLL S1 A\nENROLL S1 M\nROSTER S1\nDROP S1 A\nSTUDENT A\nSTUDENT M",
+        "expectedOutput": "DEPT_OK CSE\nENROLLED\nENROLLED\nENROLLED\nS1: A M Z WAIT=0\nDROPPED\nA: CREDITS=0/12\nM: CREDITS=4/12",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "7\nBUILD_DEPT EE Elec 8\nADD_SECTION E1 2 4\nENROLL E1 U1\nENROLL E1 U2\nENROLL E1 U3\nENROLL E1 U3\nROSTER E1",
+        "expectedOutput": "DEPT_OK EE\nENROLLED\nENROLLED\nWAITLISTED\nDUPLICATE\nE1: U1 U2 WAIT=1",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "8\nBUILD_DEPT CE Civil 10\nADD_SECTION C1 1 5\nADD_SECTION C2 2 6\nENROLL C1 S1\nENROLL C2 S1\nDROP C1 S1\nENROLL C2 S1\nSTUDENT S1",
+        "expectedOutput": "DEPT_OK CE\nENROLLED\nCREDIT_LIMIT\nDROPPED\nENROLLED\nS1: CREDITS=6/10",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U2-10",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u2-matrix-object-algebra-engine",
+    "title": "Immutable Matrix Class and Object Algebra Engine",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 2,
+    "syllabusTopic": "Immutable OOP Design & Object Algebra",
+    "syllabusSubtopic": "Defensive Copies, Overloading & Matrix Exponentiation",
+    "topicLabel": "Unit 2 - Objects, Classes and Constructors",
+    "subtopic": "Immutable OOP Design & Object Algebra - Defensive Copies, Overloading & Matrix Exponentiation",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Binary Matrix Exponentiation Modulo 10^9+7",
+    "interviewPatterns": [
+      "Divide & Conquer",
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit2",
+      "immutable",
+      "defensive-copy",
+      "matrix-exponentiation",
+      "overloading",
+      "oop"
+    ],
+    "hints": [
+      "Write `static long norm(long x) { long r = x % MOD; return r < 0 ? r + MOD : r; }`.",
+      "In `power(long exp)`, start `res = Matrix.identity(rows)` and square `base` while shifting `exp >>= 1`.",
+      "Check dimensions before allocating result matrices and return `null` on mismatch."
+    ],
+    "timeComplexity": "O(n^3 log k)",
+    "spaceComplexity": "O(n^2)",
+    "approachSummary": "Encapsulate a `private final long[][] data` inside an immutable `Matrix` with defensive copies, overloaded `multiply(long)` and `multiply(Matrix)`, and O(n^3 log k) binary exponentiation mod 10^9+7.",
+    "statement": "Implement an immutable `Matrix` class supporting modular arithmetic (`MOD = 1_000_000_007`).\n\nRequirements:\n- Defensive deep copying in constructor so mutating caller arrays never corrupts stored matrices.\n- Static factory `Matrix.identity(int n)`.\n- Overloaded methods `multiply(long scalar)` and `multiply(Matrix other)`.\n- `add(Matrix other)`, `transpose()`, `power(long exp)` (binary exponentiation for `0 <= exp <= 10^12`), and `trace()`.\n- Normalize every stored entry to `[0, MOD - 1]`.\n\nCommands:\n- `CREATE name r c` followed by `r` lines of `c` integers\n- `IDENTITY name n`\n- `ADD dst a b` (`DIM_MISMATCH` if dimensions differ)\n- `MUL_SCALAR dst a s`\n- `MUL_MAT dst a b` (`DIM_MISMATCH` if `a.cols != b.rows`)\n- `TRANSPOSE dst a`\n- `POW dst a k` (`DIM_MISMATCH` if not square)\n- `TRACE name` (`DIM_MISMATCH` if not square)\n- `PRINT name`",
+    "constraintsText": "1 <= r, c, n <= 20; 0 <= k <= 10^12; -10^9 <= entries, scalar <= 10^9; 1 <= q <= 40.",
+    "inputFormat": "Line 1: integer q.\nNext lines: commands as specified above.",
+    "outputFormat": "Print outputs for `TRACE`, `PRINT`, and any `DIM_MISMATCH` errors.",
+    "sampleInput": "3\nCREATE F 2 2\n1 1\n1 0\nPOW P F 10\nPRINT P",
+    "sampleOutput": "89 55\n55 34",
+    "sampleExplanations": [
+      "Raising the Fibonacci matrix [[1,1],[1,0]] to power 10 gives F(11)=89 at (0,0) and F(10)=55 at (0,1).",
+      "A 2x3 matrix cannot be multiplied by a 2x2 matrix -> DIM_MISMATCH; transposing turns it into 3x2."
+    ],
+    "explanation": "Combining defensive immutability with binary exponentiation demonstrates both rigorous Java OOP design and O(n^3 log k) algorithmic efficiency — computing the 10^12-th Fibonacci matrix entry in under 40 matrix multiplications.",
+    "edgeCases": [
+      "M^0 returns Identity matrix",
+      "Negative entries normalized mod 10^9+7",
+      "Non-square matrix POW/TRACE -> DIM_MISMATCH",
+      "Large exponent k = 10^12",
+      "1x1 matrix"
+    ],
+    "xpReward": 35,
+    "displayOrder": 55,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static final long MOD = 1_000_000_007L;\n\n    static long norm(long x) {\n        long r = x % MOD;\n        return r < 0 ? r + MOD : r;\n    }\n\n    static final class Matrix {\n        private final int rows;\n        private final int cols;\n        private final long[][] data;\n\n        Matrix(long[][] src) {\n            this.rows = src.length;\n            this.cols = src[0].length;\n            this.data = new long[rows][cols];\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) {\n                    this.data[i][j] = norm(src[i][j]);\n                }\n            }\n        }\n\n        static Matrix identity(int n) {\n            long[][] d = new long[n][n];\n            for (int i = 0; i < n; i++) d[i][i] = 1L;\n            return new Matrix(d);\n        }\n\n        Matrix add(Matrix o) {\n            if (rows != o.rows || cols != o.cols) return null;\n            long[][] d = new long[rows][cols];\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) d[i][j] = norm(data[i][j] + o.data[i][j]);\n            }\n            return new Matrix(d);\n        }\n\n        Matrix multiply(long scalar) {\n            long s = norm(scalar);\n            long[][] d = new long[rows][cols];\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) d[i][j] = (data[i][j] * s) % MOD;\n            }\n            return new Matrix(d);\n        }\n\n        Matrix multiply(Matrix o) {\n            if (cols != o.rows) return null;\n            long[][] d = new long[rows][o.cols];\n            for (int i = 0; i < rows; i++) {\n                for (int k = 0; k < cols; k++) {\n                    long aik = data[i][k];\n                    if (aik == 0) continue;\n                    for (int j = 0; j < o.cols; j++) {\n                        d[i][j] = (d[i][j] + aik * o.data[k][j]) % MOD;\n                    }\n                }\n            }\n            return new Matrix(d);\n        }\n\n        Matrix transpose() {\n            long[][] d = new long[cols][rows];\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) d[j][i] = data[i][j];\n            }\n            return new Matrix(d);\n        }\n\n        Matrix power(long exp) {\n            if (rows != cols) return null;\n            Matrix res = identity(rows);\n            Matrix base = this;\n            long e = exp;\n            while (e > 0) {\n                if ((e & 1L) == 1L) res = res.multiply(base);\n                e >>= 1;\n                if (e > 0) base = base.multiply(base);\n            }\n            return res;\n        }\n\n        Long trace() {\n            if (rows != cols) return null;\n            long t = 0;\n            for (int i = 0; i < rows; i++) t = (t + data[i][i]) % MOD;\n            return t;\n        }\n\n        String render() {\n            StringBuilder sb = new StringBuilder();\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) {\n                    if (j > 0) sb.append(' ');\n                    sb.append(data[i][j]);\n                }\n                if (i + 1 < rows) sb.append('\\n');\n            }\n            return sb.toString();\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Matrix> map = new HashMap<>();\n        StringBuilder out = new StringBuilder();\n        for (int qi = 0; qi < q; qi++) {\n            String op = sc.next();\n            switch (op) {\n                case \"CREATE\": {\n                    String name = sc.next();\n                    int r = sc.nextInt(), c = sc.nextInt();\n                    long[][] raw = new long[r][c];\n                    for (int i = 0; i < r; i++)\n                        for (int j = 0; j < c; j++) raw[i][j] = sc.nextLong();\n                    map.put(name, new Matrix(raw));\n                    break;\n                }\n                case \"IDENTITY\":\n                    map.put(sc.next(), Matrix.identity(sc.nextInt()));\n                    break;\n                case \"ADD\": {\n                    String d = sc.next();\n                    Matrix res = map.get(sc.next()).add(map.get(sc.next()));\n                    if (res == null) out.append(\"DIM_MISMATCH\\n\");\n                    else map.put(d, res);\n                    break;\n                }\n                case \"MUL_SCALAR\": {\n                    String d = sc.next();\n                    map.put(d, map.get(sc.next()).multiply(sc.nextLong()));\n                    break;\n                }\n                case \"MUL_MAT\": {\n                    String d = sc.next();\n                    Matrix res = map.get(sc.next()).multiply(map.get(sc.next()));\n                    if (res == null) out.append(\"DIM_MISMATCH\\n\");\n                    else map.put(d, res);\n                    break;\n                }\n                case \"TRANSPOSE\": {\n                    String d = sc.next();\n                    map.put(d, map.get(sc.next()).transpose());\n                    break;\n                }\n                case \"POW\": {\n                    String d = sc.next();\n                    Matrix res = map.get(sc.next()).power(sc.nextLong());\n                    if (res == null) out.append(\"DIM_MISMATCH\\n\");\n                    else map.put(d, res);\n                    break;\n                }\n                case \"TRACE\": {\n                    Long t = map.get(sc.next()).trace();\n                    out.append(t == null ? \"DIM_MISMATCH\" : t).append('\\n');\n                    break;\n                }\n                case \"PRINT\":\n                    out.append(map.get(sc.next()).render()).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(out);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static final long MOD = 1_000_000_007L;\n\n    static long norm(long x) {\n        long r = x % MOD;\n        return r < 0 ? r + MOD : r;\n    }\n\n    static final class Matrix {\n        private final int rows;\n        private final int cols;\n        private final long[][] data;\n\n        Matrix(long[][] src) {\n            this.rows = src.length;\n            this.cols = src[0].length;\n            this.data = new long[rows][cols];\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) {\n                    this.data[i][j] = norm(src[i][j]);\n                }\n            }\n        }\n\n        static Matrix identity(int n) {\n            long[][] d = new long[n][n];\n            for (int i = 0; i < n; i++) d[i][i] = 1L;\n            return new Matrix(d);\n        }\n\n        Matrix add(Matrix o) {\n            if (rows != o.rows || cols != o.cols) return null;\n            long[][] d = new long[rows][cols];\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) d[i][j] = norm(data[i][j] + o.data[i][j]);\n            }\n            return new Matrix(d);\n        }\n\n        Matrix multiply(long scalar) {\n            long s = norm(scalar);\n            long[][] d = new long[rows][cols];\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) d[i][j] = (data[i][j] * s) % MOD;\n            }\n            return new Matrix(d);\n        }\n\n        Matrix multiply(Matrix o) {\n            if (cols != o.rows) return null;\n            long[][] d = new long[rows][o.cols];\n            for (int i = 0; i < rows; i++) {\n                for (int k = 0; k < cols; k++) {\n                    long aik = data[i][k];\n                    if (aik == 0) continue;\n                    for (int j = 0; j < o.cols; j++) {\n                        d[i][j] = (d[i][j] + aik * o.data[k][j]) % MOD;\n                    }\n                }\n            }\n            return new Matrix(d);\n        }\n\n        Matrix transpose() {\n            long[][] d = new long[cols][rows];\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) d[j][i] = data[i][j];\n            }\n            return new Matrix(d);\n        }\n\n        Matrix power(long exp) {\n            if (rows != cols) return null;\n            Matrix res = identity(rows);\n            Matrix base = this;\n            long e = exp;\n            while (e > 0) {\n                if ((e & 1L) == 1L) res = res.multiply(base);\n                e >>= 1;\n                if (e > 0) base = base.multiply(base);\n            }\n            return res;\n        }\n\n        Long trace() {\n            if (rows != cols) return null;\n            long t = 0;\n            for (int i = 0; i < rows; i++) t = (t + data[i][i]) % MOD;\n            return t;\n        }\n\n        String render() {\n            StringBuilder sb = new StringBuilder();\n            for (int i = 0; i < rows; i++) {\n                for (int j = 0; j < cols; j++) {\n                    if (j > 0) sb.append(' ');\n                    sb.append(data[i][j]);\n                }\n                if (i + 1 < rows) sb.append('\\n');\n            }\n            return sb.toString();\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        Map<String, Matrix> map = new HashMap<>();\n        StringBuilder out = new StringBuilder();\n        for (int qi = 0; qi < q; qi++) {\n            String op = sc.next();\n            switch (op) {\n                case \"CREATE\": {\n                    String name = sc.next();\n                    int r = sc.nextInt(), c = sc.nextInt();\n                    long[][] raw = new long[r][c];\n                    for (int i = 0; i < r; i++)\n                        for (int j = 0; j < c; j++) raw[i][j] = sc.nextLong();\n                    map.put(name, new Matrix(raw));\n                    break;\n                }\n                case \"IDENTITY\":\n                    map.put(sc.next(), Matrix.identity(sc.nextInt()));\n                    break;\n                case \"ADD\": {\n                    String d = sc.next();\n                    Matrix res = map.get(sc.next()).add(map.get(sc.next()));\n                    if (res == null) out.append(\"DIM_MISMATCH\\n\");\n                    else map.put(d, res);\n                    break;\n                }\n                case \"MUL_SCALAR\": {\n                    String d = sc.next();\n                    map.put(d, map.get(sc.next()).multiply(sc.nextLong()));\n                    break;\n                }\n                case \"MUL_MAT\": {\n                    String d = sc.next();\n                    Matrix res = map.get(sc.next()).multiply(map.get(sc.next()));\n                    if (res == null) out.append(\"DIM_MISMATCH\\n\");\n                    else map.put(d, res);\n                    break;\n                }\n                case \"TRANSPOSE\": {\n                    String d = sc.next();\n                    map.put(d, map.get(sc.next()).transpose());\n                    break;\n                }\n                case \"POW\": {\n                    String d = sc.next();\n                    Matrix res = map.get(sc.next()).power(sc.nextLong());\n                    if (res == null) out.append(\"DIM_MISMATCH\\n\");\n                    else map.put(d, res);\n                    break;\n                }\n                case \"TRACE\": {\n                    Long t = map.get(sc.next()).trace();\n                    out.append(t == null ? \"DIM_MISMATCH\" : t).append('\\n');\n                    break;\n                }\n                case \"PRINT\":\n                    out.append(map.get(sc.next()).render()).append('\\n');\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.print(out);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nCREATE F 2 2\n1 1\n1 0\nPOW P F 10\nPRINT P",
+        "expectedOutput": "89 55\n55 34",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nCREATE A 2 3\n1 2 3\n4 5 6\nCREATE B 2 2\n1 0\n0 1\nMUL_MAT C A B\nTRANSPOSE T A\nPRINT T",
+        "expectedOutput": "DIM_MISMATCH\n1 4\n2 5\n3 6",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nCREATE A 2 2\n-1 5\n3 7\nPOW P A 0\nTRACE P\nPRINT P",
+        "expectedOutput": "2\n1 0\n0 1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nCREATE F 2 2\n1 1\n1 0\nPOW P F 1000000000000\nTRACE P",
+        "expectedOutput": "687187671",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nCREATE A 2 3\n1 2 3\n4 5 6\nPOW P A 2\nTRACE A\nMUL_SCALAR S A -2\nPRINT S",
+        "expectedOutput": "DIM_MISMATCH\nDIM_MISMATCH\n1000000005 1000000003 1000000001\n999999999 999999997 999999995",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nIDENTITY I 3\nMUL_SCALAR S I 5\nADD R S I\nTRACE R",
+        "expectedOutput": "18",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nCREATE A 1 1\n3\nPOW P A 10\nTRACE P\nPRINT P",
+        "expectedOutput": "59049\n59049",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "5\nCREATE A 2 2\n1 2\n3 4\nCREATE B 2 2\n5 6\n7 8\nMUL_MAT C A B\nPRINT C\nTRACE C",
+        "expectedOutput": "19 22\n43 50\n69",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  }
+]

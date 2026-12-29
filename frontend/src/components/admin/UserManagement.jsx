@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   ChevronLeft,
@@ -15,7 +16,6 @@ import {
 import { useAuth } from '../../context/useAuth';
 import {
   extractAdminErrorMessage,
-  fetchAdminUserDetail,
   fetchAdminUsers,
   updateAdminUserRole,
   updateAdminUserStatus,
@@ -23,6 +23,7 @@ import {
 import { formatAdminDate } from '../../utils/adminUtils';
 
 export default function UserManagement() {
+  const navigate = useNavigate();
   const { user: currentAdmin } = useAuth();
   const [data, setData] = useState(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -67,13 +68,7 @@ export default function UserManagement() {
   }, [page, search, statusFilter, requestKey]);
 
   const handleViewUser = async (id) => {
-    setErrorMessage('');
-    try {
-      const detail = await fetchAdminUserDetail(id);
-      setSelectedUser(detail);
-    } catch (error) {
-      setErrorMessage(extractAdminErrorMessage(error, 'Could not load user profile.'));
-    }
+    navigate(`/admin/users/${encodeURIComponent(id)}`);
   };
 
   const handleConfirmStatusChange = async () => {

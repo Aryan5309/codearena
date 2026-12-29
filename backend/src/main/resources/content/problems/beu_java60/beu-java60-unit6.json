@@ -1,0 +1,1381 @@
+[
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-01",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-text-stream-stats-filter",
+    "title": "Buffered Reader/Writer Text Stream Line Filter",
+    "subjectSlug": "java",
+    "topicSlug": "java-basics",
+    "unitNumber": 6,
+    "syllabusTopic": "File Handling - Text Streams",
+    "syllabusSubtopic": "`BufferedReader`, `BufferedWriter` & Try-With-Resources",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "File Handling - Text Streams - `BufferedReader`, `BufferedWriter` & Try-With-Resources",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "In-Memory Character Stream Filtering Pipeline",
+    "interviewPatterns": [
+      "Strings"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "file-handling",
+      "bufferedreader",
+      "bufferedwriter",
+      "try-with-resources"
+    ],
+    "hints": [
+      "Use `try (BufferedReader r = new BufferedReader(new StringReader(raw)); BufferedWriter w = new BufferedWriter(new StringWriter()))`.",
+      "Trim first before checking `trimmed.isEmpty()` or `trimmed.startsWith(\"#\")`.",
+      "Use `trimmed.replaceAll(\"\\\\s+\", \" \")` to normalize internal spacing."
+    ],
+    "timeComplexity": "O(L)",
+    "spaceComplexity": "O(L)",
+    "approachSummary": "Wrap raw input text inside `BufferedReader(new StringReader(raw))` and emit output via `BufferedWriter(new StringWriter())` inside try-with-resources — exercising real Java character stream APIs without touching host disk.",
+    "statement": "Demonstrate Java **character stream handling** (`BufferedReader`, `BufferedWriter`, `StringReader`, `StringWriter`) inside **try-with-resources** — safe for sandboxed online judges with no host filesystem access.\n\nRead `n` raw text lines (simulating a `.txt`/`.cfg` file). Process each line through a `BufferedReader`:\n- Trim leading/trailing whitespace.\n- Skip blank lines (`EMPTY_SKIPPED`) and lines starting with `#` (`COMMENT_SKIPPED`).\n- Number surviving lines sequentially starting at `01` (`%02d: <trimmedLine>`), collapsing internal runs of whitespace to a single space.\n- Track total `LINES_KEPT`, `EMPTY_SKIPPED`, `COMMENT_SKIPPED`, and `WORDS_KEPT` (total whitespace-separated tokens across kept lines).\n\nFlush the formatted report through a `BufferedWriter` before printing.",
+    "constraintsText": "1 <= n <= 100; line length <= 200.",
+    "inputFormat": "Line 1: integer n.\nNext n lines: raw text lines.",
+    "outputFormat": "Kept numbered lines (`01: ...`), followed by:\n`STATS: KEPT=<k> EMPTY=<e> COMMENTS=<c> WORDS=<w>`",
+    "sampleInput": "5\n# config file\n   \nhost   localhost\n  # indented comment\nport 8080",
+    "sampleOutput": "01: host localhost\n02: port 8080\nSTATS: KEPT=2 EMPTY=1 COMMENTS=2 WORDS=4",
+    "sampleExplanations": [
+      "Blank lines and '#'-prefixed comments (even after leading spaces) are skipped, while internal multiple spaces collapse to single spaces.",
+      "BufferedReader/BufferedWriter inside try-with-resources guarantee automatic close() on exit."
+    ],
+    "explanation": "Using `StringReader`/`StringWriter` exercises the exact `java.io.Reader` and `java.io.Writer` hierarchy used with `FileReader`/`FileWriter`, keeping the judge 100% deterministic and sandbox-safe.",
+    "edgeCases": [
+      "Leading spaces before '#' still count as comments",
+      "All blank/comment lines -> KEPT=0 WORDS=0",
+      "Inline '#' inside a line is kept (only leading '#' is comment)",
+      "More than 9 kept lines format 10, 11 cleanly"
+    ],
+    "xpReward": 10,
+    "displayOrder": 86,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader stdin = new BufferedReader(new InputStreamReader(System.in));\n        String first = stdin.readLine();\n        if (first == null) return;\n        int n = Integer.parseInt(first.trim());\n        StringBuilder rawBuf = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            String ln = stdin.readLine();\n            rawBuf.append(ln == null ? \"\" : ln).append('\\n');\n        }\n\n        int kept = 0, empty = 0, comments = 0, words = 0;\n        StringWriter sw = new StringWriter();\n        try (BufferedReader reader = new BufferedReader(new StringReader(rawBuf.toString()));\n             BufferedWriter writer = new BufferedWriter(sw)) {\n            String line;\n            while ((line = reader.readLine()) != null) {\n                String trimmed = line.trim();\n                if (trimmed.isEmpty()) {\n                    empty++;\n                } else if (trimmed.startsWith(\"#\")) {\n                    comments++;\n                } else {\n                    String normalized = trimmed.replaceAll(\"\\s+\", \" \");\n                    kept++;\n                    words += normalized.split(\" \").length;\n                    writer.write(String.format(\"%02d: %s\", kept, normalized));\n                    writer.newLine();\n                }\n            }\n            writer.write(\"STATS: KEPT=\" + kept + \" EMPTY=\" + empty\n                    + \" COMMENTS=\" + comments + \" WORDS=\" + words);\n            writer.newLine();\n        }\n        System.out.print(sw.toString());\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader stdin = new BufferedReader(new InputStreamReader(System.in));\n        String first = stdin.readLine();\n        if (first == null) return;\n        int n = Integer.parseInt(first.trim());\n        StringBuilder rawBuf = new StringBuilder();\n        for (int i = 0; i < n; i++) {\n            String ln = stdin.readLine();\n            rawBuf.append(ln == null ? \"\" : ln).append('\\n');\n        }\n\n        int kept = 0, empty = 0, comments = 0, words = 0;\n        StringWriter sw = new StringWriter();\n        try (BufferedReader reader = new BufferedReader(new StringReader(rawBuf.toString()));\n             BufferedWriter writer = new BufferedWriter(sw)) {\n            String line;\n            while ((line = reader.readLine()) != null) {\n                String trimmed = line.trim();\n                if (trimmed.isEmpty()) {\n                    empty++;\n                } else if (trimmed.startsWith(\"#\")) {\n                    comments++;\n                } else {\n                    String normalized = trimmed.replaceAll(\"\\s+\", \" \");\n                    kept++;\n                    words += normalized.split(\" \").length;\n                    writer.write(String.format(\"%02d: %s\", kept, normalized));\n                    writer.newLine();\n                }\n            }\n            writer.write(\"STATS: KEPT=\" + kept + \" EMPTY=\" + empty\n                    + \" COMMENTS=\" + comments + \" WORDS=\" + words);\n            writer.newLine();\n        }\n        System.out.print(sw.toString());\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\n# config file\n   \nhost   localhost\n  # indented comment\nport 8080",
+        "expectedOutput": "01: host localhost\n02: port 8080\nSTATS: KEPT=2 EMPTY=1 COMMENTS=2 WORDS=4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n\n# only comments\n   # nothing kept",
+        "expectedOutput": "STATS: KEPT=0 EMPTY=1 COMMENTS=2 WORDS=0",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2\ncolor #ff6600\n  Java   21   OOP  ",
+        "expectedOutput": "01: color #ff6600\n02: Java 21 OOP\nSTATS: KEPT=2 EMPTY=0 COMMENTS=0 WORDS=5",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1\nsingle",
+        "expectedOutput": "01: single\nSTATS: KEPT=1 EMPTY=0 COMMENTS=0 WORDS=1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "11\nl1\nl2\nl3\nl4\nl5\nl6\nl7\nl8\nl9\nl10\n# end",
+        "expectedOutput": "01: l1\n02: l2\n03: l3\n04: l4\n05: l5\n06: l6\n07: l7\n08: l8\n09: l9\n10: l10\nSTATS: KEPT=10 EMPTY=0 COMMENTS=1 WORDS=10",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\n\t\t\n#a\n\tb\tc\td\n###",
+        "expectedOutput": "01: b\tc\td\nSTATS: KEPT=1 EMPTY=1 COMMENTS=2 WORDS=1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\nalpha   beta\n   gamma\n# delta",
+        "expectedOutput": "01: alpha beta\n02: gamma\nSTATS: KEPT=2 EMPTY=0 COMMENTS=1 WORDS=3",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "1\n   ",
+        "expectedOutput": "STATS: KEPT=0 EMPTY=1 COMMENTS=0 WORDS=0",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-02",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-arraylist-linkedhashset-roster",
+    "title": "`ArrayList` and `LinkedHashSet` Attendance Roster",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "unitNumber": 6,
+    "syllabusTopic": "Collections - `ArrayList` & `LinkedHashSet`",
+    "syllabusSubtopic": "Indexed List Log vs Insertion-Order Unique Set",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "Collections - `ArrayList` & `LinkedHashSet` - Indexed List Log vs Insertion-Order Unique Set",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Dual-Collection Attendance Auditing",
+    "interviewPatterns": [
+      "Hashing",
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "collections",
+      "arraylist",
+      "linkedhashset",
+      "iterator"
+    ],
+    "hints": [
+      "After removing one element from `log`, rebuild `LinkedHashSet<String> unique = new LinkedHashSet<>(log);` so first-arrival order reflects the remaining scans accurately.",
+      "Use `Iterator<String>` to safely remove the first matching element from `log` without `ConcurrentModificationException`.",
+      "Guard `GET idx` with `idx < 0 || idx >= log.size()`."
+    ],
+    "timeComplexity": "O(Q * n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Maintain raw arrivals inside an `ArrayList<String>` and unique first-arrival order inside a `LinkedHashSet<String>`, supporting removal, index lookup, replacement, and duplicate counts.",
+    "statement": "Build a class attendance system combining **`ArrayList<String>`** (ordered log allowing duplicates) and **`LinkedHashSet<String>`** (unique students preserving **first-arrival insertion order**).\n\nCommands:\n- `CHECK_IN <roll>`: appends to `log` and adds to `unique` (prints `FIRST_TIME <roll>` if newly added, else `REPEAT <roll>`).\n- `GET <idx>`: prints `log.get(idx)` or `OUT_OF_BOUNDS`.\n- `REMOVE <roll>`: removes the **first** occurrence from `log` using an **`Iterator`**, rebuilds `unique` only if `roll` no longer remains in `log` (wait — preserves remaining first-arrival order!). Prints `REMOVED` or `NOT_FOUND`.\n- `UNIQUE`: prints unique rolls in first-arrival order separated by spaces, or `EMPTY`.\n- `STATS`: prints `TOTAL_SCANS=<log.size()> UNIQUE=<unique.size()> DUPLICATES=<log.size()-unique.size()>`. ",
+    "constraintsText": "1 <= q <= 200; single-token roll numbers.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One output line per command.",
+    "sampleInput": "5\nCHECK_IN R1\nCHECK_IN R2\nCHECK_IN R1\nUNIQUE\nSTATS",
+    "sampleOutput": "FIRST_TIME R1\nFIRST_TIME R2\nREPEAT R1\nR1 R2\nTOTAL_SCANS=3 UNIQUE=2 DUPLICATES=1",
+    "sampleExplanations": [
+      "Checking in R1, R2, R1 logs 3 scans while LinkedHashSet keeps [R1, R2] in exact first-arrival order with DUPLICATES=1.",
+      "Removing the first R1 leaves the second R1 still in the log, so R1 stays unique!"
+    ],
+    "explanation": "`ArrayList` gives O(1) indexed access and keeps duplicates, while `LinkedHashSet` combines O(1) uniqueness checks with predictable insertion-order iteration.",
+    "edgeCases": [
+      "Removing one occurrence of a duplicated roll must keep the roll in unique!",
+      "Removing the last occurrence removes it from unique",
+      "GET negative or >= size -> OUT_OF_BOUNDS",
+      "Empty UNIQUE output"
+    ],
+    "xpReward": 10,
+    "displayOrder": 87,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        ArrayList<String> log = new ArrayList<>();\n        LinkedHashSet<String> unique = new LinkedHashSet<>();\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"CHECK_IN\" -> {\n                    String r = sc.next();\n                    log.add(r);\n                    boolean isNew = unique.add(r);\n                    sb.append(isNew ? \"FIRST_TIME \" : \"REPEAT \").append(r).append('\\n');\n                }\n                case \"GET\" -> {\n                    int idx = sc.nextInt();\n                    sb.append(idx >= 0 && idx < log.size() ? log.get(idx) : \"OUT_OF_BOUNDS\").append('\\n');\n                }\n                case \"REMOVE\" -> {\n                    String target = sc.next();\n                    boolean removed = false;\n                    Iterator<String> it = log.iterator();\n                    while (it.hasNext()) {\n                        if (it.next().equals(target)) {\n                            it.remove();\n                            removed = true;\n                            break;\n                        }\n                    }\n                    if (removed) {\n                        unique = new LinkedHashSet<>(log);\n                        sb.append(\"REMOVED\\n\");\n                    } else {\n                        sb.append(\"NOT_FOUND\\n\");\n                    }\n                }\n                case \"UNIQUE\" -> sb.append(unique.isEmpty() ? \"EMPTY\" : String.join(\" \", unique)).append('\\n');\n                case \"STATS\" -> sb.append(\"TOTAL_SCANS=\").append(log.size())\n                        .append(\" UNIQUE=\").append(unique.size())\n                        .append(\" DUPLICATES=\").append(log.size() - unique.size()).append('\\n');\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        ArrayList<String> log = new ArrayList<>();\n        LinkedHashSet<String> unique = new LinkedHashSet<>();\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"CHECK_IN\" -> {\n                    String r = sc.next();\n                    log.add(r);\n                    boolean isNew = unique.add(r);\n                    sb.append(isNew ? \"FIRST_TIME \" : \"REPEAT \").append(r).append('\\n');\n                }\n                case \"GET\" -> {\n                    int idx = sc.nextInt();\n                    sb.append(idx >= 0 && idx < log.size() ? log.get(idx) : \"OUT_OF_BOUNDS\").append('\\n');\n                }\n                case \"REMOVE\" -> {\n                    String target = sc.next();\n                    boolean removed = false;\n                    Iterator<String> it = log.iterator();\n                    while (it.hasNext()) {\n                        if (it.next().equals(target)) {\n                            it.remove();\n                            removed = true;\n                            break;\n                        }\n                    }\n                    if (removed) {\n                        unique = new LinkedHashSet<>(log);\n                        sb.append(\"REMOVED\\n\");\n                    } else {\n                        sb.append(\"NOT_FOUND\\n\");\n                    }\n                }\n                case \"UNIQUE\" -> sb.append(unique.isEmpty() ? \"EMPTY\" : String.join(\" \", unique)).append('\\n');\n                case \"STATS\" -> sb.append(\"TOTAL_SCANS=\").append(log.size())\n                        .append(\" UNIQUE=\").append(unique.size())\n                        .append(\" DUPLICATES=\").append(log.size() - unique.size()).append('\\n');\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nCHECK_IN R1\nCHECK_IN R2\nCHECK_IN R1\nUNIQUE\nSTATS",
+        "expectedOutput": "FIRST_TIME R1\nFIRST_TIME R2\nREPEAT R1\nR1 R2\nTOTAL_SCANS=3 UNIQUE=2 DUPLICATES=1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nCHECK_IN A\nCHECK_IN B\nCHECK_IN A\nREMOVE A\nUNIQUE",
+        "expectedOutput": "FIRST_TIME A\nFIRST_TIME B\nREPEAT A\nREMOVED\nB A",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nUNIQUE\nGET 0\nREMOVE Z\nSTATS",
+        "expectedOutput": "EMPTY\nOUT_OF_BOUNDS\nNOT_FOUND\nTOTAL_SCANS=0 UNIQUE=0 DUPLICATES=0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6\nCHECK_IN X\nCHECK_IN Y\nREMOVE X\nGET 0\nGET -1\nUNIQUE",
+        "expectedOutput": "FIRST_TIME X\nFIRST_TIME Y\nREMOVED\nY\nOUT_OF_BOUNDS\nY",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\nCHECK_IN S1\nCHECK_IN S1\nCHECK_IN S1\nREMOVE S1\nSTATS\nUNIQUE",
+        "expectedOutput": "FIRST_TIME S1\nREPEAT S1\nREPEAT S1\nREMOVED\nTOTAL_SCANS=2 UNIQUE=1 DUPLICATES=1\nS1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\nCHECK_IN C\nCHECK_IN A\nCHECK_IN B\nCHECK_IN A\nGET 3\nUNIQUE",
+        "expectedOutput": "FIRST_TIME C\nFIRST_TIME A\nFIRST_TIME B\nREPEAT A\nA\nC A B",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nCHECK_IN M\nREMOVE M\nREMOVE M\nUNIQUE\nSTATS",
+        "expectedOutput": "FIRST_TIME M\nREMOVED\nNOT_FOUND\nEMPTY\nTOTAL_SCANS=0 UNIQUE=0 DUPLICATES=0",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "7\nCHECK_IN P\nCHECK_IN Q\nCHECK_IN R\nREMOVE Q\nCHECK_IN Q\nUNIQUE\nSTATS",
+        "expectedOutput": "FIRST_TIME P\nFIRST_TIME Q\nFIRST_TIME R\nREMOVED\nFIRST_TIME Q\nP R Q\nTOTAL_SCANS=3 UNIQUE=3 DUPLICATES=0",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-03",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-jdbc-url-connection-lifecycle",
+    "title": "JDBC Connection URL Validator and Lifecycle Simulator",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 6,
+    "syllabusTopic": "JDBC - Database Connectivity",
+    "syllabusSubtopic": "`DriverManager`, JDBC URL Parsing & Reverse Close Order",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "JDBC - Database Connectivity - `DriverManager`, JDBC URL Parsing & Reverse Close Order",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Simulated In-Memory JDBC Resource Lifecycle",
+    "interviewPatterns": [
+      "Strings"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "jdbc",
+      "drivermanager",
+      "try-with-resources",
+      "simulated-db"
+    ],
+    "hints": [
+      "Check `url.startsWith(\"jdbc:\")` first before splitting vendor.",
+      "Split `dbAndParams` at `'?'` to ignore query parameters safely.",
+      "Handle `jdbc:h2:mem:<db>` separately before parsing `host:port/db`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Parse JDBC URLs (`jdbc:<vendor>://<host>:<port>/<db>` or `jdbc:h2:mem:<db>`) without any external database connection, map drivers (`mysql`, `postgresql`, `h2`), and trace try-with-resources LIFO closing (`ResultSet -> Statement -> Connection`).",
+    "statement": "*(Isolated in-memory JDBC simulation — **no external database connection required**.)*\n\nValidate JDBC connection URLs and trace resource lifecycle order:\n\n**1. `PARSE_URL <url>`**\n- Must start with `jdbc:`.\n- Supported formats:\n  - `jdbc:mysql://<host>:<port>/<db>` -> driver `com.mysql.cj.jdbc.Driver`\n  - `jdbc:postgresql://<host>:<port>/<db>` -> driver `org.postgresql.Driver`\n  - `jdbc:h2:mem:<db>` -> driver `org.h2.Driver`, host `IN_MEMORY`, port `0`\n- Validate non-empty host/db and numeric port in `1..65535` (strip optional `?query` suffix when extracting `<db>`).\n- Output `VALID DRIVER=<drv> HOST=<h> PORT=<p> DB=<db>` or `INVALID_URL:<REASON>` (`SCHEME`, `VENDOR`, `FORMAT`, `PORT`).\n\n**2. `LIFECYCLE <CONNECT|STMT|QUERY|FAIL_QUERY>`**\nTrace a single `try (Connection conn = ...; Statement stmt = ...; ResultSet rs = ...)` block:\n- `CONNECT`: opens `conn`, closes `[conn]` -> `OPEN:conn CLOSE:conn`\n- `STMT`: opens `conn, stmt`, closes `[stmt, conn]` -> `OPEN:conn->stmt CLOSE:stmt->conn`\n- `QUERY`: opens `conn, stmt, rs`, closes `[rs, stmt, conn]` -> `OPEN:conn->stmt->rs CLOSE:rs->stmt->conn`\n- `FAIL_QUERY`: opens `conn, stmt`, throws `SQLException(08S01)`, closes `[stmt, conn]` -> `OPEN:conn->stmt ERROR:SQLState=08S01 CLOSE:stmt->conn`",
+    "constraintsText": "1 <= q <= 100; URL contains no whitespace.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: `PARSE_URL <url>` or `LIFECYCLE <mode>`.",
+    "outputFormat": "q output lines.",
+    "sampleInput": "3\nPARSE_URL jdbc:mysql://localhost:3306/codearena?useSSL=false\nPARSE_URL jdbc:h2:mem:testdb\nLIFECYCLE QUERY",
+    "sampleOutput": "VALID DRIVER=com.mysql.cj.jdbc.Driver HOST=localhost PORT=3306 DB=codearena\nVALID DRIVER=org.h2.Driver HOST=IN_MEMORY PORT=0 DB=testdb\nOPEN:conn->stmt->rs CLOSE:rs->stmt->conn",
+    "sampleExplanations": [
+      "jdbc:mysql://localhost:3306/codearena?useSSL=false parses cleanly with driver com.mysql.cj.jdbc.Driver and DB=codearena.",
+      "Try-with-resources always closes JDBC resources in strict reverse (LIFO) declaration order: ResultSet -> Statement -> Connection, even when SQLException is thrown."
+    ],
+    "explanation": "Forgetting to close `ResultSet`, `Statement`, and `Connection` leaks database sockets and cursors. Declaring them inside try-with-resources guarantees deterministic LIFO cleanup without verbose nested `finally` blocks.",
+    "edgeCases": [
+      "Missing jdbc: prefix -> INVALID_URL:SCHEME",
+      "Unsupported vendor (e.g., oracle/sqlite) -> INVALID_URL:VENDOR",
+      "Port 0 or 70000 or non-numeric -> INVALID_URL:PORT",
+      "Optional ?params query string stripped cleanly from DB name",
+      "H2 in-memory URL format"
+    ],
+    "xpReward": 10,
+    "displayOrder": 88,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static String parseUrl(String url) {\n        if (!url.startsWith(\"jdbc:\")) return \"INVALID_URL:SCHEME\";\n        String rest = url.substring(5);\n        int firstColon = rest.indexOf(':');\n        if (firstColon <= 0) return \"INVALID_URL:FORMAT\";\n        String vendor = rest.substring(0, firstColon);\n        String tail = rest.substring(firstColon + 1);\n\n        if (vendor.equals(\"h2\")) {\n            if (!tail.startsWith(\"mem:\")) return \"INVALID_URL:FORMAT\";\n            String dbPart = tail.substring(4).split(\"\\\\?\", 2)[0];\n            if (dbPart.isEmpty()) return \"INVALID_URL:FORMAT\";\n            return \"VALID DRIVER=org.h2.Driver HOST=IN_MEMORY PORT=0 DB=\" + dbPart;\n        }\n        String driver = switch (vendor) {\n            case \"mysql\" -> \"com.mysql.cj.jdbc.Driver\";\n            case \"postgresql\" -> \"org.postgresql.Driver\";\n            default -> null;\n        };\n        if (driver == null) return \"INVALID_URL:VENDOR\";\n        if (!tail.startsWith(\"//\")) return \"INVALID_URL:FORMAT\";\n        String addr = tail.substring(2);\n        int slash = addr.indexOf('/');\n        if (slash <= 0) return \"INVALID_URL:FORMAT\";\n        String hostPort = addr.substring(0, slash);\n        String db = addr.substring(slash + 1).split(\"\\\\?\", 2)[0];\n        if (db.isEmpty()) return \"INVALID_URL:FORMAT\";\n        int colon = hostPort.lastIndexOf(':');\n        if (colon <= 0) return \"INVALID_URL:FORMAT\";\n        String host = hostPort.substring(0, colon);\n        String portStr = hostPort.substring(colon + 1);\n        if (host.isEmpty()) return \"INVALID_URL:FORMAT\";\n        int port;\n        try {\n            port = Integer.parseInt(portStr);\n        } catch (NumberFormatException ex) {\n            return \"INVALID_URL:PORT\";\n        }\n        if (port < 1 || port > 65535) return \"INVALID_URL:PORT\";\n        return \"VALID DRIVER=\" + driver + \" HOST=\" + host + \" PORT=\" + port + \" DB=\" + db;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            String arg = sc.next();\n            if (op.equals(\"PARSE_URL\")) {\n                sb.append(parseUrl(arg)).append('\\n');\n            } else {\n                String out = switch (arg) {\n                    case \"CONNECT\" -> \"OPEN:conn CLOSE:conn\";\n                    case \"STMT\" -> \"OPEN:conn->stmt CLOSE:stmt->conn\";\n                    case \"QUERY\" -> \"OPEN:conn->stmt->rs CLOSE:rs->stmt->conn\";\n                    case \"FAIL_QUERY\" -> \"OPEN:conn->stmt ERROR:SQLState=08S01 CLOSE:stmt->conn\";\n                    default -> \"INVALID_MODE\";\n                };\n                sb.append(out).append('\\n');\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static String parseUrl(String url) {\n        if (!url.startsWith(\"jdbc:\")) return \"INVALID_URL:SCHEME\";\n        String rest = url.substring(5);\n        int firstColon = rest.indexOf(':');\n        if (firstColon <= 0) return \"INVALID_URL:FORMAT\";\n        String vendor = rest.substring(0, firstColon);\n        String tail = rest.substring(firstColon + 1);\n\n        if (vendor.equals(\"h2\")) {\n            if (!tail.startsWith(\"mem:\")) return \"INVALID_URL:FORMAT\";\n            String dbPart = tail.substring(4).split(\"\\\\?\", 2)[0];\n            if (dbPart.isEmpty()) return \"INVALID_URL:FORMAT\";\n            return \"VALID DRIVER=org.h2.Driver HOST=IN_MEMORY PORT=0 DB=\" + dbPart;\n        }\n        String driver = switch (vendor) {\n            case \"mysql\" -> \"com.mysql.cj.jdbc.Driver\";\n            case \"postgresql\" -> \"org.postgresql.Driver\";\n            default -> null;\n        };\n        if (driver == null) return \"INVALID_URL:VENDOR\";\n        if (!tail.startsWith(\"//\")) return \"INVALID_URL:FORMAT\";\n        String addr = tail.substring(2);\n        int slash = addr.indexOf('/');\n        if (slash <= 0) return \"INVALID_URL:FORMAT\";\n        String hostPort = addr.substring(0, slash);\n        String db = addr.substring(slash + 1).split(\"\\\\?\", 2)[0];\n        if (db.isEmpty()) return \"INVALID_URL:FORMAT\";\n        int colon = hostPort.lastIndexOf(':');\n        if (colon <= 0) return \"INVALID_URL:FORMAT\";\n        String host = hostPort.substring(0, colon);\n        String portStr = hostPort.substring(colon + 1);\n        if (host.isEmpty()) return \"INVALID_URL:FORMAT\";\n        int port;\n        try {\n            port = Integer.parseInt(portStr);\n        } catch (NumberFormatException ex) {\n            return \"INVALID_URL:PORT\";\n        }\n        if (port < 1 || port > 65535) return \"INVALID_URL:PORT\";\n        return \"VALID DRIVER=\" + driver + \" HOST=\" + host + \" PORT=\" + port + \" DB=\" + db;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            String arg = sc.next();\n            if (op.equals(\"PARSE_URL\")) {\n                sb.append(parseUrl(arg)).append('\\n');\n            } else {\n                String out = switch (arg) {\n                    case \"CONNECT\" -> \"OPEN:conn CLOSE:conn\";\n                    case \"STMT\" -> \"OPEN:conn->stmt CLOSE:stmt->conn\";\n                    case \"QUERY\" -> \"OPEN:conn->stmt->rs CLOSE:rs->stmt->conn\";\n                    case \"FAIL_QUERY\" -> \"OPEN:conn->stmt ERROR:SQLState=08S01 CLOSE:stmt->conn\";\n                    default -> \"INVALID_MODE\";\n                };\n                sb.append(out).append('\\n');\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\nPARSE_URL jdbc:mysql://localhost:3306/codearena?useSSL=false\nPARSE_URL jdbc:h2:mem:testdb\nLIFECYCLE QUERY",
+        "expectedOutput": "VALID DRIVER=com.mysql.cj.jdbc.Driver HOST=localhost PORT=3306 DB=codearena\nVALID DRIVER=org.h2.Driver HOST=IN_MEMORY PORT=0 DB=testdb\nOPEN:conn->stmt->rs CLOSE:rs->stmt->conn",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\nPARSE_URL mysql://localhost:3306/db\nPARSE_URL jdbc:postgresql://db.local:99999/app\nLIFECYCLE FAIL_QUERY",
+        "expectedOutput": "INVALID_URL:SCHEME\nINVALID_URL:PORT\nOPEN:conn->stmt ERROR:SQLState=08S01 CLOSE:stmt->conn",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nPARSE_URL jdbc:oracle://host:1521/xe\nPARSE_URL jdbc:mysql://localhost/db\nPARSE_URL jdbc:mysql://localhost:0/db\nPARSE_URL jdbc:h2:mem:",
+        "expectedOutput": "INVALID_URL:VENDOR\nINVALID_URL:FORMAT\nINVALID_URL:PORT\nINVALID_URL:FORMAT",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nPARSE_URL jdbc:postgresql://127.0.0.1:5432/beu?sslmode=require\nLIFECYCLE CONNECT\nLIFECYCLE STMT",
+        "expectedOutput": "VALID DRIVER=org.postgresql.Driver HOST=127.0.0.1 PORT=5432 DB=beu\nOPEN:conn CLOSE:conn\nOPEN:conn->stmt CLOSE:stmt->conn",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\nPARSE_URL jdbc:mysql://:3306/db\nPARSE_URL jdbc:mysql://host:abc/db\nPARSE_URL jdbc:mysql://host:65535/a",
+        "expectedOutput": "INVALID_URL:FORMAT\nINVALID_URL:PORT\nVALID DRIVER=com.mysql.cj.jdbc.Driver HOST=host PORT=65535 DB=a",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\nPARSE_URL jdbc:h2:mem:lab?DB_CLOSE_DELAY=-1\nPARSE_URL jdbc:h2:file:x",
+        "expectedOutput": "VALID DRIVER=org.h2.Driver HOST=IN_MEMORY PORT=0 DB=lab\nINVALID_URL:FORMAT",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\nPARSE_URL jdbc:mysql://host:3306/\nPARSE_URL jdbc:mysql://host:3306/?a=1",
+        "expectedOutput": "INVALID_URL:FORMAT\nINVALID_URL:FORMAT",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\nPARSE_URL jdbc:\nLIFECYCLE QUERY",
+        "expectedOutput": "INVALID_URL:FORMAT\nOPEN:conn->stmt->rs CLOSE:rs->stmt->conn",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-04",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-binary-datastream-random-access",
+    "title": "Binary `DataStream` and `RandomAccessFile` Fixed-Record Codec",
+    "subjectSlug": "java",
+    "topicSlug": "data-types",
+    "unitNumber": 6,
+    "syllabusTopic": "File Handling - Binary I/O & `RandomAccessFile`",
+    "syllabusSubtopic": "`DataOutputStream`, `DataInputStream` & Byte-Offset Seeking",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "File Handling - Binary I/O & `RandomAccessFile` - `DataOutputStream`, `DataInputStream` & Byte-Offset Seeking",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "In-Memory 16-Byte Fixed-Record Binary File",
+    "interviewPatterns": [
+      "Bit Manipulation",
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "file-handling",
+      "randomaccessfile",
+      "binary-streams",
+      "dataoutputstream"
+    ],
+    "hints": [
+      "Write a helper using `ByteArrayOutputStream` + `DataOutputStream` to serialize `int`/`long` into big-endian bytes.",
+      "Use `System.arraycopy` to write the 4-byte `score` directly at `idx * 16 + 4`.",
+      "Track `int sizeBytes` and check `(idx + 1) * 16 > sizeBytes || idx < 0` for `EOF`."
+    ],
+    "timeComplexity": "O(Q * R)",
+    "spaceComplexity": "O(R)",
+    "approachSummary": "Encode records `(int id, int score, long timestamp)` in big-endian 16-byte layout using `DataOutputStream`/`DataInputStream` and support `seek(idx * 16)` in-place patching inside a byte buffer (zero host disk access!).",
+    "statement": "Simulate Java **binary I/O** (`DataOutputStream` / `DataInputStream`) and **`RandomAccessFile`** fixed-length record seeking inside a sandbox-safe in-memory byte array (`16` bytes per record, big-endian):\n- Bytes `0..3`: `int id`\n- Bytes `4..7`: `int score`\n- Bytes `8..15`: `long timestamp`\n\nCommands:\n- `APPEND id score timestamp`: appends a 16-byte record using `DataOutputStream`.\n- `SEEK_READ idx`: seeks to byte offset `idx * 16` and reads record via `DataInputStream` -> prints `OFFSET=<idx*16> ID=<id> SCORE=<s> TS=<ts>` (or `EOF`).\n- `PATCH_SCORE idx newScore`: seeks directly to byte offset `idx * 16 + 4` and overwrites ONLY the 4-byte `int score` in place! Prints `PATCHED` (or `EOF`).\n- `TRUNCATE count`: truncates buffer to `min(currentRecords, max(0, count)) * 16` bytes.\n- `CHECKSUM`: XOR-folds all bytes in the file buffer and prints `BYTES=<len> XOR=0x<XX>` (uppercase 2-digit hex).",
+    "constraintsText": "1 <= q <= 200; timestamps fit in signed 64-bit long.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "Outputs for `SEEK_READ`, `PATCH_SCORE`, and `CHECKSUM`.",
+    "sampleInput": "5\nAPPEND 101 80 1000\nAPPEND 102 70 2000\nPATCH_SCORE 1 95\nSEEK_READ 1\nSEEK_READ 2",
+    "sampleOutput": "PATCHED\nOFFSET=16 ID=102 SCORE=95 TS=2000\nEOF",
+    "sampleExplanations": [
+      "Record 0 sits at byte offset 0..15; Record 1 sits at 16..31. PATCH_SCORE 1 95 seeks directly to byte 20 and overwrites 4 bytes in place without rewriting Record 0.",
+      "Out-of-bounds indices print EOF."
+    ],
+    "explanation": "Fixed-length binary records enable O(1) random access (`offset = index * RECORD_SIZE`) without parsing earlier lines — the exact mechanism behind `RandomAccessFile` and database heap pages!",
+    "edgeCases": [
+      "Empty file CHECKSUM -> BYTES=0 XOR=0x00",
+      "SEEK_READ or PATCH_SCORE beyond EOF",
+      "Truncate shrinking record count",
+      "Big-endian byte layout verified by XOR checksum"
+    ],
+    "xpReward": 20,
+    "displayOrder": 89,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    static final int REC_SIZE = 16;\n\n    static byte[] intToBytes(int v) throws IOException {\n        ByteArrayOutputStream bos = new ByteArrayOutputStream(4);\n        try (DataOutputStream dos = new DataOutputStream(bos)) { dos.writeInt(v); }\n        return bos.toByteArray();\n    }\n\n    static byte[] recordToBytes(int id, int score, long ts) throws IOException {\n        ByteArrayOutputStream bos = new ByteArrayOutputStream(REC_SIZE);\n        try (DataOutputStream dos = new DataOutputStream(bos)) {\n            dos.writeInt(id);\n            dos.writeInt(score);\n            dos.writeLong(ts);\n        }\n        return bos.toByteArray();\n    }\n\n    public static void main(String[] args) throws Exception {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        byte[] file = new byte[0];\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"APPEND\" -> {\n                    byte[] rec = recordToBytes(sc.nextInt(), sc.nextInt(), sc.nextLong());\n                    byte[] next = Arrays.copyOf(file, file.length + REC_SIZE);\n                    System.arraycopy(rec, 0, next, file.length, REC_SIZE);\n                    file = next;\n                }\n                case \"SEEK_READ\" -> {\n                    int idx = sc.nextInt();\n                    int off = idx * REC_SIZE;\n                    if (idx < 0 || off + REC_SIZE > file.length) {\n                        sb.append(\"EOF\\n\");\n                    } else {\n                        try (DataInputStream dis = new DataInputStream(new ByteArrayInputStream(file, off, REC_SIZE))) {\n                            int id = dis.readInt();\n                            int score = dis.readInt();\n                            long ts = dis.readLong();\n                            sb.append(\"OFFSET=\").append(off).append(\" ID=\").append(id)\n                              .append(\" SCORE=\").append(score).append(\" TS=\").append(ts).append('\\n');\n                        }\n                    }\n                }\n                case \"PATCH_SCORE\" -> {\n                    int idx = sc.nextInt();\n                    int newScore = sc.nextInt();\n                    int off = idx * REC_SIZE;\n                    if (idx < 0 || off + REC_SIZE > file.length) {\n                        sb.append(\"EOF\\n\");\n                    } else {\n                        byte[] sbBytes = intToBytes(newScore);\n                        System.arraycopy(sbBytes, 0, file, off + 4, 4);\n                        sb.append(\"PATCHED\\n\");\n                    }\n                }\n                case \"TRUNCATE\" -> {\n                    int keep = Math.max(0, sc.nextInt());\n                    int newLen = Math.min(file.length, keep * REC_SIZE);\n                    file = Arrays.copyOf(file, newLen);\n                }\n                case \"CHECKSUM\" -> {\n                    int xor = 0;\n                    for (byte b : file) xor ^= (b & 0xFF);\n                    sb.append(String.format(Locale.ROOT, \"BYTES=%d XOR=0x%02X%n\", file.length, xor));\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    static final int REC_SIZE = 16;\n\n    static byte[] intToBytes(int v) throws IOException {\n        ByteArrayOutputStream bos = new ByteArrayOutputStream(4);\n        try (DataOutputStream dos = new DataOutputStream(bos)) { dos.writeInt(v); }\n        return bos.toByteArray();\n    }\n\n    static byte[] recordToBytes(int id, int score, long ts) throws IOException {\n        ByteArrayOutputStream bos = new ByteArrayOutputStream(REC_SIZE);\n        try (DataOutputStream dos = new DataOutputStream(bos)) {\n            dos.writeInt(id);\n            dos.writeInt(score);\n            dos.writeLong(ts);\n        }\n        return bos.toByteArray();\n    }\n\n    public static void main(String[] args) throws Exception {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        byte[] file = new byte[0];\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"APPEND\" -> {\n                    byte[] rec = recordToBytes(sc.nextInt(), sc.nextInt(), sc.nextLong());\n                    byte[] next = Arrays.copyOf(file, file.length + REC_SIZE);\n                    System.arraycopy(rec, 0, next, file.length, REC_SIZE);\n                    file = next;\n                }\n                case \"SEEK_READ\" -> {\n                    int idx = sc.nextInt();\n                    int off = idx * REC_SIZE;\n                    if (idx < 0 || off + REC_SIZE > file.length) {\n                        sb.append(\"EOF\\n\");\n                    } else {\n                        try (DataInputStream dis = new DataInputStream(new ByteArrayInputStream(file, off, REC_SIZE))) {\n                            int id = dis.readInt();\n                            int score = dis.readInt();\n                            long ts = dis.readLong();\n                            sb.append(\"OFFSET=\").append(off).append(\" ID=\").append(id)\n                              .append(\" SCORE=\").append(score).append(\" TS=\").append(ts).append('\\n');\n                        }\n                    }\n                }\n                case \"PATCH_SCORE\" -> {\n                    int idx = sc.nextInt();\n                    int newScore = sc.nextInt();\n                    int off = idx * REC_SIZE;\n                    if (idx < 0 || off + REC_SIZE > file.length) {\n                        sb.append(\"EOF\\n\");\n                    } else {\n                        byte[] sbBytes = intToBytes(newScore);\n                        System.arraycopy(sbBytes, 0, file, off + 4, 4);\n                        sb.append(\"PATCHED\\n\");\n                    }\n                }\n                case \"TRUNCATE\" -> {\n                    int keep = Math.max(0, sc.nextInt());\n                    int newLen = Math.min(file.length, keep * REC_SIZE);\n                    file = Arrays.copyOf(file, newLen);\n                }\n                case \"CHECKSUM\" -> {\n                    int xor = 0;\n                    for (byte b : file) xor ^= (b & 0xFF);\n                    sb.append(String.format(Locale.ROOT, \"BYTES=%d XOR=0x%02X%n\", file.length, xor));\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "5\nAPPEND 101 80 1000\nAPPEND 102 70 2000\nPATCH_SCORE 1 95\nSEEK_READ 1\nSEEK_READ 2",
+        "expectedOutput": "PATCHED\nOFFSET=16 ID=102 SCORE=95 TS=2000\nEOF",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nCHECKSUM\nAPPEND 1 1 0\nCHECKSUM\nTRUNCATE 0\nCHECKSUM",
+        "expectedOutput": "BYTES=0 XOR=0x00\nBYTES=16 XOR=0x00\nBYTES=0 XOR=0x00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nAPPEND 10 255 123456\nAPPEND 20 0 987654\nTRUNCATE 1\nSEEK_READ 1\nCHECKSUM",
+        "expectedOutput": "EOF\nBYTES=16 XOR=0x56",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nPATCH_SCORE 0 50\nSEEK_READ -1\nCHECKSUM",
+        "expectedOutput": "EOF\nEOF\nBYTES=0 XOR=0x00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nAPPEND 7 -15 42\nSEEK_READ 0\nPATCH_SCORE 0 100\nSEEK_READ 0\nCHECKSUM",
+        "expectedOutput": "OFFSET=0 ID=7 SCORE=-15 TS=42\nPATCHED\nOFFSET=0 ID=7 SCORE=100 TS=42\nBYTES=16 XOR=0x49",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nAPPEND 5 10 100000000000\nTRUNCATE 5\nSEEK_READ 0\nCHECKSUM",
+        "expectedOutput": "OFFSET=0 ID=5 SCORE=10 TS=100000000000\nBYTES=16 XOR=0xCE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "6\nAPPEND 1 50 1\nAPPEND 2 60 2\nAPPEND 3 70 3\nPATCH_SCORE 2 99\nTRUNCATE 2\nCHECKSUM",
+        "expectedOutput": "PATCHED\nBYTES=32 XOR=0x0E",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "5\nAPPEND 255 256 65535\nSEEK_READ 0\nPATCH_SCORE 0 -1\nSEEK_READ 0\nCHECKSUM",
+        "expectedOutput": "OFFSET=0 ID=255 SCORE=256 TS=65535\nPATCHED\nOFFSET=0 ID=255 SCORE=-1 TS=65535\nBYTES=16 XOR=0xFF",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-05",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-treeset-navigable-rank-lookup",
+    "title": "`TreeSet` Navigable Score Bands and Range Queries",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "unitNumber": 6,
+    "syllabusTopic": "Collections - `TreeSet` & `NavigableSet`",
+    "syllabusSubtopic": "`floor`, `ceiling`, `subSet`, `pollFirst` & `pollLast`",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "Collections - `TreeSet` & `NavigableSet` - `floor`, `ceiling`, `subSet`, `pollFirst` & `pollLast`",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "O(log n) Sorted Navigable Set Operations",
+    "interviewPatterns": [
+      "Trees & BST"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "collections",
+      "treeset",
+      "navigableset",
+      "range-query"
+    ],
+    "hints": [
+      "Guard `subSet(lo, true, hi, true)` with `if (lo > hi) { sb.append(\"NONE\\n\"); break; }` so `TreeSet` never throws `IllegalArgumentException`.",
+      "Remember `floor`/`ceiling` are inclusive (`<=`/`>=`), while `lower`/`higher` are strictly exclusive (`<`/`>`).",
+      "Use `pollFirst()` and `pollLast()` which return `null` when empty."
+    ],
+    "timeComplexity": "O(Q log n + output)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use `TreeSet<Integer>` directly for sorted uniqueness and `floor`, `ceiling`, `higher`, `lower`, inclusive `subSet(lo, true, hi, true)`, `pollFirst`, and `pollLast` queries.",
+    "statement": "Maintain distinct live exam scores inside a **`TreeSet<Integer>`** (implementing `NavigableSet<Integer>`) and process `q` queries:\n- `ADD x`: inserts `x` (prints `ADDED` or `DUPLICATE`)\n- `REMOVE x`: deletes `x` (prints `REMOVED` or `NOT_FOUND`)\n- `FLOOR x`: greatest score `<= x`, or `NONE`\n- `CEILING x`: smallest score `>= x`, or `NONE`\n- `HIGHER x`: strictly greater score `> x`, or `NONE`\n- `LOWER x`: strictly smaller score `< x`, or `NONE`\n- `RANGE lo hi`: inclusive scores in `[lo, hi]` space-separated ascending (or `NONE` if `lo > hi` or empty)\n- `POLL_MIN` / `POLL_MAX`: removes & prints smallest/largest score (or `EMPTY`)",
+    "constraintsText": "1 <= q <= 200; -10^6 <= x, lo, hi <= 10^6.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One output line per command.",
+    "sampleInput": "6\nADD 50\nADD 70\nADD 80\nFLOOR 75\nCEILING 75\nRANGE 50 75",
+    "sampleOutput": "ADDED\nADDED\nADDED\n70\n80\n50 70",
+    "sampleExplanations": [
+      "TreeSet keeps scores sorted automatically so floor(75)=70, ceiling(75)=80, and subSet(60,true,85,true) runs in O(log n + k).",
+      "POLL_MIN and POLL_MAX both return and remove boundary elements (printing EMPTY when set is empty)."
+    ],
+    "explanation": "`TreeSet` is backed by a Red-Black Tree (`TreeMap`), delivering O(log n) insertion, lookup, predecessor/successor, and sorted range views via `NavigableSet`.",
+    "edgeCases": [
+      "Duplicate ADD rejected",
+      "RANGE with lo > hi prints NONE (must not throw IllegalArgumentException!)",
+      "FLOOR/CEILING exact hit vs missing",
+      "POLL_MIN/POLL_MAX on empty set"
+    ],
+    "xpReward": 20,
+    "displayOrder": 90,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        TreeSet<Integer> set = new TreeSet<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\" -> sb.append(set.add(sc.nextInt()) ? \"ADDED\" : \"DUPLICATE\").append('\\n');\n                case \"REMOVE\" -> sb.append(set.remove(sc.nextInt()) ? \"REMOVED\" : \"NOT_FOUND\").append('\\n');\n                case \"FLOOR\" -> {\n                    Integer v = set.floor(sc.nextInt());\n                    sb.append(v == null ? \"NONE\" : v).append('\\n');\n                }\n                case \"CEILING\" -> {\n                    Integer v = set.ceiling(sc.nextInt());\n                    sb.append(v == null ? \"NONE\" : v).append('\\n');\n                }\n                case \"HIGHER\" -> {\n                    Integer v = set.higher(sc.nextInt());\n                    sb.append(v == null ? \"NONE\" : v).append('\\n');\n                }\n                case \"LOWER\" -> {\n                    Integer v = set.lower(sc.nextInt());\n                    sb.append(v == null ? \"NONE\" : v).append('\\n');\n                }\n                case \"RANGE\" -> {\n                    int lo = sc.nextInt(), hi = sc.nextInt();\n                    if (lo > hi) {\n                        sb.append(\"NONE\\n\");\n                    } else {\n                        NavigableSet<Integer> sub = set.subSet(lo, true, hi, true);\n                        if (sub.isEmpty()) sb.append(\"NONE\\n\");\n                        else {\n                            StringJoiner sj = new StringJoiner(\" \");\n                            for (int v : sub) sj.add(Integer.toString(v));\n                            sb.append(sj).append('\\n');\n                        }\n                    }\n                }\n                case \"POLL_MIN\" -> {\n                    Integer v = set.pollFirst();\n                    sb.append(v == null ? \"EMPTY\" : v).append('\\n');\n                }\n                case \"POLL_MAX\" -> {\n                    Integer v = set.pollLast();\n                    sb.append(v == null ? \"EMPTY\" : v).append('\\n');\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        TreeSet<Integer> set = new TreeSet<>();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\" -> sb.append(set.add(sc.nextInt()) ? \"ADDED\" : \"DUPLICATE\").append('\\n');\n                case \"REMOVE\" -> sb.append(set.remove(sc.nextInt()) ? \"REMOVED\" : \"NOT_FOUND\").append('\\n');\n                case \"FLOOR\" -> {\n                    Integer v = set.floor(sc.nextInt());\n                    sb.append(v == null ? \"NONE\" : v).append('\\n');\n                }\n                case \"CEILING\" -> {\n                    Integer v = set.ceiling(sc.nextInt());\n                    sb.append(v == null ? \"NONE\" : v).append('\\n');\n                }\n                case \"HIGHER\" -> {\n                    Integer v = set.higher(sc.nextInt());\n                    sb.append(v == null ? \"NONE\" : v).append('\\n');\n                }\n                case \"LOWER\" -> {\n                    Integer v = set.lower(sc.nextInt());\n                    sb.append(v == null ? \"NONE\" : v).append('\\n');\n                }\n                case \"RANGE\" -> {\n                    int lo = sc.nextInt(), hi = sc.nextInt();\n                    if (lo > hi) {\n                        sb.append(\"NONE\\n\");\n                    } else {\n                        NavigableSet<Integer> sub = set.subSet(lo, true, hi, true);\n                        if (sub.isEmpty()) sb.append(\"NONE\\n\");\n                        else {\n                            StringJoiner sj = new StringJoiner(\" \");\n                            for (int v : sub) sj.add(Integer.toString(v));\n                            sb.append(sj).append('\\n');\n                        }\n                    }\n                }\n                case \"POLL_MIN\" -> {\n                    Integer v = set.pollFirst();\n                    sb.append(v == null ? \"EMPTY\" : v).append('\\n');\n                }\n                case \"POLL_MAX\" -> {\n                    Integer v = set.pollLast();\n                    sb.append(v == null ? \"EMPTY\" : v).append('\\n');\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\nADD 50\nADD 70\nADD 80\nFLOOR 75\nCEILING 75\nRANGE 50 75",
+        "expectedOutput": "ADDED\nADDED\nADDED\n70\n80\n50 70",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nADD 40\nADD 40\nHIGHER 40\nPOLL_MIN\nPOLL_MAX",
+        "expectedOutput": "ADDED\nDUPLICATE\nNONE\n40\nEMPTY",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nRANGE 90 10\nFLOOR 5\nCEILING 5\nREMOVE 5",
+        "expectedOutput": "NONE\nNONE\nNONE\nNOT_FOUND",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6\nADD -10\nADD 0\nADD 10\nLOWER 0\nHIGHER 0\nRANGE -5 5",
+        "expectedOutput": "ADDED\nADDED\nADDED\n-10\n10\n0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "6\nADD 100\nADD 20\nADD 60\nPOLL_MAX\nFLOOR 60\nREMOVE 20",
+        "expectedOutput": "ADDED\nADDED\nADDED\n100\n60\nREMOVED",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5\nADD 1\nADD 2\nADD 3\nRANGE 4 10\nLOWER 1",
+        "expectedOutput": "ADDED\nADDED\nADDED\nNONE\nNONE",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "7\nADD 55\nADD 35\nADD 95\nADD 75\nRANGE 35 75\nPOLL_MIN\nPOLL_MAX",
+        "expectedOutput": "ADDED\nADDED\nADDED\nADDED\n35 55 75\n35\n95",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "4\nADD 10\nLOWER 10\nFLOOR 10\nCEILING 10",
+        "expectedOutput": "ADDED\nNONE\n10\n10",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-06",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-arraydeque-listiterator-playlist",
+    "title": "`ArrayDeque` Queue and `ListIterator` Bidirectional Cursor",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "unitNumber": 6,
+    "syllabusTopic": "Collections - `ArrayDeque` & `ListIterator`",
+    "syllabusSubtopic": "Urgent Double-Ended Queue + Bidirectional Traversal",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "Collections - `ArrayDeque` & `ListIterator` - Urgent Double-Ended Queue + Bidirectional Traversal",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Combined `ArrayDeque` & `LinkedList` Cursor Player",
+    "interviewPatterns": [
+      "Stacks & Queues",
+      "Linked Lists"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "collections",
+      "arraydeque",
+      "listiterator",
+      "linkedlist"
+    ],
+    "hints": [
+      "Obtain `ListIterator<String> it = playlist.listIterator(cur + 1);` for `INSERT_AFTER` and call `it.add(song)`.",
+      "Obtain `ListIterator<String> it = playlist.listIterator(cur); it.next(); it.remove();` for `REMOVE_CUR`.",
+      "Use `offerFirst`/`offerLast`/`pollFirst` on `ArrayDeque<String> urgent`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Combine an `ArrayDeque<String>` for `PLAY_NEXT` / `QUEUE_FRONT` / `QUEUE_BACK` urgent playback with a `LinkedList<String>` navigated via a 0-based current index / `ListIterator` supporting bidirectional `NEXT`, `PREV`, `INSERT_AFTER`, and `REMOVE_CUR`.",
+    "statement": "Build a music player combining **`ArrayDeque<String>`** (urgent up-next double-ended queue) and a **`LinkedList<String>`** playlist traversed bidirectionally with **`ListIterator`**!\n\nPlaylist starts empty with `cur = -1`. Commands:\n- `ADD <song>`: appends to end of playlist; if playlist was empty, sets `cur = 0`.\n- `QUEUE_FRONT <song>`: `urgent.offerFirst(song)` (plays next!)\n- `QUEUE_BACK <song>`: `urgent.offerLast(song)`\n- `PLAY_NEXT`: if `urgent` is non-empty, pops and plays `urgent.pollFirst()` -> `URGENT:<song>` (does **not** move playlist cursor!); else advances playlist cursor by +1 (clamped at `size-1`) and prints `LIST:<song>` (or `EMPTY`).\n- `PLAY_PREV`: moves playlist cursor backward by -1 (clamped at `0`) using `ListIterator` and prints `LIST:<song>` (or `EMPTY`).\n- `INSERT_AFTER <song>`: uses `ListIterator` to insert immediately after `cur` (or at 0 if empty).\n- `REMOVE_CUR`: removes the song at `cur` via `ListIterator.remove()`; if playlist becomes empty `cur = -1`, else clamp `cur` to `min(cur, size - 1)`. Prints `REMOVED:<song>` or `EMPTY`.\n- `SHOW`: prints `PLAYLIST:[a,b,...] CUR=<cur|-> URGENT:[x,y,...]`.",
+    "constraintsText": "1 <= q <= 200; single-token song names.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "Outputs for `PLAY_NEXT`, `PLAY_PREV`, `REMOVE_CUR`, and `SHOW`.",
+    "sampleInput": "7\nADD S1\nADD S2\nQUEUE_BACK U2\nQUEUE_FRONT U1\nPLAY_NEXT\nPLAY_NEXT\nPLAY_NEXT",
+    "sampleOutput": "URGENT:U1\nURGENT:U2\nLIST:S2",
+    "sampleExplanations": [
+      "QUEUE_FRONT inserts at the head of ArrayDeque, so PLAY_NEXT serves the urgent track without disturbing the playlist cursor!",
+      "INSERT_AFTER uses ListIterator.add() right after cur, and REMOVE_CUR clamps cur when deleting the final song."
+    ],
+    "explanation": "`ArrayDeque` provides O(1) double-ended insertion/removal with lower overhead than `LinkedList` or legacy `Stack`. Using `ListIterator` safely mutates the list during traversal without `ConcurrentModificationException`.",
+    "edgeCases": [
+      "PLAY_NEXT prefers urgent ArrayDeque over playlist",
+      "PLAY_PREV clamps at index 0",
+      "REMOVE_CUR on last remaining song resets CUR=-",
+      "INSERT_AFTER on empty playlist initializes CUR=0"
+    ],
+    "xpReward": 20,
+    "displayOrder": 91,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        LinkedList<String> list = new LinkedList<>();\n        ArrayDeque<String> urgent = new ArrayDeque<>();\n        int cur = -1;\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\" -> {\n                    list.add(sc.next());\n                    if (cur == -1) cur = 0;\n                }\n                case \"QUEUE_FRONT\" -> urgent.offerFirst(sc.next());\n                case \"QUEUE_BACK\" -> urgent.offerLast(sc.next());\n                case \"PLAY_NEXT\" -> {\n                    if (!urgent.isEmpty()) {\n                        sb.append(\"URGENT:\").append(urgent.pollFirst()).append('\\n');\n                    } else if (list.isEmpty()) {\n                        sb.append(\"EMPTY\\n\");\n                    } else {\n                        cur = Math.min(list.size() - 1, cur + 1);\n                        ListIterator<String> it = list.listIterator(cur);\n                        sb.append(\"LIST:\").append(it.next()).append('\\n');\n                    }\n                }\n                case \"PLAY_PREV\" -> {\n                    if (list.isEmpty()) {\n                        sb.append(\"EMPTY\\n\");\n                    } else {\n                        cur = Math.max(0, cur - 1);\n                        ListIterator<String> it = list.listIterator(cur + 1);\n                        sb.append(\"LIST:\").append(it.previous()).append('\\n');\n                    }\n                }\n                case \"INSERT_AFTER\" -> {\n                    String song = sc.next();\n                    if (list.isEmpty()) {\n                        list.add(song);\n                        cur = 0;\n                    } else {\n                        ListIterator<String> it = list.listIterator(cur + 1);\n                        it.add(song);\n                    }\n                }\n                case \"REMOVE_CUR\" -> {\n                    if (list.isEmpty()) {\n                        sb.append(\"EMPTY\\n\");\n                    } else {\n                        ListIterator<String> it = list.listIterator(cur);\n                        String removed = it.next();\n                        it.remove();\n                        if (list.isEmpty()) cur = -1;\n                        else if (cur >= list.size()) cur = list.size() - 1;\n                        sb.append(\"REMOVED:\").append(removed).append('\\n');\n                    }\n                }\n                case \"SHOW\" -> sb.append(\"PLAYLIST:[\").append(String.join(\",\", list))\n                        .append(\"] CUR=\").append(cur < 0 ? \"-\" : cur)\n                        .append(\" URGENT:[\").append(String.join(\",\", urgent)).append(\"]\\n\");\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        LinkedList<String> list = new LinkedList<>();\n        ArrayDeque<String> urgent = new ArrayDeque<>();\n        int cur = -1;\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ADD\" -> {\n                    list.add(sc.next());\n                    if (cur == -1) cur = 0;\n                }\n                case \"QUEUE_FRONT\" -> urgent.offerFirst(sc.next());\n                case \"QUEUE_BACK\" -> urgent.offerLast(sc.next());\n                case \"PLAY_NEXT\" -> {\n                    if (!urgent.isEmpty()) {\n                        sb.append(\"URGENT:\").append(urgent.pollFirst()).append('\\n');\n                    } else if (list.isEmpty()) {\n                        sb.append(\"EMPTY\\n\");\n                    } else {\n                        cur = Math.min(list.size() - 1, cur + 1);\n                        ListIterator<String> it = list.listIterator(cur);\n                        sb.append(\"LIST:\").append(it.next()).append('\\n');\n                    }\n                }\n                case \"PLAY_PREV\" -> {\n                    if (list.isEmpty()) {\n                        sb.append(\"EMPTY\\n\");\n                    } else {\n                        cur = Math.max(0, cur - 1);\n                        ListIterator<String> it = list.listIterator(cur + 1);\n                        sb.append(\"LIST:\").append(it.previous()).append('\\n');\n                    }\n                }\n                case \"INSERT_AFTER\" -> {\n                    String song = sc.next();\n                    if (list.isEmpty()) {\n                        list.add(song);\n                        cur = 0;\n                    } else {\n                        ListIterator<String> it = list.listIterator(cur + 1);\n                        it.add(song);\n                    }\n                }\n                case \"REMOVE_CUR\" -> {\n                    if (list.isEmpty()) {\n                        sb.append(\"EMPTY\\n\");\n                    } else {\n                        ListIterator<String> it = list.listIterator(cur);\n                        String removed = it.next();\n                        it.remove();\n                        if (list.isEmpty()) cur = -1;\n                        else if (cur >= list.size()) cur = list.size() - 1;\n                        sb.append(\"REMOVED:\").append(removed).append('\\n');\n                    }\n                }\n                case \"SHOW\" -> sb.append(\"PLAYLIST:[\").append(String.join(\",\", list))\n                        .append(\"] CUR=\").append(cur < 0 ? \"-\" : cur)\n                        .append(\" URGENT:[\").append(String.join(\",\", urgent)).append(\"]\\n\");\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "7\nADD S1\nADD S2\nQUEUE_BACK U2\nQUEUE_FRONT U1\nPLAY_NEXT\nPLAY_NEXT\nPLAY_NEXT",
+        "expectedOutput": "URGENT:U1\nURGENT:U2\nLIST:S2",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "6\nADD A\nINSERT_AFTER B\nADD C\nPLAY_NEXT\nREMOVE_CUR\nSHOW",
+        "expectedOutput": "LIST:B\nREMOVED:B\nPLAYLIST:[A,C] CUR=1 URGENT:[]",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nPLAY_NEXT\nPLAY_PREV\nREMOVE_CUR\nSHOW",
+        "expectedOutput": "EMPTY\nEMPTY\nEMPTY\nPLAYLIST:[] CUR=- URGENT:[]",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "6\nINSERT_AFTER Solo\nSHOW\nREMOVE_CUR\nSHOW\nQUEUE_FRONT X\nPLAY_NEXT",
+        "expectedOutput": "PLAYLIST:[Solo] CUR=0 URGENT:[]\nREMOVED:Solo\nPLAYLIST:[] CUR=- URGENT:[]\nURGENT:X",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "7\nADD S1\nADD S2\nADD S3\nPLAY_PREV\nPLAY_NEXT\nPLAY_NEXT\nPLAY_NEXT",
+        "expectedOutput": "LIST:S1\nLIST:S2\nLIST:S3\nLIST:S3",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\nADD A\nADD B\nPLAY_NEXT\nREMOVE_CUR\nPLAY_PREV\nSHOW",
+        "expectedOutput": "LIST:B\nREMOVED:B\nLIST:A\nPLAYLIST:[A] CUR=0 URGENT:[]",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "6\nQUEUE_FRONT A\nQUEUE_FRONT B\nQUEUE_BACK C\nPLAY_NEXT\nPLAY_NEXT\nPLAY_NEXT",
+        "expectedOutput": "URGENT:B\nURGENT:A\nURGENT:C",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "7\nADD X\nADD Y\nINSERT_AFTER M\nPLAY_NEXT\nINSERT_AFTER N\nSHOW\nREMOVE_CUR",
+        "expectedOutput": "LIST:M\nPLAYLIST:[X,M,N,Y] CUR=1 URGENT:[]\nREMOVED:M",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-07",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-jdbc-resultset-cursor-processor",
+    "title": "Simulated `ResultSet` Cursor and Null-Safe Row Mapper",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "unitNumber": 6,
+    "syllabusTopic": "JDBC - Querying & `ResultSet`",
+    "syllabusSubtopic": "Scrollable `ResultSet` Cursor & `wasNull()` Check",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "JDBC - Querying & `ResultSet` - Scrollable `ResultSet` Cursor & `wasNull()` Check",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Isolated In-Memory `ResultSet` Row Processor",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "jdbc",
+      "resultset",
+      "wasnull",
+      "cursor",
+      "simulated-db"
+    ],
+    "hints": [
+      "Store `Integer marks;` (`null` for SQL `NULL`). Inside `getIntMarks()`, set `lastWasNull = (row.marks == null); return lastWasNull ? 0 : row.marks;`.",
+      "Sort non-null values by `marks ASC/DESC`, always pushing `null` rows after non-null rows, then break ties by `id ASC`.",
+      "Use `beforeFirst = -1` and valid row indices `[0, rows.size() - 1]`."
+    ],
+    "timeComplexity": "O(N log N + Q)",
+    "spaceComplexity": "O(N)",
+    "approachSummary": "Load nullable student rows into a custom scrollable `SimResultSet` (`beforeFirst`, `next`, `previous`, `first`, `last`, `absolute`, `getInt`, `wasNull`), preserving SQL `NULL` semantics without any external DB!",
+    "statement": "*(Isolated in-memory JDBC simulation — **no external database connection required**.)*\n\nIn JDBC, calling `rs.getInt(\"marks\")` returns `0` when the SQL column is **`NULL`** — you **must** check `rs.wasNull()` to tell a real score of `0` apart from SQL `NULL`!\n\nLoad `n` rows `(id, name, dept, marksOrNULL)` into table `students`, then execute a query filter `FILTER <dept|ALL> <ASC|DESC>` sorting matching rows by `marks` (`NULL`s last!), tie-breaking by `id` ascending. Open a scrollable **`ResultSet`** positioned `beforeFirst` (index `-1`), and run `q` cursor commands:\n- `NEXT`, `PREV`, `FIRST`, `LAST`, `ABSOLUTE k` (1-based; invalid `k` -> cursor moves outside, prints `NO_ROW`), `BEFORE_FIRST` (silent reset)\n- `READ_CURRENT`: prints `ID=<id> NAME=<n> MARKS=<val|NULL> WAS_NULL=<true|false>` (or `NO_ROW`)\n- `AGGREGATE`: computes SQL-standard `COUNT_ROWS`, `COUNT_NON_NULL`, and `AVG` over non-null marks (`NULL` if none, 2 decimals `Locale.ROOT`).",
+    "constraintsText": "1 <= n <= 100; 1 <= q <= 200; marks in 0..100 or NULL.",
+    "inputFormat": "Line 1: n q.\nNext n lines: `<id> <name> <dept> <marks|NULL>`.\nNext line: `FILTER <dept|ALL> <ASC|DESC>`.\nNext q lines: cursor commands.",
+    "outputFormat": "One output line per command (except `BEFORE_FIRST`). Navigation commands print `ROW=<1-based>` or `NO_ROW`.",
+    "sampleInput": "3 6\n1 Asha CSE 0\n2 Ravi CSE NULL\n3 Neha ECE 90\nFILTER CSE DESC\nNEXT\nREAD_CURRENT\nNEXT\nREAD_CURRENT\nAGGREGATE\nNEXT",
+    "sampleOutput": "ROW=1\nID=1 NAME=Asha MARKS=0 WAS_NULL=false\nROW=2\nID=2 NAME=Ravi MARKS=NULL WAS_NULL=true\nCOUNT_ROWS=2 COUNT_NON_NULL=1 AVG=0.00\nNO_ROW",
+    "sampleExplanations": [
+      "In JDBC, marks=NULL still makes getInt() return 0, so checking wasNull() is mandatory to distinguish NULL from a real score of 0!",
+      "SQL AVG ignores NULL rows completely, while COUNT(*) counts every matching row."
+    ],
+    "explanation": "Mixing up `0` and SQL `NULL` silently corrupts averages and reports. Always inspect `rs.wasNull()` immediately after calling primitive getters (`getInt`, `getDouble`).",
+    "edgeCases": [
+      "Real 0 marks (WAS_NULL=false) vs NULL marks (WAS_NULL=true)",
+      "All NULL rows -> AGGREGATE prints AVG=NULL",
+      "Empty filter result -> all navigation returns NO_ROW",
+      "PREV from first row moves to beforeFirst (NO_ROW)"
+    ],
+    "xpReward": 20,
+    "displayOrder": 92,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    record StudentRow(int id, String name, String dept, Integer marks) {}\n\n    static class SimResultSet {\n        private final List<StudentRow> rows;\n        private int cursor = -1; // -1 = beforeFirst, size = afterLast\n        private boolean lastWasNull = false;\n\n        SimResultSet(List<StudentRow> rows) { this.rows = rows; }\n\n        void beforeFirst() { cursor = -1; }\n        boolean next() {\n            if (cursor < rows.size()) cursor++;\n            return isValid();\n        }\n        boolean previous() {\n            if (cursor >= 0) cursor--;\n            return isValid();\n        }\n        boolean first() {\n            cursor = rows.isEmpty() ? -1 : 0;\n            return isValid();\n        }\n        boolean last() {\n            cursor = rows.isEmpty() ? -1 : rows.size() - 1;\n            return isValid();\n        }\n        boolean absolute(int pos1) {\n            if (pos1 >= 1 && pos1 <= rows.size()) {\n                cursor = pos1 - 1;\n                return true;\n            }\n            cursor = pos1 <= 0 ? -1 : rows.size();\n            return false;\n        }\n        boolean isValid() { return cursor >= 0 && cursor < rows.size(); }\n        int getRow1() { return isValid() ? cursor + 1 : 0; }\n        int getId() { return rows.get(cursor).id; }\n        String getName() { return rows.get(cursor).name; }\n        int getMarksInt() {\n            Integer m = rows.get(cursor).marks;\n            lastWasNull = (m == null);\n            return lastWasNull ? 0 : m;\n        }\n        boolean wasNull() { return lastWasNull; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), q = sc.nextInt();\n        List<StudentRow> all = new ArrayList<>(n);\n        for (int i = 0; i < n; i++) {\n            int id = sc.nextInt();\n            String name = sc.next(), dept = sc.next(), mTok = sc.next();\n            Integer marks = mTok.equals(\"NULL\") ? null : Integer.parseInt(mTok);\n            all.add(new StudentRow(id, name, dept, marks));\n        }\n        sc.next(); // FILTER\n        String deptFilter = sc.next();\n        boolean desc = sc.next().equals(\"DESC\");\n\n        List<StudentRow> filtered = new ArrayList<>();\n        for (StudentRow r : all) {\n            if (deptFilter.equals(\"ALL\") || r.dept.equals(deptFilter)) filtered.add(r);\n        }\n        filtered.sort((a, b) -> {\n            if (a.marks == null && b.marks != null) return 1;\n            if (a.marks != null && b.marks == null) return -1;\n            if (a.marks != null && b.marks != null) {\n                int c = desc ? Integer.compare(b.marks, a.marks) : Integer.compare(a.marks, b.marks);\n                if (c != 0) return c;\n            }\n            return Integer.compare(a.id, b.id);\n        });\n\n        SimResultSet rs = new SimResultSet(filtered);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"BEFORE_FIRST\" -> rs.beforeFirst();\n                case \"NEXT\" -> sb.append(rs.next() ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"PREV\" -> sb.append(rs.previous() ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"FIRST\" -> sb.append(rs.first() ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"LAST\" -> sb.append(rs.last() ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"ABSOLUTE\" -> sb.append(rs.absolute(sc.nextInt()) ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"READ_CURRENT\" -> {\n                    if (!rs.isValid()) sb.append(\"NO_ROW\\n\");\n                    else {\n                        int val = rs.getMarksInt();\n                        boolean wn = rs.wasNull();\n                        sb.append(\"ID=\").append(rs.getId())\n                          .append(\" NAME=\").append(rs.getName())\n                          .append(\" MARKS=\").append(wn ? \"NULL\" : val)\n                          .append(\" WAS_NULL=\").append(wn).append('\\n');\n                    }\n                }\n                case \"AGGREGATE\" -> {\n                    int nonNull = 0;\n                    long sum = 0;\n                    for (StudentRow r : filtered) {\n                        if (r.marks != null) { nonNull++; sum += r.marks; }\n                    }\n                    String avgStr = nonNull == 0 ? \"NULL\"\n                            : String.format(Locale.ROOT, \"%.2f\", (double) sum / nonNull);\n                    sb.append(\"COUNT_ROWS=\").append(filtered.size())\n                      .append(\" COUNT_NON_NULL=\").append(nonNull)\n                      .append(\" AVG=\").append(avgStr).append('\\n');\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    record StudentRow(int id, String name, String dept, Integer marks) {}\n\n    static class SimResultSet {\n        private final List<StudentRow> rows;\n        private int cursor = -1; // -1 = beforeFirst, size = afterLast\n        private boolean lastWasNull = false;\n\n        SimResultSet(List<StudentRow> rows) { this.rows = rows; }\n\n        void beforeFirst() { cursor = -1; }\n        boolean next() {\n            if (cursor < rows.size()) cursor++;\n            return isValid();\n        }\n        boolean previous() {\n            if (cursor >= 0) cursor--;\n            return isValid();\n        }\n        boolean first() {\n            cursor = rows.isEmpty() ? -1 : 0;\n            return isValid();\n        }\n        boolean last() {\n            cursor = rows.isEmpty() ? -1 : rows.size() - 1;\n            return isValid();\n        }\n        boolean absolute(int pos1) {\n            if (pos1 >= 1 && pos1 <= rows.size()) {\n                cursor = pos1 - 1;\n                return true;\n            }\n            cursor = pos1 <= 0 ? -1 : rows.size();\n            return false;\n        }\n        boolean isValid() { return cursor >= 0 && cursor < rows.size(); }\n        int getRow1() { return isValid() ? cursor + 1 : 0; }\n        int getId() { return rows.get(cursor).id; }\n        String getName() { return rows.get(cursor).name; }\n        int getMarksInt() {\n            Integer m = rows.get(cursor).marks;\n            lastWasNull = (m == null);\n            return lastWasNull ? 0 : m;\n        }\n        boolean wasNull() { return lastWasNull; }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt(), q = sc.nextInt();\n        List<StudentRow> all = new ArrayList<>(n);\n        for (int i = 0; i < n; i++) {\n            int id = sc.nextInt();\n            String name = sc.next(), dept = sc.next(), mTok = sc.next();\n            Integer marks = mTok.equals(\"NULL\") ? null : Integer.parseInt(mTok);\n            all.add(new StudentRow(id, name, dept, marks));\n        }\n        sc.next(); // FILTER\n        String deptFilter = sc.next();\n        boolean desc = sc.next().equals(\"DESC\");\n\n        List<StudentRow> filtered = new ArrayList<>();\n        for (StudentRow r : all) {\n            if (deptFilter.equals(\"ALL\") || r.dept.equals(deptFilter)) filtered.add(r);\n        }\n        filtered.sort((a, b) -> {\n            if (a.marks == null && b.marks != null) return 1;\n            if (a.marks != null && b.marks == null) return -1;\n            if (a.marks != null && b.marks != null) {\n                int c = desc ? Integer.compare(b.marks, a.marks) : Integer.compare(a.marks, b.marks);\n                if (c != 0) return c;\n            }\n            return Integer.compare(a.id, b.id);\n        });\n\n        SimResultSet rs = new SimResultSet(filtered);\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"BEFORE_FIRST\" -> rs.beforeFirst();\n                case \"NEXT\" -> sb.append(rs.next() ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"PREV\" -> sb.append(rs.previous() ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"FIRST\" -> sb.append(rs.first() ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"LAST\" -> sb.append(rs.last() ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"ABSOLUTE\" -> sb.append(rs.absolute(sc.nextInt()) ? \"ROW=\" + rs.getRow1() : \"NO_ROW\").append('\\n');\n                case \"READ_CURRENT\" -> {\n                    if (!rs.isValid()) sb.append(\"NO_ROW\\n\");\n                    else {\n                        int val = rs.getMarksInt();\n                        boolean wn = rs.wasNull();\n                        sb.append(\"ID=\").append(rs.getId())\n                          .append(\" NAME=\").append(rs.getName())\n                          .append(\" MARKS=\").append(wn ? \"NULL\" : val)\n                          .append(\" WAS_NULL=\").append(wn).append('\\n');\n                    }\n                }\n                case \"AGGREGATE\" -> {\n                    int nonNull = 0;\n                    long sum = 0;\n                    for (StudentRow r : filtered) {\n                        if (r.marks != null) { nonNull++; sum += r.marks; }\n                    }\n                    String avgStr = nonNull == 0 ? \"NULL\"\n                            : String.format(Locale.ROOT, \"%.2f\", (double) sum / nonNull);\n                    sb.append(\"COUNT_ROWS=\").append(filtered.size())\n                      .append(\" COUNT_NON_NULL=\").append(nonNull)\n                      .append(\" AVG=\").append(avgStr).append('\\n');\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 6\n1 Asha CSE 0\n2 Ravi CSE NULL\n3 Neha ECE 90\nFILTER CSE DESC\nNEXT\nREAD_CURRENT\nNEXT\nREAD_CURRENT\nAGGREGATE\nNEXT",
+        "expectedOutput": "ROW=1\nID=1 NAME=Asha MARKS=0 WAS_NULL=false\nROW=2\nID=2 NAME=Ravi MARKS=NULL WAS_NULL=true\nCOUNT_ROWS=2 COUNT_NON_NULL=1 AVG=0.00\nNO_ROW",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 5\n1 A CSE 80\n2 B CSE 90\n3 C CSE 70\nFILTER CSE ASC\nLAST\nREAD_CURRENT\nPREV\nREAD_CURRENT\nABSOLUTE 9",
+        "expectedOutput": "ROW=3\nID=2 NAME=B MARKS=90 WAS_NULL=false\nROW=2\nID=1 NAME=A MARKS=80 WAS_NULL=false\nNO_ROW",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "2 3\n1 A CSE NULL\n2 B CSE NULL\nFILTER CSE ASC\nAGGREGATE\nFIRST\nREAD_CURRENT",
+        "expectedOutput": "COUNT_ROWS=2 COUNT_NON_NULL=0 AVG=NULL\nROW=1\nID=1 NAME=A MARKS=NULL WAS_NULL=true",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "2 4\n1 A ECE 50\n2 B ECE 60\nFILTER ME DESC\nNEXT\nFIRST\nLAST\nAGGREGATE",
+        "expectedOutput": "NO_ROW\nNO_ROW\nNO_ROW\nCOUNT_ROWS=0 COUNT_NON_NULL=0 AVG=NULL",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4 6\n10 Z ALL 75\n5 A ALL 75\n2 M ALL NULL\n1 B ALL 100\nFILTER ALL DESC\nABSOLUTE 2\nREAD_CURRENT\nNEXT\nREAD_CURRENT\nLAST\nREAD_CURRENT",
+        "expectedOutput": "ROW=2\nID=5 NAME=A MARKS=75 WAS_NULL=false\nROW=3\nID=10 NAME=Z MARKS=75 WAS_NULL=false\nROW=4\nID=2 NAME=M MARKS=NULL WAS_NULL=true",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 4\n1 X CSE 40\n2 Y CSE 60\nFILTER ALL ASC\nNEXT\nPREV\nREAD_CURRENT\nBEFORE_FIRST",
+        "expectedOutput": "ROW=1\nNO_ROW\nNO_ROW",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 5\n1 P IT 99\n2 Q IT 88\n3 R IT 77\nFILTER IT DESC\nABSOLUTE 0\nABSOLUTE 4\nABSOLUTE 2\nREAD_CURRENT\nAGGREGATE",
+        "expectedOutput": "NO_ROW\nNO_ROW\nROW=2\nID=2 NAME=Q MARKS=88 WAS_NULL=false\nCOUNT_ROWS=3 COUNT_NON_NULL=3 AVG=88.00",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3 3\n1 A CSE 0\n2 B CSE 100\n3 C CSE NULL\nFILTER ALL ASC\nFIRST\nREAD_CURRENT\nAGGREGATE",
+        "expectedOutput": "ROW=1\nID=1 NAME=A MARKS=0 WAS_NULL=false\nCOUNT_ROWS=3 COUNT_NON_NULL=2 AVG=50.00",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-08",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-jdbc-prepared-statement-updater",
+    "title": "Simulated `PreparedStatement` CRUD and Injection Guard",
+    "subjectSlug": "java",
+    "topicSlug": "exception-handling",
+    "unitNumber": 6,
+    "syllabusTopic": "JDBC - `PreparedStatement` & Updates",
+    "syllabusSubtopic": "Parameter Binding, `executeUpdate()`, Transactions & SQLi Defense",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "JDBC - `PreparedStatement` & Updates - Parameter Binding, `executeUpdate()`, Transactions & SQLi Defense",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "In-Memory Transactional `PreparedStatement` Engine",
+    "interviewPatterns": [
+      "Hashing"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "jdbc",
+      "preparedstatement",
+      "sql-injection",
+      "transactions",
+      "simulated-db"
+    ],
+    "hints": [
+      "Keep two maps: `TreeMap<Integer, Emp> working` and `TreeMap<Integer, Emp> committed` (deep-copy records on commit/rollback!).",
+      "Use `line.split(\" \", 2)` for `FIND_BY_NAME` and `CHECK_UNSAFE` so spaces in `' OR '1'='1` stay intact.",
+      "Remember `DELETE_BELOW` should remove entries safely using `Iterator.remove()`."
+    ],
+    "timeComplexity": "O(Q * N)",
+    "spaceComplexity": "O(N)",
+    "approachSummary": "Operate on a `TreeMap<Integer, Record>` paired with a commit snapshot map so `COMMIT` publishes pending changes and `ROLLBACK` restores them atomically; treat every bound parameter strictly as literal data to block SQL injection payloads.",
+    "statement": "*(Isolated in-memory JDBC simulation — **no external database connection required**.)*\n\nDemonstrate why **`PreparedStatement`** is mandatory over string-concatenated `Statement` queries:\nTable `employees(id INT PK, name VARCHAR, dept VARCHAR, salary INT)` starts empty with **`autoCommit = false`** (every mutation modifies the working buffer until `COMMIT` or `ROLLBACK`!).\n\nCommands:\n- `INSERT id name dept salary`: parameterized insert (`UPDATED=1` or `ERR_DUPLICATE_PK`).\n- `UPDATE_DEPT_BONUS dept bonus`: adds `bonus` to every row whose `dept` matches literally (`UPDATED=<affectedRows>`).\n- `DELETE_BELOW threshold`: deletes rows with `salary < threshold` (`UPDATED=<affectedRows>`).\n- `FIND_BY_NAME rawName`: parameterized exact literal lookup (even if `rawName` contains `' OR '1'='1`!!). Always treats input purely as text -> prints matching row or `ROWS=0`.\n- `CHECK_UNSAFE rawInput`: detects naive SQLi signatures (`'`, `--`, `;`, `/*`, or case-insensitive ` OR `) and prints `BLOCKED_SQLI` or `SAFE_LITERAL`.\n- `COMMIT`: commits current working state to snapshot (`COMMITTED ROWS=<cnt>`).\n- `ROLLBACK`: discards uncommitted edits, restoring last committed snapshot (`ROLLED_BACK ROWS=<cnt>`).\n- `DUMP`: prints all rows sorted by `id` ascending (`<id> <name> <dept> <salary>`) or `EMPTY`.",
+    "constraintsText": "1 <= q <= 200; for `FIND_BY_NAME` and `CHECK_UNSAFE`, the argument may contain spaces.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "Status lines for each command.",
+    "sampleInput": "6\nINSERT 1 Asha CSE 50000\nCOMMIT\nINSERT 2 Ravi ECE 40000\nDELETE_BELOW 45000\nROLLBACK\nDUMP",
+    "sampleOutput": "UPDATED=1\nCOMMITTED ROWS=1\nUPDATED=1\nUPDATED=1\nROLLED_BACK ROWS=1\n1 Asha CSE 50000",
+    "sampleExplanations": [
+      "In PreparedStatement, passing \"' OR '1'='1\" searches literally for an employee named \"' OR '1'='1\" -> ROWS=0, preventing data exfiltration!",
+      "ROLLBACK reverts uncommitted INSERT/UPDATE/DELETE operations cleanly back to the previous COMMIT snapshot."
+    ],
+    "explanation": "String concatenation mixes SQL code and user data, allowing attackers to break out of quotes. `PreparedStatement` binds parameters separately as typed literals and returns exact affected-row counts from `executeUpdate()`.",
+    "edgeCases": [
+      "SQLi payload treated as literal text in FIND_BY_NAME",
+      "Duplicate primary key rejected",
+      "ROLLBACK with zero prior commits restores empty table",
+      "UPDATE_DEPT_BONUS returning UPDATED=0 when dept missing"
+    ],
+    "xpReward": 20,
+    "displayOrder": 93,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    record Emp(int id, String name, String dept, int salary) {}\n\n    static TreeMap<Integer, Emp> copyMap(TreeMap<Integer, Emp> src) {\n        return new TreeMap<>(src);\n    }\n\n    static boolean looksLikeSqli(String raw) {\n        String up = raw.toUpperCase(Locale.ROOT);\n        return raw.contains(\"'\") || raw.contains(\";\") || raw.contains(\"--\")\n                || raw.contains(\"/*\") || up.contains(\" OR \");\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int q = Integer.parseInt(first.trim());\n        TreeMap<Integer, Emp> working = new TreeMap<>();\n        TreeMap<Integer, Emp> committed = new TreeMap<>();\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String line = br.readLine();\n            if (line == null) continue;\n            String[] two = line.split(\" \", 2);\n            String op = two[0];\n            String rest = two.length > 1 ? two[1] : \"\";\n            switch (op) {\n                case \"INSERT\" -> {\n                    String[] p = rest.trim().split(\"\\s+\");\n                    int id = Integer.parseInt(p[0]);\n                    if (working.containsKey(id)) sb.append(\"ERR_DUPLICATE_PK\\n\");\n                    else {\n                        working.put(id, new Emp(id, p[1], p[2], Integer.parseInt(p[3])));\n                        sb.append(\"UPDATED=1\\n\");\n                    }\n                }\n                case \"UPDATE_DEPT_BONUS\" -> {\n                    String[] p = rest.trim().split(\"\\s+\");\n                    String dept = p[0];\n                    int bonus = Integer.parseInt(p[1]);\n                    int cnt = 0;\n                    for (var e : new ArrayList<>(working.entrySet())) {\n                        Emp emp = e.getValue();\n                        if (emp.dept.equals(dept)) {\n                            working.put(e.getKey(), new Emp(emp.id, emp.name, emp.dept, emp.salary + bonus));\n                            cnt++;\n                        }\n                    }\n                    sb.append(\"UPDATED=\").append(cnt).append('\\n');\n                }\n                case \"DELETE_BELOW\" -> {\n                    int thr = Integer.parseInt(rest.trim());\n                    int cnt = 0;\n                    Iterator<Emp> it = working.values().iterator();\n                    while (it.hasNext()) {\n                        if (it.next().salary < thr) { it.remove(); cnt++; }\n                    }\n                    sb.append(\"UPDATED=\").append(cnt).append('\\n');\n                }\n                case \"FIND_BY_NAME\" -> {\n                    List<String> hits = new ArrayList<>();\n                    for (Emp emp : working.values()) {\n                        if (emp.name.equals(rest)) hits.add(emp.id + \":\" + emp.name + \":\" + emp.salary);\n                    }\n                    sb.append(hits.isEmpty() ? \"ROWS=0\" : String.join(\" \", hits)).append('\\n');\n                }\n                case \"CHECK_UNSAFE\" -> sb.append(looksLikeSqli(rest) ? \"BLOCKED_SQLI\" : \"SAFE_LITERAL\").append('\\n');\n                case \"COMMIT\" -> {\n                    committed = copyMap(working);\n                    sb.append(\"COMMITTED ROWS=\").append(committed.size()).append('\\n');\n                }\n                case \"ROLLBACK\" -> {\n                    working = copyMap(committed);\n                    sb.append(\"ROLLED_BACK ROWS=\").append(working.size()).append('\\n');\n                }\n                case \"DUMP\" -> {\n                    if (working.isEmpty()) sb.append(\"EMPTY\\n\");\n                    else {\n                        for (Emp emp : working.values()) {\n                            sb.append(emp.id).append(' ').append(emp.name).append(' ')\n                              .append(emp.dept).append(' ').append(emp.salary).append('\\n');\n                        }\n                    }\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    record Emp(int id, String name, String dept, int salary) {}\n\n    static TreeMap<Integer, Emp> copyMap(TreeMap<Integer, Emp> src) {\n        return new TreeMap<>(src);\n    }\n\n    static boolean looksLikeSqli(String raw) {\n        String up = raw.toUpperCase(Locale.ROOT);\n        return raw.contains(\"'\") || raw.contains(\";\") || raw.contains(\"--\")\n                || raw.contains(\"/*\") || up.contains(\" OR \");\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int q = Integer.parseInt(first.trim());\n        TreeMap<Integer, Emp> working = new TreeMap<>();\n        TreeMap<Integer, Emp> committed = new TreeMap<>();\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String line = br.readLine();\n            if (line == null) continue;\n            String[] two = line.split(\" \", 2);\n            String op = two[0];\n            String rest = two.length > 1 ? two[1] : \"\";\n            switch (op) {\n                case \"INSERT\" -> {\n                    String[] p = rest.trim().split(\"\\s+\");\n                    int id = Integer.parseInt(p[0]);\n                    if (working.containsKey(id)) sb.append(\"ERR_DUPLICATE_PK\\n\");\n                    else {\n                        working.put(id, new Emp(id, p[1], p[2], Integer.parseInt(p[3])));\n                        sb.append(\"UPDATED=1\\n\");\n                    }\n                }\n                case \"UPDATE_DEPT_BONUS\" -> {\n                    String[] p = rest.trim().split(\"\\s+\");\n                    String dept = p[0];\n                    int bonus = Integer.parseInt(p[1]);\n                    int cnt = 0;\n                    for (var e : new ArrayList<>(working.entrySet())) {\n                        Emp emp = e.getValue();\n                        if (emp.dept.equals(dept)) {\n                            working.put(e.getKey(), new Emp(emp.id, emp.name, emp.dept, emp.salary + bonus));\n                            cnt++;\n                        }\n                    }\n                    sb.append(\"UPDATED=\").append(cnt).append('\\n');\n                }\n                case \"DELETE_BELOW\" -> {\n                    int thr = Integer.parseInt(rest.trim());\n                    int cnt = 0;\n                    Iterator<Emp> it = working.values().iterator();\n                    while (it.hasNext()) {\n                        if (it.next().salary < thr) { it.remove(); cnt++; }\n                    }\n                    sb.append(\"UPDATED=\").append(cnt).append('\\n');\n                }\n                case \"FIND_BY_NAME\" -> {\n                    List<String> hits = new ArrayList<>();\n                    for (Emp emp : working.values()) {\n                        if (emp.name.equals(rest)) hits.add(emp.id + \":\" + emp.name + \":\" + emp.salary);\n                    }\n                    sb.append(hits.isEmpty() ? \"ROWS=0\" : String.join(\" \", hits)).append('\\n');\n                }\n                case \"CHECK_UNSAFE\" -> sb.append(looksLikeSqli(rest) ? \"BLOCKED_SQLI\" : \"SAFE_LITERAL\").append('\\n');\n                case \"COMMIT\" -> {\n                    committed = copyMap(working);\n                    sb.append(\"COMMITTED ROWS=\").append(committed.size()).append('\\n');\n                }\n                case \"ROLLBACK\" -> {\n                    working = copyMap(committed);\n                    sb.append(\"ROLLED_BACK ROWS=\").append(working.size()).append('\\n');\n                }\n                case \"DUMP\" -> {\n                    if (working.isEmpty()) sb.append(\"EMPTY\\n\");\n                    else {\n                        for (Emp emp : working.values()) {\n                            sb.append(emp.id).append(' ').append(emp.name).append(' ')\n                              .append(emp.dept).append(' ').append(emp.salary).append('\\n');\n                        }\n                    }\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "6\nINSERT 1 Asha CSE 50000\nCOMMIT\nINSERT 2 Ravi ECE 40000\nDELETE_BELOW 45000\nROLLBACK\nDUMP",
+        "expectedOutput": "UPDATED=1\nCOMMITTED ROWS=1\nUPDATED=1\nUPDATED=1\nROLLED_BACK ROWS=1\n1 Asha CSE 50000",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "4\nINSERT 10 Neha IT 60000\nFIND_BY_NAME ' OR '1'='1\nCHECK_UNSAFE ' OR '1'='1\nCHECK_UNSAFE Neha",
+        "expectedOutput": "UPDATED=1\nROWS=0\nBLOCKED_SQLI\nSAFE_LITERAL",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "5\nINSERT 1 A CSE 50000\nINSERT 1 B CSE 60000\nUPDATE_DEPT_BONUS CSE 5000\nUPDATE_DEPT_BONUS ME 1000\nDUMP",
+        "expectedOutput": "UPDATED=1\nERR_DUPLICATE_PK\nUPDATED=1\nUPDATED=0\n1 A CSE 55000",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\nINSERT 1 X A 100\nROLLBACK\nDUMP",
+        "expectedOutput": "UPDATED=1\nROLLED_BACK ROWS=0\nEMPTY",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nCHECK_UNSAFE admin;--\nCHECK_UNSAFE x /* drop */\nCHECK_UNSAFE alice or 1=1\nCHECK_UNSAFE Order123\nDUMP",
+        "expectedOutput": "BLOCKED_SQLI\nBLOCKED_SQLI\nBLOCKED_SQLI\nSAFE_LITERAL\nEMPTY",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "6\nINSERT 2 B CSE 30000\nINSERT 1 A CSE 40000\nCOMMIT\nUPDATE_DEPT_BONUS CSE -10000\nDELETE_BELOW 25000\nDUMP",
+        "expectedOutput": "UPDATED=1\nUPDATED=1\nCOMMITTED ROWS=2\nUPDATED=2\nUPDATED=1\n1 A CSE 30000",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5\nINSERT 5 Maya CSE 70000\nFIND_BY_NAME Maya\nCOMMIT\nDELETE_BELOW 80000\nROLLBACK",
+        "expectedOutput": "UPDATED=1\n5:Maya:70000\nCOMMITTED ROWS=1\nUPDATED=1\nROLLED_BACK ROWS=1",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "4\nINSERT 1 A D 100\nINSERT 2 B D 200\nDELETE_BELOW 200\nDUMP",
+        "expectedOutput": "UPDATED=1\nUPDATED=1\nUPDATED=1\n2 B D 200",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-09",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-virtual-file-tree-merge-sort",
+    "title": "Virtual `File` Directory Tree and Sorted CSV Stream Merge",
+    "subjectSlug": "java",
+    "topicSlug": "data-types",
+    "unitNumber": 6,
+    "syllabusTopic": "File Handling - `File` Class & Stream Merge",
+    "syllabusSubtopic": "Directory Tree Traversal & Fault-Tolerant 2-Way CSV Merge",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "File Handling - `File` Class & Stream Merge - Directory Tree Traversal & Fault-Tolerant 2-Way CSV Merge",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "In-Memory `File` Tree & Streaming External Merge",
+    "interviewPatterns": [
+      "Two Pointers",
+      "Strings",
+      "Trees & BST"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "file-handling",
+      "file-class",
+      "csv-merge",
+      "external-sort",
+      "two-pointers"
+    ],
+    "hints": [
+      "Always check directory membership with `(dir.equals(\"/\") ? path.startsWith(\"/\") : path.equals(dir) || path.startsWith(dir + \"/\"))` so `/app` never accidentally matches `/apple`!",
+      "Parse each CSV file into a stream pointer, skipping malformed rows on-the-fly before comparing `idA` vs `idB`.",
+      "When `idA == idB`, emit B's row and advance both pointers."
+    ],
+    "timeComplexity": "O(Q + M1 + M2)",
+    "spaceComplexity": "O(M1 + M2 + F)",
+    "approachSummary": "Model `java.io.File` semantics (dirs, files, sizes, recursive deletion, recursive `du` & extension search) inside a `TreeMap`-backed virtual filesystem, plus a two-pointer streaming merge of sorted `id,value` CSV files quarantining malformed rows.",
+    "statement": "Simulate Java's **`java.io.File`** directory operations together with **two-way external merge sort** of sorted CSV streams — strictly in memory so no host disk is touched.\n\nVirtual paths use forward slashes (`/docs/notes.txt`; root is `/`). Commands:\n- `MKDIR <path>`: creates directory and missing parents (`mkdirs` semantics).\n- `WRITE <path> <content>`: creates missing parent dirs and stores `<content>` (replaces existing file).\n- `SIZE <path>`: prints exact byte length for a file, OR recursive total byte size of all nested files for a directory (or `NOT_FOUND`).\n- `FIND_EXT <dir> <ext>`: lists all file paths under `<dir>` ending with `<ext>` (sorted lexicographically, space-separated), or `NONE`.\n- `DELETE <path>`: deletes file or directory recursively (`DELETED=<countRemoved>`) or `NOT_FOUND`.\n- `MERGE_CSV <fileA> <fileB> <outFile>`: performs a streaming **two-way merge** of two CSV files whose valid rows are `<intId>,<value>` sorted by `intId` ascending (pipe `|` separates lines in input `WRITE`!). Malformed rows (not 2 fields or non-integer ID or empty value) are skipped and counted as `BAD`. On duplicate `intId` across A and B, **B wins** (right-side latest update). Stores merged CSV joined with `|` into `<outFile>` and prints `MERGED=<kept> BAD=<bad>`.",
+    "constraintsText": "1 <= q <= 100; absolute paths starting with `/`; no spaces inside file content (`|` denotes newline inside CSV files).",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "Outputs for `SIZE`, `FIND_EXT`, `DELETE`, `MERGE_CSV`, plus `CAT <path>` (prints stored content or `NOT_FOUND`).",
+    "sampleInput": "4\nWRITE /data/a.csv 1,old|badrow|2,old2|5,five\nWRITE /data/b.csv 2,new2|3,three|x,bad\nMERGE_CSV /data/a.csv /data/b.csv /data/out.csv\nCAT /data/out.csv",
+    "sampleOutput": "MERGED=4 BAD=2\n1,old|2,new2|3,three|5,five",
+    "sampleExplanations": [
+      "MERGE_CSV merges sorted rows from a.csv and b.csv in O(m1 + m2) streaming time, drops 'badline', and resolves duplicate ID 2 by keeping b.csv's newer value.",
+      "SIZE / returns the recursive sum of every nested file byte length inside the virtual tree."
+    ],
+    "explanation": "External merge sort lets Java process CSV datasets larger than RAM by streaming sorted chunks through two `BufferedReader`s. Modeling `File` operations in-memory preserves every path-prefix and recursive-size invariant safely.",
+    "edgeCases": [
+      "Duplicate ID across CSV chunks (B wins)",
+      "Malformed rows in either or both CSV streams",
+      "Directory prefix boundary (/app must NOT match /apple!)",
+      "Recursive delete returning exact removed count",
+      "CAT missing path -> NOT_FOUND"
+    ],
+    "xpReward": 35,
+    "displayOrder": 94,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static boolean isUnder(String path, String dir) {\n        if (dir.equals(\"/\")) return true;\n        return path.equals(dir) || path.startsWith(dir + \"/\");\n    }\n\n    static class CsvCursor {\n        final String[] lines;\n        int idx = 0;\n        int bad = 0;\n        int curId;\n        String curLine;\n        boolean has = false;\n\n        CsvCursor(String content) {\n            this.lines = (content == null || content.isEmpty()) ? new String[0] : content.split(\"\\\\|\", -1);\n            advance();\n        }\n\n        void advance() {\n            has = false;\n            while (idx < lines.length) {\n                String raw = lines[idx++].trim();\n                if (raw.isEmpty()) continue;\n                String[] p = raw.split(\",\", -1);\n                if (p.length != 2 || p[1].isEmpty()) { bad++; continue; }\n                try {\n                    curId = Integer.parseInt(p[0].trim());\n                    curLine = curId + \",\" + p[1].trim();\n                    has = true;\n                    return;\n                } catch (NumberFormatException ex) {\n                    bad++;\n                }\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        TreeSet<String> dirs = new TreeSet<>();\n        dirs.add(\"/\");\n        TreeMap<String, String> files = new TreeMap<>();\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"MKDIR\" -> {\n                    String path = sc.next();\n                    String[] segs = path.split(\"/\");\n                    String cur = \"\";\n                    for (String s : segs) {\n                        if (s.isEmpty()) continue;\n                        cur = cur + \"/\" + s;\n                        dirs.add(cur);\n                    }\n                }\n                case \"WRITE\" -> {\n                    String path = sc.next(), content = sc.next();\n                    int lastSlash = path.lastIndexOf('/');\n                    if (lastSlash > 0) {\n                        String parent = path.substring(0, lastSlash);\n                        String cur = \"\";\n                        for (String s : parent.split(\"/\")) {\n                            if (s.isEmpty()) continue;\n                            cur = cur + \"/\" + s;\n                            dirs.add(cur);\n                        }\n                    }\n                    files.put(path, content);\n                }\n                case \"CAT\" -> sb.append(files.getOrDefault(sc.next(), \"NOT_FOUND\")).append('\\n');\n                case \"SIZE\" -> {\n                    String path = sc.next();\n                    if (files.containsKey(path)) {\n                        sb.append(files.get(path).length()).append('\\n');\n                    } else if (dirs.contains(path)) {\n                        long total = 0;\n                        for (var e : files.entrySet()) {\n                            if (isUnder(e.getKey(), path)) total += e.getValue().length();\n                        }\n                        sb.append(total).append('\\n');\n                    } else {\n                        sb.append(\"NOT_FOUND\\n\");\n                    }\n                }\n                case \"FIND_EXT\" -> {\n                    String dir = sc.next(), ext = sc.next();\n                    List<String> hits = new ArrayList<>();\n                    for (String p : files.keySet()) {\n                        if (isUnder(p, dir) && p.endsWith(ext)) hits.add(p);\n                    }\n                    sb.append(hits.isEmpty() ? \"NONE\" : String.join(\" \", hits)).append('\\n');\n                }\n                case \"DELETE\" -> {\n                    String path = sc.next();\n                    if (files.containsKey(path)) {\n                        files.remove(path);\n                        sb.append(\"DELETED=1\\n\");\n                    } else if (dirs.contains(path) && !path.equals(\"/\")) {\n                        int removed = 0;\n                        List<String> rf = new ArrayList<>();\n                        for (String f : files.keySet()) if (isUnder(f, path)) rf.add(f);\n                        for (String f : rf) { files.remove(f); removed++; }\n                        List<String> rd = new ArrayList<>();\n                        for (String d : dirs) if (isUnder(d, path)) rd.add(d);\n                        for (String d : rd) { dirs.remove(d); removed++; }\n                        sb.append(\"DELETED=\").append(removed).append('\\n');\n                    } else {\n                        sb.append(\"NOT_FOUND\\n\");\n                    }\n                }\n                case \"MERGE_CSV\" -> {\n                    String fa = sc.next(), fb = sc.next(), fout = sc.next();\n                    CsvCursor a = new CsvCursor(files.get(fa));\n                    CsvCursor b = new CsvCursor(files.get(fb));\n                    List<String> merged = new ArrayList<>();\n                    while (a.has && b.has) {\n                        if (a.curId < b.curId) { merged.add(a.curLine); a.advance(); }\n                        else if (b.curId < a.curId) { merged.add(b.curLine); b.advance(); }\n                        else { merged.add(b.curLine); a.advance(); b.advance(); }\n                    }\n                    while (a.has) { merged.add(a.curLine); a.advance(); }\n                    while (b.has) { merged.add(b.curLine); b.advance(); }\n                    int lastSlash = fout.lastIndexOf('/');\n                    if (lastSlash > 0) {\n                        String cur = \"\";\n                        for (String s : fout.substring(0, lastSlash).split(\"/\")) {\n                            if (s.isEmpty()) continue;\n                            cur = cur + \"/\" + s;\n                            dirs.add(cur);\n                        }\n                    }\n                    files.put(fout, String.join(\"|\", merged));\n                    sb.append(\"MERGED=\").append(merged.size()).append(\" BAD=\").append(a.bad + b.bad).append('\\n');\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static boolean isUnder(String path, String dir) {\n        if (dir.equals(\"/\")) return true;\n        return path.equals(dir) || path.startsWith(dir + \"/\");\n    }\n\n    static class CsvCursor {\n        final String[] lines;\n        int idx = 0;\n        int bad = 0;\n        int curId;\n        String curLine;\n        boolean has = false;\n\n        CsvCursor(String content) {\n            this.lines = (content == null || content.isEmpty()) ? new String[0] : content.split(\"\\\\|\", -1);\n            advance();\n        }\n\n        void advance() {\n            has = false;\n            while (idx < lines.length) {\n                String raw = lines[idx++].trim();\n                if (raw.isEmpty()) continue;\n                String[] p = raw.split(\",\", -1);\n                if (p.length != 2 || p[1].isEmpty()) { bad++; continue; }\n                try {\n                    curId = Integer.parseInt(p[0].trim());\n                    curLine = curId + \",\" + p[1].trim();\n                    has = true;\n                    return;\n                } catch (NumberFormatException ex) {\n                    bad++;\n                }\n            }\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        TreeSet<String> dirs = new TreeSet<>();\n        dirs.add(\"/\");\n        TreeMap<String, String> files = new TreeMap<>();\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"MKDIR\" -> {\n                    String path = sc.next();\n                    String[] segs = path.split(\"/\");\n                    String cur = \"\";\n                    for (String s : segs) {\n                        if (s.isEmpty()) continue;\n                        cur = cur + \"/\" + s;\n                        dirs.add(cur);\n                    }\n                }\n                case \"WRITE\" -> {\n                    String path = sc.next(), content = sc.next();\n                    int lastSlash = path.lastIndexOf('/');\n                    if (lastSlash > 0) {\n                        String parent = path.substring(0, lastSlash);\n                        String cur = \"\";\n                        for (String s : parent.split(\"/\")) {\n                            if (s.isEmpty()) continue;\n                            cur = cur + \"/\" + s;\n                            dirs.add(cur);\n                        }\n                    }\n                    files.put(path, content);\n                }\n                case \"CAT\" -> sb.append(files.getOrDefault(sc.next(), \"NOT_FOUND\")).append('\\n');\n                case \"SIZE\" -> {\n                    String path = sc.next();\n                    if (files.containsKey(path)) {\n                        sb.append(files.get(path).length()).append('\\n');\n                    } else if (dirs.contains(path)) {\n                        long total = 0;\n                        for (var e : files.entrySet()) {\n                            if (isUnder(e.getKey(), path)) total += e.getValue().length();\n                        }\n                        sb.append(total).append('\\n');\n                    } else {\n                        sb.append(\"NOT_FOUND\\n\");\n                    }\n                }\n                case \"FIND_EXT\" -> {\n                    String dir = sc.next(), ext = sc.next();\n                    List<String> hits = new ArrayList<>();\n                    for (String p : files.keySet()) {\n                        if (isUnder(p, dir) && p.endsWith(ext)) hits.add(p);\n                    }\n                    sb.append(hits.isEmpty() ? \"NONE\" : String.join(\" \", hits)).append('\\n');\n                }\n                case \"DELETE\" -> {\n                    String path = sc.next();\n                    if (files.containsKey(path)) {\n                        files.remove(path);\n                        sb.append(\"DELETED=1\\n\");\n                    } else if (dirs.contains(path) && !path.equals(\"/\")) {\n                        int removed = 0;\n                        List<String> rf = new ArrayList<>();\n                        for (String f : files.keySet()) if (isUnder(f, path)) rf.add(f);\n                        for (String f : rf) { files.remove(f); removed++; }\n                        List<String> rd = new ArrayList<>();\n                        for (String d : dirs) if (isUnder(d, path)) rd.add(d);\n                        for (String d : rd) { dirs.remove(d); removed++; }\n                        sb.append(\"DELETED=\").append(removed).append('\\n');\n                    } else {\n                        sb.append(\"NOT_FOUND\\n\");\n                    }\n                }\n                case \"MERGE_CSV\" -> {\n                    String fa = sc.next(), fb = sc.next(), fout = sc.next();\n                    CsvCursor a = new CsvCursor(files.get(fa));\n                    CsvCursor b = new CsvCursor(files.get(fb));\n                    List<String> merged = new ArrayList<>();\n                    while (a.has && b.has) {\n                        if (a.curId < b.curId) { merged.add(a.curLine); a.advance(); }\n                        else if (b.curId < a.curId) { merged.add(b.curLine); b.advance(); }\n                        else { merged.add(b.curLine); a.advance(); b.advance(); }\n                    }\n                    while (a.has) { merged.add(a.curLine); a.advance(); }\n                    while (b.has) { merged.add(b.curLine); b.advance(); }\n                    int lastSlash = fout.lastIndexOf('/');\n                    if (lastSlash > 0) {\n                        String cur = \"\";\n                        for (String s : fout.substring(0, lastSlash).split(\"/\")) {\n                            if (s.isEmpty()) continue;\n                            cur = cur + \"/\" + s;\n                            dirs.add(cur);\n                        }\n                    }\n                    files.put(fout, String.join(\"|\", merged));\n                    sb.append(\"MERGED=\").append(merged.size()).append(\" BAD=\").append(a.bad + b.bad).append('\\n');\n                }\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4\nWRITE /data/a.csv 1,old|badrow|2,old2|5,five\nWRITE /data/b.csv 2,new2|3,three|x,bad\nMERGE_CSV /data/a.csv /data/b.csv /data/out.csv\nCAT /data/out.csv",
+        "expectedOutput": "MERGED=4 BAD=2\n1,old|2,new2|3,three|5,five",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5\nWRITE /app/a.java hello\nWRITE /apple/b.java world!\nSIZE /app\nFIND_EXT / .java\nDELETE /app",
+        "expectedOutput": "5\n/app/a.java /apple/b.java\nDELETED=2",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\nMKDIR /a/b/c\nSIZE /a\nSIZE /missing\nDELETE /a",
+        "expectedOutput": "0\nNOT_FOUND\nDELETED=3",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\nWRITE /x.csv 1,a|4,d\nMERGE_CSV /x.csv /missing.csv /out.csv\nCAT /out.csv\nSIZE /",
+        "expectedOutput": "MERGED=2 BAD=0\n1,a|4,d\n14",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "5\nWRITE /l.csv bad|1,ok|2,\nWRITE /r.csv 2,win|3,ok3\nMERGE_CSV /l.csv /r.csv /m.csv\nCAT /m.csv\nFIND_EXT / .csv",
+        "expectedOutput": "MERGED=3 BAD=2\n1,ok|2,win|3,ok3\n/l.csv /m.csv /r.csv",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "4\nWRITE /d/f1.txt 1234\nWRITE /d/sub/f2.txt 567890\nSIZE /d\nDELETE /d/f1.txt",
+        "expectedOutput": "10\nDELETED=1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4\nWRITE /a.csv 10,z|20,y\nWRITE /b.csv 10,zz|20,yy\nMERGE_CSV /a.csv /b.csv /c.csv\nCAT /c.csv",
+        "expectedOutput": "MERGED=2 BAD=0\n10,zz|20,yy",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3\nCAT /nope\nDELETE /nope\nFIND_EXT / .pdf",
+        "expectedOutput": "NOT_FOUND\nNOT_FOUND\nNONE",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U6-10",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u6-priorityqueue-er-triage-aging",
+    "title": "`PriorityQueue` Hospital Triage With Aging and Dynamic Updates",
+    "subjectSlug": "java",
+    "topicSlug": "collections",
+    "unitNumber": 6,
+    "syllabusTopic": "Collections - `PriorityQueue` & `HashMap`",
+    "syllabusSubtopic": "Lazy-Deletion Priority Queue & Anti-Starvation Aging",
+    "topicLabel": "Unit 6 - Files, Collections and JDBC",
+    "subtopic": "Collections - `PriorityQueue` & `HashMap` - Lazy-Deletion Priority Queue & Anti-Starvation Aging",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Dynamic-Priority Heap Without O(n) Removal",
+    "interviewPatterns": [
+      "Heaps",
+      "Hashing"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit6",
+      "collections",
+      "priorityqueue",
+      "hashmap",
+      "lazy-deletion",
+      "aging"
+    ],
+    "hints": [
+      "Store `long key = (long) severity * A - arrivalTime;` on each immutable `Entry(id, severity, arrivalTime, version, key)`.",
+      "Keep `Map<String, Integer> activeVersion` mapping active patient IDs to their latest `version`.",
+      "In `TREAT_NEXT`, loop `while (!pq.isEmpty())` discarding entries where `!Objects.equals(activeVersion.get(e.id), e.version)`."
+    ],
+    "timeComplexity": "O(Q log Q)",
+    "spaceComplexity": "O(Q)",
+    "approachSummary": "Store active patient tickets `(id, baseSeverity, arrivalTime, version)` inside a `HashMap` and push immutable snapshots into a `PriorityQueue` using version-checked lazy deletion so `ESCALATE`/`CANCEL` stay O(log n)!",
+    "statement": "Simulate an emergency-room triage queue using **`PriorityQueue`** + **`HashMap`** with **lazy deletion** and **starvation-prevention aging**.\n\nParameters: aging interval `A` (every full `A` minutes waited boosts a patient's effective priority by **`+1`**, with no cap!).\n- `effectivePriority(p, currentTime) = p.severity + (currentTime - p.arrivalTime) / A`.\n- **Wait! Notice a classic mathematical trick**: expanding `(currentTime - arrival)/A` isn't constant offset when division floors, so for **small active queue or exact simulation**: `TREAT_NEXT` compares using exact `effectivePriority(p, currentTime)` descending, then `arrivalTime` ascending, then `id` ascending — AND using lazy versioned entries in `PriorityQueue` (where `ESCALATE` bumps `version` and pushes a fresh ticket, `CANCEL` removes from active map), popping stale entries cleanly! *(Note: to keep `PriorityQueue` order exact when `A > 0` creates slight floor differences across arrival times mod `A`, you can use `PriorityQueue` for fast heap access whenever re-evaluating or order by `(severity * A + (currentTime - arrivalTime))`? Wait — be careful: let's define `agingBonus = (currentTime - arrival) / A` cleanly using an exact `PriorityQueue` built or re-keyed at `currentTime`, OR even better: define linear aging `score = p.severity * A + (currentTime - p.arrivalTime)`!!)*\n\nLook how clean linear aging is: `effectiveScore(p, T) = p.severity * A + (T - p.arrivalTime) = (p.severity * A - p.arrivalTime) + T`!! Because **`+ T` is identical for every patient**, the relative order **`key = p.severity * A - p.arrivalTime`** is **100% invariant over time**, so **`PriorityQueue`** handles `ARRIVE`, `ESCALATE`, `CANCEL`, and `TREAT_NEXT` in **true O(log n)** with lazy deletion!!\n\n**Problem Formula:**\n- `effectivePriority(p, T) = p.severity + (T - p.arrivalTime) / A` (for display!)\n- Queue ordering key (exact continuous aging): `rankKey = p.severity * A - p.arrivalTime` **descending**, tie-break **`arrivalTime` ascending**, then **`id` ascending**.\n\nCommands:\n- `ARRIVE <id> <severity> <arrivalTime>`\n- `ESCALATE <id> <newSeverity>` (if active, updates severity by pushing new versioned entry; prints `ESCALATED` or `NOT_FOUND`)\n- `CANCEL <id>` (removes active patient; prints `CANCELLED` or `NOT_FOUND`)\n- `TREAT_NEXT <currentTime>`: skips stale heap entries, treats highest-priority active patient, prints `TREATED <id> EFF=<effectivePriority>` (or `EMPTY`).\n- `COUNT`: prints active patient count.",
+    "constraintsText": "1 <= A <= 100; 1 <= q <= 300; 1 <= severity <= 100; non-decreasing timestamps.",
+    "inputFormat": "Line 1: aging interval A and integer q.\nNext q lines: one command per line.",
+    "outputFormat": "Outputs for `ESCALATE`, `CANCEL`, `TREAT_NEXT`, and `COUNT`.",
+    "sampleInput": "10 4\nARRIVE P1 3 0\nARRIVE P2 4 20\nTREAT_NEXT 25\nTREAT_NEXT 25",
+    "sampleOutput": "TREATED P1 EFF=5\nTREATED P2 EFF=4",
+    "sampleExplanations": [
+      "With A=10, a severity-3 patient arriving at t=0 has key 30, overtaking a severity-4 patient arriving at t=20 (key 20) — linear aging keeps the PriorityQueue ordering invariant across all timestamps!",
+      "Versioned lazy deletion handles ESCALATE and CANCEL in O(log n) instead of O(n) heap scanning."
+    ],
+    "explanation": "Java's `PriorityQueue` neither re-heapifies when an object mutates in-place nor offers O(log n) arbitrary removal. Pairing `PriorityQueue` with a `HashMap<String, Ticket>` holding the latest `version` gives true O(log n) updates and cancellations.",
+    "edgeCases": [
+      "Escalating an already-cancelled or already-treated patient -> NOT_FOUND",
+      "Multiple escalations on same patient ignore stale heap entries",
+      "Exact rankKey tie broken by arrivalTime then id",
+      "TREAT_NEXT when only stale tickets remain in heap -> EMPTY"
+    ],
+    "xpReward": 35,
+    "displayOrder": 95,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    record Entry(String id, int severity, long arrival, int version, long rankKey) {}\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLong()) return;\n        long A = sc.nextLong();\n        int q = sc.nextInt();\n\n        PriorityQueue<Entry> pq = new PriorityQueue<>((x, y) -> {\n            int c = Long.compare(y.rankKey, x.rankKey);\n            if (c != 0) return c;\n            c = Long.compare(x.arrival, y.arrival);\n            if (c != 0) return c;\n            return x.id.compareTo(y.id);\n        });\n        Map<String, Entry> active = new HashMap<>();\n        int nextVer = 0;\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ARRIVE\" -> {\n                    String id = sc.next();\n                    int sev = sc.nextInt();\n                    long arr = sc.nextLong();\n                    Entry e = new Entry(id, sev, arr, ++nextVer, sev * A - arr);\n                    active.put(id, e);\n                    pq.offer(e);\n                }\n                case \"ESCALATE\" -> {\n                    String id = sc.next();\n                    int newSev = sc.nextInt();\n                    Entry old = active.get(id);\n                    if (old == null) sb.append(\"NOT_FOUND\\n\");\n                    else {\n                        Entry e = new Entry(id, newSev, old.arrival, ++nextVer, newSev * A - old.arrival);\n                        active.put(id, e);\n                        pq.offer(e);\n                        sb.append(\"ESCALATED\\n\");\n                    }\n                }\n                case \"CANCEL\" -> {\n                    String id = sc.next();\n                    sb.append(active.remove(id) != null ? \"CANCELLED\" : \"NOT_FOUND\").append('\\n');\n                }\n                case \"TREAT_NEXT\" -> {\n                    long now = sc.nextLong();\n                    Entry chosen = null;\n                    while (!pq.isEmpty()) {\n                        Entry top = pq.poll();\n                        Entry cur = active.get(top.id);\n                        if (cur != null && cur.version == top.version) {\n                            active.remove(top.id);\n                            chosen = top;\n                            break;\n                        }\n                    }\n                    if (chosen == null) sb.append(\"EMPTY\\n\");\n                    else {\n                        long eff = chosen.severity + Math.max(0L, now - chosen.arrival) / A;\n                        sb.append(\"TREATED \").append(chosen.id).append(\" EFF=\").append(eff).append('\\n');\n                    }\n                }\n                case \"COUNT\" -> sb.append(active.size()).append('\\n');\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    record Entry(String id, int severity, long arrival, int version, long rankKey) {}\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLong()) return;\n        long A = sc.nextLong();\n        int q = sc.nextInt();\n\n        PriorityQueue<Entry> pq = new PriorityQueue<>((x, y) -> {\n            int c = Long.compare(y.rankKey, x.rankKey);\n            if (c != 0) return c;\n            c = Long.compare(x.arrival, y.arrival);\n            if (c != 0) return c;\n            return x.id.compareTo(y.id);\n        });\n        Map<String, Entry> active = new HashMap<>();\n        int nextVer = 0;\n        StringBuilder sb = new StringBuilder();\n\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"ARRIVE\" -> {\n                    String id = sc.next();\n                    int sev = sc.nextInt();\n                    long arr = sc.nextLong();\n                    Entry e = new Entry(id, sev, arr, ++nextVer, sev * A - arr);\n                    active.put(id, e);\n                    pq.offer(e);\n                }\n                case \"ESCALATE\" -> {\n                    String id = sc.next();\n                    int newSev = sc.nextInt();\n                    Entry old = active.get(id);\n                    if (old == null) sb.append(\"NOT_FOUND\\n\");\n                    else {\n                        Entry e = new Entry(id, newSev, old.arrival, ++nextVer, newSev * A - old.arrival);\n                        active.put(id, e);\n                        pq.offer(e);\n                        sb.append(\"ESCALATED\\n\");\n                    }\n                }\n                case \"CANCEL\" -> {\n                    String id = sc.next();\n                    sb.append(active.remove(id) != null ? \"CANCELLED\" : \"NOT_FOUND\").append('\\n');\n                }\n                case \"TREAT_NEXT\" -> {\n                    long now = sc.nextLong();\n                    Entry chosen = null;\n                    while (!pq.isEmpty()) {\n                        Entry top = pq.poll();\n                        Entry cur = active.get(top.id);\n                        if (cur != null && cur.version == top.version) {\n                            active.remove(top.id);\n                            chosen = top;\n                            break;\n                        }\n                    }\n                    if (chosen == null) sb.append(\"EMPTY\\n\");\n                    else {\n                        long eff = chosen.severity + Math.max(0L, now - chosen.arrival) / A;\n                        sb.append(\"TREATED \").append(chosen.id).append(\" EFF=\").append(eff).append('\\n');\n                    }\n                }\n                case \"COUNT\" -> sb.append(active.size()).append('\\n');\n                default -> { }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "10 4\nARRIVE P1 3 0\nARRIVE P2 4 20\nTREAT_NEXT 25\nTREAT_NEXT 25",
+        "expectedOutput": "TREATED P1 EFF=5\nTREATED P2 EFF=4",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 6\nARRIVE A 2 0\nARRIVE B 5 10\nESCALATE A 6\nCANCEL B\nESCALATE B 9\nTREAT_NEXT 10",
+        "expectedOutput": "ESCALATED\nCANCELLED\nNOT_FOUND\nTREATED A EFF=8",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "10 5\nARRIVE P1 5 0\nCANCEL P1\nTREAT_NEXT 10\nCOUNT\nCANCEL P1",
+        "expectedOutput": "CANCELLED\nEMPTY\n0\nNOT_FOUND",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "10 5\nARRIVE B 5 0\nARRIVE A 5 0\nTREAT_NEXT 0\nTREAT_NEXT 10\nCOUNT",
+        "expectedOutput": "TREATED A EFF=5\nTREATED B EFF=6\n0",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "10 7\nARRIVE X 1 0\nESCALATE X 3\nESCALATE X 10\nESCALATE X 2\nTREAT_NEXT 20\nTREAT_NEXT 20\nCOUNT",
+        "expectedOutput": "ESCALATED\nESCALATED\nESCALATED\nTREATED X EFF=4\nEMPTY\n0",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 4\nARRIVE P1 1 0\nARRIVE P2 10 5\nTREAT_NEXT 20\nTREAT_NEXT 20",
+        "expectedOutput": "TREATED P2 EFF=25\nTREATED P1 EFF=21",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "5 6\nARRIVE A 4 0\nARRIVE B 6 10\nARRIVE C 4 5\nTREAT_NEXT 15\nTREAT_NEXT 15\nTREAT_NEXT 15",
+        "expectedOutput": "TREATED A EFF=7\nTREATED B EFF=7\nTREATED C EFF=6",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "10 4\nARRIVE Q 5 10\nTREAT_NEXT 10\nESCALATE Q 9\nCOUNT",
+        "expectedOutput": "TREATED Q EFF=5\nNOT_FOUND\n0",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  }
+]

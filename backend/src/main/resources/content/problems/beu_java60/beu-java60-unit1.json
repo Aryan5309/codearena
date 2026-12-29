@@ -1,0 +1,1391 @@
+[
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-01",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-electricity-bill-slabs",
+    "title": "Tiered Electricity Bill Slab Calculator",
+    "subjectSlug": "java",
+    "topicSlug": "control-flow",
+    "unitNumber": 1,
+    "syllabusTopic": "Conditional Statements & Java I/O",
+    "syllabusSubtopic": "if-else-if Slabs & Formatted Output",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Conditional Statements & Java I/O - if-else-if Slabs & Formatted Output",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Progressive Slab Billing",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "conditionals",
+      "if-else",
+      "printf",
+      "data-types",
+      "io"
+    ],
+    "hints": [
+      "Check invalid inputs (units < 0 or unknown category) first and return early.",
+      "Compute only the excess units inside each slab: (units - 100) * 4.00 for the second slab.",
+      "Notice the surcharge condition is strictly greater than 400.00 (not >=)."
+    ],
+    "timeComplexity": "O(1)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Apply cascading if-else-if slab rates with a fixed meter charge, conditional surcharge strictly above 400.00 subtotal, senior citizen discount, and Locale.ROOT printf formatting.",
+    "statement": "Write a Java program to compute a household's monthly electricity bill using progressive tariff slabs.\n\nTariff Rules:\n- Units 0 to 100: Rs 2.50 per unit\n- Units 101 to 200: Rs 4.00 per unit\n- Units 201 to 300: Rs 6.50 per unit\n- Units above 300: Rs 8.00 per unit\n- Fixed meter charge: Rs 50.00 (always added for valid units >= 0)\n- Subtotal = energyCharge + 50.00\n- If subtotal > 400.00 strictly, apply a 10% surcharge on subtotal; otherwise surcharge = 0.00\n- If category is SENIOR, apply a 5% discount on (subtotal + surcharge); if REGULAR, discount = 0.00\n- Total = subtotal + surcharge - discount\n\nIf units < 0 or category is neither REGULAR nor SENIOR, print INVALID.",
+    "constraintsText": "-100000 <= units <= 100000; category is a single uppercase token.",
+    "inputFormat": "A single line containing integer units and string category (REGULAR or SENIOR).",
+    "outputFormat": "Either INVALID, or one line:\nENERGY=<e> SURCHARGE=<s> DISCOUNT=<d> TOTAL=<t>\nAll amounts formatted to 2 decimal places using Locale.ROOT.",
+    "sampleInput": "150 REGULAR",
+    "sampleOutput": "ENERGY=450.00 SURCHARGE=50.00 DISCOUNT=0.00 TOTAL=550.00",
+    "sampleExplanations": [
+      "For 150 REGULAR: energy = 100*2.50 + 50*4.00 = 450.00, subtotal = 500.00 (>400), surcharge = 50.00, discount = 0.00, total = 550.00.",
+      "For 0 SENIOR: energy = 0.00, subtotal = 50.00 (<=400), surcharge = 0.00, discount = 2.50, total = 47.50."
+    ],
+    "explanation": "Progressive slabs avoid abrupt jumps at boundary values (100, 200, 300). Always pass Locale.ROOT to System.out.printf so decimal formatting stays consistent across systems.",
+    "edgeCases": [
+      "Zero units (fixed meter charge only)",
+      "Negative units -> INVALID",
+      "Exact slab thresholds 100, 200, 300",
+      "Subtotal exactly 400.00 (no surcharge)",
+      "Invalid consumer category"
+    ],
+    "xpReward": 10,
+    "displayOrder": 36,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int units = sc.nextInt();\n        if (!sc.hasNext()) {\n            System.out.println(\"INVALID\");\n            return;\n        }\n        String category = sc.next();\n        if (units < 0 || (!category.equals(\"REGULAR\") && !category.equals(\"SENIOR\"))) {\n            System.out.println(\"INVALID\");\n            return;\n        }\n        double energy;\n        if (units <= 100) {\n            energy = units * 2.50;\n        } else if (units <= 200) {\n            energy = 100 * 2.50 + (units - 100) * 4.00;\n        } else if (units <= 300) {\n            energy = 100 * 2.50 + 100 * 4.00 + (units - 200) * 6.50;\n        } else {\n            energy = 100 * 2.50 + 100 * 4.00 + 100 * 6.50 + (units - 300) * 8.00;\n        }\n        double subtotal = energy + 50.00;\n        double surcharge = subtotal > 400.00 ? subtotal * 0.10 : 0.00;\n        double gross = subtotal + surcharge;\n        double discount = category.equals(\"SENIOR\") ? gross * 0.05 : 0.00;\n        double total = gross - discount;\n        System.out.printf(Locale.ROOT,\n                \"ENERGY=%.2f SURCHARGE=%.2f DISCOUNT=%.2f TOTAL=%.2f%n\",\n                energy, surcharge, discount, total);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int units = sc.nextInt();\n        if (!sc.hasNext()) {\n            System.out.println(\"INVALID\");\n            return;\n        }\n        String category = sc.next();\n        if (units < 0 || (!category.equals(\"REGULAR\") && !category.equals(\"SENIOR\"))) {\n            System.out.println(\"INVALID\");\n            return;\n        }\n        double energy;\n        if (units <= 100) {\n            energy = units * 2.50;\n        } else if (units <= 200) {\n            energy = 100 * 2.50 + (units - 100) * 4.00;\n        } else if (units <= 300) {\n            energy = 100 * 2.50 + 100 * 4.00 + (units - 200) * 6.50;\n        } else {\n            energy = 100 * 2.50 + 100 * 4.00 + 100 * 6.50 + (units - 300) * 8.00;\n        }\n        double subtotal = energy + 50.00;\n        double surcharge = subtotal > 400.00 ? subtotal * 0.10 : 0.00;\n        double gross = subtotal + surcharge;\n        double discount = category.equals(\"SENIOR\") ? gross * 0.05 : 0.00;\n        double total = gross - discount;\n        System.out.printf(Locale.ROOT,\n                \"ENERGY=%.2f SURCHARGE=%.2f DISCOUNT=%.2f TOTAL=%.2f%n\",\n                energy, surcharge, discount, total);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "150 REGULAR",
+        "expectedOutput": "ENERGY=450.00 SURCHARGE=50.00 DISCOUNT=0.00 TOTAL=550.00",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "0 SENIOR",
+        "expectedOutput": "ENERGY=0.00 SURCHARGE=0.00 DISCOUNT=2.50 TOTAL=47.50",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "100 REGULAR",
+        "expectedOutput": "ENERGY=250.00 SURCHARGE=0.00 DISCOUNT=0.00 TOTAL=300.00",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "125 REGULAR",
+        "expectedOutput": "ENERGY=350.00 SURCHARGE=0.00 DISCOUNT=0.00 TOTAL=400.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "200 SENIOR",
+        "expectedOutput": "ENERGY=650.00 SURCHARGE=70.00 DISCOUNT=38.50 TOTAL=731.50",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "300 REGULAR",
+        "expectedOutput": "ENERGY=1300.00 SURCHARGE=135.00 DISCOUNT=0.00 TOTAL=1485.00",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "350 SENIOR",
+        "expectedOutput": "ENERGY=1700.00 SURCHARGE=175.00 DISCOUNT=96.25 TOTAL=1828.75",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "-5 REGULAR",
+        "expectedOutput": "INVALID",
+        "sample": false,
+        "orderIndex": 8
+      },
+      {
+        "inputData": "50 STUDENT",
+        "expectedOutput": "INVALID",
+        "sample": false,
+        "orderIndex": 9
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-02",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-type-casting-bitwise-flags",
+    "title": "Narrowing Casts and Bitwise Flag Inspector",
+    "subjectSlug": "java",
+    "topicSlug": "operators",
+    "unitNumber": 1,
+    "syllabusTopic": "Variables, Data Types & Operators",
+    "syllabusSubtopic": "Bitwise Ops, Shift Operators & Narrowing Casts",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Variables, Data Types & Operators - Bitwise Ops, Shift Operators & Narrowing Casts",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Two's-Complement Bitwise Operations",
+    "interviewPatterns": [
+      "Bit Manipulation"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "bitwise",
+      "type-casting",
+      "operators",
+      "two-complement"
+    ],
+    "hints": [
+      "Use `1 << b` as the bitmask for bit position b (0-indexed from the least significant bit).",
+      "Distinguish mutating ops (SET, CLEAR, TOGGLE) from read-only inspection ops.",
+      "Java already defines `(byte) val` using exact 8-bit two's-complement truncation."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Maintain a 32-bit int register and apply exact Java bitwise (&, |, ^, ~), shift (>> vs >>> vs <<), and narrowing (byte) cast semantics.",
+    "statement": "Maintain a 32-bit signed integer state `val` initialized from input and process `q` operations demonstrating Java primitive type casting and bitwise operators.\n\nSupported Operations:\n- `SET b`: val = val | (1 << b), print val\n- `CLEAR b`: val = val & ~(1 << b), print val\n- `TOGGLE b`: val = val ^ (1 << b), print val\n- `CHECK b`: print 1 if bit b is set else 0 (does not modify val)\n- `SHR s`: print val >> s (arithmetic signed right shift; does not modify val)\n- `USHR s`: print val >>> s (logical unsigned right shift; does not modify val)\n- `BYTE`: print (byte) val (explicit narrowing cast wrap-around; does not modify val)\n- `POPCOUNT`: print Integer.bitCount(val) (does not modify val)",
+    "constraintsText": "-2^31 <= initial val <= 2^31 - 1; 1 <= q <= 200; 0 <= b, s <= 31.",
+    "inputFormat": "Line 1: integer val and integer q.\nNext q lines: one operation per line.",
+    "outputFormat": "One output line per operation.",
+    "sampleInput": "0 5\nSET 2\nSET 0\nCHECK 2\nTOGGLE 0\nCLEAR 2",
+    "sampleOutput": "4\n5\n1\n4\n0",
+    "sampleExplanations": [
+      "Starting at 0: SET 2 -> 4, SET 0 -> 5, CHECK 2 -> 1, TOGGLE 0 -> 4, CLEAR 2 -> 0.",
+      "Starting at -8: SHR 2 preserves sign bit (-2), USHR 2 shifts in zero bits (1073741822), and (byte) -8 stays -8."
+    ],
+    "explanation": "Java's `>>` fills vacated left bits with the sign bit, while `>>>` fills them with 0. Casting an int to `byte` keeps only the lowest 8 bits interpreted in signed two's complement (-128..127).",
+    "edgeCases": [
+      "Negative initial value with >> vs >>>",
+      "Byte narrowing wrap-around at 128 -> -128 and 255 -> -1",
+      "Integer.MIN_VALUE and -1",
+      "Shift by 0 and 31",
+      "POPCOUNT of -1 equals 32"
+    ],
+    "xpReward": 10,
+    "displayOrder": 37,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int val = sc.nextInt();\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"SET\": {\n                    int b = sc.nextInt();\n                    val = val | (1 << b);\n                    sb.append(val).append('\\n');\n                    break;\n                }\n                case \"CLEAR\": {\n                    int b = sc.nextInt();\n                    val = val & ~(1 << b);\n                    sb.append(val).append('\\n');\n                    break;\n                }\n                case \"TOGGLE\": {\n                    int b = sc.nextInt();\n                    val = val ^ (1 << b);\n                    sb.append(val).append('\\n');\n                    break;\n                }\n                case \"CHECK\": {\n                    int b = sc.nextInt();\n                    sb.append(((val >>> b) & 1)).append('\\n');\n                    break;\n                }\n                case \"SHR\": {\n                    int s = sc.nextInt();\n                    sb.append(val >> s).append('\\n');\n                    break;\n                }\n                case \"USHR\": {\n                    int s = sc.nextInt();\n                    sb.append(val >>> s).append('\\n');\n                    break;\n                }\n                case \"BYTE\": {\n                    sb.append((byte) val).append('\\n');\n                    break;\n                }\n                case \"POPCOUNT\": {\n                    sb.append(Integer.bitCount(val)).append('\\n');\n                    break;\n                }\n                default:\n                    sb.append(\"INVALID\\n\");\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int val = sc.nextInt();\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"SET\": {\n                    int b = sc.nextInt();\n                    val = val | (1 << b);\n                    sb.append(val).append('\\n');\n                    break;\n                }\n                case \"CLEAR\": {\n                    int b = sc.nextInt();\n                    val = val & ~(1 << b);\n                    sb.append(val).append('\\n');\n                    break;\n                }\n                case \"TOGGLE\": {\n                    int b = sc.nextInt();\n                    val = val ^ (1 << b);\n                    sb.append(val).append('\\n');\n                    break;\n                }\n                case \"CHECK\": {\n                    int b = sc.nextInt();\n                    sb.append(((val >>> b) & 1)).append('\\n');\n                    break;\n                }\n                case \"SHR\": {\n                    int s = sc.nextInt();\n                    sb.append(val >> s).append('\\n');\n                    break;\n                }\n                case \"USHR\": {\n                    int s = sc.nextInt();\n                    sb.append(val >>> s).append('\\n');\n                    break;\n                }\n                case \"BYTE\": {\n                    sb.append((byte) val).append('\\n');\n                    break;\n                }\n                case \"POPCOUNT\": {\n                    sb.append(Integer.bitCount(val)).append('\\n');\n                    break;\n                }\n                default:\n                    sb.append(\"INVALID\\n\");\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "0 5\nSET 2\nSET 0\nCHECK 2\nTOGGLE 0\nCLEAR 2",
+        "expectedOutput": "4\n5\n1\n4\n0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "-8 3\nSHR 2\nUSHR 2\nBYTE",
+        "expectedOutput": "-2\n1073741822\n-8",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "128 3\nBYTE\nPOPCOUNT\nCHECK 7",
+        "expectedOutput": "-128\n1\n1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "-1 4\nUSHR 31\nSHR 31\nPOPCOUNT\nBYTE",
+        "expectedOutput": "1\n-1\n32\n-1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "255 3\nBYTE\nCLEAR 0\nBYTE",
+        "expectedOutput": "-1\n254\n-2",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "1 3\nTOGGLE 31\nCHECK 31\nSHR 1",
+        "expectedOutput": "-2147483647\n1\n-1073741824",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "0 3\nSET 31\nUSHR 31\nBYTE",
+        "expectedOutput": "-2147483648\n1\n0",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "42 3\nSHR 0\nUSHR 0\nPOPCOUNT",
+        "expectedOutput": "42\n42\n3",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-03",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-armstrong-perfect-number-audit",
+    "title": "Armstrong, Prime, and Perfect Number Auditor",
+    "subjectSlug": "java",
+    "topicSlug": "java-basics",
+    "unitNumber": 1,
+    "syllabusTopic": "Loops & Number-Based Problems",
+    "syllabusSubtopic": "Primality, Armstrong & Perfect Number Checks",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Loops & Number-Based Problems - Primality, Armstrong & Perfect Number Checks",
+    "difficulty": "EASY",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "O(sqrt(n)) Number Classification",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "loops",
+      "prime",
+      "armstrong",
+      "perfect-number",
+      "methods"
+    ],
+    "hints": [
+      "Iterate divisors only while `d <= n / d` to avoid `d * d` overflow.",
+      "For `isArmstrong`, first count digits `k`, then sum `intPow(digit, k)` using a `long` accumulator.",
+      "Remember `0` and `1` are neither prime nor perfect, while `0..9` satisfy `d^1 == d`."
+    ],
+    "timeComplexity": "O(Q * sqrt(n))",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Write modular static boolean helpers isPrime(n), isArmstrong(n) with exact integer power accumulation, and isPerfect(n) using paired divisors up to sqrt(n).",
+    "statement": "Given `q` non-negative integers, audit each integer `n` using three classic Java loop-based number checks:\n- `PRIME`: `n >= 2` and `n` has no divisors other than 1 and itself.\n- `ARMSTRONG`: `n` equals the sum of each of its decimal digits raised to the power of the total digit count (e.g., 153 = 1^3 + 5^3 + 3^3; single-digit numbers 0..9 are Armstrong since d^1 = d).\n- `PERFECT`: `n >= 2` and the sum of its proper positive divisors equals `n` (e.g., 6 = 1 + 2 + 3).\n\nUse exact integer multiplication (not `Math.pow` floating-point) inside the Armstrong check.",
+    "constraintsText": "1 <= q <= 50; 0 <= n <= 10^9.",
+    "inputFormat": "Line 1: integer q.\nLine 2: q space-separated non-negative integers.",
+    "outputFormat": "q lines, each in the format:\n<n>: PRIME=<YES|NO> ARMSTRONG=<YES|NO> PERFECT=<YES|NO> DIGITSUM=<s>",
+    "sampleInput": "3\n153 6 7",
+    "sampleOutput": "153: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=9\n6: PRIME=NO ARMSTRONG=YES PERFECT=YES DIGITSUM=6\n7: PRIME=YES ARMSTRONG=YES PERFECT=NO DIGITSUM=7",
+    "sampleExplanations": [
+      "153 = 1^3 + 5^3 + 3^3 (Armstrong, composite, digit sum 9); 6 = 1+2+3 (Perfect, single-digit Armstrong); 7 is Prime and Armstrong.",
+      "0 has digit sum 0 and 0^1 = 0 (Armstrong=YES, Prime=NO, Perfect=NO); 1 is Armstrong only; 28 is Perfect (1+2+4+7+14 = 28)."
+    ],
+    "explanation": "Pairing divisors `d` and `n / d` cuts divisor checking from O(n) to O(sqrt(n)). Guard against double-counting when `d * d == n`, and avoid `Math.pow` rounding errors by writing an integer power loop.",
+    "edgeCases": [
+      "n = 0 and n = 1",
+      "Even prime n = 2",
+      "Large prime 999999937",
+      "4-digit Armstrong 9474 and 1634",
+      "Perfect numbers 6, 28, 496, 8128",
+      "Square number 36 (avoid double-counting divisor 6)"
+    ],
+    "xpReward": 10,
+    "displayOrder": 38,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static boolean isPrime(long n) {\n        if (n < 2) return false;\n        if (n == 2) return true;\n        if (n % 2 == 0) return false;\n        for (long d = 3; d <= n / d; d += 2) {\n            if (n % d == 0) return false;\n        }\n        return true;\n    }\n\n    static long intPow(long base, int exp) {\n        long res = 1;\n        for (int i = 0; i < exp; i++) res *= base;\n        return res;\n    }\n\n    static boolean isArmstrong(long n) {\n        int digits = (n == 0) ? 1 : 0;\n        long t = n;\n        while (t > 0) {\n            digits++;\n            t /= 10;\n        }\n        long sum = 0;\n        t = n;\n        while (t > 0) {\n            sum += intPow(t % 10, digits);\n            t /= 10;\n        }\n        return sum == n;\n    }\n\n    static boolean isPerfect(long n) {\n        if (n < 2) return false;\n        long sum = 1;\n        for (long d = 2; d <= n / d; d++) {\n            if (n % d == 0) {\n                sum += d;\n                long pair = n / d;\n                if (pair != d) sum += pair;\n            }\n        }\n        return sum == n;\n    }\n\n    static int digitSum(long n) {\n        int s = 0;\n        while (n > 0) {\n            s += (int) (n % 10);\n            n /= 10;\n        }\n        return s;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            long n = sc.nextLong();\n            sb.append(n)\n              .append(\": PRIME=\").append(isPrime(n) ? \"YES\" : \"NO\")\n              .append(\" ARMSTRONG=\").append(isArmstrong(n) ? \"YES\" : \"NO\")\n              .append(\" PERFECT=\").append(isPerfect(n) ? \"YES\" : \"NO\")\n              .append(\" DIGITSUM=\").append(digitSum(n))\n              .append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static boolean isPrime(long n) {\n        if (n < 2) return false;\n        if (n == 2) return true;\n        if (n % 2 == 0) return false;\n        for (long d = 3; d <= n / d; d += 2) {\n            if (n % d == 0) return false;\n        }\n        return true;\n    }\n\n    static long intPow(long base, int exp) {\n        long res = 1;\n        for (int i = 0; i < exp; i++) res *= base;\n        return res;\n    }\n\n    static boolean isArmstrong(long n) {\n        int digits = (n == 0) ? 1 : 0;\n        long t = n;\n        while (t > 0) {\n            digits++;\n            t /= 10;\n        }\n        long sum = 0;\n        t = n;\n        while (t > 0) {\n            sum += intPow(t % 10, digits);\n            t /= 10;\n        }\n        return sum == n;\n    }\n\n    static boolean isPerfect(long n) {\n        if (n < 2) return false;\n        long sum = 1;\n        for (long d = 2; d <= n / d; d++) {\n            if (n % d == 0) {\n                sum += d;\n                long pair = n / d;\n                if (pair != d) sum += pair;\n            }\n        }\n        return sum == n;\n    }\n\n    static int digitSum(long n) {\n        int s = 0;\n        while (n > 0) {\n            s += (int) (n % 10);\n            n /= 10;\n        }\n        return s;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            long n = sc.nextLong();\n            sb.append(n)\n              .append(\": PRIME=\").append(isPrime(n) ? \"YES\" : \"NO\")\n              .append(\" ARMSTRONG=\").append(isArmstrong(n) ? \"YES\" : \"NO\")\n              .append(\" PERFECT=\").append(isPerfect(n) ? \"YES\" : \"NO\")\n              .append(\" DIGITSUM=\").append(digitSum(n))\n              .append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3\n153 6 7",
+        "expectedOutput": "153: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=9\n6: PRIME=NO ARMSTRONG=YES PERFECT=YES DIGITSUM=6\n7: PRIME=YES ARMSTRONG=YES PERFECT=NO DIGITSUM=7",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n0 1 28",
+        "expectedOutput": "0: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=0\n1: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=1\n28: PRIME=NO ARMSTRONG=NO PERFECT=YES DIGITSUM=10",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\n2 4 9 36",
+        "expectedOutput": "2: PRIME=YES ARMSTRONG=YES PERFECT=NO DIGITSUM=2\n4: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=4\n9: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=9\n36: PRIME=NO ARMSTRONG=NO PERFECT=NO DIGITSUM=9",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n1634 8208 9474",
+        "expectedOutput": "1634: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=14\n8208: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=18\n9474: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=24",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\n496 8128 33550336",
+        "expectedOutput": "496: PRIME=NO ARMSTRONG=NO PERFECT=YES DIGITSUM=19\n8128: PRIME=NO ARMSTRONG=NO PERFECT=YES DIGITSUM=19\n33550336: PRIME=NO ARMSTRONG=NO PERFECT=YES DIGITSUM=28",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\n999999937 1000000000 154",
+        "expectedOutput": "999999937: PRIME=YES ARMSTRONG=NO PERFECT=NO DIGITSUM=73\n1000000000: PRIME=NO ARMSTRONG=NO PERFECT=NO DIGITSUM=1\n154: PRIME=NO ARMSTRONG=NO PERFECT=NO DIGITSUM=10",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n370 371 407",
+        "expectedOutput": "370: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=10\n371: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=11\n407: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=11",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\n54748 92727",
+        "expectedOutput": "54748: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=28\n92727: PRIME=NO ARMSTRONG=YES PERFECT=NO DIGITSUM=27",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-04",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-quadratic-roots-precision",
+    "title": "Quadratic Equation Discriminant and Roots Solver",
+    "subjectSlug": "java",
+    "topicSlug": "operators",
+    "unitNumber": 1,
+    "syllabusTopic": "Mathematical Problems & Conditionals",
+    "syllabusSubtopic": "Quadratic Roots & Floating-Point Tolerance",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Mathematical Problems & Conditionals - Quadratic Roots & Floating-Point Tolerance",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Degenerate-Safe Quadratic Solver",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "math",
+      "floating-point",
+      "conditionals",
+      "quadratic"
+    ],
+    "hints": [
+      "Always test `Math.abs(a) < EPS` before computing `(-b ± sqrt(D)) / (2*a)`.",
+      "For complex roots, divide `Math.sqrt(-D)` by `Math.abs(2 * a)` so the printed imaginary part is positive.",
+      "Write a `fmt(double x)` helper that turns `-0.00` (e.g. `if (Math.abs(x) < 1e-12) x = 0.0;`) into `0.00`."
+    ],
+    "timeComplexity": "O(Q)",
+    "spaceComplexity": "O(1)",
+    "approachSummary": "Use EPS = 1e-9 to handle degenerate a == 0 equations cleanly, normalize -0.00 to 0.00, sort distinct real roots ascending, and emit complex conjugate roots when D < 0.",
+    "statement": "Solve `q` equations of the form `a*x^2 + b*x + c = 0` with real coefficients.\n\nUse epsilon `EPS = 1e-9` for zero checks and normalize any printed value `v` with `Math.abs(v) < 0.005` (or `-0.00` after rounding) to `0.00`.\n\nClassification rules (check in order):\n1. `|a| < EPS` and `|b| < EPS` and `|c| < EPS` -> `INFINITE`\n2. `|a| < EPS` and `|b| < EPS` -> `NO_SOLUTION`\n3. `|a| < EPS` -> `LINEAR <root>`\n4. Otherwise compute `D = b*b - 4*a*c`:\n   - If `|D| < EPS`: `REAL_EQUAL <r>` (where `r = -b / (2a)`)\n   - If `D > 0`: `REAL_DISTINCT <r1> <r2>` with `r1 <= r2`\n   - If `D < 0`: `COMPLEX <real>+<imag>i <real>-<imag>i` where `imag = sqrt(-D) / |2a|` (positive)\n\nFormat every numeric value to 2 decimal places (`Locale.ROOT`).",
+    "constraintsText": "1 <= q <= 100; -10^5 <= a, b, c <= 10^5.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: three space-separated doubles a b c.",
+    "outputFormat": "q lines showing the equation classification and roots.",
+    "sampleInput": "2\n1 -5 6\n1 2 5",
+    "sampleOutput": "REAL_DISTINCT 2.00 3.00\nCOMPLEX -1.00+2.00i -1.00-2.00i",
+    "sampleExplanations": [
+      "x^2 - 5x + 6 = 0 has D = 1 > 0 -> distinct real roots 2.00 and 3.00.",
+      "x^2 + 2x + 5 = 0 has D = -16 < 0 -> complex conjugate roots -1.00+2.00i and -1.00-2.00i."
+    ],
+    "explanation": "Many student bugs occur when `a = 0` triggers division by zero, when `a < 0` flips the sign of `imag` or root ordering, or when Java prints `-0.00`. Handling `Math.abs(2 * a)` for the imaginary part and sorting `r1, r2` guarantees correctness.",
+    "edgeCases": [
+      "a = 0, b = 0, c = 0 (INFINITE)",
+      "a = 0, b = 0, c != 0 (NO_SOLUTION)",
+      "Linear case a = 0, b != 0",
+      "Negative a with distinct real and complex roots",
+      "Eliminating -0.00 output",
+      "Discriminant within EPS of 0"
+    ],
+    "xpReward": 20,
+    "displayOrder": 39,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static final double EPS = 1e-9;\n\n    static String fmt(double v) {\n        if (Math.abs(v) < 1e-12) v = 0.0;\n        String s = String.format(Locale.ROOT, \"%.2f\", v);\n        return s.equals(\"-0.00\") ? \"0.00\" : s;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            double a = sc.nextDouble();\n            double b = sc.nextDouble();\n            double c = sc.nextDouble();\n            if (Math.abs(a) < EPS) {\n                if (Math.abs(b) < EPS) {\n                    sb.append(Math.abs(c) < EPS ? \"INFINITE\" : \"NO_SOLUTION\").append('\\n');\n                } else {\n                    sb.append(\"LINEAR \").append(fmt(-c / b)).append('\\n');\n                }\n            } else {\n                double d = b * b - 4.0 * a * c;\n                if (Math.abs(d) < EPS) {\n                    sb.append(\"REAL_EQUAL \").append(fmt(-b / (2.0 * a))).append('\\n');\n                } else if (d > 0) {\n                    double sd = Math.sqrt(d);\n                    double r1 = (-b - sd) / (2.0 * a);\n                    double r2 = (-b + sd) / (2.0 * a);\n                    if (r1 > r2) {\n                        double t = r1;\n                        r1 = r2;\n                        r2 = t;\n                    }\n                    sb.append(\"REAL_DISTINCT \").append(fmt(r1)).append(' ').append(fmt(r2)).append('\\n');\n                } else {\n                    double re = -b / (2.0 * a);\n                    double im = Math.sqrt(-d) / Math.abs(2.0 * a);\n                    sb.append(\"COMPLEX \").append(fmt(re)).append('+').append(fmt(im)).append(\"i \")\n                      .append(fmt(re)).append('-').append(fmt(im)).append(\"i\\n\");\n                }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static final double EPS = 1e-9;\n\n    static String fmt(double v) {\n        if (Math.abs(v) < 1e-12) v = 0.0;\n        String s = String.format(Locale.ROOT, \"%.2f\", v);\n        return s.equals(\"-0.00\") ? \"0.00\" : s;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in).useLocale(Locale.ROOT);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            double a = sc.nextDouble();\n            double b = sc.nextDouble();\n            double c = sc.nextDouble();\n            if (Math.abs(a) < EPS) {\n                if (Math.abs(b) < EPS) {\n                    sb.append(Math.abs(c) < EPS ? \"INFINITE\" : \"NO_SOLUTION\").append('\\n');\n                } else {\n                    sb.append(\"LINEAR \").append(fmt(-c / b)).append('\\n');\n                }\n            } else {\n                double d = b * b - 4.0 * a * c;\n                if (Math.abs(d) < EPS) {\n                    sb.append(\"REAL_EQUAL \").append(fmt(-b / (2.0 * a))).append('\\n');\n                } else if (d > 0) {\n                    double sd = Math.sqrt(d);\n                    double r1 = (-b - sd) / (2.0 * a);\n                    double r2 = (-b + sd) / (2.0 * a);\n                    if (r1 > r2) {\n                        double t = r1;\n                        r1 = r2;\n                        r2 = t;\n                    }\n                    sb.append(\"REAL_DISTINCT \").append(fmt(r1)).append(' ').append(fmt(r2)).append('\\n');\n                } else {\n                    double re = -b / (2.0 * a);\n                    double im = Math.sqrt(-d) / Math.abs(2.0 * a);\n                    sb.append(\"COMPLEX \").append(fmt(re)).append('+').append(fmt(im)).append(\"i \")\n                      .append(fmt(re)).append('-').append(fmt(im)).append(\"i\\n\");\n                }\n            }\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\n1 -5 6\n1 2 5",
+        "expectedOutput": "REAL_DISTINCT 2.00 3.00\nCOMPLEX -1.00+2.00i -1.00-2.00i",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n0 0 0\n0 0 5\n0 2 -8",
+        "expectedOutput": "INFINITE\nNO_SOLUTION\nLINEAR 4.00",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\n1 -4 4\n1 0 -9\n1 0 1",
+        "expectedOutput": "REAL_EQUAL 2.00\nREAL_DISTINCT -3.00 3.00\nCOMPLEX 0.00+1.00i 0.00-1.00i",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n-1 5 -6\n-1 0 -4\n2 -4 2",
+        "expectedOutput": "REAL_DISTINCT 2.00 3.00\nCOMPLEX 0.00+2.00i 0.00-2.00i\nREAL_EQUAL 1.00",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\n0 4 0\n4 0 0",
+        "expectedOutput": "LINEAR 0.00\nREAL_EQUAL 0.00",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\n2 -7 3\n1 6 10",
+        "expectedOutput": "REAL_DISTINCT 0.50 3.00\nCOMPLEX -3.00+1.00i -3.00-1.00i",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n0.5 -1.5 1\n1 -0.0000000001 0",
+        "expectedOutput": "REAL_DISTINCT 1.00 2.00\nREAL_EQUAL 0.00",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\n-2 4 -2\n3 2 1",
+        "expectedOutput": "REAL_EQUAL 1.00\nCOMPLEX -0.33+0.47i -0.33-0.47i",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-05",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-hollow-diamond-number-pattern",
+    "title": "Symmetric Hollow Diamond Number Pattern",
+    "subjectSlug": "java",
+    "topicSlug": "control-flow",
+    "unitNumber": 1,
+    "syllabusTopic": "Loops & Nested Loops",
+    "syllabusSubtopic": "Symmetric Pattern Generation",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Loops & Nested Loops - Symmetric Pattern Generation",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Nested Loop Row-Column Geometry",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "nested-loops",
+      "patterns",
+      "strings"
+    ],
+    "hints": [
+      "Loop `i` from `1` to `2 * n - 1` and compute `k = (i <= n) ? i : (2 * n - i)`.",
+      "Leading spaces equal `n - k` for every row in both modes.",
+      "Use `StringBuilder` to assemble all lines cleanly and avoid trailing spaces."
+    ],
+    "timeComplexity": "O(n^2)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Mirror upper and lower halves using row index distance d = Math.abs(i - (n - 1)) so every row prints exact leading spaces and border digits with zero trailing whitespace.",
+    "statement": "Given an integer `n` and mode (`HOLLOW` or `PALINDROME`), print a symmetric diamond with `2*n - 1` rows.\n\n- **`HOLLOW` mode**: Row `r` (1-indexed distance `k = min(r, 2*n - r)` from the nearest apex) prints `(n - k)` leading spaces, then digit `k % 10` (or the integer `k` for `n <= 9`; for `k >= 10`, use `k % 10` so alignment stays crisp). If `k > 1`, follow with `(2*k - 3)` spaces and `k % 10` again. No trailing spaces.\n- **`PALINDROME` mode**: Row with level `k` prints `(n - k)` leading spaces followed by digits `1, 2, ..., k, k-1, ..., 1` (each reduced `% 10` for `k >= 10` with single-character width, no separator between digits).",
+    "constraintsText": "1 <= n <= 20; mode is HOLLOW or PALINDROME.",
+    "inputFormat": "A single line containing integer n and mode string.",
+    "outputFormat": "2*n - 1 lines forming the exact symmetric pattern with no trailing spaces.",
+    "sampleInput": "4 HOLLOW",
+    "sampleOutput": "   1\n  2 2\n 3   3\n4     4\n 3   3\n  2 2\n   1",
+    "sampleExplanations": [
+      "For n=4 HOLLOW: 7 rows with outer digits 1, 2, 3, 4, 3, 2, 1 and inner gap width 2*k - 3.",
+      "For n=3 PALINDROME: rows are '  1', ' 121', '12321', ' 121', '  1'."
+    ],
+    "explanation": "Computing level `k = i <= n ? i : 2 * n - i` unifies top and bottom halves in one loop, eliminating duplicated loop logic and off-by-one symmetry bugs.",
+    "edgeCases": [
+      "n = 1 (single row '1' in both modes)",
+      "n = 2 minimal diamond",
+      "n >= 10 digit modulo wrap (% 10)",
+      "No trailing spaces on any line"
+    ],
+    "xpReward": 20,
+    "displayOrder": 40,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        String mode = sc.next();\n        StringBuilder sb = new StringBuilder();\n        int totalRows = 2 * n - 1;\n        for (int i = 1; i <= totalRows; i++) {\n            int k = i <= n ? i : (2 * n - i);\n            for (int s = 0; s < n - k; s++) sb.append(' ');\n            if (mode.equals(\"HOLLOW\")) {\n                char ch = (char) ('0' + (k % 10));\n                sb.append(ch);\n                if (k > 1) {\n                    for (int g = 0; g < 2 * k - 3; g++) sb.append(' ');\n                    sb.append(ch);\n                }\n            } else {\n                for (int d = 1; d <= k; d++) sb.append(d % 10);\n                for (int d = k - 1; d >= 1; d--) sb.append(d % 10);\n            }\n            sb.append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        String mode = sc.next();\n        StringBuilder sb = new StringBuilder();\n        int totalRows = 2 * n - 1;\n        for (int i = 1; i <= totalRows; i++) {\n            int k = i <= n ? i : (2 * n - i);\n            for (int s = 0; s < n - k; s++) sb.append(' ');\n            if (mode.equals(\"HOLLOW\")) {\n                char ch = (char) ('0' + (k % 10));\n                sb.append(ch);\n                if (k > 1) {\n                    for (int g = 0; g < 2 * k - 3; g++) sb.append(' ');\n                    sb.append(ch);\n                }\n            } else {\n                for (int d = 1; d <= k; d++) sb.append(d % 10);\n                for (int d = k - 1; d >= 1; d--) sb.append(d % 10);\n            }\n            sb.append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "4 HOLLOW",
+        "expectedOutput": "   1\n  2 2\n 3   3\n4     4\n 3   3\n  2 2\n   1",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3 PALINDROME",
+        "expectedOutput": "  1\n 121\n12321\n 121\n  1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 HOLLOW",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 PALINDROME",
+        "expectedOutput": "1",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2 HOLLOW",
+        "expectedOutput": " 1\n2 2\n 1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "5 PALINDROME",
+        "expectedOutput": "    1\n   121\n  12321\n 1234321\n123454321\n 1234321\n  12321\n   121\n    1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "6 HOLLOW",
+        "expectedOutput": "     1\n    2 2\n   3   3\n  4     4\n 5       5\n6         6\n 5       5\n  4     4\n   3   3\n    2 2\n     1",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "11 HOLLOW",
+        "expectedOutput": "          1\n         2 2\n        3   3\n       4     4\n      5       5\n     6         6\n    7           7\n   8             8\n  9               9\n 0                 0\n1                   1\n 0                 0\n  9               9\n   8             8\n    7           7\n     6         6\n      5       5\n       4     4\n        3   3\n         2 2\n          1",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-06",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-base-conversion-utilities",
+    "title": "Any-Base Number Converter and Checksum",
+    "subjectSlug": "java",
+    "topicSlug": "java-basics",
+    "unitNumber": 1,
+    "syllabusTopic": "Number Systems & Modular Methods",
+    "syllabusSubtopic": "Radix Conversion (Base 2 to 36) & Validation",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Number Systems & Modular Methods - Radix Conversion (Base 2 to 36) & Validation",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Positional Base Conversion",
+    "interviewPatterns": [
+      "Strings"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "base-conversion",
+      "radix",
+      "methods",
+      "overflow"
+    ],
+    "hints": [
+      "Convert each character manually: `'0'..'9'` -> `ch - '0'`, `'A'..'Z'` -> `ch - 'A' + 10`.",
+      "Accumulate negative values negatively (toward Long.MIN_VALUE) so `-9223372036854775808` does not overflow!",
+      "Check `digit >= fromBase` and reject bases outside `[2, 36]`."
+    ],
+    "timeComplexity": "O(L)",
+    "spaceComplexity": "O(L)",
+    "approachSummary": "Parse signed input digits strictly against fromBase into a long with overflow checking (Math.multiplyExact/addExact), convert via repeated division into toBase, and sum target-base digit values.",
+    "statement": "Convert `q` numbers between arbitrary positional radices from base `2` through base `36` using digits `0-9` and uppercase `A-Z` (accept lowercase input digits by normalizing to uppercase).\n\nFor each query `<rawNum> <fromBase> <toBase>`:\n- Validate `2 <= fromBase <= 36` and `2 <= toBase <= 36`.\n- `rawNum` may have a leading `-` or `+` sign followed by one or more valid digits strictly `< fromBase`.\n- Value must fit within signed 64-bit `long` (overflow -> `INVALID`).\n- Normalize `-0` to `0`.\n- Print `<convertedValue> DIGITSUM=<sum>` where `<sum>` is the sum of numeric digit values in `toBase` (ignoring sign). Print `INVALID` if any check fails.",
+    "constraintsText": "1 <= q <= 100; inputs fit or slightly exceed 64-bit signed long range; no spaces inside rawNum.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: rawNum fromBase toBase.",
+    "outputFormat": "q lines: `<convertedValue> DIGITSUM=<sum>` or `INVALID`.",
+    "sampleInput": "2\nFF 16 2\n-1A 16 8",
+    "sampleOutput": "11111111 DIGITSUM=8\n-32 DIGITSUM=5",
+    "sampleExplanations": [
+      "FF (base 16) = 255 (base 10) = 11111111 (base 2), which has 8 ones so DIGITSUM=8.",
+      "-1A (base 16) = -26 (base 10) = -32 (base 8), digit sum = 3 + 2 = 5."
+    ],
+    "explanation": "Implementing conversion manually with Horner's rule (`val = val * base + digit`) and repeated modulo (`val % toBase`) teaches positional representation and safe overflow detection with `Math.multiplyExact`.",
+    "edgeCases": [
+      "Zero and -0 normalization",
+      "Negative numbers including Long.MIN_VALUE",
+      "Invalid digit for base (e.g. '8' in base 8)",
+      "Out-of-range base (1 or 37)",
+      "Lowercase hex/base-36 digits",
+      "64-bit overflow"
+    ],
+    "xpReward": 20,
+    "displayOrder": 41,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static final String DIGITS = \"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ\";\n\n    static int charVal(char ch) {\n        if (ch >= '0' && ch <= '9') return ch - '0';\n        char u = Character.toUpperCase(ch);\n        if (u >= 'A' && u <= 'Z') return u - 'A' + 10;\n        return -1;\n    }\n\n    static Long parseRadix(String raw, int base) {\n        if (raw == null || raw.isEmpty() || base < 2 || base > 36) return null;\n        int start = 0;\n        boolean neg = false;\n        if (raw.charAt(0) == '-') {\n            neg = true;\n            start = 1;\n        } else if (raw.charAt(0) == '+') {\n            start = 1;\n        }\n        if (start == raw.length()) return null;\n        long acc = 0;\n        try {\n            for (int i = start; i < raw.length(); i++) {\n                int d = charVal(raw.charAt(i));\n                if (d < 0 || d >= base) return null;\n                acc = Math.multiplyExact(acc, base);\n                acc = neg ? Math.subtractExact(acc, d) : Math.addExact(acc, d);\n            }\n        } catch (ArithmeticException ex) {\n            return null;\n        }\n        return acc;\n    }\n\n    static String formatRadix(long val, int base) {\n        if (val == 0) return \"0 0\";\n        boolean neg = val < 0;\n        long cur = neg ? val : -val; // work in negative domain to handle Long.MIN_VALUE safely\n        StringBuilder sb = new StringBuilder();\n        int sum = 0;\n        while (cur < 0) {\n            int d = (int) -(cur % base);\n            sb.append(DIGITS.charAt(d));\n            sum += d;\n            cur /= base;\n        }\n        if (neg) sb.append('-');\n        return sb.reverse().toString() + \" \" + sum;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String raw = sc.next();\n            int fromBase = sc.nextInt();\n            int toBase = sc.nextInt();\n            if (fromBase < 2 || fromBase > 36 || toBase < 2 || toBase > 36) {\n                out.append(\"INVALID\\n\");\n                continue;\n            }\n            Long parsed = parseRadix(raw, fromBase);\n            if (parsed == null) {\n                out.append(\"INVALID\\n\");\n                continue;\n            }\n            String[] parts = formatRadix(parsed, toBase).split(\" \");\n            out.append(parts[0]).append(\" DIGITSUM=\").append(parts[1]).append('\\n');\n        }\n        System.out.print(out);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static final String DIGITS = \"0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ\";\n\n    static int charVal(char ch) {\n        if (ch >= '0' && ch <= '9') return ch - '0';\n        char u = Character.toUpperCase(ch);\n        if (u >= 'A' && u <= 'Z') return u - 'A' + 10;\n        return -1;\n    }\n\n    static Long parseRadix(String raw, int base) {\n        if (raw == null || raw.isEmpty() || base < 2 || base > 36) return null;\n        int start = 0;\n        boolean neg = false;\n        if (raw.charAt(0) == '-') {\n            neg = true;\n            start = 1;\n        } else if (raw.charAt(0) == '+') {\n            start = 1;\n        }\n        if (start == raw.length()) return null;\n        long acc = 0;\n        try {\n            for (int i = start; i < raw.length(); i++) {\n                int d = charVal(raw.charAt(i));\n                if (d < 0 || d >= base) return null;\n                acc = Math.multiplyExact(acc, base);\n                acc = neg ? Math.subtractExact(acc, d) : Math.addExact(acc, d);\n            }\n        } catch (ArithmeticException ex) {\n            return null;\n        }\n        return acc;\n    }\n\n    static String formatRadix(long val, int base) {\n        if (val == 0) return \"0 0\";\n        boolean neg = val < 0;\n        long cur = neg ? val : -val; // work in negative domain to handle Long.MIN_VALUE safely\n        StringBuilder sb = new StringBuilder();\n        int sum = 0;\n        while (cur < 0) {\n            int d = (int) -(cur % base);\n            sb.append(DIGITS.charAt(d));\n            sum += d;\n            cur /= base;\n        }\n        if (neg) sb.append('-');\n        return sb.reverse().toString() + \" \" + sum;\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String raw = sc.next();\n            int fromBase = sc.nextInt();\n            int toBase = sc.nextInt();\n            if (fromBase < 2 || fromBase > 36 || toBase < 2 || toBase > 36) {\n                out.append(\"INVALID\\n\");\n                continue;\n            }\n            Long parsed = parseRadix(raw, fromBase);\n            if (parsed == null) {\n                out.append(\"INVALID\\n\");\n                continue;\n            }\n            String[] parts = formatRadix(parsed, toBase).split(\" \");\n            out.append(parts[0]).append(\" DIGITSUM=\").append(parts[1]).append('\\n');\n        }\n        System.out.print(out);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\nFF 16 2\n-1A 16 8",
+        "expectedOutput": "11111111 DIGITSUM=8\n-32 DIGITSUM=5",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n0 10 2\n128 8 10\nZ 36 10",
+        "expectedOutput": "0 DIGITSUM=0\nINVALID\n35 DIGITSUM=8",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\n-0 10 16\n+ff 16 10\n10110 2 36\n10 1 2",
+        "expectedOutput": "0 DIGITSUM=0\n255 DIGITSUM=12\nM DIGITSUM=22\nINVALID",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n9223372036854775807 10 16\n-9223372036854775808 10 16\n9223372036854775808 10 16",
+        "expectedOutput": "7FFFFFFFFFFFFFFF DIGITSUM=232\n-8000000000000000 DIGITSUM=8\nINVALID",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\n- 10 2\n12 37 10\nBEU 36 10",
+        "expectedOutput": "INVALID\nINVALID\n14790 DIGITSUM=21",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\n12345 10 36\nZZZZ 36 10\n10000000000 2 16",
+        "expectedOutput": "9IX DIGITSUM=60\n1679615 DIGITSUM=35\n400 DIGITSUM=4",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "2\n-11111111 2 16\nCAFEBABE 16 10",
+        "expectedOutput": "-FF DIGITSUM=30\n3405691582 DIGITSUM=43",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\n1000000000000000000000 10 16\n1a2b 16 2",
+        "expectedOutput": "INVALID\n1101000101011 DIGITSUM=7",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-07",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-matrix-saddle-and-spiral",
+    "title": "Matrix Saddle Point and Spiral Traversal",
+    "subjectSlug": "java",
+    "topicSlug": "data-types",
+    "unitNumber": 1,
+    "syllabusTopic": "Arrays & Nested Loops",
+    "syllabusSubtopic": "2D Matrix Spiral Order & Saddle Points",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Arrays & Nested Loops - 2D Matrix Spiral Order & Saddle Points",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Boundary-Shrinking 2D Array Traversal",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "2d-array",
+      "matrix",
+      "spiral",
+      "saddle-point",
+      "nested-loops"
+    ],
+    "hints": [
+      "Check `top <= bottom` before traversing right-to-left and `left <= right` before traversing bottom-to-top.",
+      "Initialize `rowMin[i] = Integer.MAX_VALUE` and `colMax[j] = Integer.MIN_VALUE`.",
+      "A cell `(i, j)` is a saddle point iff `mat[i][j] == rowMin[i] && mat[i][j] == colMax[j]`."
+    ],
+    "timeComplexity": "O(r * c)",
+    "spaceComplexity": "O(r * c)",
+    "approachSummary": "Shrink four boundary pointers (top, bottom, left, right) for clockwise spiral order, precompute row minimums and column maximums to find saddle points in O(r*c).",
+    "statement": "Given an `r x c` integer matrix:\n1. Print its elements in clockwise spiral order starting at `(0, 0)`.\n2. Find all **saddle points** — cells `(i, j)` whose value is simultaneously the **minimum** in row `i` and the **maximum** in column `j`. Print them sorted in row-major order as `(i,j)=val`, or `NONE` if none exist.\n3. Compute the matrix **diagonal difference** `|primarySum - secondarySum|` when `r == c`, or `NOT_SQUARE` otherwise.",
+    "constraintsText": "1 <= r, c <= 50; -10^5 <= mat[i][j] <= 10^5.",
+    "inputFormat": "Line 1: two integers r and c.\nNext r lines: c space-separated integers each.",
+    "outputFormat": "Line 1: `SPIRAL: <v1 v2 ...>`\nLine 2: `SADDLE: <(i,j)=val ...>` or `SADDLE: NONE`\nLine 3: `DIAG_DIFF: <d>` or `DIAG_DIFF: NOT_SQUARE`",
+    "sampleInput": "3 3\n1 2 3\n4 5 6\n7 8 9",
+    "sampleOutput": "SPIRAL: 1 2 3 6 9 8 7 4 5\nSADDLE: (2,0)=7\nDIAG_DIFF: 0",
+    "sampleExplanations": [
+      "In the 3x3 matrix, clockwise spiral peels the border then center 5; (2,0)=7 is min in row 2 (7,8,9) and max in col 0 (1,4,7).",
+      "For a 2x3 rectangular matrix, primary/secondary diagonal difference is NOT_SQUARE; check top<=bottom and left<=right to prevent revisiting rows."
+    ],
+    "explanation": "Boundary guards (`if (top <= bottom)` and `if (left <= right)`) prevent duplicate traversal of single-row or single-column inner cores. Precomputing `rowMin[i]` and `colMax[j]` handles duplicate row minimums cleanly in O(r*c).",
+    "edgeCases": [
+      "1x1 matrix",
+      "Single row (1 x c) and single column (r x 1)",
+      "Multiple saddle points due to ties",
+      "No saddle point",
+      "All negative values"
+    ],
+    "xpReward": 20,
+    "displayOrder": 42,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int r = sc.nextInt();\n        int c = sc.nextInt();\n        int[][] m = new int[r][c];\n        int[] rowMin = new int[r];\n        int[] colMax = new int[c];\n        Arrays.fill(rowMin, Integer.MAX_VALUE);\n        Arrays.fill(colMax, Integer.MIN_VALUE);\n        for (int i = 0; i < r; i++) {\n            for (int j = 0; j < c; j++) {\n                int v = sc.nextInt();\n                m[i][j] = v;\n                if (v < rowMin[i]) rowMin[i] = v;\n                if (v > colMax[j]) colMax[j] = v;\n            }\n        }\n        StringBuilder spiral = new StringBuilder();\n        int top = 0, bottom = r - 1, left = 0, right = c - 1;\n        while (top <= bottom && left <= right) {\n            for (int j = left; j <= right; j++) spiral.append(m[top][j]).append(' ');\n            top++;\n            for (int i = top; i <= bottom; i++) spiral.append(m[i][right]).append(' ');\n            right--;\n            if (top <= bottom) {\n                for (int j = right; j >= left; j--) spiral.append(m[bottom][j]).append(' ');\n                bottom--;\n            }\n            if (left <= right) {\n                for (int i = bottom; i >= top; i--) spiral.append(m[i][left]).append(' ');\n                left++;\n            }\n        }\n        StringBuilder saddle = new StringBuilder();\n        for (int i = 0; i < r; i++) {\n            for (int j = 0; j < c; j++) {\n                if (m[i][j] == rowMin[i] && m[i][j] == colMax[j]) {\n                    if (saddle.length() > 0) saddle.append(' ');\n                    saddle.append('(').append(i).append(',').append(j).append(\")=\").append(m[i][j]);\n                }\n            }\n        }\n        System.out.println(\"SPIRAL: \" + spiral.toString().trim());\n        System.out.println(\"SADDLE: \" + (saddle.length() == 0 ? \"NONE\" : saddle.toString()));\n        if (r == c) {\n            long p = 0, s = 0;\n            for (int i = 0; i < r; i++) {\n                p += m[i][i];\n                s += m[i][r - 1 - i];\n            }\n            System.out.println(\"DIAG_DIFF: \" + Math.abs(p - s));\n        } else {\n            System.out.println(\"DIAG_DIFF: NOT_SQUARE\");\n        }\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int r = sc.nextInt();\n        int c = sc.nextInt();\n        int[][] m = new int[r][c];\n        int[] rowMin = new int[r];\n        int[] colMax = new int[c];\n        Arrays.fill(rowMin, Integer.MAX_VALUE);\n        Arrays.fill(colMax, Integer.MIN_VALUE);\n        for (int i = 0; i < r; i++) {\n            for (int j = 0; j < c; j++) {\n                int v = sc.nextInt();\n                m[i][j] = v;\n                if (v < rowMin[i]) rowMin[i] = v;\n                if (v > colMax[j]) colMax[j] = v;\n            }\n        }\n        StringBuilder spiral = new StringBuilder();\n        int top = 0, bottom = r - 1, left = 0, right = c - 1;\n        while (top <= bottom && left <= right) {\n            for (int j = left; j <= right; j++) spiral.append(m[top][j]).append(' ');\n            top++;\n            for (int i = top; i <= bottom; i++) spiral.append(m[i][right]).append(' ');\n            right--;\n            if (top <= bottom) {\n                for (int j = right; j >= left; j--) spiral.append(m[bottom][j]).append(' ');\n                bottom--;\n            }\n            if (left <= right) {\n                for (int i = bottom; i >= top; i--) spiral.append(m[i][left]).append(' ');\n                left++;\n            }\n        }\n        StringBuilder saddle = new StringBuilder();\n        for (int i = 0; i < r; i++) {\n            for (int j = 0; j < c; j++) {\n                if (m[i][j] == rowMin[i] && m[i][j] == colMax[j]) {\n                    if (saddle.length() > 0) saddle.append(' ');\n                    saddle.append('(').append(i).append(',').append(j).append(\")=\").append(m[i][j]);\n                }\n            }\n        }\n        System.out.println(\"SPIRAL: \" + spiral.toString().trim());\n        System.out.println(\"SADDLE: \" + (saddle.length() == 0 ? \"NONE\" : saddle.toString()));\n        if (r == c) {\n            long p = 0, s = 0;\n            for (int i = 0; i < r; i++) {\n                p += m[i][i];\n                s += m[i][r - 1 - i];\n            }\n            System.out.println(\"DIAG_DIFF: \" + Math.abs(p - s));\n        } else {\n            System.out.println(\"DIAG_DIFF: NOT_SQUARE\");\n        }\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "3 3\n1 2 3\n4 5 6\n7 8 9",
+        "expectedOutput": "SPIRAL: 1 2 3 6 9 8 7 4 5\nSADDLE: (2,0)=7\nDIAG_DIFF: 0",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2 3\n3 8 4\n5 2 1",
+        "expectedOutput": "SPIRAL: 3 8 4 1 2 5\nSADDLE: NONE\nDIAG_DIFF: NOT_SQUARE",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 1\n42",
+        "expectedOutput": "SPIRAL: 42\nSADDLE: (0,0)=42\nDIAG_DIFF: 0",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "1 4\n9 2 5 7",
+        "expectedOutput": "SPIRAL: 9 2 5 7\nSADDLE: (0,1)=2\nDIAG_DIFF: NOT_SQUARE",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "4 1\n-5\n-1\n-9\n-3",
+        "expectedOutput": "SPIRAL: -5 -1 -9 -3\nSADDLE: (1,0)=-1\nDIAG_DIFF: NOT_SQUARE",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2 2\n5 5\n5 5",
+        "expectedOutput": "SPIRAL: 5 5 5 5\nSADDLE: (0,0)=5 (0,1)=5 (1,0)=5 (1,1)=5\nDIAG_DIFF: 0",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3 3\n11 2 4\n4 5 6\n10 8 -12",
+        "expectedOutput": "SPIRAL: 11 2 4 6 -12 8 10 4 5\nSADDLE: NONE\nDIAG_DIFF: 15",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3 4\n10 11 12 13\n20 1 2 3\n15 5 6 7",
+        "expectedOutput": "SPIRAL: 10 11 12 13 3 7 6 5 15 20 1 2\nSADDLE: NONE\nDIAG_DIFF: NOT_SQUARE",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-08",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-pass-by-value-parameter-trace",
+    "title": "Java Pass-by-Value and Array Mutation Tracer",
+    "subjectSlug": "java",
+    "topicSlug": "oop",
+    "unitNumber": 1,
+    "syllabusTopic": "Methods & Parameter Passing",
+    "syllabusSubtopic": "Pass-by-Value for Primitives vs References",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Methods & Parameter Passing - Pass-by-Value for Primitives vs References",
+    "difficulty": "MEDIUM",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Call-Frame Parameter Passing Semantics",
+    "interviewPatterns": [
+      "Arrays"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "methods",
+      "pass-by-value",
+      "arrays",
+      "scope"
+    ],
+    "hints": [
+      "Implement real static helper methods taking `int` and `int[]` arguments to model Java's exact semantics.",
+      "In `reassignArray(int[] ref, int fill)`, create `ref = new int[ref.length]` locally — notice the caller array never changes.",
+      "Guard array index operations against out-of-bounds indices."
+    ],
+    "timeComplexity": "O(Q * n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Execute actual Java helper methods on int primitives and int[] references to demonstrate why mutating array elements persists while swapping primitives or reassigning a parameter reference never affects the caller.",
+    "statement": "Java is **strictly pass-by-value** for both primitive types and object references. Given two caller integers `a`, `b` and an integer array `arr` of length `n`, execute `q` method calls using real Java parameter passing semantics:\n\n- `SWAP_PRIMITIVES`: invokes `trySwap(a, b)` — swaps local copies only; caller's `a`, `b` remain unchanged.\n- `ADD_LOCAL delta`: invokes `bumpLocal(a, delta)` — modifies local copy only; caller's `a` remains unchanged.\n- `MUTATE_ELEM idx val`: invokes `setElement(arr, idx, val)` — mutates `arr[idx] = val` on the shared heap array if `0 <= idx < n` (ignores out-of-bounds).\n- `SWAP_ELEMS i j`: invokes `swapElements(arr, i, j)` — swaps `arr[i]` and `arr[j]` in the shared heap array if both valid.\n- `REASSIGN_REF val`: invokes `reassignArray(arr, val)` — points local parameter `copy` to a brand-new array filled with `val`; caller's `arr` remains unchanged.\n- `SCALE_AND_SUM factor`: invokes `scaleArray(arr, factor)` multiplying each element by `factor` (mutating shared array) and prints the returned sum.\n- `PRINT`: prints `a=<a> b=<b> arr=[e0,e1,...]`.",
+    "constraintsText": "1 <= n <= 50; 1 <= q <= 100; -1000 <= initial values, val, delta, factor <= 1000.",
+    "inputFormat": "Line 1: a b n.\nLine 2: n space-separated integers for arr.\nLine 3: integer q.\nNext q lines: one command per line.",
+    "outputFormat": "One line for each `SCALE_AND_SUM` (printing `RETURNED_SUM=<s>`) and each `PRINT` (printing `a=<a> b=<b> arr=[...]`). Also always print a final line `FINAL: a=<a> b=<b> arr=[...]`.",
+    "sampleInput": "10 20 3\n1 2 3\n4\nSWAP_PRIMITIVES\nREASSIGN_REF 99\nMUTATE_ELEM 1 8\nPRINT",
+    "sampleOutput": "a=10 b=20 arr=[1,8,3]\nFINAL: a=10 b=20 arr=[1,8,3]",
+    "sampleExplanations": [
+      "SWAP_PRIMITIVES and REASSIGN_REF mutate only local parameter copies, so caller values stay intact; MUTATE_ELEM and SWAP_ELEMS mutate the shared heap array.",
+      "SCALE_AND_SUM mutates elements in-place through the copied reference and returns the computed sum by value."
+    ],
+    "explanation": "Students often confuse 'passing a copy of a reference' with 'pass-by-reference'. In Java, a method can mutate fields/elements reachable through the reference, but can never rebind the caller's own variable.",
+    "edgeCases": [
+      "Out-of-bounds array index ignored cleanly",
+      "REASSIGN_REF leaves caller's array unchanged",
+      "SWAP_PRIMITIVES leaves caller's ints unchanged",
+      "SCALE_AND_SUM with factor 0 or negative factor"
+    ],
+    "xpReward": 20,
+    "displayOrder": 43,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static void trySwap(int x, int y) {\n        int t = x;\n        x = y;\n        y = t;\n    }\n\n    static void bumpLocal(int x, int delta) {\n        x += delta;\n    }\n\n    static void setElement(int[] ref, int idx, int val) {\n        if (idx >= 0 && idx < ref.length) ref[idx] = val;\n    }\n\n    static void swapElements(int[] ref, int i, int j) {\n        if (i >= 0 && i < ref.length && j >= 0 && j < ref.length) {\n            int t = ref[i];\n            ref[i] = ref[j];\n            ref[j] = t;\n        }\n    }\n\n    static void reassignArray(int[] ref, int val) {\n        ref = new int[ref.length];\n        Arrays.fill(ref, val);\n    }\n\n    static long scaleArray(int[] ref, int factor) {\n        long sum = 0;\n        for (int i = 0; i < ref.length; i++) {\n            ref[i] *= factor;\n            sum += ref[i];\n        }\n        return sum;\n    }\n\n    static String formatArr(int[] arr) {\n        StringBuilder sb = new StringBuilder(\"[\");\n        for (int i = 0; i < arr.length; i++) {\n            if (i > 0) sb.append(',');\n            sb.append(arr[i]);\n        }\n        return sb.append(']').toString();\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int q = sc.nextInt();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"SWAP_PRIMITIVES\":\n                    trySwap(a, b);\n                    break;\n                case \"ADD_LOCAL\":\n                    bumpLocal(a, sc.nextInt());\n                    break;\n                case \"MUTATE_ELEM\":\n                    setElement(arr, sc.nextInt(), sc.nextInt());\n                    break;\n                case \"SWAP_ELEMS\":\n                    swapElements(arr, sc.nextInt(), sc.nextInt());\n                    break;\n                case \"REASSIGN_REF\":\n                    reassignArray(arr, sc.nextInt());\n                    break;\n                case \"SCALE_AND_SUM\":\n                    System.out.println(\"RETURNED_SUM=\" + scaleArray(arr, sc.nextInt()));\n                    break;\n                case \"PRINT\":\n                    System.out.println(\"a=\" + a + \" b=\" + b + \" arr=\" + formatArr(arr));\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.println(\"FINAL: a=\" + a + \" b=\" + b + \" arr=\" + formatArr(arr));\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static void trySwap(int x, int y) {\n        int t = x;\n        x = y;\n        y = t;\n    }\n\n    static void bumpLocal(int x, int delta) {\n        x += delta;\n    }\n\n    static void setElement(int[] ref, int idx, int val) {\n        if (idx >= 0 && idx < ref.length) ref[idx] = val;\n    }\n\n    static void swapElements(int[] ref, int i, int j) {\n        if (i >= 0 && i < ref.length && j >= 0 && j < ref.length) {\n            int t = ref[i];\n            ref[i] = ref[j];\n            ref[j] = t;\n        }\n    }\n\n    static void reassignArray(int[] ref, int val) {\n        ref = new int[ref.length];\n        Arrays.fill(ref, val);\n    }\n\n    static long scaleArray(int[] ref, int factor) {\n        long sum = 0;\n        for (int i = 0; i < ref.length; i++) {\n            ref[i] *= factor;\n            sum += ref[i];\n        }\n        return sum;\n    }\n\n    static String formatArr(int[] arr) {\n        StringBuilder sb = new StringBuilder(\"[\");\n        for (int i = 0; i < arr.length; i++) {\n            if (i > 0) sb.append(',');\n            sb.append(arr[i]);\n        }\n        return sb.append(']').toString();\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int n = sc.nextInt();\n        int[] arr = new int[n];\n        for (int i = 0; i < n; i++) arr[i] = sc.nextInt();\n        int q = sc.nextInt();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            switch (op) {\n                case \"SWAP_PRIMITIVES\":\n                    trySwap(a, b);\n                    break;\n                case \"ADD_LOCAL\":\n                    bumpLocal(a, sc.nextInt());\n                    break;\n                case \"MUTATE_ELEM\":\n                    setElement(arr, sc.nextInt(), sc.nextInt());\n                    break;\n                case \"SWAP_ELEMS\":\n                    swapElements(arr, sc.nextInt(), sc.nextInt());\n                    break;\n                case \"REASSIGN_REF\":\n                    reassignArray(arr, sc.nextInt());\n                    break;\n                case \"SCALE_AND_SUM\":\n                    System.out.println(\"RETURNED_SUM=\" + scaleArray(arr, sc.nextInt()));\n                    break;\n                case \"PRINT\":\n                    System.out.println(\"a=\" + a + \" b=\" + b + \" arr=\" + formatArr(arr));\n                    break;\n                default:\n                    break;\n            }\n        }\n        System.out.println(\"FINAL: a=\" + a + \" b=\" + b + \" arr=\" + formatArr(arr));\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "10 20 3\n1 2 3\n4\nSWAP_PRIMITIVES\nREASSIGN_REF 99\nMUTATE_ELEM 1 8\nPRINT",
+        "expectedOutput": "a=10 b=20 arr=[1,8,3]\nFINAL: a=10 b=20 arr=[1,8,3]",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "5 9 3\n2 4 6\n4\nSWAP_ELEMS 0 2\nADD_LOCAL 100\nSCALE_AND_SUM 2\nPRINT",
+        "expectedOutput": "RETURNED_SUM=24\na=5 b=9 arr=[12,8,4]\nFINAL: a=5 b=9 arr=[12,8,4]",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "1 2 1\n7\n3\nMUTATE_ELEM 5 99\nSWAP_ELEMS -1 0\nREASSIGN_REF 0",
+        "expectedOutput": "FINAL: a=1 b=2 arr=[7]",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "0 0 4\n-1 0 1 2\n3\nSCALE_AND_SUM 0\nMUTATE_ELEM 3 5\nSWAP_ELEMS 0 3",
+        "expectedOutput": "RETURNED_SUM=0\nFINAL: a=0 b=0 arr=[5,0,0,0]",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3 4 5\n5 4 3 2 1\n4\nSWAP_ELEMS 0 4\nSWAP_ELEMS 1 3\nSCALE_AND_SUM -1\nPRINT",
+        "expectedOutput": "RETURNED_SUM=-15\na=3 b=4 arr=[-1,-2,-3,-4,-5]\nFINAL: a=3 b=4 arr=[-1,-2,-3,-4,-5]",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "7 7 2\n10 20\n2\nSWAP_PRIMITIVES\nADD_LOCAL -5",
+        "expectedOutput": "FINAL: a=7 b=7 arr=[10,20]",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "4 8 3\n1 1 1\n3\nSCALE_AND_SUM 3\nREASSIGN_REF 50\nSCALE_AND_SUM 2",
+        "expectedOutput": "RETURNED_SUM=9\nRETURNED_SUM=18\nFINAL: a=4 b=8 arr=[6,6,6]",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "9 -3 4\n2 0 -2 4\n5\nMUTATE_ELEM 0 10\nSWAP_ELEMS 1 2\nADD_LOCAL 7\nREASSIGN_REF -9\nPRINT",
+        "expectedOutput": "a=9 b=-3 arr=[10,-2,0,4]\nFINAL: a=9 b=-3 arr=[10,-2,0,4]",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-09",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-recursive-hanoi-kth-move",
+    "title": "Recursive Tower of Hanoi K-th Move and State",
+    "subjectSlug": "java",
+    "topicSlug": "control-flow",
+    "unitNumber": 1,
+    "syllabusTopic": "Recursion & Divide-and-Conquer",
+    "syllabusSubtopic": "Tower of Hanoi O(n) K-th Move & Peg State",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Recursion & Divide-and-Conquer - Tower of Hanoi O(n) K-th Move & Peg State",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Recursive Subtree Pruning in O(n)",
+    "interviewPatterns": [
+      "Recursion & Backtracking"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "recursion",
+      "tower-of-hanoi",
+      "divide-and-conquer",
+      "bit-manipulation"
+    ],
+    "hints": [
+      "Notice `total = (n == 63) ? Long.MAX_VALUE : (1L << n) - 1`; for `n <= 60`, `(1L << n) - 1` fits safely inside positive signed `long`.",
+      "At disk `n`, compare `k` against `leftCount = (1L << (n - 1)) - 1`: if `k <= leftCount`, disk `n` is still on `src`; if `k == leftCount + 1`, disk `n` just moved `src -> dst`; if `k > leftCount + 1`, disk `n` is on `dst` and all `leftCount` moves completed.",
+      "Track `top[peg]` by assigning disks from `1` up or updating `min(top[peg], disk)`."
+    ],
+    "timeComplexity": "O(n)",
+    "spaceComplexity": "O(n)",
+    "approachSummary": "Use the exact subtree size half = (1L << (n - 1)) - 1 to jump straight to the k-th move and simultaneously record which peg owns each disk 1..n after k moves — never enumerating all 2^n - 1 moves.",
+    "statement": "For `n` disks (labeled `1` smallest to `n` largest) starting on peg `A`, moving to peg `C` using auxiliary peg `B`, the optimal Tower of Hanoi solution takes exactly `2^n - 1` moves.\n\nBecause `n` can be as large as `60`, simulating all moves is impossible. Given `n` and a 1-indexed move number `k`, compute in **O(n)** recursive time:\n1. If `k < 1` or `k > 2^n - 1`, print `OUT_OF_RANGE`.\n2. Otherwise print:\n   - Line 1: `MOVE: disk=<d> <from>-><to>` (the exact `k`-th move)\n   - Line 2: `PEGS: A=<countA> B=<countB> C=<countC>` (how many disks sit on each peg after completing the first `k` moves)\n   - Line 3: `TOP: A=<topA> B=<topB> C=<topC>` (the smallest disk number on each peg, or `-` if empty)",
+    "constraintsText": "1 <= q <= 50; 1 <= n <= 60; -10 <= k <= 2^60.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: two integers n and k.",
+    "outputFormat": "For each query, either `OUT_OF_RANGE` or the 3 lines `MOVE:`, `PEGS:`, `TOP:`.",
+    "sampleInput": "2\n3 1\n3 4",
+    "sampleOutput": "MOVE: disk=1 A->C\nPEGS: A=2 B=0 C=1\nTOP: A=2 B=- C=1\nMOVE: disk=3 A->C\nPEGS: A=0 B=2 C=1\nTOP: A=- B=1 C=3",
+    "sampleExplanations": [
+      "For n=3, total moves = 7: move 1 is disk 1 A->C (leaving A=2, B=0, C=1); move 4 is the largest disk 3 A->C after disks 1,2 moved to B.",
+      "For n=2, k=4 exceeds 2^2 - 1 = 3 -> OUT_OF_RANGE."
+    ],
+    "explanation": "Each recursive call on `n` disks splits the move sequence into three parts: `half = (1L << (n-1)) - 1` moves to park disks `1..n-1` on `aux`, 1 move for disk `n` from `src` to `dst`, and `half` moves to bring disks `1..n-1` from `aux` to `dst`. That gives both the exact `k`-th move AND every disk's peg position in `O(n)`.",
+    "edgeCases": [
+      "n = 1, k = 1",
+      "k = 0 and k = 2^n (OUT_OF_RANGE)",
+      "n = 60 using signed long safely (1L << 60 - 1 fits in long!)",
+      "Middle move k = 2^(n-1) moves disk n",
+      "Last move k = 2^n - 1 leaves A and B empty"
+    ],
+    "xpReward": 35,
+    "displayOrder": 44,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.util.*;\n\npublic class Main {\n    static final String[] NAMES = {\"A\", \"B\", \"C\"};\n    static int moveDisk, moveFrom, moveTo;\n\n    static void solve(int n, int src, int aux, int dst, long k, int[] pegOf) {\n        if (n == 1) {\n            moveDisk = 1;\n            moveFrom = src;\n            moveTo = dst;\n            pegOf[1] = dst;\n            return;\n        }\n        long left = (1L << (n - 1)) - 1L;\n        if (k <= left) {\n            pegOf[n] = src;\n            solve(n - 1, src, dst, aux, k, pegOf);\n        } else if (k == left + 1L) {\n            moveDisk = n;\n            moveFrom = src;\n            moveTo = dst;\n            pegOf[n] = dst;\n            for (int d = 1; d < n; d++) pegOf[d] = aux;\n        } else {\n            pegOf[n] = dst;\n            solve(n - 1, aux, src, dst, k - left - 1L, pegOf);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int qi = 0; qi < q; qi++) {\n            int n = sc.nextInt();\n            long k = sc.nextLong();\n            long total = (1L << n) - 1L;\n            if (k < 1 || k > total) {\n                sb.append(\"OUT_OF_RANGE\\n\");\n                continue;\n            }\n            int[] pegOf = new int[n + 1];\n            solve(n, 0, 1, 2, k, pegOf);\n            int[] cnt = new int[3];\n            int[] top = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};\n            for (int d = 1; d <= n; d++) {\n                int p = pegOf[d];\n                cnt[p]++;\n                if (d < top[p]) top[p] = d;\n            }\n            sb.append(\"MOVE: disk=\").append(moveDisk)\n              .append(' ').append(NAMES[moveFrom]).append(\"->\").append(NAMES[moveTo]).append('\\n');\n            sb.append(\"PEGS: A=\").append(cnt[0]).append(\" B=\").append(cnt[1]).append(\" C=\").append(cnt[2]).append('\\n');\n            sb.append(\"TOP: A=\").append(top[0] == Integer.MAX_VALUE ? \"-\" : top[0])\n              .append(\" B=\").append(top[1] == Integer.MAX_VALUE ? \"-\" : top[1])\n              .append(\" C=\").append(top[2] == Integer.MAX_VALUE ? \"-\" : top[2]).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.util.*;\n\npublic class Main {\n    static final String[] NAMES = {\"A\", \"B\", \"C\"};\n    static int moveDisk, moveFrom, moveTo;\n\n    static void solve(int n, int src, int aux, int dst, long k, int[] pegOf) {\n        if (n == 1) {\n            moveDisk = 1;\n            moveFrom = src;\n            moveTo = dst;\n            pegOf[1] = dst;\n            return;\n        }\n        long left = (1L << (n - 1)) - 1L;\n        if (k <= left) {\n            pegOf[n] = src;\n            solve(n - 1, src, dst, aux, k, pegOf);\n        } else if (k == left + 1L) {\n            moveDisk = n;\n            moveFrom = src;\n            moveTo = dst;\n            pegOf[n] = dst;\n            for (int d = 1; d < n; d++) pegOf[d] = aux;\n        } else {\n            pegOf[n] = dst;\n            solve(n - 1, aux, src, dst, k - left - 1L, pegOf);\n        }\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        StringBuilder sb = new StringBuilder();\n        for (int qi = 0; qi < q; qi++) {\n            int n = sc.nextInt();\n            long k = sc.nextLong();\n            long total = (1L << n) - 1L;\n            if (k < 1 || k > total) {\n                sb.append(\"OUT_OF_RANGE\\n\");\n                continue;\n            }\n            int[] pegOf = new int[n + 1];\n            solve(n, 0, 1, 2, k, pegOf);\n            int[] cnt = new int[3];\n            int[] top = {Integer.MAX_VALUE, Integer.MAX_VALUE, Integer.MAX_VALUE};\n            for (int d = 1; d <= n; d++) {\n                int p = pegOf[d];\n                cnt[p]++;\n                if (d < top[p]) top[p] = d;\n            }\n            sb.append(\"MOVE: disk=\").append(moveDisk)\n              .append(' ').append(NAMES[moveFrom]).append(\"->\").append(NAMES[moveTo]).append('\\n');\n            sb.append(\"PEGS: A=\").append(cnt[0]).append(\" B=\").append(cnt[1]).append(\" C=\").append(cnt[2]).append('\\n');\n            sb.append(\"TOP: A=\").append(top[0] == Integer.MAX_VALUE ? \"-\" : top[0])\n              .append(\" B=\").append(top[1] == Integer.MAX_VALUE ? \"-\" : top[1])\n              .append(\" C=\").append(top[2] == Integer.MAX_VALUE ? \"-\" : top[2]).append('\\n');\n        }\n        System.out.print(sb);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\n3 1\n3 4",
+        "expectedOutput": "MOVE: disk=1 A->C\nPEGS: A=2 B=0 C=1\nTOP: A=2 B=- C=1\nMOVE: disk=3 A->C\nPEGS: A=0 B=2 C=1\nTOP: A=- B=1 C=3",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "2\n2 4\n3 7",
+        "expectedOutput": "OUT_OF_RANGE\nMOVE: disk=1 A->C\nPEGS: A=0 B=0 C=3\nTOP: A=- B=- C=1",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "3\n1 1\n1 0\n1 2",
+        "expectedOutput": "MOVE: disk=1 A->C\nPEGS: A=0 B=0 C=1\nTOP: A=- B=- C=1\nOUT_OF_RANGE\nOUT_OF_RANGE",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "3\n3 2\n3 3\n3 5",
+        "expectedOutput": "MOVE: disk=2 A->B\nPEGS: A=1 B=1 C=1\nTOP: A=3 B=2 C=1\nMOVE: disk=1 C->B\nPEGS: A=1 B=2 C=0\nTOP: A=3 B=1 C=-\nMOVE: disk=1 B->A\nPEGS: A=1 B=1 C=1\nTOP: A=1 B=2 C=3",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "2\n60 576460752303423488\n60 1152921504606846975",
+        "expectedOutput": "MOVE: disk=60 A->C\nPEGS: A=0 B=59 C=1\nTOP: A=- B=1 C=60\nMOVE: disk=1 B->C\nPEGS: A=0 B=0 C=60\nTOP: A=- B=- C=1",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "2\n60 1152921504606846976\n4 10",
+        "expectedOutput": "OUT_OF_RANGE\nMOVE: disk=2 B->A\nPEGS: A=1 B=1 C=2\nTOP: A=2 B=3 C=1",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n5 16\n5 23\n5 31",
+        "expectedOutput": "MOVE: disk=5 A->C\nPEGS: A=0 B=4 C=1\nTOP: A=- B=1 C=5\nMOVE: disk=1 B->A\nPEGS: A=3 B=1 C=1\nTOP: A=1 B=4 C=5\nMOVE: disk=1 A->C\nPEGS: A=0 B=0 C=5\nTOP: A=- B=- C=1",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "2\n40 123456789012\n50 9876543210987",
+        "expectedOutput": "MOVE: disk=3 B->C\nPEGS: A=12 B=10 C=18\nTOP: A=1 B=4 C=3\nMOVE: disk=1 B->C\nPEGS: A=26 B=12 C=12\nTOP: A=3 B=4 C=1",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  },
+  {
+    "stableKey": "CA-BEU60-JAVA-U1-10",
+    "packId": "beu-java-60-essential",
+    "slug": "java-u1-recursive-expression-evaluator",
+    "title": "Recursive Descent Integer Expression Evaluator",
+    "subjectSlug": "java",
+    "topicSlug": "operators",
+    "unitNumber": 1,
+    "syllabusTopic": "Recursion, Precedence & Associativity",
+    "syllabusSubtopic": "Recursive Descent Arithmetic Parser",
+    "topicLabel": "Unit 1 - OOP Concepts and Java Programming",
+    "subtopic": "Recursion, Precedence & Associativity - Recursive Descent Arithmetic Parser",
+    "difficulty": "HARD",
+    "challengeType": "CODING",
+    "problemType": "CODING",
+    "evaluatorType": "STDIN_STDOUT",
+    "prepCategories": [
+      "BEU",
+      "FUNDAMENTALS",
+      "INTERVIEW"
+    ],
+    "provenanceType": "BEU_SYLLABUS_PRACTICE",
+    "provenanceLabel": "Original BEU 3rd Sem OOP Java (105303) syllabus practice",
+    "sourceName": "BEU B.Tech CSE 3rd Sem — OOP using Java (105303) Syllabus Practice",
+    "sourceUrl": "https://www.beuconnect.in/pyq/",
+    "beuSemester": 3,
+    "beuSubjectCode": "105303",
+    "beuExamYear": null,
+    "beuQuestionNo": null,
+    "gateTopic": null,
+    "gateExamYear": null,
+    "gateQuestionNo": null,
+    "gateClassification": null,
+    "algorithmicConcept": "Grammar-Driven Recursive Expression Evaluation",
+    "interviewPatterns": [
+      "Recursion & Backtracking",
+      "Stacks & Queues"
+    ],
+    "companyTagStatus": "NONE",
+    "companyTags": [],
+    "tags": [
+      "java",
+      "beu-unit1",
+      "recursion",
+      "parser",
+      "precedence",
+      "associativity",
+      "operators"
+    ],
+    "hints": [
+      "Track cursor position `pos` across the stripped expression string.",
+      "For `parsePower()`, parse `base = parsePrimary()`, and if `'^'` follows, call `parseUnary()` or `parsePower()` recursively for the exponent (rejecting negative exponents).",
+      "After calling `parseExpr()`, verify `pos == s.length()` so trailing junk like `2 + 3 )` yields `ERROR:INVALID`."
+    ],
+    "timeComplexity": "O(L)",
+    "spaceComplexity": "O(depth)",
+    "approachSummary": "Write mutually recursive grammar methods parseExpr (+/-), parseTerm (*///%), parseUnary (unary +/-), parsePower (right-associative ^), and parsePrimary (integers and parentheses) with explicit error tokens.",
+    "statement": "Evaluate `q` arithmetic expressions using a **recursive descent parser** that respects exact precedence and associativity:\n1. Parentheses `( ... )` (highest precedence)\n2. Unary `+` and `-` (prefix; note `-2^2` binds tighter or like standard? Here unary sits BELOW `^` so `-2^2 == -(2^2) == -4` and `(-2)^2 == 4`, matching math & Python!)\n3. Exponentiation `^` (**right-associative**: `2^3^2 == 2^(3^2) == 512`; negative exponent -> `ERROR:INVALID`)\n4. Multiplication `*`, truncating integer division `/`, modulo `%` (left-associative; divisor 0 -> `ERROR:DIV_ZERO`)\n5. Addition `+`, subtraction `-` (left-associative)\n\nIgnore whitespace anywhere inside expressions. Reject empty expressions, unmatched parentheses, trailing tokens, or malformed syntax with `ERROR:INVALID`. Use 64-bit `long` arithmetic.",
+    "constraintsText": "1 <= q <= 50; 1 <= expression length <= 200; intermediate values fit in signed 64-bit long.",
+    "inputFormat": "Line 1: integer q.\nNext q lines: one arithmetic expression per line.",
+    "outputFormat": "One line per expression: the integer result, `ERROR:DIV_ZERO`, or `ERROR:INVALID`.",
+    "sampleInput": "2\n2 + 3 * (4 - 1)\n2 ^ 3 ^ 2",
+    "sampleOutput": "11\n512",
+    "sampleExplanations": [
+      "2 + 3 * (4 - 1) = 11, and 2 ^ 3 ^ 2 = 2 ^ 9 = 512 (right-associative).",
+      "10 / 0 triggers ERROR:DIV_ZERO; -2^2 evaluates as -(2^2) = -4 while (-2)^2 = 4."
+    ],
+    "explanation": "Encoding each precedence level as its own recursive method naturally yields left-associativity via `while` loops and right-associativity via right-recursion in `parsePower()`. Putting `parseUnary()` between `parseTerm()` and `parsePower()` ensures `-2^2 = -4` cleanly.",
+    "edgeCases": [
+      "Right-associative exponent chain 2^3^2 = 512",
+      "Unary minus vs exponent: -2^2 = -4 vs (-2)^2 = 4",
+      "Division by zero inside nested parens",
+      "Negative exponent 2^-3 -> ERROR:INVALID",
+      "Unbalanced parens / empty parens / trailing operator",
+      "Double unary --5 = 5 and +-3 = -3"
+    ],
+    "xpReward": 35,
+    "displayOrder": 45,
+    "published": true,
+    "acceptedLanguages": [
+      "java"
+    ],
+    "referenceLanguage": "java",
+    "referenceSolution": "import java.io.*;\n\npublic class Main {\n    static class DivZero extends RuntimeException {}\n    static class BadExpr extends RuntimeException {}\n\n    static String s;\n    static int pos;\n\n    static void skipWs() {\n        while (pos < s.length() && Character.isWhitespace(s.charAt(pos))) pos++;\n    }\n\n    static long parseExpr() {\n        long v = parseTerm();\n        while (true) {\n            skipWs();\n            if (pos < s.length() && (s.charAt(pos) == '+' || s.charAt(pos) == '-')) {\n                char op = s.charAt(pos++);\n                long r = parseTerm();\n                v = (op == '+') ? (v + r) : (v - r);\n            } else {\n                break;\n            }\n        }\n        return v;\n    }\n\n    static long parseTerm() {\n        long v = parseUnary();\n        while (true) {\n            skipWs();\n            if (pos < s.length() && (s.charAt(pos) == '*' || s.charAt(pos) == '/' || s.charAt(pos) == '%')) {\n                char op = s.charAt(pos++);\n                long r = parseUnary();\n                if (op == '*') {\n                    v = v * r;\n                } else {\n                    if (r == 0) throw new DivZero();\n                    v = (op == '/') ? (v / r) : (v % r);\n                }\n            } else {\n                break;\n            }\n        }\n        return v;\n    }\n\n    static long parseUnary() {\n        skipWs();\n        if (pos < s.length() && s.charAt(pos) == '+') {\n            pos++;\n            return parseUnary();\n        }\n        if (pos < s.length() && s.charAt(pos) == '-') {\n            pos++;\n            return -parseUnary();\n        }\n        return parsePower();\n    }\n\n    static long fastPow(long base, long exp) {\n        if (exp < 0) throw new BadExpr();\n        long res = 1;\n        long b = base;\n        long e = exp;\n        while (e > 0) {\n            if ((e & 1L) == 1L) res *= b;\n            e >>= 1;\n            if (e > 0) b *= b;\n        }\n        return res;\n    }\n\n    static long parsePower() {\n        long base = parsePrimary();\n        skipWs();\n        if (pos < s.length() && s.charAt(pos) == '^') {\n            pos++;\n            long exp = parseUnary();\n            return fastPow(base, exp);\n        }\n        return base;\n    }\n\n    static long parsePrimary() {\n        skipWs();\n        if (pos >= s.length()) throw new BadExpr();\n        if (s.charAt(pos) == '(') {\n            pos++;\n            long v = parseExpr();\n            skipWs();\n            if (pos >= s.length() || s.charAt(pos) != ')') throw new BadExpr();\n            pos++;\n            return v;\n        }\n        if (!Character.isDigit(s.charAt(pos))) throw new BadExpr();\n        long val = 0;\n        while (pos < s.length() && Character.isDigit(s.charAt(pos))) {\n            val = val * 10 + (s.charAt(pos++) - '0');\n        }\n        return val;\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int q = Integer.parseInt(first.trim());\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String line = br.readLine();\n            s = (line == null) ? \"\" : line;\n            pos = 0;\n            try {\n                long ans = parseExpr();\n                skipWs();\n                if (pos != s.length()) throw new BadExpr();\n                out.append(ans).append('\\n');\n            } catch (DivZero ex) {\n                out.append(\"ERROR:DIV_ZERO\\n\");\n            } catch (BadExpr ex) {\n                out.append(\"ERROR:INVALID\\n\");\n            }\n        }\n        System.out.print(out);\n    }\n}\n",
+    "referenceSolutions": {
+      "java": "import java.io.*;\n\npublic class Main {\n    static class DivZero extends RuntimeException {}\n    static class BadExpr extends RuntimeException {}\n\n    static String s;\n    static int pos;\n\n    static void skipWs() {\n        while (pos < s.length() && Character.isWhitespace(s.charAt(pos))) pos++;\n    }\n\n    static long parseExpr() {\n        long v = parseTerm();\n        while (true) {\n            skipWs();\n            if (pos < s.length() && (s.charAt(pos) == '+' || s.charAt(pos) == '-')) {\n                char op = s.charAt(pos++);\n                long r = parseTerm();\n                v = (op == '+') ? (v + r) : (v - r);\n            } else {\n                break;\n            }\n        }\n        return v;\n    }\n\n    static long parseTerm() {\n        long v = parseUnary();\n        while (true) {\n            skipWs();\n            if (pos < s.length() && (s.charAt(pos) == '*' || s.charAt(pos) == '/' || s.charAt(pos) == '%')) {\n                char op = s.charAt(pos++);\n                long r = parseUnary();\n                if (op == '*') {\n                    v = v * r;\n                } else {\n                    if (r == 0) throw new DivZero();\n                    v = (op == '/') ? (v / r) : (v % r);\n                }\n            } else {\n                break;\n            }\n        }\n        return v;\n    }\n\n    static long parseUnary() {\n        skipWs();\n        if (pos < s.length() && s.charAt(pos) == '+') {\n            pos++;\n            return parseUnary();\n        }\n        if (pos < s.length() && s.charAt(pos) == '-') {\n            pos++;\n            return -parseUnary();\n        }\n        return parsePower();\n    }\n\n    static long fastPow(long base, long exp) {\n        if (exp < 0) throw new BadExpr();\n        long res = 1;\n        long b = base;\n        long e = exp;\n        while (e > 0) {\n            if ((e & 1L) == 1L) res *= b;\n            e >>= 1;\n            if (e > 0) b *= b;\n        }\n        return res;\n    }\n\n    static long parsePower() {\n        long base = parsePrimary();\n        skipWs();\n        if (pos < s.length() && s.charAt(pos) == '^') {\n            pos++;\n            long exp = parseUnary();\n            return fastPow(base, exp);\n        }\n        return base;\n    }\n\n    static long parsePrimary() {\n        skipWs();\n        if (pos >= s.length()) throw new BadExpr();\n        if (s.charAt(pos) == '(') {\n            pos++;\n            long v = parseExpr();\n            skipWs();\n            if (pos >= s.length() || s.charAt(pos) != ')') throw new BadExpr();\n            pos++;\n            return v;\n        }\n        if (!Character.isDigit(s.charAt(pos))) throw new BadExpr();\n        long val = 0;\n        while (pos < s.length() && Character.isDigit(s.charAt(pos))) {\n            val = val * 10 + (s.charAt(pos++) - '0');\n        }\n        return val;\n    }\n\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        String first = br.readLine();\n        if (first == null) return;\n        int q = Integer.parseInt(first.trim());\n        StringBuilder out = new StringBuilder();\n        for (int i = 0; i < q; i++) {\n            String line = br.readLine();\n            s = (line == null) ? \"\" : line;\n            pos = 0;\n            try {\n                long ans = parseExpr();\n                skipWs();\n                if (pos != s.length()) throw new BadExpr();\n                out.append(ans).append('\\n');\n            } catch (DivZero ex) {\n                out.append(\"ERROR:DIV_ZERO\\n\");\n            } catch (BadExpr ex) {\n                out.append(\"ERROR:INVALID\\n\");\n            }\n        }\n        System.out.print(out);\n    }\n}\n"
+    },
+    "starterTemplates": {
+      "java": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        // Write your Java 21 solution here\n    }\n}\n"
+    },
+    "testCases": [
+      {
+        "inputData": "2\n2 + 3 * (4 - 1)\n2 ^ 3 ^ 2",
+        "expectedOutput": "11\n512",
+        "sample": true,
+        "orderIndex": 1
+      },
+      {
+        "inputData": "3\n10 / 0\n-2^2\n(-2)^2",
+        "expectedOutput": "ERROR:DIV_ZERO\n-4\n4",
+        "sample": true,
+        "orderIndex": 2
+      },
+      {
+        "inputData": "4\n--5 + +-3\n17 % 5 * 4\n((2 + 3) * (7 - 4)) / 3\n2^0",
+        "expectedOutput": "2\n8\n5\n1",
+        "sample": false,
+        "orderIndex": 3
+      },
+      {
+        "inputData": "4\n(2 + 3\n2 + 3)\n()\n2 + ",
+        "expectedOutput": "ERROR:INVALID\nERROR:INVALID\nERROR:INVALID\nERROR:INVALID",
+        "sample": false,
+        "orderIndex": 4
+      },
+      {
+        "inputData": "3\n2^-3\n10 % (3 - 3)\n-3^2 + 4^2",
+        "expectedOutput": "ERROR:INVALID\nERROR:DIV_ZERO\n7",
+        "sample": false,
+        "orderIndex": 5
+      },
+      {
+        "inputData": "3\n100 / (5 * (2 + 2))\n7 - 4 - 2\n2 * 3^2^2",
+        "expectedOutput": "5\n1\n162",
+        "sample": false,
+        "orderIndex": 6
+      },
+      {
+        "inputData": "3\n0^0\n(-7) / 2\n123456 * 1000 + 789",
+        "expectedOutput": "1\n-3\n123456789",
+        "sample": false,
+        "orderIndex": 7
+      },
+      {
+        "inputData": "3\n2 3\n+42\n-(-(-10))",
+        "expectedOutput": "ERROR:INVALID\n42\n-10",
+        "sample": false,
+        "orderIndex": 8
+      }
+    ]
+  }
+]

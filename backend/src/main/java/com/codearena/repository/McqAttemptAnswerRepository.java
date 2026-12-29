@@ -35,4 +35,22 @@ public interface McqAttemptAnswerRepository extends JpaRepository<McqAttemptAnsw
 			  AND aa.correct = true
 			""")
 	long countCorrectSubmittedAnswersByUserId(@Param("userId") Long userId);
+
+	@Query("""
+			SELECT aa.attempt.id, COUNT(aa)
+			FROM McqAttemptAnswer aa
+			WHERE aa.attempt.id IN :attemptIds AND aa.selectedOption IS NULL
+			GROUP BY aa.attempt.id
+			""")
+	List<Object[]> countUnansweredByAttemptIds(@Param("attemptIds") java.util.Collection<Long> attemptIds);
+
+	@Query("""
+			SELECT s.id, COUNT(aa)
+			FROM McqAttemptAnswer aa
+			JOIN aa.attempt a
+			JOIN a.subject s
+			WHERE a.user.id = :userId AND a.submittedAt IS NOT NULL
+			GROUP BY s.id
+			""")
+	List<Object[]> countSubmittedAnswersBySubjectForUser(@Param("userId") Long userId);
 }

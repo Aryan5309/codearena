@@ -109,6 +109,7 @@ public class SecurityConfig {
 								"/api/health",
 								"/api/auth/check-username",
 								"/api/execution/capabilities",
+								"/api/diagnostics/capabilities",
 								"/api/announcements",
 								"/api/subjects",
 								"/api/subjects/*/problems",
@@ -125,7 +126,8 @@ public class SecurityConfig {
 								"/api/auth/logout",
 								"/api/auth/forgot-password",
 								"/api/auth/reset-password",
-								"/api/support/contact"
+								"/api/support/contact",
+								"/api/diagnostics/java"
 						).permitAll()
 						.requestMatchers(HttpMethod.GET, "/api/db-test").hasRole("ADMIN")
 						.requestMatchers("/api/admin/**").hasRole("ADMIN")

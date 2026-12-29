@@ -31,7 +31,8 @@ public class ProblemEditorMetadataService {
 
 	private static final String[] PACK_PATTERNS = {
 			"classpath*:content/problems/*-problems.json",
-			"classpath*:content/problems/stage21/*-problems-s21.json"
+			"classpath*:content/problems/stage21/*-problems-s21.json",
+			"classpath*:content/problems/beu_java60/*.json"
 	};
 	private static final String OVERRIDES_RESOURCE = "classpath:content/editor/problem-editor-overrides.json";
 

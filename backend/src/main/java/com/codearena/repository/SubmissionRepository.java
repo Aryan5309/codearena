@@ -147,4 +147,82 @@ public interface SubmissionRepository extends JpaRepository<Submission, Long> {
 			@Param("verdict") SubmissionVerdict verdict,
 			Pageable pageable
 	);
+
+	@Query("SELECT MAX(s.createdAt) FROM Submission s WHERE s.user.id = :userId")
+	java.time.Instant findLatestCreatedAtByUserId(@Param("userId") Long userId);
+
+	@Query("""
+			SELECT sub.id,
+			       COUNT(s),
+			       SUM(CASE WHEN s.verdict = com.codearena.entity.SubmissionVerdict.ACCEPTED THEN 1 ELSE 0 END),
+			       MAX(s.createdAt)
+			FROM Submission s
+			JOIN s.problem p
+			JOIN p.subject sub
+			WHERE s.user.id = :userId
+			GROUP BY sub.id
+			""")
+	List<Object[]> countSubmissionStatsBySubjectForUser(@Param("userId") Long userId);
+
+	@Query("""
+			SELECT s FROM Submission s
+			JOIN FETCH s.problem p
+			JOIN FETCH p.subject sub
+			WHERE s.user.id = :userId
+			  AND (:verdict IS NULL OR s.verdict = :verdict)
+			  AND (:subjectSlug IS NULL OR LOWER(sub.slug) = LOWER(:subjectSlug))
+			  AND (:language IS NULL OR LOWER(s.language) = LOWER(:language))
+			  AND (:search IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', :search, '%'))
+			       OR LOWER(p.slug) LIKE LOWER(CONCAT('%', :search, '%')))
+			  AND (:firstSolveOnly = false OR s.xpAwarded > 0 OR EXISTS (
+			       SELECT 1 FROM UserProblemSolve ups WHERE ups.acceptedSubmission.id = s.id AND ups.user.id = :userId))
+			ORDER BY s.createdAt DESC, s.id DESC
+			""")
+	List<Submission> findFilteredAdminCodingActivity(
+			@Param("userId") Long userId,
+			@Param("verdict") SubmissionVerdict verdict,
+			@Param("subjectSlug") String subjectSlug,
+			@Param("language") String language,
+			@Param("search") String search,
+			@Param("firstSolveOnly") boolean firstSolveOnly,
+			Pageable pageable
+	);
+
+	@Query("""
+			SELECT COUNT(s) FROM Submission s
+			JOIN s.problem p
+			JOIN p.subject sub
+			WHERE s.user.id = :userId
+			  AND (:verdict IS NULL OR s.verdict = :verdict)
+			  AND (:subjectSlug IS NULL OR LOWER(sub.slug) = LOWER(:subjectSlug))
+			  AND (:language IS NULL OR LOWER(s.language) = LOWER(:language))
+			  AND (:search IS NULL OR LOWER(p.title) LIKE LOWER(CONCAT('%', :search, '%'))
+			       OR LOWER(p.slug) LIKE LOWER(CONCAT('%', :search, '%')))
+			  AND (:firstSolveOnly = false OR s.xpAwarded > 0 OR EXISTS (
+			       SELECT 1 FROM UserProblemSolve ups WHERE ups.acceptedSubmission.id = s.id AND ups.user.id = :userId))
+			""")
+	long countFilteredAdminCodingActivity(
+			@Param("userId") Long userId,
+			@Param("verdict") SubmissionVerdict verdict,
+			@Param("subjectSlug") String subjectSlug,
+			@Param("language") String language,
+			@Param("search") String search,
+			@Param("firstSolveOnly") boolean firstSolveOnly
+	);
+
+	@Query("""
+			SELECT s FROM Submission s
+			JOIN FETCH s.problem p
+			JOIN FETCH p.subject sub
+			WHERE s.user.id = :userId
+			  AND (:fromTs IS NULL OR s.createdAt >= :fromTs)
+			  AND (:toTs IS NULL OR s.createdAt <= :toTs)
+			ORDER BY s.createdAt DESC, s.id DESC
+			""")
+	List<Submission> findRecentForTimeline(
+			@Param("userId") Long userId,
+			@Param("fromTs") java.time.Instant fromTs,
+			@Param("toTs") java.time.Instant toTs,
+			Pageable pageable
+	);
 }
