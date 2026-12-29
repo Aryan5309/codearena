@@ -32,22 +32,29 @@ export default function ProblemStatementPane({ problem }) {
   const constraints = parseConstraintsList(problem?.constraints);
   const sampleCases = extractSampleCases(problem);
   const sampleExplanations = Array.isArray(problem?.sampleExplanations) ? problem.sampleExplanations : [];
-  const prepCategories = Array.isArray(problem?.prepCategories) ? problem.prepCategories : [];
+  const prepCategories = (Array.isArray(problem?.prepCategories) ? problem.prepCategories : [])
+    .filter((cat) => String(cat || '').toUpperCase() !== 'BEU');
   const interviewPatterns = Array.isArray(problem?.interviewPatterns) ? problem.interviewPatterns : [];
+  const rawProvenance = problem.provenanceLabel || problem.sourceName || '';
+  const visibleProvenance = /\b(beu|105303|sem(?:ester)?\s*\d|unit\s*\d)\b/i.test(rawProvenance)
+    ? ''
+    : rawProvenance;
   const isPracticalFrontend =
     isPracticalFrontendProblem(problem) ||
     String(problem.statement || '').includes('Practical Frontend Challenge');
   const visibleSampleCases = isPracticalFrontend
     ? sampleCases.filter((sample) => !/^PRACTICAL_CHECKLIST_\d+$/i.test(String(sample?.inputData || '').trim()))
     : sampleCases;
-  const safeSourceUrl = isSafeHttpUrl(problem.sourceUrl) ? problem.sourceUrl.trim() : null;
+  const safeSourceUrl = isSafeHttpUrl(problem.sourceUrl) && !/beuconnect/i.test(problem.sourceUrl)
+    ? problem.sourceUrl.trim()
+    : null;
 
   const hasMetadata = Boolean(
     prepCategories.length > 0 ||
       interviewPatterns.length > 0 ||
-      problem.beuSubjectCode ||
       problem.gateTopic ||
-      problem.provenanceLabel ||
+      visibleProvenance ||
+      safeSourceUrl ||
       problem.timeComplexity ||
       problem.spaceComplexity,
   );
@@ -110,12 +117,6 @@ export default function ProblemStatementPane({ problem }) {
                   {cat}
                 </span>
               ))}
-              {problem.beuSubjectCode && (
-                <span className="rounded-full bg-sky-50 px-2 py-0.5 font-mono text-[10px] text-sky-900">
-                  BEU {problem.beuSubjectCode}
-                  {problem.beuSemester ? ` · Sem ${problem.beuSemester}` : ''}
-                </span>
-              )}
               {problem.gateTopic && (
                 <span className="rounded-full bg-violet-50 px-2 py-0.5 font-mono text-[10px] text-violet-900">
                   GATE: {problem.gateTopic}
@@ -138,9 +139,9 @@ export default function ProblemStatementPane({ problem }) {
               </div>
             )}
 
-            {(problem.provenanceLabel || safeSourceUrl) && (
+            {(visibleProvenance || safeSourceUrl) && (
               <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                <span>{problem.provenanceLabel || problem.sourceName}</span>
+                {visibleProvenance && <span>{visibleProvenance}</span>}
                 {safeSourceUrl && (
                   <a
                     href={safeSourceUrl}

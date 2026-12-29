@@ -1,10 +1,39 @@
 export const PREP_TRACK_OPTIONS = [
   { id: 'ALL', label: 'All' },
-  { id: 'BEU', label: 'BEU Semester' },
   { id: 'GATE', label: 'GATE CSE' },
   { id: 'INTERVIEW', label: 'Interview' },
   { id: 'FUNDAMENTALS', label: 'Fundamentals' },
 ];
+
+const DIFFICULTY_RANK = { EASY: 0, MEDIUM: 1, HARD: 2 };
+
+/**
+ * Stably sorts problems by difficulty level (EASY -> MEDIUM -> HARD), preserving
+ * backend display order within each difficulty tier.
+ */
+export function sortProblemsByDifficulty(problems = []) {
+  return [...problems].sort((a, b) => {
+    const ra = Object.prototype.hasOwnProperty.call(DIFFICULTY_RANK, a?.difficulty)
+      ? DIFFICULTY_RANK[a.difficulty]
+      : 3;
+    const rb = Object.prototype.hasOwnProperty.call(DIFFICULTY_RANK, b?.difficulty)
+      ? DIFFICULTY_RANK[b.difficulty]
+      : 3;
+    return ra - rb;
+  });
+}
+
+/**
+ * Returns a clean topic badge without syllabus unit/semester prefixes (e.g. "Unit 1 - ...").
+ */
+export function getCleanTopicBadge(problem) {
+  const label = String(problem?.topicLabel || '').trim();
+  const isUnitLabel = /^unit\s+\d+\b/i.test(label);
+  if (label && !isUnitLabel) {
+    return label;
+  }
+  return problem?.topicName || problem?.subjectName || '';
+}
 
 export const STATUS_FILTER_OPTIONS = [
   { id: 'ALL', label: 'All' },

@@ -26,9 +26,11 @@ import {
   STATUS_FILTER_OPTIONS,
   computePrepProgress,
   filterProblemsList,
+  getCleanTopicBadge,
   getProblemWorkspacePath,
   getSubjectSupportMeta,
   normalizeDifficultyFilter,
+  sortProblemsByDifficulty,
 } from '../utils/catalogUtils';
 
 const EMPTY_SOLVED_SET = new Set();
@@ -54,10 +56,8 @@ export default function SubjectProblemsPage() {
   const topicFilter = searchParams.get('topicSlug') || '';
   const prepFilter = (searchParams.get('prep') || 'ALL').toUpperCase();
   const patternFilter = searchParams.get('pattern') || '';
-  const semesterFilter = searchParams.get('semester') || '';
-  const unitFilter = searchParams.get('unit') || '';
   const statusFilter = (searchParams.get('status') || 'ALL').toUpperCase();
-  const requestKey = `${slug}:${difficultyFilter}:${topicFilter}:${prepFilter}:${patternFilter}:${semesterFilter}:${unitFilter}`;
+  const requestKey = `${slug}:${difficultyFilter}:${topicFilter}:${prepFilter}:${patternFilter}`;
 
   const [allSubjects, setAllSubjects] = useState([]);
   const [topics, setTopics] = useState([]);
@@ -141,8 +141,6 @@ export default function SubjectProblemsPage() {
 
     fetchSubjectProblems(slug, difficultyFilter, topicFilter, prepFilter, {
       pattern: patternFilter,
-      semester: semesterFilter,
-      unit: unitFilter,
     })
       .then((data) => {
         if (!active) return;
@@ -177,7 +175,7 @@ export default function SubjectProblemsPage() {
     return () => {
       active = false;
     };
-  }, [slug, difficultyFilter, topicFilter, prepFilter, patternFilter, semesterFilter, unitFilter, requestKey]);
+  }, [slug, difficultyFilter, topicFilter, prepFilter, patternFilter, requestKey]);
 
   const handleRetry = async () => {
     if (!slug) return;
@@ -188,8 +186,6 @@ export default function SubjectProblemsPage() {
     try {
       const data = await fetchSubjectProblems(slug, difficultyFilter, topicFilter, prepFilter, {
         pattern: patternFilter,
-        semester: semesterFilter,
-        unit: unitFilter,
       });
       setProblems(data);
       setFetchedKey(requestKey);
@@ -209,8 +205,6 @@ export default function SubjectProblemsPage() {
       topicSlug: topicFilter,
       prep: prepFilter,
       pattern: patternFilter,
-      semester: semesterFilter,
-      unit: unitFilter,
       status: statusFilter,
       ...overrides,
     };
@@ -219,8 +213,6 @@ export default function SubjectProblemsPage() {
     if (merged.topicSlug) next.topicSlug = merged.topicSlug;
     if (merged.prep && merged.prep !== 'ALL') next.prep = merged.prep;
     if (merged.pattern) next.pattern = merged.pattern;
-    if (merged.semester) next.semester = merged.semester;
-    if (merged.unit) next.unit = merged.unit;
     if (merged.status && merged.status !== 'ALL') next.status = merged.status;
     setSearchParams(next, { replace: true });
   };
@@ -230,13 +222,9 @@ export default function SubjectProblemsPage() {
   const handlePrepFilterChange = (nextPrep) =>
     updateFilterParams({
       prep: nextPrep,
-      semester: nextPrep === 'BEU' ? semesterFilter : '',
-      unit: nextPrep === 'BEU' || slug === 'java' ? unitFilter : '',
       pattern: nextPrep === 'INTERVIEW' || nextPrep === 'ALL' ? patternFilter : '',
     });
   const handlePatternFilterChange = (nextPattern) => updateFilterParams({ pattern: nextPattern });
-  const handleSemesterFilterChange = (nextSem) => updateFilterParams({ semester: nextSem });
-  const handleUnitFilterChange = (nextUnit) => updateFilterParams({ unit: nextUnit });
   const handleStatusFilterChange = (nextStatus) => updateFilterParams({ status: nextStatus });
   const handleResetFilters = () => {
     setSearchQuery('');
@@ -255,11 +243,13 @@ export default function SubjectProblemsPage() {
   const effectiveStatusFilter = isAuthenticated ? statusFilter : 'ALL';
   const visibleProblems = useMemo(
     () =>
-      filterProblemsList(problems, {
-        searchQuery,
-        statusFilter: effectiveStatusFilter,
-        solvedSlugs: activeSolvedSlugs,
-      }),
+      sortProblemsByDifficulty(
+        filterProblemsList(problems, {
+          searchQuery,
+          statusFilter: effectiveStatusFilter,
+          solvedSlugs: activeSolvedSlugs,
+        }),
+      ),
     [problems, searchQuery, effectiveStatusFilter, activeSolvedSlugs],
   );
   const progress = useMemo(
@@ -272,8 +262,6 @@ export default function SubjectProblemsPage() {
     Boolean(topicFilter) ||
     prepFilter !== 'ALL' ||
     Boolean(patternFilter) ||
-    Boolean(semesterFilter) ||
-    Boolean(unitFilter) ||
     statusFilter !== 'ALL' ||
     Boolean(searchQuery.trim());
   const availablePatterns = useMemo(() => {
@@ -628,40 +616,6 @@ export default function SubjectProblemsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {prepFilter === 'BEU' && (
-            <label className="inline-flex items-center gap-2 font-mono text-[11px] text-[#57534E]">
-              <span>Semester:</span>
-              <select
-                value={semesterFilter}
-                onChange={(e) => handleSemesterFilterChange(e.target.value)}
-                aria-label="Filter by BEU semester"
-                className="min-h-[34px] rounded-md border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-1 text-xs text-[#18181B] focus:border-[#D95D24] focus:outline-none"
-              >
-                <option value="">All</option>
-                {[1, 2, 3, 4, 5, 6].map((sem) => (
-                  <option key={sem} value={String(sem)}>Sem {sem}</option>
-                ))}
-              </select>
-            </label>
-          )}
-
-          {(prepFilter === 'BEU' || slug === 'java' || unitFilter) && (
-            <label className="inline-flex items-center gap-2 font-mono text-[11px] text-[#57534E]">
-              <span>Unit:</span>
-              <select
-                value={unitFilter}
-                onChange={(e) => handleUnitFilterChange(e.target.value)}
-                aria-label="Filter by syllabus unit"
-                className="min-h-[34px] rounded-md border border-[#E6E0D6] bg-[#FAF7F2] px-2.5 py-1 text-xs text-[#18181B] focus:border-[#D95D24] focus:outline-none"
-              >
-                <option value="">All Units</option>
-                {[1, 2, 3, 4, 5, 6].map((u) => (
-                  <option key={u} value={String(u)}>Unit {u}</option>
-                ))}
-              </select>
-            </label>
-          )}
-
           {(prepFilter === 'INTERVIEW' || prepFilter === 'GATE' || patternFilter) && (
             <label className="inline-flex items-center gap-2 font-mono text-[11px] text-[#57534E]">
               <span>Pattern:</span>
@@ -875,13 +829,9 @@ export default function SubjectProblemsPage() {
                       +{problem.xpReward} XP
                     </span>
 
-                    <span className="rounded border border-[#E6E0D6] bg-white px-2 py-0.5 font-mono text-[11px] text-[#57534E]">
-                      {problem.topicLabel || problem.topicName || problem.subjectName}
-                    </span>
-
-                    {problem.beuSubjectCode && (
-                      <span className="rounded border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-[10px] font-medium text-sky-900">
-                        BEU {problem.beuSubjectCode}{problem.beuSemester ? ` · Sem ${problem.beuSemester}` : ''}
+                    {getCleanTopicBadge(problem) && (
+                      <span className="rounded border border-[#E6E0D6] bg-white px-2 py-0.5 font-mono text-[11px] text-[#57534E]">
+                        {getCleanTopicBadge(problem)}
                       </span>
                     )}
 

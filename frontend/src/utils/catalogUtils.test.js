@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  PREP_TRACK_OPTIONS,
   buildCategoryFilters,
   computePrepProgress,
   computeSubjectTotals,
   extractCatalogErrorMessage,
   filterProblemsList,
   filterSubjects,
+  getCleanTopicBadge,
   getProblemWorkspacePath,
   getSubjectSupportMeta,
   normalizeDifficultyFilter,
+  sortProblemsByDifficulty,
 } from './catalogUtils.js';
 
 const SAMPLE_SUBJECTS = [
@@ -151,4 +154,43 @@ test('filterProblemsList filters by title, pattern, BEU code, and solved status'
   assert.equal(progress.byDifficulty.HARD, 1);
   assert.equal(progress.byTrack.BEU, 1);
   assert.equal(progress.byTrack.GATE, 1);
+});
+
+test('problems sort stably by difficulty and hide syllabus Unit labels and BEU track option', () => {
+  assert.equal(PREP_TRACK_OPTIONS.some((o) => o.id === 'BEU'), false);
+
+  const sorted = sortProblemsByDifficulty([
+    { slug: 'h1', difficulty: 'HARD' },
+    { slug: 'e1', difficulty: 'EASY' },
+    { slug: 'm1', difficulty: 'MEDIUM' },
+    { slug: 'e2', difficulty: 'EASY' },
+    { slug: 'h2', difficulty: 'HARD' },
+  ]);
+  assert.deepEqual(
+    sorted.map((p) => p.slug),
+    ['e1', 'e2', 'm1', 'h1', 'h2'],
+  );
+
+  assert.equal(
+    getCleanTopicBadge({
+      topicLabel: 'Unit 1 - OOP Concepts and Java Programming',
+      topicName: 'Control Flow',
+      subjectName: 'Java',
+    }),
+    'Control Flow',
+  );
+  assert.equal(
+    getCleanTopicBadge({
+      topicLabel: 'Unit 3 - Inheritance, Interfaces and Packages',
+      subjectName: 'Java',
+    }),
+    'Java',
+  );
+  assert.equal(
+    getCleanTopicBadge({
+      topicLabel: 'Dynamic Programming',
+      subjectName: 'DSA',
+    }),
+    'Dynamic Programming',
+  );
 });
