@@ -865,6 +865,14 @@ export default function AdminStudentProfilePage() {
                                     {row.activityType}
                                     {row.relatedTitle ? ` · ${row.relatedTitle}` : ''}
                                   </p>
+                                  {row.hintsUsed != null && row.originalXp != null && (
+                                    <p className="mt-0.5 font-mono text-[10px] text-[#FDBA74]">
+                                      Original {row.originalXp} XP · {row.hintsUsed}{' '}
+                                      {row.hintsUsed === 1 ? 'hint' : 'hints'} ·{' '}
+                                      {Math.round(Number(row.xpMultiplier ?? 1) * 100)}%
+                                      {row.rewardPolicyVersion ? ` (${row.rewardPolicyVersion})` : ''}
+                                    </p>
+                                  )}
                                 </td>
                                 <td className="px-4 py-3 font-mono text-[11px] text-[#E4E4E7]">
                                   {row.subjectName || '--'}

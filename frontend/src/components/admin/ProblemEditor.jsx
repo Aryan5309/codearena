@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Save } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, Lightbulb, Save } from 'lucide-react';
 import {
   createAdminProblem,
   extractAdminErrorMessage,
@@ -9,6 +9,37 @@ import {
 } from '../../services/adminService';
 import { slugifyValue, validateAdminProblemForm } from '../../utils/adminUtils';
 import TestCaseEditor from './TestCaseEditor';
+
+const DEFAULT_HINT_SLOTS = [
+  { hintOrder: 1, hintType: 'CONCEPTUAL', label: 'Hint 1 — Conceptual Hint', title: '', content: '' },
+  { hintOrder: 2, hintType: 'APPROACH', label: 'Hint 2 — Approach Hint', title: '', content: '' },
+  { hintOrder: 3, hintType: 'IMPLEMENTATION', label: 'Hint 3 — Implementation Hint', title: '', content: '' },
+];
+
+function hydrateHints(existingHints) {
+  const map = new Map();
+  if (Array.isArray(existingHints)) {
+    existingHints.forEach((h) => {
+      if (h?.hintOrder) map.set(Number(h.hintOrder), h);
+    });
+  }
+  return DEFAULT_HINT_SLOTS.map((slot) => {
+    const found = map.get(slot.hintOrder);
+    return {
+      ...slot,
+      id: found?.id ?? null,
+      title: found?.title ?? '',
+      content: found?.content ?? '',
+    };
+  });
+}
+
+function linesToList(raw) {
+  return String(raw || '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
 
 export default function ProblemEditor({
   subjects,
@@ -31,10 +62,24 @@ export default function ProblemEditor({
     sampleInput: initialProblem?.sampleInput ?? '',
     sampleOutput: initialProblem?.sampleOutput ?? '',
     explanation: initialProblem?.explanation ?? '',
+    sampleExplanationsText: Array.isArray(initialProblem?.sampleExplanations)
+      ? initialProblem.sampleExplanations.join('\n')
+      : '',
+    taskStepsText: Array.isArray(initialProblem?.taskSteps)
+      ? initialProblem.taskSteps.join('\n')
+      : '',
+    edgeCasesText: Array.isArray(initialProblem?.edgeCases)
+      ? initialProblem.edgeCases.join('\n')
+      : '',
+    learningObjectivesText: Array.isArray(initialProblem?.learningObjectives)
+      ? initialProblem.learningObjectives.join('\n')
+      : '',
+    hints: hydrateHints(initialProblem?.hints),
     xpReward: initialProblem?.xpReward ?? 10,
     displayOrder: initialProblem?.displayOrder ?? 0,
     published: Boolean(initialProblem?.published),
   });
+  const [showHintPreview, setShowHintPreview] = useState(false);
 
   const [testCases, setTestCases] = useState(initialProblem?.testCases || []);
   const [topics, setTopics] = useState([]);
@@ -86,6 +131,19 @@ export default function ProblemEditor({
         sampleInput: form.sampleInput,
         sampleOutput: form.sampleOutput,
         explanation: form.explanation.trim(),
+        sampleExplanations: linesToList(form.sampleExplanationsText),
+        taskSteps: linesToList(form.taskStepsText),
+        edgeCases: linesToList(form.edgeCasesText),
+        learningObjectives: linesToList(form.learningObjectivesText),
+        hints: form.hints
+          .filter((h) => h.title.trim() || h.content.trim())
+          .map((h) => ({
+            id: h.id || null,
+            hintOrder: h.hintOrder,
+            hintType: h.hintType,
+            title: h.title.trim(),
+            content: h.content.trim(),
+          })),
         xpReward: Number(form.xpReward),
         displayOrder: Number(form.displayOrder) || 0,
         published: Boolean(form.published),
@@ -390,6 +448,164 @@ export default function ProblemEditor({
           placeholder="Walk through the sample example or clarify edge cases..."
           className="w-full rounded-lg border border-[#27272E] bg-[#0F0F12] p-3 text-xs text-[#FAF7F2] focus:border-[#D95D24] focus:outline-none"
         />
+      </div>
+
+      {/* Structured Educational Sections */}
+      <div className="grid grid-cols-1 gap-4 rounded-xl border border-[#27272E] bg-[#0F0F12]/50 p-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="prob-task-steps" className="mb-1.5 block text-xs font-medium text-[#E4E4E7]">
+            What You Need to Do (one step per line)
+          </label>
+          <textarea
+            id="prob-task-steps"
+            rows={3}
+            value={form.taskStepsText}
+            onChange={(e) => setForm((prev) => ({ ...prev, taskStepsText: e.target.value }))}
+            placeholder="Read the input values&#10;Compute the required result&#10;Print output in exact format"
+            className="w-full rounded-lg border border-[#27272E] bg-[#16161B] p-2.5 text-xs text-[#FAF7F2] focus:border-[#D95D24] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="prob-sample-exp" className="mb-1.5 block text-xs font-medium text-[#E4E4E7]">
+            Sample Explanations (one per example line)
+          </label>
+          <textarea
+            id="prob-sample-exp"
+            rows={3}
+            value={form.sampleExplanationsText}
+            onChange={(e) => setForm((prev) => ({ ...prev, sampleExplanationsText: e.target.value }))}
+            placeholder="Explain why Example 1 produces its output&#10;Explain Example 2..."
+            className="w-full rounded-lg border border-[#27272E] bg-[#16161B] p-2.5 text-xs text-[#FAF7F2] focus:border-[#D95D24] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="prob-edge-cases" className="mb-1.5 block text-xs font-medium text-[#E4E4E7]">
+            Important Edge Cases (one per line)
+          </label>
+          <textarea
+            id="prob-edge-cases"
+            rows={3}
+            value={form.edgeCasesText}
+            onChange={(e) => setForm((prev) => ({ ...prev, edgeCasesText: e.target.value }))}
+            placeholder="Minimum input size (e.g. n = 1)&#10;Negative numbers or zero values"
+            className="w-full rounded-lg border border-[#27272E] bg-[#16161B] p-2.5 text-xs text-[#FAF7F2] focus:border-[#D95D24] focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="prob-learning-obj" className="mb-1.5 block text-xs font-medium text-[#E4E4E7]">
+            Learning Objectives (one per line)
+          </label>
+          <textarea
+            id="prob-learning-obj"
+            rows={3}
+            value={form.learningObjectivesText}
+            onChange={(e) => setForm((prev) => ({ ...prev, learningObjectivesText: e.target.value }))}
+            placeholder="Practice array traversal and boundary checks&#10;Use standard input/output formatting"
+            className="w-full rounded-lg border border-[#27272E] bg-[#16161B] p-2.5 text-xs text-[#FAF7F2] focus:border-[#D95D24] focus:outline-none"
+          />
+        </div>
+      </div>
+
+      {/* Three Progressive Hints Editor & Preview */}
+      <div className="space-y-4 rounded-xl border border-[#27272E] bg-[#0F0F12]/50 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Lightbulb className="h-4 w-4 text-[#D95D24]" aria-hidden="true" />
+            <div>
+              <h3 className="text-sm font-semibold text-[#FAF7F2]">Progressive Hints (3 Tiers)</h3>
+              <p className="text-[11px] text-[#A1A1AA]">
+                Guide learners from concept → approach → implementation without revealing the full reference solution.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowHintPreview((prev) => !prev)}
+            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#27272E] bg-[#16161B] px-3 text-xs font-medium text-[#FAF7F2] hover:border-[#D95D24]"
+          >
+            {showHintPreview ? <EyeOff className="h-3.5 w-3.5" aria-hidden="true" /> : <Eye className="h-3.5 w-3.5" aria-hidden="true" />}
+            <span>{showHintPreview ? 'Hide Preview' : 'Preview Hints'}</span>
+          </button>
+        </div>
+
+        {fieldErrors.hints && (
+          <p role="alert" className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
+            {fieldErrors.hints}
+          </p>
+        )}
+
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+          {form.hints.map((hint, idx) => (
+            <div key={hint.hintOrder} className="space-y-2 rounded-lg border border-[#27272E] bg-[#16161B] p-3">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#FDBA74]">
+                {hint.label}
+              </p>
+              <input
+                type="text"
+                aria-label={`${hint.label} Title`}
+                value={hint.title}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setForm((prev) => ({
+                    ...prev,
+                    hints: prev.hints.map((item, i) => (i === idx ? { ...item, title: val } : item)),
+                  }));
+                }}
+                placeholder="Short hint heading"
+                className="min-h-[36px] w-full rounded-md border border-[#27272E] bg-[#0F0F12] px-2.5 text-xs text-[#FAF7F2] focus:border-[#D95D24] focus:outline-none"
+              />
+              <textarea
+                rows={4}
+                aria-label={`${hint.label} Content`}
+                value={hint.content}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setForm((prev) => ({
+                    ...prev,
+                    hints: prev.hints.map((item, i) => (i === idx ? { ...item, content: val } : item)),
+                  }));
+                }}
+                placeholder="Write a concise, progressive hint..."
+                className="w-full rounded-md border border-[#27272E] bg-[#0F0F12] p-2.5 text-xs text-[#FAF7F2] focus:border-[#D95D24] focus:outline-none"
+              />
+              {fieldErrors[`hint${hint.hintOrder}`] && (
+                <p className="text-[11px] text-rose-400">{fieldErrors[`hint${hint.hintOrder}`]}</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {showHintPreview && (
+          <div className="space-y-2 rounded-lg border border-[#D95D24]/30 bg-[#16161B] p-4">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FDBA74]">
+              Student Sequential Hint Preview (XP multipliers: 100% / 90% / 75% / 50%)
+            </p>
+            <div className="space-y-2">
+              {form.hints.map((hint) => {
+                const pct = hint.hintOrder === 1 ? 90 : hint.hintOrder === 2 ? 75 : 50;
+                const xp = Math.floor((Math.max(0, Number(form.xpReward) || 0) * pct) / 100);
+                return (
+                  <div key={hint.hintOrder} className="rounded-md border border-[#27272E] bg-[#0F0F12] p-3 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-semibold text-[#FAF7F2]">
+                        {hint.label}{hint.title ? ` — ${hint.title}` : ''}
+                      </span>
+                      <span className="font-mono text-[10px] text-[#A1A1AA]">
+                        First solve: {xp} XP ({pct}%)
+                      </span>
+                    </div>
+                    <p className="mt-1 whitespace-pre-wrap text-[#D4D4D8]">
+                      {hint.content.trim() || 'No content entered yet.'}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Test Cases Editor */}

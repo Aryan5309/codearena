@@ -59,6 +59,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in IPv4 CIDR Subnet Calculator",
+        "content": "Mask = (~0 << (32-p)) & 0xFFFFFFFF. Network = ip & mask; Broadcast = network | (~mask & 0xFFFFFFFF)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single line IPv4/prefix). Network = ip & mask; Broadcast = network | (~mask & 0xFFFFFFFF). Keep an eye on edge cases such as: /24 standard subnet."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Line 1: network. Line 2: broadcast."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line IPv4/prefix.",
+      "Process the data to satisfy the problem rules: Given an IPv4 CIDR address (a.b.c.d/p with 0 <= p <= 30), compute Network Address, Broadcast Address, and Usable Host.",
+      "Print the exact result to standard output: Line 1: network. Line 2: broadcast."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '192.168.10.0 | 192.168.10.63 | 62'. Mask = (~0 << (32-p)) & 0xFFFFFFFF. Network = ip & mask; Broadcast = network | (~mask & 0xFFFFFFFF).",
+      "Applying the problem rules to Sample 2 yields '10.0.5.0 | 10.0.5.255 | 254'."
     ]
   },
   {
@@ -119,6 +152,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in IPv4 Binary and Decimal Conversion",
+        "content": "Each IPv4 octet maps directly to an 8-bit unsigned binary field."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single line: mode address). Each IPv4 octet maps directly to an 8-bit unsigned binary field. Keep an eye on edge cases such as: All zeros 0.0.0.0."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Converted IPv4 string."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line: mode address.",
+      "Process the data to satisfy the problem rules: Convert an IPv4 address from dotted-decimal to 8-bit dotted-binary (DEC2BIN) or dotted-binary to dotted-decimal.",
+      "Print the exact result to standard output: Converted IPv4 string."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '11000000.10101000.00000001.00000001'. Each IPv4 octet maps directly to an 8-bit unsigned binary field.",
+      "Applying the problem rules to Sample 2 yields '172.16.0.1'."
     ]
   },
   {
@@ -179,6 +245,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Classful IPv4 Address Class & Default Mask",
+        "content": "First-octet ranges: A (0-127), B (128-191), C (192-223), D (224-239), E (240-255)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single IPv4 address). First-octet ranges: A (0-127), B (128-191), C (192-223), D (224-239), E (240-255). Keep an eye on edge cases such as: Boundary octets 127, 128, 191, 192, 224, 240."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: class default_mask."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single IPv4 address.",
+      "Process the data to satisfy the problem rules: Given a dotted-decimal IPv4 address, classify it into Class A, B, C, D, or E based on its first octet and print its.",
+      "Print the exact result to standard output: class default_mask."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'A 255.0.0.0'. First-octet ranges: A (0-127), B (128-191), C (192-223), D (224-239), E (240-255).",
+      "Applying the problem rules to Sample 2 yields 'B 255.255.0.0'."
     ]
   },
   {
@@ -240,6 +339,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in CRC Remainder & Transmitted Frame",
+        "content": "Append (len(gen)-1) zero bits to data and repeatedly XOR with the generator whenever the leading bit is 1."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: binary data. Line 2: generator polynomial bits). Append (len(gen)-1) zero bits to data and repeatedly XOR with the generator whenever the leading bit is 1. Keep an eye on edge cases such as: Zero remainder."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Line 1: CRC remainder. Line 2: transmitted codeword."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: binary data. Line 2: generator polynomial bits.",
+      "Process the data to satisfy the problem rules: Compute the Cyclic Redundancy Check (CRC) remainder using modulo-2 binary polynomial division.",
+      "Print the exact result to standard output: Line 1: CRC remainder. Line 2: transmitted codeword."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1110 | 11010110111110'. Append (len(gen)-1) zero bits to data and repeatedly XOR with the generator whenever the leading bit is 1.",
+      "Applying the problem rules to Sample 2 yields '001 | 100100001'."
     ]
   },
   {
@@ -301,6 +433,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in 16-Bit Ones' Complement Checksum",
+        "content": "Wrap carries beyond bit 15 back into the low 16 bits, then return (~sum) & 0xFFFF."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n 16-bit hex words). Wrap carries beyond bit 15 back into the low 16 bits, then return (~sum) & 0xFFFF. Keep an eye on edge cases such as: Carry wrapping."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: 4-character uppercase hex checksum."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n 16-bit hex words.",
+      "Process the data to satisfy the problem rules: Compute the standard 16-bit Internet checksum over n hexadecimal 16-bit words (sum with end-around carry, then bitwise.",
+      "Print the exact result to standard output: 4-character uppercase hex checksum."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'B4F2'. Wrap carries beyond bit 15 back into the low 16 bits, then return (~sum) & 0xFFFF.",
+      "Applying the problem rules to Sample 2 yields 'FFFE'."
     ]
   },
   {
@@ -362,6 +527,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Stop-and-Wait ARQ Link Efficiency",
+        "content": "Efficiency depends on a = Tp / Tt as 1 / (1 + 2a); high bandwidth-delay products severely hurt Stop-and-Wait."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Two numbers: Tt Tp). Efficiency depends on a = Tp / Tt as 1 / (1 + 2a); high bandwidth-delay products severely hurt Stop-and-Wait. Keep an eye on edge cases such as: Zero propagation delay (100%)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), pointer dereferencing carefully without modifying unintended addresses, and formatting floating-point results to exactly 2 decimal places. Match the output format strictly: Efficiency percentage (2 decimals)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Two numbers: Tt Tp.",
+      "Process the data to satisfy the problem rules: Given transmission delay Tt (ms) and propagation delay Tp (ms), compute Stop-and-Wait utilization U = Tt / (Tt + 2*Tp).",
+      "Print the exact result to standard output: Efficiency percentage (2 decimals)."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '20.00'. Efficiency depends on a = Tp / Tt as 1 / (1 + 2a); high bandwidth-delay products severely hurt Stop-and-Wait.",
+      "Applying the problem rules to Sample 2 yields '100.00'."
     ]
   },
   {
@@ -423,6 +621,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Go-Back-N Optimal Window & Efficiency",
+        "content": "When W >= 1 + 2a, the sender keeps the pipe continuously full achieving 100% utilization."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Three numbers: W Tt Tp). When W >= 1 + 2a, the sender keeps the pipe continuously full achieving 100% utilization. Keep an eye on edge cases such as: Saturated pipe (100.00)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), pointer dereferencing carefully without modifying unintended addresses, and formatting floating-point results to exactly 2 decimal places. Match the output format strictly: Utilization percentage (2 decimals)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Three numbers: W Tt Tp.",
+      "Process the data to satisfy the problem rules: Given window size W, transmission time Tt (ms), and propagation delay Tp (ms), compute sliding-window utilization.",
+      "Print the exact result to standard output: Utilization percentage (2 decimals)."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '77.78'. When W >= 1 + 2a, the sender keeps the pipe continuously full achieving 100% utilization.",
+      "Applying the problem rules to Sample 2 yields '100.00'."
     ]
   },
   {
@@ -485,6 +716,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Minimum Hamming Code Parity Bits",
+        "content": "Each codeword of length (m + r) needs (m + r + 1) distinct syndromes (1 for no error, m+r for each bit position)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single integer m). Each codeword of length (m + r) needs (m + r + 1) distinct syndromes (1 for no error, m+r for each bit position). Keep an eye on edge cases such as: m = 1."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Minimum integer r."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single integer m.",
+      "Process the data to satisfy the problem rules: Compute the minimum number of parity bits r required to detect and correct any 1-bit error in a message of length m.",
+      "Print the exact result to standard output: Minimum integer r."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3'. Each codeword of length (m + r) needs (m + r + 1) distinct syndromes (1 for no error, m+r for each bit position).",
+      "Applying the problem rules to Sample 2 yields '4'."
     ]
   },
   {
@@ -546,6 +810,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Total Packet Transmission + Propagation Delay",
+        "content": "Total one-hop latency equals transmission delay (serialization) plus propagation delay (signal flight time)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Four numbers: L B D S). Total one-hop latency equals transmission delay (serialization) plus propagation delay (signal flight time). Keep an eye on edge cases such as: High latency WAN."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Total delay in ms (3 decimals)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Four numbers: L B D S.",
+      "Process the data to satisfy the problem rules: Given packet size L (bits), link bandwidth B (bits/sec), distance D (meters), and speed S (m/sec), compute total.",
+      "Print the exact result to standard output: Total delay in ms (3 decimals)."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '8.010'. Total one-hop latency equals transmission delay (serialization) plus propagation delay (signal flight time).",
+      "Applying the problem rules to Sample 2 yields '1.700'."
     ]
   },
   {
@@ -607,6 +904,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in IPv4 Packet Fragmentation Offsets",
+        "content": "Non-final fragments carry floor((MTU - H) / 8) * 8 data bytes; offsets are measured strictly in 8-byte units."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Three integers: T MTU H). Non-final fragments carry floor((MTU - H) / 8) * 8 data bytes; offsets are measured strictly in 8-byte units. Keep an eye on edge cases such as: No fragmentation needed."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: One line per fragment: total_size MF offset."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Three integers: T MTU H.",
+      "Process the data to satisfy the problem rules: Fragment an IPv4 packet of total size T bytes (header H bytes, default 20) over a link with MTU bytes.",
+      "Print the exact result to standard output: One line per fragment: total_size MF offset."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1500 1 0 | 1500 1 185 | 1040 0 370'. Non-final fragments carry floor((MTU - H) / 8) * 8 data bytes; offsets are measured strictly in 8-byte units.",
+      "Applying the problem rules to Sample 2 yields '1000 0 0'."
     ]
   },
   {
@@ -669,6 +999,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Link-State Routing Table (Dijkstra)",
+        "content": "OSPF link-state routing runs Dijkstra's algorithm on the topology database to compute least-cost paths."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: V E s. Next E lines: u v w). OSPF link-state routing runs Dijkstra's algorithm on the topology database to compute least-cost paths. Keep an eye on edge cases such as: Disconnected router."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider heapq for priority-queue / min-heap operations, tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: V space-separated costs."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: V E s. Next E lines: u v w.",
+      "Process the data to satisfy the problem rules: Given an undirected weighted router graph (V routers 0..V-1, E links) and source router s, print each router's shortest.",
+      "Print the exact result to standard output: V space-separated costs."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '0 5 2 6'. OSPF link-state routing runs Dijkstra's algorithm on the topology database to compute least-cost paths.",
+      "Applying the problem rules to Sample 2 yields '0 5 -1'."
     ]
   },
   {
@@ -731,6 +1094,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Distance-Vector Routing (Bellman-Ford)",
+        "content": "Distance-vector protocols relax all edges V-1 times; a further relaxation on pass V proves a negative-weight cycle."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: V E s. Next E lines: u v w). Distance-vector protocols relax all edges V-1 times; a further relaxation on pass V proves a negative-weight cycle. Keep an eye on edge cases such as: Negative edge without cycle."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: NEG_CYCLE or V space-separated distances."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: V E s. Next E lines: u v w.",
+      "Process the data to satisfy the problem rules: Simulate Bellman-Ford shortest-path computation on a directed weighted graph (V nodes, E edges, source s).",
+      "Print the exact result to standard output: NEG_CYCLE or V space-separated distances."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '0 4 1 5'. Distance-vector protocols relax all edges V-1 times; a further relaxation on pass V proves a negative-weight cycle.",
+      "Applying the problem rules to Sample 2 yields 'NEG_CYCLE'."
     ]
   },
   {
@@ -792,6 +1188,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Selective Repeat Sequence Bits & Window",
+        "content": "Selective Repeat requires sender + receiver windows <= 2^k to prevent old retransmissions from wrapping into the current window."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single integer k). Selective Repeat requires sender + receiver windows <= 2^k to prevent old retransmissions from wrapping into the current window. Keep an eye on edge cases such as: k = 1."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: seq_count sr_max_window gbn_max_window."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single integer k.",
+      "Process the data to satisfy the problem rules: Given sequence-number bit count k for Selective Repeat ARQ, print total sequence numbers (2^k) and maximum safe sender.",
+      "Print the exact result to standard output: seq_count sr_max_window gbn_max_window."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '8 4 7'. Selective Repeat requires sender + receiver windows <= 2^k to prevent old retransmissions from wrapping into the current window.",
+      "Applying the problem rules to Sample 2 yields '16 8 15'."
     ]
   },
   {
@@ -854,6 +1283,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in TCP Congestion Window (Slow Start & AIMD)",
+        "content": "TCP Tahoe resets cwnd to 1 on timeout, whereas TCP Reno enters fast recovery by halving cwnd on triple duplicate ACKs."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: ssthresh n. Line 2: n events (ACK, TO, DUP)). TCP Tahoe resets cwnd to 1 on timeout, whereas TCP Reno enters fast recovery by halving cwnd on triple duplicate ACKs. Keep an eye on edge cases such as: Timeout in slow start."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: cwnd ssthresh."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: ssthresh n. Line 2: n events (ACK, TO, DUP).",
+      "Process the data to satisfy the problem rules: Simulate TCP cwnd (in MSS) across RTTs starting at cwnd=1 with threshold ssthresh.",
+      "Print the exact result to standard output: cwnd ssthresh."
+    ],
+    "learningObjectives": [
+      "Translate a Computer Networks specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '11 8'. TCP Tahoe resets cwnd to 1 on timeout, whereas TCP Reno enters fast recovery by halving cwnd on triple duplicate ACKs.",
+      "Applying the problem rules to Sample 2 yields '2 4'."
     ]
   }
 ]

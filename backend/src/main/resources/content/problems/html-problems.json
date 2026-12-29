@@ -43,6 +43,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Semantic landmarks expose page structure directly to screen readers, search crawlers, and keyboard navigation tools. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses <header>, <nav>, <main>, <article>, <aside>, and <footer>. Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <header>, <nav>, <main>, <article>, <section>, and include accessibility attributes like aria-label, datetime. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses <header>, <nav>, <main>, <article>, <aside>, and <footer>."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses <header>, <nav>, <main>, <article>, <aside>, an...'. Semantic landmarks expose page structure directly to screen readers, search crawlers, and keyboard navigation tools."
     ]
   },
   {
@@ -89,6 +121,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Pairing <label for> with input IDs enlarges click targets and announces input purpose to assistive technologies. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Every input paired with <label for='id'>. Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <form>, <label>, <fieldset>, <legend>, and include accessibility attributes like required, for. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Every input paired with <label for='id'>."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Every input paired with <label for='id'>; Uses requi...'. Pairing <label for> with input IDs enlarges click targets and announces input purpose to assistive technologies."
     ]
   },
   {
@@ -134,6 +198,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Using scope='col'/'row' helps screen readers associate every data cell with its row and column headers. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses <caption> describing the table Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <table>, <thead>, <tbody>, <th>. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses <caption> describing the table."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses <caption> describing the table; Uses <th scope=...'. Using scope='col'/'row' helps screen readers associate every data cell with its row and column headers."
     ]
   },
   {
@@ -179,6 +275,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Explicit width/height prevent Cumulative Layout Shift (CLS) while <picture> serves appropriately sized assets per viewport. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses <picture> with <source media='...'>. Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <figure>, <figcaption>, and include accessibility attributes like alt. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses <picture> with <source media='...'>."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses <picture> with <source media='...'>; Provides d...'. Explicit width/height prevent Cumulative Layout Shift (CLS) while <picture> serves appropriately sized assets per viewport."
     ]
   },
   {
@@ -224,6 +352,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Native <details>/<summary> delivers accessible keyboard navigation and expand/collapse state with zero JavaScript. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Three <details> elements each starting with <summary>. Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <section>, <details>, <summary>, and include accessibility attributes like aria-label. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Three <details> elements each starting with <summary>."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Three <details> elements each starting with <summary...'. Native <details>/<summary> delivers accessible keyboard navigation and expand/collapse state with zero JavaScript."
     ]
   },
   {
@@ -269,6 +429,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "An ordered list inside a labelled nav tells assistive technology both breadcrumb depth and the active page. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Wrapped in <nav aria-label='Breadcrumb'>. Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <nav>, and include accessibility attributes like aria-label. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Wrapped in <nav aria-label='Breadcrumb'>."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Wrapped in <nav aria-label='Breadcrumb'>; Uses order...'. An ordered list inside a labelled nav tells assistive technology both breadcrumb depth and the active page."
     ]
   },
   {
@@ -314,6 +506,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Native <dialog> handles Escape closing, top-layer stacking, and focus trapping when opened via showModal(). Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses <dialog aria-labelledby='modal-title'>. Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <form>, <dialog>, and include accessibility attributes like aria-label, aria-labelledby. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses <dialog aria-labelledby='modal-title'>."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses <dialog aria-labelledby='modal-title'>; Form wi...'. Native <dialog> handles Escape closing, top-layer stacking, and focus trapping when opened via showModal()."
     ]
   },
   {
@@ -359,6 +583,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Skip links let keyboard and screen-reader users bypass repetitive headers in a single Tab press. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: First link targets #main-content Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <header>, <nav>, <main>. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: First link targets #main-content."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'First link targets #main-content; Main element has i...'. Skip links let keyboard and screen-reader users bypass repetitive headers in a single Tab press."
     ]
   },
   {
@@ -404,6 +660,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Combining semantic autocomplete tokens, pattern regexes, and aria-describedby improves both UX and screen-reader error guidance. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses pattern and title attributes Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <form>, <label>, and include accessibility attributes like aria-describedby, required, for, role. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses pattern and title attributes."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses pattern and title attributes; Sets autocomplete...'. Combining semantic autocomplete tokens, pattern regexes, and aria-describedby improves both UX and screen-reader error guidance."
     ]
   },
   {
@@ -450,6 +738,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Clean metadata ensures crisp search snippets, mobile scaling, and rich link previews on social platforms. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Charset UTF-8 and viewport meta present Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "Keep input parsing and output formatting in HTML strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Charset UTF-8 and viewport meta present."
+    ],
+    "learningObjectives": [
+      "Translate a HTML specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Charset UTF-8 and viewport meta present; Unique <tit...'. Clean metadata ensures crisp search snippets, mobile scaling, and rich link previews on social platforms."
     ]
   }
 ]

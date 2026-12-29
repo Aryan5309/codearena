@@ -116,6 +116,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: CIDR Aggregation",
+        "content": "This problem centers on CIDR Aggregation (closely tied to Bit Manipulation). The longest common prefix of the global minimum and maximum covered IP equals the exact tightest CIDR supernet covering all input blocks."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Compute network start = ip & mask and broadcast end = start | (~mask & 0xFFFFFFFF) for each block; track global min_start and max_end; count leading zeros of (min_start ^ max_end) over 32 bits! Keep an eye on edge cases such as: Disjoint top bit yields 0.0.0.0/0. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Single covering CIDR prefix 'a.b.c.d/p'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: IPv4/prefix (e.g.",
+      "Process the data to satisfy the problem rules: Given n IPv4 addresses or CIDR blocks, find the smallest single covering CIDR supernet prefix ('a.b.c.d/p') that.",
+      "Print the exact result to standard output: Single covering CIDR prefix 'a.b.c.d/p'."
+    ],
+    "learningObjectives": [
+      "Apply CIDR Aggregation to solve a structured Computer Networks problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -238,6 +267,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Hamming Even-Parity Decoding",
+        "content": "Focus on the core idea of Hamming Even-Parity Decoding. In Hamming codes every position's binary index encodes which parity checks cover it, so the parity-check syndrome vector equals the exact binary index of the corrupted bit."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "For each parity bit p = 1, 2, 4, ... <= N, XOR all bits whose 1-based index has bit p set; add p to syndrome S if XOR == 1. Flip bit at 1-based position S when 1 <= S <= N. Keep an eye on edge cases such as: Valid codeword (syndrome 0). Aim for O(N log N) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Line 1: integer syndrome position S. Line 2: corrected binary codeword."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single binary string of length N (positions numbered 1..N left to right).",
+      "Process the data to satisfy the problem rules: Given a 1-indexed binary Hamming codeword of length N (parity bits at powers of 2: 1, 2, 4, 8, .",
+      "Print the exact result to standard output: Line 1: integer syndrome position S. Line 2: corrected binary codeword."
+    ],
+    "learningObjectives": [
+      "Apply Hamming Even-Parity Decoding to solve a structured Computer Networks problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

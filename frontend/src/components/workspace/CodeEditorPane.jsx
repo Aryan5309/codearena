@@ -130,7 +130,6 @@ export default function CodeEditorPane({
           onRun={onRunCode}
           canRun={canRun}
           diagnostics={diagnosticsState?.diagnostics || []}
-          engineLabel={diagnosticsState?.engineLabel || ''}
         />
       </div>
 

@@ -46,9 +46,24 @@
       "validation"
     ],
     "hints": [
-      "Use `Integer.parseInt(token)` inside `try` to trigger `NumberFormatException` on bad numbers.",
-      "Use `Math.addExact`, `Math.subtractExact`, and `Math.multiplyExact` to throw `ArithmeticException` on overflow.",
-      "Check `a == Integer.MIN_VALUE && b == -1` before `/` to avoid silent wraparound."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Use `Integer.parseInt(token)` inside `try` to trigger `NumberFormatException` on bad numbers."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Use `Math.addExact`, `Math.subtractExact`, and `Math.multiplyExact` to throw `ArithmeticException` on overflow."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Check `a == Integer.MIN_VALUE && b == -1` before `/` to avoid silent wraparound."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -134,6 +149,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: `<lhs> <op> <rhs>`.",
+      "Process the data to satisfy the problem rules: Evaluate `q` integer arithmetic lines `<lhs> <op> <rhs>` using 32-bit `int` arithmetic inside a **`try-catch`** block.",
+      "Print the exact result to standard output: q lines with integer result or error code, followed by `SUMMARY: OK=<ok> ERR=<err>`."
+    ],
+    "learningObjectives": [
+      "Apply Defensive Exception Recovery per Record to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -183,9 +207,24 @@
       "exceptions"
     ],
     "hints": [
-      "Place specific `catch` blocks before broader ones (never catch `RuntimeException` first).",
-      "Call `ex.getClass().getSimpleName()` inside each catch block to log the exact exception name.",
-      "Track counts in a `TreeMap<String, Integer>` so summary lines are alphabetically sorted."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Place specific `catch` blocks before broader ones (never catch `RuntimeException` first)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Call `ex.getClass().getSimpleName()` inside each catch block to log the exact exception name."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Track counts in a `TreeMap<String, Integer>` so summary lines are alphabetically sorted."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(N)",
@@ -270,6 +309,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Maintain an array `String[] slots = new String[n]` (all initially `null`).",
+      "Print the exact result to standard output: Outputs for `CHAR`/`PARSE_DIV`/`LEN` (value or simple exception name), and `SET` only if it throws."
+    ],
+    "learningObjectives": [
+      "Apply Exception Type Classification & Counters to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -319,9 +367,24 @@
       "validation"
     ],
     "hints": [
-      "Extend `Exception` (not `RuntimeException`) so the compiler enforces `throws EligibilityException`.",
-      "Carry a `final String code` field inside `EligibilityException`.",
-      "Order `if (...) throw new EligibilityException(...);` checks strictly from rule 1 to rule 4."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Extend `Exception` (not `RuntimeException`) so the compiler enforces `throws EligibilityException`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Carry a `final String code` field inside `EligibilityException`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Order `if (...) throw new EligibilityException(...);` checks strictly from rule 1 to rule 4."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -405,6 +468,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: `<roll> <age> <attendance> <backlogs> <feeStatus>`.",
+      "Process the data to satisfy the problem rules: Build a BEU semester exam registration validator using explicit **`throw`** and **`throws`** with a custom checked.",
+      "Print the exact result to standard output: q lines plus final `COUNTS:` line."
+    ],
+    "learningObjectives": [
+      "Apply Ordered Domain Rule Validation to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -455,9 +527,24 @@
       "fallback"
     ],
     "hints": [
-      "Always read the block's `rowCount` lines before throwing `DIV_ZERO` so the input stream stays aligned for the next block.",
-      "Keep the cell-level `NumberFormatException` handler strictly inside the inner loop.",
-      "Track `innerTotal` and `outerTotal` across all blocks."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Always read the block's `rowCount` lines before throwing `DIV_ZERO` so the input stream stays aligned for the next block."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Keep the cell-level `NumberFormatException` handler strictly inside the inner loop."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Track `innerTotal` and `outerTotal` across all blocks."
+      }
     ],
     "timeComplexity": "O(B * R * C)",
     "spaceComplexity": "O(C)",
@@ -542,6 +629,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer b. Each block starts with `<rawRowCount> <rawDivisor>`, followed by `rawRowCount` lines (if.",
+      "Process the data to satisfy the problem rules: Parse `b` dataset blocks using **nested `try-catch` statements**: - **Outer `try`**: reads header `<rowCount>.",
+      "Print the exact result to standard output: One line per block plus final line `TOTALS: INNER=<innerTotal> OUTER=<outerTotal>`."
+    ],
+    "learningObjectives": [
+      "Apply Two-Tier Nested Exception Scoping to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -592,9 +688,24 @@
       "jls"
     ],
     "hints": [
-      "Represent pending state as `(boolean hasReturn, String retVal, String uncaughtEx)` after `try` and `catch`.",
-      "Only enter `CATCH` when `try` threw an exception whose name matches `catchPolicy`.",
-      "If `finallyAction` is `CLEANUP`, keep the pending outcome intact (`MASKED=NO`); otherwise overwrite it (`MASKED=YES`)."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Represent pending state as `(boolean hasReturn, String retVal, String uncaughtEx)` after `try` and `catch`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Only enter `CATCH` when `try` threw an exception whose name matches `catchPolicy`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "If `finallyAction` is `CLEANUP`, keep the pending outcome intact (`MASKED=NO`); otherwise overwrite it (`MASKED=YES`)."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -679,6 +790,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: `<tryOutcome> <catchPolicy> <finallyAction>`.",
+      "Process the data to satisfy the problem rules: Java's `finally` block **always executes** when leaving a `try`/`catch` block (except `System.exit` or JVM crash).",
+      "Print the exact result to standard output: q lines: `TRACE: ... RESULT:<v>|UNCAUGHT:<e> MASKED=<YES|NO>`."
+    ],
+    "learningObjectives": [
+      "Apply Try-Catch-Finally Control Flow Simulator to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -729,9 +849,24 @@
       "throwable"
     ],
     "hints": [
-      "Walk `parent` links upward to implement `isSubtype(ex, ancestor)`.",
-      "Classify as `UNCHECKED` iff `isSubtype(ex, \"RuntimeException\") || isSubtype(ex, \"Error\")`.",
-      "For `OVERRIDE`, if `childThrows` is `NONE` or `UNCHECKED`, it always compiles regardless of `parentThrows`!"
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Walk `parent` links upward to implement `isSubtype(ex, ancestor)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Classify as `UNCHECKED` iff `isSubtype(ex, \"RuntimeException\") || isSubtype(ex, \"Error\")`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "For `OVERRIDE`, if `childThrows` is `NONE` or `UNCHECKED`, it always compiles regardless of `parentThrows`!"
+      }
     ],
     "timeComplexity": "O(T + Q)",
     "spaceComplexity": "O(T)",
@@ -816,6 +951,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: t q. Next t lines: `<ExName> <ParentExName>`.",
+      "Process the data to satisfy the problem rules: Build a Java compiler policy checker for **checked vs unchecked exceptions**.",
+      "Print the exact result to standard output: q lines: `CHECKED`, `UNCHECKED`, `VALID`, or `COMPILE_ERROR:<REASON>`."
+    ],
+    "learningObjectives": [
+      "Apply Java Compile-Time Exception Contract Checker to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -866,9 +1010,24 @@
       "inheritance"
     ],
     "hints": [
-      "Loop `i` from `f - 1` down to `0`.",
-      "Notice that when frame `i` catches the exception, `CAUGHT` prints before frame `i`'s `FINALLY` — matching real Java `catch` -> `finally` execution order!",
-      "Only print `RESUMED in <caller>` when `i > 0`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Loop `i` from `f - 1` down to `0`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Notice that when frame `i` catches the exception, `CAUGHT` prints before frame `i`'s `FINALLY` — matching real Java `catch` -> `finally` execution order!"
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Only print `RESUMED in <caller>` when `i > 0`."
+      }
     ],
     "timeComplexity": "O(F * H)",
     "spaceComplexity": "O(F + T)",
@@ -953,6 +1112,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: t f. Next t lines: `<ChildEx> <ParentEx>`.",
+      "Process the data to satisfy the problem rules: Simulate Java **exception propagation** unwinding a call stack of depth `f` (from `main` at index `0` down to the.",
+      "Print the exact result to standard output: Exact unwinding trace lines."
+    ],
+    "learningObjectives": [
+      "Apply Stack-Frame Unwind & `finally` Execution to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1003,9 +1171,24 @@
       "wrapping"
     ],
     "hints": [
-      "Define `static class LayerException extends Exception` storing `type` and passing `cause` to `super(msg, cause)`.",
-      "Implement recursion `runLayer(idx)` invoking `runLayer(idx - 1)` inside `try` so real JVM `throw`/`catch` executes!",
-      "Walk `Throwable cur = ex; while (cur != null) { ... cur = cur.getCause(); }` to print `CHAIN:` and `ROOT_CAUSE:`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Define `static class LayerException extends Exception` storing `type` and passing `cause` to `super(msg, cause)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Implement recursion `runLayer(idx)` invoking `runLayer(idx - 1)` inside `try` so real JVM `throw`/`catch` executes!"
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Walk `Throwable cur = ex; while (cur != null) { ... cur = cur.getCause(); }` to print `CHAIN:` and `ROOT_CAUSE:`."
+      }
     ],
     "timeComplexity": "O(L)",
     "spaceComplexity": "O(L)",
@@ -1090,6 +1273,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer L, rootEx, rootMsg. Next L lines: `<layerName> <policy>` from innermost (0) to outermost (L-1).",
+      "Process the data to satisfy the problem rules: Build a real Java **exception rethrowing & wrapping** simulator across a chain of `L` service layers (innermost layer.",
+      "Print the exact result to standard output: All audit log lines, followed by `OUTCOME: ...` (plus `CHAIN:` and `ROOT_CAUSE:` if failed)."
+    ],
+    "learningObjectives": [
+      "Apply Multi-Layer Rethrow & Cause Chain Traversal to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1142,9 +1334,24 @@
       "oop"
     ],
     "hints": [
-      "Create `abstract static class AtmException extends Exception` and 5 concrete subclasses.",
-      "To dispense `amt` maximizing 500s then 200s, loop `c5` downward from `min(n500, amt / 500)` and `c2` downward from `min(n200, rem / 200)` checking if `(rem - c2 * 200) % 100 == 0` and fits in `n100`!",
-      "Only subtract `balance`, `dailyUsed`, and note counts AFTER `dispense()` succeeds."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Create `abstract static class AtmException extends Exception` and 5 concrete subclasses."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "To dispense `amt` maximizing 500s then 200s, loop `c5` downward from `min(n500, amt / 500)` and `c2` downward from `min(n200, rem / 200)` checking if `(rem - c2 * 200) % 100 == 0` and fits in `n100`!"
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Only subtract `balance`, `dailyUsed`, and note counts AFTER `dispense()` succeeds."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -1229,6 +1436,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: `correctPin balance dailyLimit n500 n200 n100`.",
+      "Process the data to satisfy the problem rules: Build a realistic ATM controller guarded by a **custom checked exception hierarchy** (base `AtmException extends.",
+      "Print the exact result to standard output: Outputs for `AUTH`, `WITHDRAW`, and `STATUS`."
+    ],
+    "learningObjectives": [
+      "Apply Exact Denomination Dispensing & PIN Lockout to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1281,9 +1497,24 @@
       "finally"
     ],
     "hints": [
-      "Keep validation (`BAD_FORMAT`, `INVALID_VALUE`, `DUPLICATE_ORDER`) in a helper before touching the circuit breaker.",
-      "When `state == OPEN`, consume 1 cooldown tick on the current valid order and output `DEFERRED:CIRCUIT_OPEN`; if cooldown hits 0, switch `state = HALF_OPEN` for the *next* valid order.",
-      "Update `totalProcessed` metrics inside `finally`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Keep validation (`BAD_FORMAT`, `INVALID_VALUE`, `DUPLICATE_ORDER`) in a helper before touching the circuit breaker."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "When `state == OPEN`, consume 1 cooldown tick on the current valid order and output `DEFERRED:CIRCUIT_OPEN`; if cooldown hits 0, switch `state = HALF_OPEN` for the *next* valid order."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Update `totalProcessed` metrics inside `finally`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(N)",
@@ -1368,6 +1599,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: `K C q`. Next q lines: raw CSV order lines.",
+      "Process the data to satisfy the problem rules: Process a real-world CSV order ingestion stream `<orderId>,<sku>,<qty>,<unitPrice>,<gatewayStatus>` (`OK` or `TIMEOUT`).",
+      "Print the exact result to standard output: q status lines (`<id|LINE_i>: ACCEPTED|REJECTED:<reason>|DEFERRED:<reason>`) plus `SUMMARY:` line."
+    ],
+    "learningObjectives": [
+      "Apply Fault-Isolated Ingestion With CLOSED/OPEN/HALF_OPEN FSM to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

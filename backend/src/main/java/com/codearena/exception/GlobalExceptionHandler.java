@@ -41,6 +41,16 @@ public class GlobalExceptionHandler {
 				));
 	}
 
+	@ExceptionHandler(HintUnlockSequenceException.class)
+	public ResponseEntity<ApiErrorResponse> handleHintSequenceConflict(HintUnlockSequenceException ex) {
+		return ResponseEntity.status(HttpStatus.CONFLICT)
+				.body(new ApiErrorResponse(
+						HttpStatus.CONFLICT.value(),
+						HttpStatus.CONFLICT.getReasonPhrase(),
+						ex.getMessage()
+				));
+	}
+
 	@ExceptionHandler(DataIntegrityViolationException.class)
 	public ResponseEntity<ApiErrorResponse> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
 		Throwable mostSpecific = ex.getMostSpecificCause();

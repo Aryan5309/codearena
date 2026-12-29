@@ -151,10 +151,7 @@ export function useCodeDiagnostics({
             scopeNote: localResult.scopeNote,
             semantic: localResult.semantic,
             truncated: localResult.truncated,
-            notice:
-              normLang === 'java' && javaCap.checked && !javaCap.javaCompilerAvailable
-                ? javaCap.notice
-                : null,
+            notice: null,
           };
           storeCache(activeKey, finalState);
           setAnalysisState(finalState);
@@ -172,7 +169,7 @@ export function useCodeDiagnostics({
             scopeNote: localResult.scopeNote,
             semantic: false,
             truncated: localResult.truncated,
-            notice: 'Running JDK Java 21 compiler verification...',
+            notice: null,
           });
         }
 
@@ -231,7 +228,7 @@ export function useCodeDiagnostics({
             scopeNote: localResult.scopeNote,
             semantic: false,
             truncated: localResult.truncated,
-            notice: javacRes?.notice || 'JDK compiler unavailable; showing syntax parser diagnostics.',
+            notice: null,
           };
           setAnalysisState(fallbackState);
         } catch (err) {
@@ -249,7 +246,7 @@ export function useCodeDiagnostics({
             scopeNote: localResult.scopeNote,
             semantic: false,
             truncated: localResult.truncated,
-            notice: 'Compiler service unreachable; showing client-side syntax parser diagnostics.',
+            notice: null,
           });
         }
       } catch {
@@ -260,11 +257,11 @@ export function useCodeDiagnostics({
           key: activeKey,
           diagnostics: [],
           engine: 'error',
-          engineLabel: 'Diagnostics Unavailable',
-          scopeNote: 'Syntax analyzer failed to load for this language.',
+          engineLabel: '',
+          scopeNote: '',
           semantic: false,
           truncated: false,
-          notice: 'Diagnostics could not complete; please check your browser connection.',
+          notice: null,
         });
       }
     }, delay);

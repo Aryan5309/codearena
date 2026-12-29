@@ -117,6 +117,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Auxiliary Min Stack",
+        "content": "This problem centers on Auxiliary Min Stack (closely tied to Stacks & Queues). Using strict '<' instead of '<=' is a classic bug: popping one copy of a duplicated minimum would prematurely lose track of the remaining minimum."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Push onto auxiliary min-stack whenever x <= minStack.top() (crucial '<=' for duplicate minimums!) and pop from minStack when popped value == minStack.top(). Keep an eye on edge cases such as: Duplicate minimum values. Aim for O(1) per op time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: One line per TOP or GET_MIN query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Design a stack supporting PUSH x, POP (safe no-op if empty), TOP (print top or EMPTY), and GET_MIN (print current.",
+      "Print the exact result to standard output: One line per TOP or GET_MIN query."
+    ],
+    "learningObjectives": [
+      "Apply Auxiliary Min Stack to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -236,6 +265,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Monotonic Decreasing Stack",
+        "content": "This problem centers on Monotonic Decreasing Stack (closely tied to Stacks & Queues). Each index is pushed once and popped at most once, ensuring strict O(n) total work."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain a monotonic decreasing stack of indices; when temp[i] > temp[st[-1]], pop j and record ans[j] = i - j. Keep an eye on edge cases such as: Strictly decreasing (all 0s). Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: n space-separated wait day counts."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integer temperatures.",
+      "Process the data to satisfy the problem rules: Given daily temperatures temp[0..n-1], compute for each day i how many days you must wait until a STRICTLY warmer.",
+      "Print the exact result to standard output: n space-separated wait day counts."
+    ],
+    "learningObjectives": [
+      "Apply Monotonic Decreasing Stack to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -356,6 +414,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Previous Greater Element",
+        "content": "This problem centers on Previous Greater Element (closely tied to Stacks & Queues). Notice the subtle contrast with Daily Temperatures: Stock Span uses '<=' so equal prior days extend the span."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Pop all indices with price[st[-1]] <= price[i]; span is i + 1 if stack is empty else i - st[-1]. Keep an eye on edge cases such as: All equal prices. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: n space-separated span values."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integer prices.",
+      "Process the data to satisfy the problem rules: Given stock prices for n consecutive days, compute the span for each day i: the maximum number of consecutive days.",
+      "Print the exact result to standard output: n space-separated span values."
+    ],
+    "learningObjectives": [
+      "Apply Previous Greater Element to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -476,6 +563,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Multi-Source Grid BFS",
+        "content": "This problem centers on Multi-Source Grid BFS (closely tied to Graphs, Stacks & Queues). Seeding the FIFO queue with all sources upfront calculates simultaneous wavefront arrival in a single O(r*c) pass. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Enqueue ALL initially rotten cells simultaneously at distance 0; BFS spreads minute-by-minute converting fresh oranges and decrementing fresh count. Keep an eye on edge cases such as: Zero fresh oranges initially (answer 0). Aim for O(r * c) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Minimum minutes, or -1."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: r c. Next r lines: c integers in {0, 1, 2}.",
+      "Process the data to satisfy the problem rules: Given an r x c grid where 0=empty, 1=fresh orange, 2=rotten orange, every minute each fresh orange 4-directionally.",
+      "Print the exact result to standard output: Minimum minutes, or -1."
+    ],
+    "learningObjectives": [
+      "Apply Multi-Source Grid BFS to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -597,6 +713,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: BFS Level Order",
+        "content": "This problem centers on BFS Level Order (closely tied to Trees & BST, Stacks & Queues). Collecting each level in a list and reversing on odd depths preserves simple BFS queue semantics without juggling two stacks. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Reconstruct the binary tree via a queue from level-order tokens, then run level-by-level BFS reversing odd-indexed levels. Keep an eye on edge cases such as: Skewed left/right tree. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, and tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: One line per tree depth level with space-separated node values."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line of space-separated node values and 'N' placeholders.",
+      "Process the data to satisfy the problem rules: Given a binary tree serialized in level order where 'N' denotes null, print each depth level on its own line.",
+      "Print the exact result to standard output: One line per tree depth level with space-separated node values."
+    ],
+    "learningObjectives": [
+      "Apply BFS Level Order to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -723,6 +868,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: BST Range Invariant",
+        "content": "This problem centers on BST Range Invariant (closely tied to Trees & BST). Checking only direct children (left < root < right) fails when a grandchild violates an ancestor bound, like 3 in root 5's right subtree. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Carry (lo, hi) open bounds down an iterative/recursive DFS (or check strictly increasing inorder traversal). Keep an eye on edge cases such as: Grandchild violating root bound. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and printing exact casing for YES/NO answers as specified. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line level-order tokens (integers and 'N').",
+      "Process the data to satisfy the problem rules: Given a binary tree in level-order serialization ('N' = null), print YES if it is a strictly valid Binary Search Tree.",
+      "Print the exact result to standard output: YES or NO."
+    ],
+    "learningObjectives": [
+      "Apply BST Range Invariant to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -844,6 +1018,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Recursive Postorder LCA",
+        "content": "This problem centers on Recursive Postorder LCA (closely tied to Trees & BST, Recursion & Backtracking). An iterative parent-pointer walk matches recursive postorder LCA's O(n) time while remaining completely immune to Python/Java recursion limits on skewed trees."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Record parent pointers via BFS, collect ancestors of p into a set, then walk upward from q until hitting the first shared ancestor (handles deep trees without stack overflow!). Keep an eye on edge cases such as: One target is ancestor of the other. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and a set for O(1) membership and deduplication. Match the output format strictly: Integer value of LCA(p, q)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: p q. Line 2: level-order tokens.",
+      "Process the data to satisfy the problem rules: Given a binary tree with DISTINCT integer node values in level-order format ('N' = null) and two target values p and q.",
+      "Print the exact result to standard output: Integer value of LCA(p, q)."
+    ],
+    "learningObjectives": [
+      "Apply Recursive Postorder LCA to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -963,6 +1166,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Level-Last BFS Projection",
+        "content": "This problem centers on Level-Last BFS Projection (closely tied to Trees & BST, Stacks & Queues). Simply following root->right pointers fails when a deeper left-subtree branch extends past the right subtree (like '1 2 3 4'). Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Run BFS level by level and record the value of the last node popped in each level. Keep an eye on edge cases such as: Left branch deeper than right branch. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, and tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Space-separated right-side view node values."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line level-order tokens.",
+      "Process the data to satisfy the problem rules: Given a binary tree serialized in level order ('N' = null), print the rightmost visible node value at each depth from.",
+      "Print the exact result to standard output: Space-separated right-side view node values."
+    ],
+    "learningObjectives": [
+      "Apply Level-Last BFS Projection to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1083,6 +1315,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Postorder Path Gain",
+        "content": "This problem centers on Postorder Path Gain (closely tied to Trees & BST, Dynamic Programming). Clamping negative child contributions to 0 allows discarding losing branches while initializing global best to root.val ensures all-negative trees still return the least-negative."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Compute iterative postorder bottom-up: gain[u] = max(0, gain[L]) + ... — update global answer with val + lg + rg, and return val + max(lg, rg) upward to parent. Keep an eye on edge cases such as: All negative tree. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, and tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Maximum path sum integer."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line level-order tokens.",
+      "Process the data to satisfy the problem rules: Given a binary tree in level-order format ('N' = null) with integer node values (possibly all negative), find the.",
+      "Print the exact result to standard output: Maximum path sum integer."
+    ],
+    "learningObjectives": [
+      "Apply Postorder Path Gain to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1204,6 +1465,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Fixed-Size K Min-Heap",
+        "content": "This problem centers on Fixed-Size K Min-Heap (closely tied to Heaps). Using a size-k min-heap beats sorting all n elements when k << n and streams naturally without storing the entire input."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Push each element into a min-heap and pop whenever size > k; the top at the end is the exact k-th largest element. Keep an eye on edge cases such as: k = 1 (max). Aim for O(n log k) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider heapq for priority-queue / min-heap operations, and tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: The k-th largest integer."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers (duplicates counted separately) and integer k (1 <= k <= n), find the k-th largest element in O(n log.",
+      "Print the exact result to standard output: The k-th largest integer."
+    ],
+    "learningObjectives": [
+      "Apply Fixed-Size K Min-Heap to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1324,6 +1614,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Max-Heap + Min-Heap Balance",
+        "content": "This problem centers on Max-Heap + Min-Heap Balance (closely tied to Heaps). Two balanced heaps expose the median in O(1) after each O(log n) insertion."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain max-heap 'lo' (negated in Python heapq) for the smaller half and min-heap 'hi' for the larger half with len(lo) in {len(hi), len(hi)+1}. Keep an eye on edge cases such as: Alternating +/-1e9. Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider heapq for priority-queue / min-heap operations, and tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: n lines each containing the current median rounded to 1 decimal place."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given a stream of n integers arriving one by one, print the running median after each arrival formatted to 1 decimal.",
+      "Print the exact result to standard output: n lines each containing the current median rounded to 1 decimal place."
+    ],
+    "learningObjectives": [
+      "Apply Max-Heap + Min-Heap Balance to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1446,6 +1765,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Value/Weight Ratio Sort",
+        "content": "This problem centers on Value/Weight Ratio Sort (closely tied to Greedy). Unlike 0/1 Knapsack (NP-hard / DP), Fractional Knapsack exhibits the greedy-choice property so sorting by density is provably optimal."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Sort items by value/weight descending; take whole items while weight <= remaining, then take the remaining fraction of the next item and stop. Keep an eye on edge cases such as: Zero capacity. Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and sort() before binary search, merging, or greedy selection. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n W. Next n lines: value weight.",
+      "Process the data to satisfy the problem rules: Given capacity W and n items each with (value, weight), items may be broken into arbitrary fractions.",
+      "Print the exact result to standard output: Maximum achievable value formatted to 2 decimal places."
+    ],
+    "learningObjectives": [
+      "Apply Value/Weight Ratio Sort to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1566,6 +1914,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Deadline Slot Scheduling",
+        "content": "This problem centers on Deadline Slot Scheduling (closely tied to Greedy). DSU slot compression eliminates the O(n^2) backward linear scan for free slots when deadlines approach 10^5."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Sort jobs by profit descending; use DSU (Disjoint Set Union) next-free-slot pointers initialized to parent[t] = t so finding the latest free slot <= min(d, n) takes amortized O(alpha(n)). Keep an eye on edge cases such as: Deadline exceeding n clamped to n. Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and sort() before binary search, merging, or greedy selection. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: deadline profit.",
+      "Process the data to satisfy the problem rules: Each of n unit-time jobs has a positive integer deadline d (1..maxD) and profit p.",
+      "Print the exact result to standard output: <count> <total_profit>."
+    ],
+    "learningObjectives": [
+      "Apply Deadline Slot Scheduling to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1686,6 +2063,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: DAG Ordering & Cycle Check",
+        "content": "This problem centers on DAG Ordering & Cycle Check (closely tied to Graphs). Kahn's algorithm simultaneously computes a valid DAG ordering and detects cycles cleanly without recursion depth risk. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Push all indegree-0 vertices into a min-heap; repeatedly pop smallest u, append to result, decrement neighbor indegrees, and push newly zero-indegree neighbors. Verify len(order) == n. Keep an eye on edge cases such as: Self-loop cycle. Aim for O((V + E) log V) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider heapq for priority-queue / min-heap operations, tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Next m lines: u v.",
+      "Process the data to satisfy the problem rules: Given a directed graph with n vertices (0..n-1) and m edges u -> v, print the lexicographically smallest topological.",
+      "Print the exact result to standard output: Space-separated vertex order, or CYCLE."
+    ],
+    "learningObjectives": [
+      "Apply DAG Ordering & Cycle Check to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1806,6 +2212,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Two-Coloring BFS",
+        "content": "This problem centers on Two-Coloring BFS (closely tied to Graphs). Checking every connected component ensures disconnected graphs containing an odd cycle in a secondary component are still caught."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Iterate over all vertices; for each uncolored node run BFS assigning alternating colors 0/1 and fail immediately if an edge links two same-color vertices. Keep an eye on edge cases such as: Self-loop (odd cycle of length 1 -> NO). Aim for O(V + E) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Next m lines: u v.",
+      "Process the data to satisfy the problem rules: Given an undirected graph with n vertices (0..n-1) and m edges (possibly disconnected), determine whether it is.",
+      "Print the exact result to standard output: YES or NO."
+    ],
+    "learningObjectives": [
+      "Apply Two-Coloring BFS to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1928,6 +2363,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Kruskal's Algorithm",
+        "content": "This problem centers on Kruskal's Algorithm (closely tied to Graphs, Greedy). Kruskal's algorithm works correctly even with negative edge weights and parallel edges, stopping cleanly once n - 1 edges form a spanning tree."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Sort edges by ascending weight, greedily add edge (u, v) iff find(u) != find(v), and check used_edges == n - 1. Keep an eye on edge cases such as: Single vertex n=1 (MST cost 0). Aim for O(E log E) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and sort() before binary search, merging, or greedy selection. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Next m lines: u v w.",
+      "Process the data to satisfy the problem rules: Given an undirected weighted graph with n vertices (0..n-1) and m edges (u, v, w), compute the total weight of a.",
+      "Print the exact result to standard output: Total MST weight integer, or DISCONNECTED."
+    ],
+    "learningObjectives": [
+      "Apply Kruskal's Algorithm to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2050,6 +2514,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Floyd-Warshall & Negative Cycle",
+        "content": "This problem centers on Floyd-Warshall & Negative Cycle (closely tied to Graphs, Dynamic Programming). Always guard against INF + negative_edge corruption by checking dist[i][k] < INF and dist[k][j] < INF before adding."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Initialize dist[i][i] = 0 and take min for parallel edges; relax dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j]) only when both halves are reachable; check any dist[i][i] < 0 for negative cycle. Keep an eye on edge cases such as: Parallel edges (keep min). Aim for O(n^3) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: NEG_CYCLE, or n lines of n space-separated distances/INF."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Next m lines: u v w.",
+      "Process the data to satisfy the problem rules: Given a directed weighted graph with n vertices (0..n-1) and m edges (possibly negative weights and parallel edges).",
+      "Print the exact result to standard output: NEG_CYCLE, or n lines of n space-separated distances/INF."
+    ],
+    "learningObjectives": [
+      "Apply Floyd-Warshall & Negative Cycle to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2170,6 +2663,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Tarjan's Low-Link Bridges",
+        "content": "This problem centers on Tarjan's Low-Link Bridges (closely tied to Graphs). Using an explicit DFS stack avoids stack-overflow crashes on 50,000-vertex path graphs. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Run iterative Tarjan DFS computing discovery time disc[u] and low-link low[u]; tree edge (u, v) is a bridge iff low[v] > disc[u]. Keep an eye on edge cases such as: Disconnected components."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and sort() before binary search, merging, or greedy selection. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Next m lines: u v.",
+      "Process the data to satisfy the problem rules: Given a simple undirected graph (no self-loops or parallel edges) with n vertices (0..n-1) and m edges, find all.",
+      "Print the exact result to standard output: Sorted bridge edges 'u v' one per line, or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Tarjan's Low-Link Bridges to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2290,6 +2812,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Unbounded Knapsack",
+        "content": "This problem centers on Unbounded Knapsack (closely tied to Dynamic Programming). Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Initialize dp[0] = 0 and dp[1..A] = INF; iterate each amount a from coin to A updating dp[a] = min(dp[a], dp[a - coin] + 1). Keep an eye on edge cases such as: Amount A = 0 (0 coins). Aim for O(n * A) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Minimum coin count, or -1."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n A. Line 2: n positive coin values.",
+      "Process the data to satisfy the problem rules: Given n coin denominations (unlimited supply of each) and target amount A, find the minimum number of coins required to.",
+      "Print the exact result to standard output: Minimum coin count, or -1."
+    ],
+    "learningObjectives": [
+      "Apply Unbounded Knapsack to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2411,6 +2962,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Patience Sorting LIS",
+        "content": "This problem centers on Patience Sorting LIS (closely tied to Dynamic Programming, Binary Search). Using bisect_left enforces strict inequality; switching to bisect_right computes longest non-decreasing subsequence instead."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain tails[k] = minimum possible tail of any strictly increasing subsequence of length k+1; use bisect_left (strict!) to replace or append. Keep an eye on edge cases such as: All equal values (length 1). Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider bisect module (or manual mid calculation) for sorted lookups, and tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Integer length of LIS."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers, find the length of the longest STRICTLY increasing subsequence in O(n log n) time using patience.",
+      "Print the exact result to standard output: Integer length of LIS."
+    ],
+    "learningObjectives": [
+      "Apply Patience Sorting LIS to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2530,6 +3110,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Interval DP (MCM)",
+        "content": "This problem centers on Interval DP (MCM) (closely tied to Dynamic Programming). MCM is a flagship GATE Algorithms & BEU DAA problem illustrating optimal substructure over contiguous intervals."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Interval DP over chain length L = 2..n: dp[i][j] = min over k in [i, j-1] of dp[i][k] + dp[k+1][j] + p[i]*p[k+1]*p[j+1]. Keep an eye on edge cases such as: Single matrix (cost 0). Aim for O(n^3) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Minimum scalar multiplications."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n (number of matrices). Line 2: n + 1 positive dimension integers p[0..n].",
+      "Process the data to satisfy the problem rules: Given n matrices A_1..A_n where matrix A_i has dimensions p[i-1] x p[i] (described by n + 1 integers p[0..n]), compute.",
+      "Print the exact result to standard output: Minimum scalar multiplications."
+    ],
+    "learningObjectives": [
+      "Apply Interval DP (MCM) to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2651,6 +3260,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Subset Counting With Zeroes",
+        "content": "This problem centers on Subset Counting With Zeroes (closely tied to Dynamic Programming, Recursion & Backtracking). Skipping zeroes or assuming dp[0] always stays 1 is a classic bug: every zero doubles the count of subsets for every reachable sum."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Initialize dp[0] = 1; for each x iterate s DOWN from T to x updating dp[s] = (dp[s] + dp[s - x]) % MOD. Iterating downward automatically doubles dp[s] when x == 0! Keep an eye on edge cases such as: Multiple zeros in array. Aim for O(n * T) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Subset count modulo 10^9 + 7."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n T. Line 2: n non-negative integers.",
+      "Process the data to satisfy the problem rules: Given n NON-NEGATIVE integers (note: zeros MAY appear!) and target sum T, count the number of index subsets summing.",
+      "Print the exact result to standard output: Subset count modulo 10^9 + 7."
+    ],
+    "learningObjectives": [
+      "Apply Subset Counting With Zeroes to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2770,6 +3408,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Constraint Bitmask Search",
+        "content": "This problem centers on Constraint Bitmask Search (closely tied to Recursion & Backtracking, Bit Manipulation). Combining bitmask constraint checks with Minimum Remaining Values shrinks backtracking search trees by orders of magnitude even on hard puzzles."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Track 9-bit availability masks for each row, column, and 3x3 box; always branch on the empty cell with the fewest legal candidates (MRV heuristic). Keep an eye on edge cases such as: Already solved grid. Aim for O(9^empty) with aggressive MRV + bitmask pruning time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: 9 lines of 9 space-separated solved digits in 1..9."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: 9 lines, each containing 9 space-separated integers in 0..9.",
+      "Process the data to satisfy the problem rules: Given a valid 9x9 Sudoku puzzle with digits '1'..'9' and '0' denoting empty cells (guaranteed unique solution), solve.",
+      "Print the exact result to standard output: 9 lines of 9 space-separated solved digits in 1..9."
+    ],
+    "learningObjectives": [
+      "Apply Constraint Bitmask Search to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

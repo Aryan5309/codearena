@@ -324,12 +324,161 @@ function scanCFamilyDelimiters(code, lineStarts, language, engineId) {
   return diagnostics;
 }
 
-function describeLezerError(node, code, language) {
+/**
+ * Character-state helper for C-family code (Java, C, C++):
+ * Walks `[from, to]` respecting strings, char literals, Java text blocks, `//` line comments,
+ * and `/* ... *\/` block comments. Returns the last non-comment/non-whitespace offset (`codeEnd`),
+ * the stripped code text (no comments leaking into messages), and whether the range contains
+ * ONLY whitespace and comments.
+ */
+function inspectCFamilyCodeSpan(code, from, to, language) {
+  const start = Math.max(0, from);
+  const end = Math.min(code.length, to);
+  let i = start;
+  let lastCodeEnd = start;
+  let firstCodeStart = -1;
+  let hasCode = false;
+  const codeParts = [];
+
+  const markCode = (segStart, segEnd) => {
+    if (segEnd <= segStart) return;
+    if (!hasCode) {
+      firstCodeStart = segStart;
+      hasCode = true;
+    }
+    lastCodeEnd = segEnd;
+    codeParts.push(code.slice(segStart, segEnd));
+  };
+
+  while (i < end) {
+    const ch = code[i];
+    const next = code[i + 1];
+
+    // Whitespace
+    if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n') {
+      i += 1;
+      continue;
+    }
+
+    // Single-line comment
+    if (ch === '/' && next === '/') {
+      while (i < end && code[i] !== '\n') i += 1;
+      continue;
+    }
+
+    // Block comment
+    if (ch === '/' && next === '*') {
+      i += 2;
+      while (i < end) {
+        if (code[i] === '*' && code[i + 1] === '/') {
+          i += 2;
+          break;
+        }
+        i += 1;
+      }
+      continue;
+    }
+
+    // Java text block """..."""
+    if (language === 'java' && ch === '"' && next === '"' && code[i + 2] === '"') {
+      const segStart = i;
+      i += 3;
+      while (i < end) {
+        if (code[i] === '\\' && i + 1 < end) {
+          i += 2;
+          continue;
+        }
+        if (code[i] === '"' && code[i + 1] === '"' && code[i + 2] === '"') {
+          i += 3;
+          break;
+        }
+        i += 1;
+      }
+      markCode(segStart, i);
+      continue;
+    }
+
+    // String or char literal
+    if (ch === '"' || ch === "'") {
+      const quote = ch;
+      const segStart = i;
+      i += 1;
+      while (i < end) {
+        if (code[i] === '\\' && i + 1 < end) {
+          i += 2;
+          continue;
+        }
+        if (code[i] === quote) {
+          i += 1;
+          break;
+        }
+        if (code[i] === '\n') break;
+        i += 1;
+      }
+      markCode(segStart, i);
+      continue;
+    }
+
+    // Normal code run
+    const segStart = i;
+    while (i < end) {
+      const c = code[i];
+      const n = code[i + 1];
+      if (
+        c === ' ' || c === '\t' || c === '\r' || c === '\n'
+        || c === '"' || c === "'"
+        || (c === '/' && (n === '/' || n === '*'))
+      ) {
+        break;
+      }
+      i += 1;
+    }
+    markCode(segStart, i);
+  }
+
+  return {
+    hasCode,
+    firstCodeStart: hasCode ? firstCodeStart : start,
+    lastCodeEnd: hasCode ? lastCodeEnd : start,
+    onlyTrivia: !hasCode,
+    cleanText: codeParts.join(' ').replace(/\s+/g, ' ').trim(),
+  };
+}
+
+function getLeadingIdentifierRange(code, from, maxEnd) {
+  let start = Math.max(0, from);
+  while (start < maxEnd && /\s/.test(code[start])) start += 1;
+  let end = start;
+  while (end < maxEnd && /[A-Za-z0-9_$]/.test(code[end])) end += 1;
+  return { start, end: end > start ? end : Math.min(code.length, start + 1) };
+}
+
+function isCommentNodeName(name) {
+  return name === 'LineComment' || name === 'BlockComment' || name === 'Comment';
+}
+
+function describeLezerError(node, code, language, cFamily = false) {
   const parentName = node.node.parent?.name || '';
-  const prevSibling = node.node.prevSibling;
-  const near = code.slice(Math.max(0, node.from), Math.min(code.length, Math.max(node.to, node.from + 12)))
-    .replace(/\s+/g, ' ')
-    .trim();
+  let prevSibling = node.node.prevSibling;
+  while (prevSibling && isCommentNodeName(prevSibling.name)) {
+    prevSibling = prevSibling.prevSibling;
+  }
+
+  const nearInfo = cFamily
+    ? inspectCFamilyCodeSpan(code, Math.max(0, node.from), Math.min(code.length, Math.max(node.to, node.from + 12)), language)
+    : null;
+  const rawNear = cFamily
+    ? nearInfo.cleanText
+    : code.slice(Math.max(0, node.from), Math.min(code.length, Math.max(node.to, node.from + 12)))
+      .replace(/\s+/g, ' ')
+      .trim();
+  // Keep `near` concise and on the offending line rather than trailing closing braces.
+  const firstNlInSlice = code.slice(Math.max(0, node.from), Math.min(code.length, Math.max(node.to, node.from + 12))).indexOf('\n');
+  const near = firstNlInSlice >= 0
+    ? (cFamily
+      ? inspectCFamilyCodeSpan(code, Math.max(0, node.from), Math.max(0, node.from) + firstNlInSlice, language).cleanText
+      : code.slice(Math.max(0, node.from), Math.max(0, node.from) + firstNlInSlice).trim())
+    : rawNear;
 
   if (language === 'python') {
     if (parentName === 'Body') return 'Expected an indented block (check indentation after ":").';
@@ -353,9 +502,17 @@ function describeLezerError(node, code, language) {
     || parentName === 'PackageDeclaration'
     || parentName === 'ThrowStatement'
   ) {
-    const prevText = prevSibling ? code.slice(prevSibling.from, prevSibling.to).trim() : '';
-    if (prevText && !prevText.endsWith(';') && !prevText.endsWith('}')) {
-      return `Missing ";" or invalid syntax after "${prevText.slice(-24)}".`;
+    const prevClean = prevSibling
+      ? (cFamily
+        ? inspectCFamilyCodeSpan(code, prevSibling.from, prevSibling.to, language).cleanText
+        : code.slice(prevSibling.from, prevSibling.to).replace(/\s+/g, ' ').trim())
+      : '';
+    if (prevClean && !prevClean.endsWith(';') && !prevClean.endsWith('}')) {
+      const langDisplay = language === 'java' ? 'Java' : language === 'cpp' ? 'C++' : 'C';
+      if (parentName === 'ExpressionStatement' && /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(prevClean)) {
+        return `Invalid ${langDisplay} statement. Check the variable, type, or semicolon.`;
+      }
+      return `Missing ";" or invalid syntax after "${prevClean.slice(-24)}".`;
     }
     return `Invalid syntax in ${parentName.replace(/([A-Z])/g, ' $1').trim().toLowerCase()}.`;
   }
@@ -383,37 +540,187 @@ async function analyzeWithLezer(parserLoader, code, lineStarts, language, engine
   }
 
   const coveredErrorLines = new Set(diagnostics.map((d) => d.line));
+  const langDisplay = language === 'java' ? 'Java' : language === 'cpp' ? 'C++' : 'C';
   const tree = parser.parse(code);
   const cursor = tree.cursor();
   do {
-    if (cursor.type.isError) {
-      const pos = offsetToLineCol(lineStarts, cursor.from, code.length);
-      // Skip duplicate generic Lezer error right on top of a more specific delimiter/string error
-      if (coveredErrorLines.has(pos.line)) {
-        continue;
+    // Catch C/C++ false negative where a missing `;` causes `int x = 5\nprintf(...)` to parse as
+    // a CallExpression on a Number/String/CharLiteral or whitespace-separated UserDefinedLiteral
+    if ((language === 'c' || language === 'cpp') && cursor.name === 'CallExpression') {
+      const callee = cursor.node.firstChild;
+      const isInvalidLiteralCall =
+        callee
+        && (
+          callee.name === 'Number'
+          || callee.name === 'String'
+          || callee.name === 'CharLiteral'
+          || (callee.name === 'UserDefinedLiteral' && /\s/.test(code.slice(callee.from, callee.to)))
+        );
+      if (isInvalidLiteralCall) {
+        const rawCalleeText = code.slice(callee.from, callee.to);
+        const wsIdx = callee.name === 'UserDefinedLiteral' ? rawCalleeText.search(/\s/) : -1;
+        const literalEnd = wsIdx > 0 ? callee.from + wsIdx : callee.to;
+        const span = inspectCFamilyCodeSpan(code, callee.from, literalEnd, language);
+        const pos = offsetToLineCol(lineStarts, span.lastCodeEnd, code.length);
+        if (!coveredErrorLines.has(pos.line)) {
+          diagnostics.push(
+            makeDiagnostic(code, lineStarts, {
+              source: 'lezer',
+              language,
+              engine: engineMeta.id,
+              severity: 'error',
+              errorType: 'syntax',
+              from: Math.max(callee.from, span.lastCodeEnd - 1),
+              to: span.lastCodeEnd,
+              line: pos.line,
+              column: pos.column,
+              code: 'syntax-error',
+              message: `Missing ";" after "${span.cleanText.slice(-24)}".`,
+            }),
+          );
+          coveredErrorLines.add(pos.line);
+        }
       }
-      // Adjust C-family missing-";" errors onto the end of the previous statement line
+      continue;
+    }
+
+    if (cursor.type.isError) {
+      const parentNode = cursor.node.parent;
+      const parentName = parentNode?.name || '';
+      const rawPos = offsetToLineCol(lineStarts, cursor.from, code.length);
       let from = cursor.from;
       let to = cursor.to;
-      let line = pos.line;
-      let column = pos.column;
-      const message = describeLezerError(cursor, code, language);
-      if (cFamily && (from === to || message.startsWith('Missing ";"')) && from > 0) {
-        const prev = cursor.node.prevSibling;
-        if (prev && prev.to <= from) {
-          let trimmedEnd = prev.to;
-          while (trimmedEnd > prev.from && /\s/.test(code[trimmedEnd - 1])) {
-            trimmedEnd -= 1;
+      let line = rawPos.line;
+      let column = rawPos.column;
+      let message = describeLezerError(cursor, code, language, cFamily);
+
+      // Case 1 (C/C++/Java): Error swallowed inside an Identifier node (e.g. `h\n// comment\nreturn 0;`)
+      if (cFamily && parentNode && (parentName === 'Identifier' || parentName === 'TypeIdentifier' || parentName === 'FieldIdentifier')) {
+        const idRange = getLeadingIdentifierRange(code, parentNode.from, parentNode.to);
+        const idPos = offsetToLineCol(lineStarts, idRange.start, code.length);
+        if (coveredErrorLines.has(idPos.line)) {
+          continue;
+        }
+        from = idRange.start;
+        to = idRange.end;
+        line = idPos.line;
+        column = idPos.column;
+        message = `Invalid ${langDisplay} statement. Check the variable, type, or semicolon.`;
+        diagnostics.push(
+          makeDiagnostic(code, lineStarts, {
+            source: 'lezer',
+            language,
+            engine: engineMeta.id,
+            severity: 'error',
+            errorType: 'syntax',
+            from,
+            to,
+            line,
+            column,
+            code: 'syntax-error',
+            message,
+          }),
+        );
+        coveredErrorLines.add(line);
+        continue;
+      }
+
+      // Case 2 (C/C++): Missing ';' before '}' causes Declaration -> InitDeclarator -> InitializerList
+      if (cFamily && parentNode && parentName === 'Declaration' && from === to) {
+        const initDecl = parentNode.getChild('InitDeclarator');
+        const initList = initDecl?.getChild('InitializerList');
+        if (initList) {
+          let lastChild = initList.lastChild;
+          while (lastChild && (lastChild.name === '}' || isCommentNodeName(lastChild.name))) {
+            lastChild = lastChild.prevSibling;
           }
-          const prevPos = offsetToLineCol(lineStarts, trimmedEnd, code.length);
-          if (trimmedEnd < from && prevPos.line < pos.line && !code.slice(trimmedEnd, from).includes('//')) {
-            from = Math.max(0, trimmedEnd - 1);
-            to = trimmedEnd;
-            line = prevPos.line;
-            column = prevPos.column;
+          if (lastChild && lastChild.name !== '{') {
+            const span = inspectCFamilyCodeSpan(code, lastChild.from, lastChild.to, language);
+            if (span.hasCode) {
+              const targetPos = offsetToLineCol(lineStarts, span.lastCodeEnd, code.length);
+              if (coveredErrorLines.has(targetPos.line)) continue;
+              from = Math.max(span.firstCodeStart, span.lastCodeEnd - 1);
+              to = span.lastCodeEnd;
+              line = targetPos.line;
+              column = targetPos.column;
+              message = `Missing ";" after "${span.cleanText.slice(-24)}".`;
+              diagnostics.push(
+                makeDiagnostic(code, lineStarts, {
+                  source: 'lezer',
+                  language,
+                  engine: engineMeta.id,
+                  severity: 'error',
+                  errorType: 'syntax',
+                  from,
+                  to,
+                  line,
+                  column,
+                  code: 'syntax-error',
+                  message,
+                }),
+              );
+              coveredErrorLines.add(line);
+              continue;
+            }
           }
         }
       }
+
+      // Case 3 (Java/C/C++): Skip trivia/comments backwards onto the real offending code token.
+      // Lezer includes trailing whitespace and LineComment/BlockComment inside prevSibling's span,
+      // and places zero-width missing-";" errors after comments instead of on the statement line.
+      if (cFamily && from > 0) {
+        let prev = cursor.node.prevSibling;
+        while (prev && isCommentNodeName(prev.name)) {
+          prev = prev.prevSibling;
+        }
+        if (prev && prev.to <= from) {
+          const span = inspectCFamilyCodeSpan(code, prev.from, prev.to, language);
+          const gapSlice = code.slice(span.lastCodeEnd, from);
+          const gapOnlyTrivia = inspectCFamilyCodeSpan(code, span.lastCodeEnd, from, language).onlyTrivia;
+          const gapHasComment = gapSlice.includes('//') || gapSlice.includes('/*');
+          const prevEndPos = offsetToLineCol(lineStarts, span.lastCodeEnd, code.length);
+          const nextNonWs = code.slice(from).match(/^\s*(\S)/)?.[1] || '';
+          const isSameLineMissingIdent =
+            prevEndPos.line === rawPos.line
+            && !gapHasComment
+            && (nextNonWs === '=' || nextNonWs === ',' || nextNonWs === ')' || nextNonWs === ';');
+          const shouldSnap =
+            span.hasCode
+            && gapOnlyTrivia
+            && !isSameLineMissingIdent
+            && (from === to || message.startsWith('Missing ";') || gapHasComment);
+          if (shouldSnap) {
+            if (parentName === 'ExpressionStatement' && /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(span.cleanText)) {
+              const idPos = offsetToLineCol(lineStarts, span.firstCodeStart, code.length);
+              from = span.firstCodeStart;
+              to = span.lastCodeEnd;
+              line = idPos.line;
+              column = idPos.column;
+              message = `Invalid ${langDisplay} statement. Check the variable, type, or semicolon.`;
+            } else if (prevEndPos.line < rawPos.line || from === to || gapHasComment) {
+              from = Math.max(span.firstCodeStart, span.lastCodeEnd - 1);
+              to = span.lastCodeEnd;
+              line = prevEndPos.line;
+              column = prevEndPos.column;
+            }
+          } else if (isSameLineMissingIdent && from === to) {
+            // Point directly at the unexpected token on the same line (e.g. `=` in `int = 5;`)
+            const wsLen = (code.slice(from).match(/^\s*/) || [''])[0].length;
+            const tokPos = offsetToLineCol(lineStarts, from + wsLen, code.length);
+            from += wsLen;
+            to = Math.min(code.length, from + 1);
+            line = tokPos.line;
+            column = tokPos.column;
+          }
+        }
+      }
+
+      // Skip duplicate generic Lezer error right on top of a more specific delimiter/string/line error
+      if (coveredErrorLines.has(line)) {
+        continue;
+      }
+
       diagnostics.push(
         makeDiagnostic(code, lineStarts, {
           source: 'lezer',
@@ -584,10 +891,69 @@ function splitSqlStatements(code) {
       }
     }
     if (hasCode) {
-      statements.push({
-        text: raw.slice(j).trimEnd(),
-        startOffset: start + j,
-      });
+      // Walk the slice once (respecting strings/backticks/comments) to find the true end
+      // of SQL code so trailing comments never receive "end of input" syntax errors.
+      const slice = raw.slice(j);
+      let k = 0;
+      let lastSqlEnd = 0;
+      let sSingle = false;
+      let sDouble = false;
+      let sBacktick = false;
+      while (k < slice.length) {
+        const c = slice[k];
+        const n = slice[k + 1];
+        if (sSingle) {
+          if (c === '\\' && k + 1 < slice.length) { k += 2; lastSqlEnd = k; continue; }
+          if (c === "'" && n === "'") { k += 2; lastSqlEnd = k; continue; }
+          if (c === "'") sSingle = false;
+          k += 1;
+          lastSqlEnd = k;
+          continue;
+        }
+        if (sDouble) {
+          if (c === '\\' && k + 1 < slice.length) { k += 2; lastSqlEnd = k; continue; }
+          if (c === '"' && n === '"') { k += 2; lastSqlEnd = k; continue; }
+          if (c === '"') sDouble = false;
+          k += 1;
+          lastSqlEnd = k;
+          continue;
+        }
+        if (sBacktick) {
+          if (c === '`') sBacktick = false;
+          k += 1;
+          lastSqlEnd = k;
+          continue;
+        }
+        if (c === ' ' || c === '\t' || c === '\r' || c === '\n') {
+          k += 1;
+          continue;
+        }
+        if (c === '-' && n === '-') {
+          while (k < slice.length && slice[k] !== '\n') k += 1;
+          continue;
+        }
+        if (c === '#') {
+          while (k < slice.length && slice[k] !== '\n') k += 1;
+          continue;
+        }
+        if (c === '/' && n === '*') {
+          k += 2;
+          while (k < slice.length && !(slice[k] === '*' && slice[k + 1] === '/')) k += 1;
+          k += 2;
+          continue;
+        }
+        if (c === "'") { sSingle = true; k += 1; lastSqlEnd = k; continue; }
+        if (c === '"') { sDouble = true; k += 1; lastSqlEnd = k; continue; }
+        if (c === '`') { sBacktick = true; k += 1; lastSqlEnd = k; continue; }
+        k += 1;
+        lastSqlEnd = k;
+      }
+      if (lastSqlEnd > 0) {
+        statements.push({
+          text: slice.slice(0, lastSqlEnd),
+          startOffset: start + j,
+        });
+      }
     }
   };
 
@@ -683,6 +1049,22 @@ function splitSqlStatements(code) {
   };
 }
 
+function formatSqlErrorMessage(rawMessage) {
+  const clean = String(rawMessage || '').trim();
+  if (/but end of input found/i.test(clean)) {
+    return 'Incomplete SQL statement. Check for a missing expression, table name, or clause.';
+  }
+  const unexpectedMatch = /but\s+("([^"]*)"|'([^']*)')\s+found\.?$/i.exec(clean);
+  if (unexpectedMatch) {
+    const token = unexpectedMatch[2] ?? unexpectedMatch[3] ?? '';
+    return `Unexpected "${token}" in SQL query. Check keywords, commas, and punctuation.`;
+  }
+  if (clean.length > 140) {
+    return 'Invalid SQL syntax. Check keywords, table names, and punctuation.';
+  }
+  return clean || 'Invalid SQL syntax.';
+}
+
 async function analyzeSql(code, lineStarts, context = {}) {
   const engineMeta = ENGINE_METADATA.sql;
   const parser = await getMysqlParser();
@@ -727,10 +1109,10 @@ async function analyzeSql(code, lineStarts, context = {}) {
     } catch (err) {
       const locOffset =
         typeof err?.location?.start?.offset === 'number'
-          ? stmt.startOffset + err.location.start.offset
+          ? Math.min(stmt.startOffset + err.location.start.offset, stmt.startOffset + stmt.text.length)
           : stmt.startOffset;
       const pos = offsetToLineCol(lineStarts, locOffset, code.length);
-      const rawMsg = String(err?.message || 'MySQL syntax error').trim();
+      const friendlyMsg = formatSqlErrorMessage(err?.message);
       diagnostics.push(
         makeDiagnostic(code, lineStarts, {
           source: 'node-sql-parser',
@@ -742,7 +1124,7 @@ async function analyzeSql(code, lineStarts, context = {}) {
           line: pos.line,
           column: pos.column,
           code: 'mysql-syntax-error',
-          message: rawMsg,
+          message: friendlyMsg,
         }),
       );
     }
@@ -1058,6 +1440,15 @@ async function analyzeCss(code, lineStarts) {
         );
         errorLines.add(startLine);
       } else if (node.value?.type === 'Raw' && !errorLines.has(startLine)) {
+        const declStart = node.loc?.start?.offset;
+        const declEnd = node.loc?.end?.offset;
+        const rawSlice = typeof declStart === 'number' && typeof declEnd === 'number'
+          ? code.slice(declStart, declEnd)
+          : '';
+        const firstNewline = rawSlice.indexOf('\n');
+        const spansMultipleLines = firstNewline >= 0 && rawSlice.includes(':');
+        const trimmedEnd = spansMultipleLines ? declStart + firstNewline : declEnd;
+        const endPos = typeof trimmedEnd === 'number' ? offsetToLineCol(lineStarts, trimmedEnd, code.length) : undefined;
         diagnostics.push(
           makeDiagnostic(code, lineStarts, {
             source: 'css-tree-ast',
@@ -1065,12 +1456,16 @@ async function analyzeCss(code, lineStarts) {
             engine: engineMeta.id,
             severity: 'error',
             errorType: 'syntax',
-            from: node.loc?.start?.offset,
-            to: node.loc?.end?.offset,
+            from: declStart,
+            to: trimmedEnd,
             line: startLine,
             column: startCol,
+            endLine: endPos?.line,
+            endColumn: endPos?.column,
             code: 'css-invalid-value',
-            message: `Invalid value syntax for CSS property "${node.property}".`,
+            message: spansMultipleLines
+              ? `Missing ";" or invalid value for CSS property "${node.property}".`
+              : `Invalid value syntax for CSS property "${node.property}".`,
           }),
         );
         errorLines.add(startLine);

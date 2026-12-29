@@ -58,6 +58,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in FCFS CPU Scheduling Metrics",
+        "content": "Sort by (arrival, id). Start each process at max(current_time, arrival); TAT = finish - arrival, WT = TAT - burst. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: arrival burst). Start each process at max(current_time, arrival); TAT = finish - arrival, WT = TAT - burst. Keep an eye on edge cases such as: Idle CPU gap."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: avg_tat avg_wt."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: arrival burst.",
+      "Process the data to satisfy the problem rules: Simulate First-Come First-Served (non-preemptive) scheduling for n processes (arrival, burst).",
+      "Print the exact result to standard output: avg_tat avg_wt."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '5.33 2.67'. Sort by (arrival, id). Start each process at max(current_time, arrival); TAT = finish - arrival, WT = TAT - burst.",
+      "Applying the problem rules to Sample 2 yields '3.67 1.00'."
     ]
   },
   {
@@ -119,6 +152,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in SJF Non-Preemptive Scheduling",
+        "content": "At each dispatch select the ready process minimizing burst time; advance time to next arrival if CPU is idle."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: arrival burst). At each dispatch select the ready process minimizing burst time; advance time to next arrival if CPU is idle. Keep an eye on edge cases such as: CPU idle gap."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: avg_tat avg_wt."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: arrival burst.",
+      "Process the data to satisfy the problem rules: Simulate non-preemptive Shortest Job First scheduling (pick arrived job with smallest burst, tie-break by arrival then.",
+      "Print the exact result to standard output: avg_tat avg_wt."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '8.00 4.00'. At each dispatch select the ready process minimizing burst time; advance time to next arrival if CPU is idle.",
+      "Applying the problem rules to Sample 2 yields '5.67 2.33'."
     ]
   },
   {
@@ -180,6 +246,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in SRTF Preemptive CPU Scheduling",
+        "content": "At each integer time unit execute the arrived process with minimum remaining time, preempting whenever a shorter job arrives."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: arrival burst). At each integer time unit execute the arrived process with minimum remaining time, preempting whenever a shorter job arrives. Keep an eye on edge cases such as: Immediate preemption."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: avg_tat avg_wt."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: arrival burst.",
+      "Process the data to satisfy the problem rules: Simulate Shortest Remaining Time First (preemptive SJF) tick by tick.",
+      "Print the exact result to standard output: avg_tat avg_wt."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '13.00 6.50'. At each integer time unit execute the arrived process with minimum remaining time, preempting whenever a shorter job arrives.",
+      "Applying the problem rules to Sample 2 yields '4.00 1.00'."
     ]
   },
   {
@@ -242,6 +341,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Round Robin Scheduling (Time Quantum Q)",
+        "content": "Using a FIFO deque ensures fair time slicing across all ready processes."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n Q. Next n lines: arrival burst). Using a FIFO deque ensures fair time slicing across all ready processes. Keep an eye on edge cases such as: Quantum >= max burst."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and sorting with a key function where multi-criteria order matters. Match the output format strictly: avg_tat avg_wt."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n Q. Next n lines: arrival burst.",
+      "Process the data to satisfy the problem rules: Simulate Round Robin CPU scheduling with time quantum Q.",
+      "Print the exact result to standard output: avg_tat avg_wt."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '6.33 3.33'. Using a FIFO deque ensures fair time slicing across all ready processes.",
+      "Applying the problem rules to Sample 2 yields '6.67 3.67'."
     ]
   },
   {
@@ -303,6 +435,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Non-Preemptive Priority Scheduling",
+        "content": "Pick the arrived job with minimal priority integer; beware starvation for low-priority jobs in real OS schedulers."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: arrival burst priority). Pick the arrived job with minimal priority integer; beware starvation for low-priority jobs in real OS schedulers. Keep an eye on edge cases such as: Priority tie."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: avg_tat avg_wt."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: arrival burst priority.",
+      "Process the data to satisfy the problem rules: Simulate non-preemptive priority scheduling where **smaller priority number = higher priority**.",
+      "Print the exact result to standard output: avg_tat avg_wt."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '5.67 2.67'. Pick the arrived job with minimal priority integer; beware starvation for low-priority jobs in real OS schedulers.",
+      "Applying the problem rules to Sample 2 yields '5.67 2.33'."
     ]
   },
   {
@@ -365,6 +530,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in FIFO Page Replacement Fault Count",
+        "content": "Evict the oldest loaded page using a circular FIFO queue whenever a fault occurs on a full frame table."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: F n. Line 2: n page IDs). Evict the oldest loaded page using a circular FIFO queue whenever a fault occurs on a full frame table. Keep an eye on edge cases such as: All unique pages."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and a set for O(1) membership and deduplication. Match the output format strictly: faults hits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: F n. Line 2: n page IDs.",
+      "Process the data to satisfy the problem rules: Given F page frames and a page reference string of length n, simulate FIFO page replacement and print total page faults.",
+      "Print the exact result to standard output: faults hits."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '6 1'. Evict the oldest loaded page using a circular FIFO queue whenever a fault occurs on a full frame table.",
+      "Applying the problem rules to Sample 2 yields '1 3'."
     ]
   },
   {
@@ -427,6 +625,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in LRU Page Replacement Fault Count",
+        "content": "OrderedDict moves hits to the back and evicts the least-recently-used front entry on a full miss."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: F n. Line 2: n page IDs). OrderedDict moves hits to the back and evicts the least-recently-used front entry on a full miss. Keep an eye on edge cases such as: Repeated hit prevents eviction."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: faults hits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: F n. Line 2: n page IDs.",
+      "Process the data to satisfy the problem rules: Simulate Least Recently Used (LRU) page replacement for F frames and print total page faults and page hits.",
+      "Print the exact result to standard output: faults hits."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '9 3'. OrderedDict moves hits to the back and evicts the least-recently-used front entry on a full miss.",
+      "Applying the problem rules to Sample 2 yields '4 1'."
     ]
   },
   {
@@ -488,6 +719,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Optimal (Belady) Page Replacement",
+        "content": "Optimal replacement establishes the theoretical lower bound on page faults for benchmarking FIFO and LRU."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: F n. Line 2: n page IDs). Optimal replacement establishes the theoretical lower bound on page faults for benchmarking FIFO and LRU. Keep an eye on edge cases such as: Pages never used again."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: faults hits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: F n. Line 2: n page IDs.",
+      "Process the data to satisfy the problem rules: Simulate Optimal page replacement (evict the page whose next use is farthest in the future, or never used again).",
+      "Print the exact result to standard output: faults hits."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '7 5'. Optimal replacement establishes the theoretical lower bound on page faults for benchmarking FIFO and LRU.",
+      "Applying the problem rules to Sample 2 yields '4 2'."
     ]
   },
   {
@@ -550,6 +814,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Banker's Safety Sequence Algorithm",
+        "content": "Repeatedly select the lowest-index unfinished process whose Need[i] <= Work, release its Allocation back to Work, until all finish or none can proceed."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n m. Next n lines: Alloc). Repeatedly select the lowest-index unfinished process whose Need[i] <= Work, release its Allocation back to Work, until all finish or none. Keep an eye on edge cases such as: Immediate deadlock (UNSAFE)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: SAFE P0 P2 ... or UNSAFE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Next n lines: Alloc.",
+      "Process the data to satisfy the problem rules: Given n processes, m resource types, Allocation matrix, Max matrix, and Available vector, print SAFE followed by the.",
+      "Print the exact result to standard output: SAFE P0 P2 ... or UNSAFE."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'SAFE P0 P1 P2'. Repeatedly select the lowest-index unfinished process whose Need[i] <= Work, release its Allocation back to Work, until all finish or none.",
+      "Applying the problem rules to Sample 2 yields 'UNSAFE'."
     ]
   },
   {
@@ -611,6 +908,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Deadlock Cycle Detection (Wait-For Graph)",
+        "content": "A cycle in a single-instance Wait-For Graph is necessary and sufficient for deadlock."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n E. Next E lines: u v). A cycle in a single-instance Wait-For Graph is necessary and sufficient for deadlock. Keep an eye on edge cases such as: Disconnected cycle."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: DEADLOCK or SAFE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n E. Next E lines: u v.",
+      "Process the data to satisfy the problem rules: Given a directed Wait-For Graph with n processes (0..n-1) and E edges (u waits for v), print DEADLOCK if a cycle.",
+      "Print the exact result to standard output: DEADLOCK or SAFE."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'DEADLOCK'. A cycle in a single-instance Wait-For Graph is necessary and sufficient for deadlock.",
+      "Applying the problem rules to Sample 2 yields 'SAFE'."
     ]
   },
   {
@@ -672,6 +1002,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Memory Allocation: First, Best & Worst Fit",
+        "content": "First Fit picks the earliest fitting block; Best Fit minimizes wasted fragment; Worst Fit leaves the largest remaining hole."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: strategy b p. Line 2: b block sizes). First Fit picks the earliest fitting block; Best Fit minimizes wasted fragment; Worst Fit leaves the largest remaining hole. Keep an eye on edge cases such as: Unallocated process (-1)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: p space-separated block indices."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: strategy b p. Line 2: b block sizes.",
+      "Process the data to satisfy the problem rules: Given b memory blocks and p process sizes, simulate FIRST, BEST, or WORST fit allocation (update remaining block size.",
+      "Print the exact result to standard output: p space-separated block indices."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3 1 2 4'. First Fit picks the earliest fitting block; Best Fit minimizes wasted fragment; Worst Fit leaves the largest remaining hole.",
+      "Applying the problem rules to Sample 2 yields '0 1 -1'."
     ]
   },
   {
@@ -733,6 +1096,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Disk Scheduling Total Seek Distance (SSTF)",
+        "content": "Always serve the pending request minimizing |cylinder - head|."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: h n. Line 2: n cylinder numbers). Always serve the pending request minimizing |cylinder - head|. Keep an eye on edge cases such as: Request already at head (0)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Total seek distance integer."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: h n. Line 2: n cylinder numbers.",
+      "Process the data to satisfy the problem rules: Given initial disk head position h and n cylinder requests, compute the total head movement using Shortest Seek Time.",
+      "Print the exact result to standard output: Total seek distance integer."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '236'. Always serve the pending request minimizing |cylinder - head|.",
+      "Applying the problem rules to Sample 2 yields '0'."
     ]
   },
   {
@@ -794,6 +1190,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Bounded Buffer Producer-Consumer Trace",
+        "content": "Bounded-buffer semaphores enforce mutual exclusion and prevent overflow when full or underflow when empty."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: cap q. Next q lines: PROD x | CONS). Bounded-buffer semaphores enforce mutual exclusion and prevent overflow when full or underflow when empty. Keep an eye on edge cases such as: Overflow blocks."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: 'size block_full block_empty'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: cap q. Next q lines: PROD x | CONS.",
+      "Process the data to satisfy the problem rules: Simulate a bounded buffer of capacity cap under PROD x and CONS commands.",
+      "Print the exact result to standard output: 'size block_full block_empty'."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '0 1 1'. Bounded-buffer semaphores enforce mutual exclusion and prevent overflow when full or underflow when empty.",
+      "Applying the problem rules to Sample 2 yields '1 0 1'."
     ]
   },
   {
@@ -855,6 +1284,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Effective Memory Access Time With TLB",
+        "content": "On a TLB hit only 1 RAM access is needed for the data; on a miss 1 access fetches the page table entry and 1 fetches the data."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Three numbers: h t m). On a TLB hit only 1 RAM access is needed for the data; on a miss 1 access fetches the page table entry and 1 fetches the data. Keep an eye on edge cases such as: h = 1.0."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), pointer dereferencing carefully without modifying unintended addresses, and formatting floating-point results to exactly 2 decimal places. Match the output format strictly: EMAT rounded to 2 decimal places."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Three numbers: h t m.",
+      "Process the data to satisfy the problem rules: Given TLB hit ratio h (0..1), TLB lookup time t, and RAM access time m (single-level page table), compute EMAT = h*(t +.",
+      "Print the exact result to standard output: EMAT rounded to 2 decimal places."
+    ],
+    "learningObjectives": [
+      "Translate a Operating Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '130.00'. On a TLB hit only 1 RAM access is needed for the data; on a miss 1 access fetches the page table entry and 1 fetches the data.",
+      "Applying the problem rules to Sample 2 yields '55.00'."
     ]
   }
 ]

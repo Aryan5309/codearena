@@ -35,6 +35,23 @@ export function validateAdminProblemForm(form, testCasesCount = 0) {
   if (form.published && testCasesCount < 1) {
     errors.published = 'Add at least one test case before publishing this problem.';
   }
+  if (Array.isArray(form.hints)) {
+    const filledHints = form.hints.filter(
+      (h) => (h?.title && h.title.trim().length > 0) || (h?.content && h.content.trim().length > 0),
+    );
+    if (filledHints.length > 0) {
+      filledHints.forEach((h) => {
+        const order = h.hintOrder;
+        if (!h.title?.trim() || !h.content?.trim()) {
+          errors[`hint${order}`] = `Hint ${order} requires both a title and content.`;
+        }
+      });
+      if (form.published && filledHints.length !== 3) {
+        errors.hints =
+          'Provide all 3 progressive hints (Conceptual, Approach, Implementation) or leave all empty before publishing.';
+      }
+    }
+  }
   return errors;
 }
 

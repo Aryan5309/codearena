@@ -47,9 +47,24 @@
       "io"
     ],
     "hints": [
-      "Check invalid inputs (units < 0 or unknown category) first and return early.",
-      "Compute only the excess units inside each slab: (units - 100) * 4.00 for the second slab.",
-      "Notice the surcharge condition is strictly greater than 400.00 (not >=)."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Check invalid inputs (units < 0 or unknown category) first and return early."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Compute only the excess units inside each slab: (units - 100) * 4.00 for the second slab."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Notice the surcharge condition is strictly greater than 400.00 (not >=)."
+      }
     ],
     "timeComplexity": "O(1)",
     "spaceComplexity": "O(1)",
@@ -141,6 +156,15 @@
         "sample": false,
         "orderIndex": 9
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single line containing integer units and string category (REGULAR or SENIOR).",
+      "Process the data to satisfy the problem rules: Write a Java program to compute a household's monthly electricity bill using progressive tariff slabs.",
+      "Print the exact result to standard output: Either INVALID, or one line: ENERGY=<e> SURCHARGE=<s> DISCOUNT=<d> TOTAL=<t> All amounts formatted to 2 decimal."
+    ],
+    "learningObjectives": [
+      "Apply Progressive Slab Billing to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -190,9 +214,24 @@
       "two-complement"
     ],
     "hints": [
-      "Use `1 << b` as the bitmask for bit position b (0-indexed from the least significant bit).",
-      "Distinguish mutating ops (SET, CLEAR, TOGGLE) from read-only inspection ops.",
-      "Java already defines `(byte) val` using exact 8-bit two's-complement truncation."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Use `1 << b` as the bitmask for bit position b (0-indexed from the least significant bit)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Distinguish mutating ops (SET, CLEAR, TOGGLE) from read-only inspection ops."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Java already defines `(byte) val` using exact 8-bit two's-complement truncation."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -278,6 +317,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer val and integer q. Next q lines: one operation per line.",
+      "Process the data to satisfy the problem rules: Maintain a 32-bit signed integer state `val` initialized from input and process `q` operations demonstrating Java.",
+      "Print the exact result to standard output: One output line per operation."
+    ],
+    "learningObjectives": [
+      "Apply Two's-Complement Bitwise Operations to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -328,9 +376,24 @@
       "methods"
     ],
     "hints": [
-      "Iterate divisors only while `d <= n / d` to avoid `d * d` overflow.",
-      "For `isArmstrong`, first count digits `k`, then sum `intPow(digit, k)` using a `long` accumulator.",
-      "Remember `0` and `1` are neither prime nor perfect, while `0..9` satisfy `d^1 == d`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Iterate divisors only while `d <= n / d` to avoid `d * d` overflow."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "For `isArmstrong`, first count digits `k`, then sum `intPow(digit, k)` using a `long` accumulator."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Remember `0` and `1` are neither prime nor perfect, while `0..9` satisfy `d^1 == d`."
+      }
     ],
     "timeComplexity": "O(Q * sqrt(n))",
     "spaceComplexity": "O(1)",
@@ -417,6 +480,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Line 2: q space-separated non-negative integers.",
+      "Process the data to satisfy the problem rules: Given `q` non-negative integers, audit each integer `n` using three classic Java loop-based number checks: - `PRIME`.",
+      "Print the exact result to standard output: q lines, each in the format: <n>: PRIME=<YES|NO> ARMSTRONG=<YES|NO> PERFECT=<YES|NO> DIGITSUM=<s>."
+    ],
+    "learningObjectives": [
+      "Apply O(sqrt(n)) Number Classification to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -467,9 +539,24 @@
       "quadratic"
     ],
     "hints": [
-      "Always test `Math.abs(a) < EPS` before computing `(-b ± sqrt(D)) / (2*a)`.",
-      "For complex roots, divide `Math.sqrt(-D)` by `Math.abs(2 * a)` so the printed imaginary part is positive.",
-      "Write a `fmt(double x)` helper that turns `-0.00` (e.g. `if (Math.abs(x) < 1e-12) x = 0.0;`) into `0.00`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Always test `Math.abs(a) < EPS` before computing `(-b ± sqrt(D)) / (2*a)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "For complex roots, divide `Math.sqrt(-D)` by `Math.abs(2 * a)` so the printed imaginary part is positive."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Write a `fmt(double x)` helper that turns `-0.00` (e.g. `if (Math.abs(x) < 1e-12) x = 0.0;`) into `0.00`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -556,6 +643,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: three space-separated doubles a b c.",
+      "Process the data to satisfy the problem rules: Solve `q` equations of the form `a*x^2 + b*x + c = 0` with real coefficients.",
+      "Print the exact result to standard output: q lines showing the equation classification and roots."
+    ],
+    "learningObjectives": [
+      "Apply Degenerate-Safe Quadratic Solver to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -605,9 +701,24 @@
       "strings"
     ],
     "hints": [
-      "Loop `i` from `1` to `2 * n - 1` and compute `k = (i <= n) ? i : (2 * n - i)`.",
-      "Leading spaces equal `n - k` for every row in both modes.",
-      "Use `StringBuilder` to assemble all lines cleanly and avoid trailing spaces."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Loop `i` from `1` to `2 * n - 1` and compute `k = (i <= n) ? i : (2 * n - i)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Leading spaces equal `n - k` for every row in both modes."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `StringBuilder` to assemble all lines cleanly and avoid trailing spaces."
+      }
     ],
     "timeComplexity": "O(n^2)",
     "spaceComplexity": "O(n)",
@@ -692,6 +803,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single line containing integer n and mode string.",
+      "Process the data to satisfy the problem rules: Given an integer `n` and mode (`HOLLOW` or `PALINDROME`), print a symmetric diamond with `2*n - 1` rows.",
+      "Print the exact result to standard output: 2*n - 1 lines forming the exact symmetric pattern with no trailing spaces."
+    ],
+    "learningObjectives": [
+      "Apply Nested Loop Row-Column Geometry to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -742,9 +862,24 @@
       "overflow"
     ],
     "hints": [
-      "Convert each character manually: `'0'..'9'` -> `ch - '0'`, `'A'..'Z'` -> `ch - 'A' + 10`.",
-      "Accumulate negative values negatively (toward Long.MIN_VALUE) so `-9223372036854775808` does not overflow!",
-      "Check `digit >= fromBase` and reject bases outside `[2, 36]`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Convert each character manually: `'0'..'9'` -> `ch - '0'`, `'A'..'Z'` -> `ch - 'A' + 10`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Accumulate negative values negatively (toward Long.MIN_VALUE) so `-9223372036854775808` does not overflow!"
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Check `digit >= fromBase` and reject bases outside `[2, 36]`."
+      }
     ],
     "timeComplexity": "O(L)",
     "spaceComplexity": "O(L)",
@@ -831,6 +966,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: rawNum fromBase toBase.",
+      "Process the data to satisfy the problem rules: Convert `q` numbers between arbitrary positional radices from base `2` through base `36` using digits `0-9` and.",
+      "Print the exact result to standard output: q lines: `<convertedValue> DIGITSUM=<sum>` or `INVALID`."
+    ],
+    "learningObjectives": [
+      "Apply Positional Base Conversion to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -882,9 +1026,24 @@
       "nested-loops"
     ],
     "hints": [
-      "Check `top <= bottom` before traversing right-to-left and `left <= right` before traversing bottom-to-top.",
-      "Initialize `rowMin[i] = Integer.MAX_VALUE` and `colMax[j] = Integer.MIN_VALUE`.",
-      "A cell `(i, j)` is a saddle point iff `mat[i][j] == rowMin[i] && mat[i][j] == colMax[j]`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Check `top <= bottom` before traversing right-to-left and `left <= right` before traversing bottom-to-top."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Initialize `rowMin[i] = Integer.MAX_VALUE` and `colMax[j] = Integer.MIN_VALUE`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "A cell `(i, j)` is a saddle point iff `mat[i][j] == rowMin[i] && mat[i][j] == colMax[j]`."
+      }
     ],
     "timeComplexity": "O(r * c)",
     "spaceComplexity": "O(r * c)",
@@ -970,6 +1129,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: two integers r and c. Next r lines: c space-separated integers each.",
+      "Process the data to satisfy the problem rules: Given an `r x c` integer matrix: 1. Print its elements in clockwise spiral order starting at `(0, 0)`.",
+      "Print the exact result to standard output: Line 1: `SPIRAL: <v1 v2 ...>` Line 2: `SADDLE: <(i,j)=val ...>` or `SADDLE: NONE` Line 3: `DIAG_DIFF: <d>` or."
+    ],
+    "learningObjectives": [
+      "Apply Boundary-Shrinking 2D Array Traversal to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1020,9 +1188,24 @@
       "scope"
     ],
     "hints": [
-      "Implement real static helper methods taking `int` and `int[]` arguments to model Java's exact semantics.",
-      "In `reassignArray(int[] ref, int fill)`, create `ref = new int[ref.length]` locally — notice the caller array never changes.",
-      "Guard array index operations against out-of-bounds indices."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Implement real static helper methods taking `int` and `int[]` arguments to model Java's exact semantics."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "In `reassignArray(int[] ref, int fill)`, create `ref = new int[ref.length]` locally — notice the caller array never changes."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Guard array index operations against out-of-bounds indices."
+      }
     ],
     "timeComplexity": "O(Q * n)",
     "spaceComplexity": "O(n)",
@@ -1107,6 +1290,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: a b n. Line 2: n space-separated integers for arr.",
+      "Process the data to satisfy the problem rules: Java is **strictly pass-by-value** for both primitive types and object references.",
+      "Print the exact result to standard output: One line for each `SCALE_AND_SUM` (printing `RETURNED_SUM=<s>`) and each `PRINT` (printing `a=<a> b=<b>."
+    ],
+    "learningObjectives": [
+      "Apply Call-Frame Parameter Passing Semantics to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1157,9 +1349,24 @@
       "bit-manipulation"
     ],
     "hints": [
-      "Notice `total = (n == 63) ? Long.MAX_VALUE : (1L << n) - 1`; for `n <= 60`, `(1L << n) - 1` fits safely inside positive signed `long`.",
-      "At disk `n`, compare `k` against `leftCount = (1L << (n - 1)) - 1`: if `k <= leftCount`, disk `n` is still on `src`; if `k == leftCount + 1`, disk `n` just moved `src -> dst`; if `k > leftCount + 1`, disk `n` is on `dst` and all `leftCount` moves completed.",
-      "Track `top[peg]` by assigning disks from `1` up or updating `min(top[peg], disk)`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Notice `total = (n == 63) ? Long.MAX_VALUE : (1L << n) - 1`; for `n <= 60`, `(1L << n) - 1` fits safely inside positive signed `long`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "At disk `n`, compare `k` against `leftCount = (1L << (n - 1)) - 1`: if `k <= leftCount`, disk `n` is still on `src`; if `k == leftCount + 1`, disk `n` just moved `src -> dst`; if `k > leftCount + 1`, disk `n` is on `dst` and all `leftCount` moves completed."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Track `top[peg]` by assigning disks from `1` up or updating `min(top[peg], disk)`."
+      }
     ],
     "timeComplexity": "O(n)",
     "spaceComplexity": "O(n)",
@@ -1245,6 +1452,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: two integers n and k.",
+      "Process the data to satisfy the problem rules: For `n` disks (labeled `1` smallest to `n` largest) starting on peg `A`, moving to peg `C` using auxiliary peg `B`, the.",
+      "Print the exact result to standard output: For each query, either `OUT_OF_RANGE` or the 3 lines `MOVE:`, `PEGS:`, `TOP:`."
+    ],
+    "learningObjectives": [
+      "Apply Recursive Subtree Pruning in O(n) to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1297,9 +1513,24 @@
       "operators"
     ],
     "hints": [
-      "Track cursor position `pos` across the stripped expression string.",
-      "For `parsePower()`, parse `base = parsePrimary()`, and if `'^'` follows, call `parseUnary()` or `parsePower()` recursively for the exponent (rejecting negative exponents).",
-      "After calling `parseExpr()`, verify `pos == s.length()` so trailing junk like `2 + 3 )` yields `ERROR:INVALID`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Track cursor position `pos` across the stripped expression string."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "For `parsePower()`, parse `base = parsePrimary()`, and if `'^'` follows, call `parseUnary()` or `parsePower()` recursively for the exponent (rejecting negative exponents)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "After calling `parseExpr()`, verify `pos == s.length()` so trailing junk like `2 + 3 )` yields `ERROR:INVALID`."
+      }
     ],
     "timeComplexity": "O(L)",
     "spaceComplexity": "O(depth)",
@@ -1386,6 +1617,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one arithmetic expression per line.",
+      "Process the data to satisfy the problem rules: Evaluate `q` arithmetic expressions using a **recursive descent parser** that respects exact precedence and.",
+      "Print the exact result to standard output: One line per expression: the integer result, `ERROR:DIV_ZERO`, or `ERROR:INVALID`."
+    ],
+    "learningObjectives": [
+      "Apply Grammar-Driven Recursive Expression Evaluation to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

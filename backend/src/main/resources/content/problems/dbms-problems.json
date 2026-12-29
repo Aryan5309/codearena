@@ -59,6 +59,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Compute Attribute Closure X+",
+        "content": "Repeatedly apply any FD whose LHS is a subset of closure, adding RHS characters until a fixed point is reached. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: m X. Next m lines: LHS->RHS). Repeatedly apply any FD whose LHS is a subset of closure, adding RHS characters until a fixed point is reached. Keep an eye on edge cases such as: Chain of FDs."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: Sorted attribute closure string."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: m X. Next m lines: LHS->RHS.",
+      "Process the data to satisfy the problem rules: Given m functional dependencies of the form A->B (single uppercase attribute letters) and an initial attribute set X.",
+      "Print the exact result to standard output: Sorted attribute closure string."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'ABCD'. Repeatedly apply any FD whose LHS is a subset of closure, adding RHS characters until a fixed point is reached.",
+      "Applying the problem rules to Sample 2 yields 'ABCD'."
     ]
   },
   {
@@ -121,6 +154,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Check If Attribute Set Is a Superkey",
+        "content": "An attribute set X is a superkey iff its closure X+ covers every attribute in relation R."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: R m X. Next m lines: LHS->RHS). An attribute set X is a superkey iff its closure X+ covers every attribute in relation R. Keep an eye on edge cases such as: Exact key."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), a set for O(1) membership and deduplication, and printing exact casing for YES/NO answers as specified. Match the output format strictly: YES or NO."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: R m X. Next m lines: LHS->RHS.",
+      "Process the data to satisfy the problem rules: Given relation attributes R, m functional dependencies, and candidate set X, print YES if X+ equals R (superkey).",
+      "Print the exact result to standard output: YES or NO."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'YES'. An attribute set X is a superkey iff its closure X+ covers every attribute in relation R.",
+      "Applying the problem rules to Sample 2 yields 'NO'."
     ]
   },
   {
@@ -182,6 +248,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in BCNF Violation Detector",
+        "content": "A relation is in BCNF iff for every non-trivial FD X->Y (Y not subset of X), X is a superkey."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: R m. Next m lines: LHS->RHS). A relation is in BCNF iff for every non-trivial FD X->Y (Y not subset of X), X is a superkey. Keep an eye on edge cases such as: Trivial FD ignored."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and a set for O(1) membership and deduplication. Match the output format strictly: Line 1: BCNF or violation count. Following lines: violating FDs."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: R m. Next m lines: LHS->RHS.",
+      "Process the data to satisfy the problem rules: Given relation R and m non-trivial functional dependencies, count and list every FD violating BCNF (where LHS is NOT a.",
+      "Print the exact result to standard output: Line 1: BCNF or violation count. Following lines: violating FDs."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1 | B->C'. A relation is in BCNF iff for every non-trivial FD X->Y (Y not subset of X), X is a superkey.",
+      "Applying the problem rules to Sample 2 yields '1 | C->B'."
     ]
   },
   {
@@ -243,6 +342,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Find All Minimal Candidate Keys",
+        "content": "Enumerate subsets of R in increasing size, skipping any subset that already contains a discovered candidate key. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: R m. Next m lines: LHS->RHS). Enumerate subsets of R in increasing size, skipping any subset that already contains a discovered candidate key. Keep an eye on edge cases such as: Multiple candidate keys."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: One candidate key per line (sorted attribute letters)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: R m. Next m lines: LHS->RHS.",
+      "Process the data to satisfy the problem rules: Given relation R (<= 8 attributes) and m FDs, print all minimal candidate keys sorted by length then lexicographically.",
+      "Print the exact result to standard output: One candidate key per line (sorted attribute letters)."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'AB | BC | BD'. Enumerate subsets of R in increasing size, skipping any subset that already contains a discovered candidate key.",
+      "Applying the problem rules to Sample 2 yields 'A'."
     ]
   },
   {
@@ -305,6 +437,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Conflict Serializability Precedence Graph",
+        "content": "A schedule is conflict serializable iff its precedence graph contains no directed cycle (checked via Kahn's topological sort)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: m. Line 2: m space-separated ops like R1(A)). A schedule is conflict serializable iff its precedence graph contains no directed cycle (checked via Kahn's topological sort). Keep an eye on edge cases such as: Read-read ignored."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and a set for O(1) membership and deduplication. Match the output format strictly: YES or NO."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: m. Line 2: m space-separated ops like R1(A).",
+      "Process the data to satisfy the problem rules: Given a schedule of operations (e.g. R1(A), W2(A), R2(B)), build the conflict precedence graph (RW, WR, WW on same item.",
+      "Print the exact result to standard output: YES or NO."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'NO'. A schedule is conflict serializable iff its precedence graph contains no directed cycle (checked via Kahn's topological sort).",
+      "Applying the problem rules to Sample 2 yields 'NO'."
     ]
   },
   {
@@ -366,6 +531,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in B+ Tree Internal Node Order Calculator",
+        "content": "An internal node with order p holds p block pointers and (p-1) search keys: p = floor((B + K) / (P + K)). Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Three integers: B K P). An internal node with order p holds p block pointers and (p-1) search keys: p = floor((B + K) / (P + K)). Keep an eye on edge cases such as: Exact fit."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Maximum order p (integer)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Three integers: B K P.",
+      "Process the data to satisfy the problem rules: Given disk block size B (bytes), search key size K (bytes), and block pointer size P (bytes), compute the maximum order.",
+      "Print the exact result to standard output: Maximum order p (integer)."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '34'. An internal node with order p holds p block pointers and (p-1) search keys: p = floor((B + K) / (P + K)).",
+      "Applying the problem rules to Sample 2 yields '64'."
     ]
   },
   {
@@ -428,6 +626,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Detect Transaction Isolation Anomalies",
+        "content": "A dirty read happens whenever a transaction reads a data item whose latest writer has not yet committed (or later aborts)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: m. Line 2: space-separated tokens (W1(X), R2(X), C1, A1)). A dirty read happens whenever a transaction reads a data item whose latest writer has not yet committed (or later aborts). Keep an eye on edge cases such as: Commit before read (clean)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and a set for O(1) membership and deduplication. Match the output format strictly: DIRTY_READ or CLEAN."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: m. Line 2: space-separated tokens (W1(X), R2(X), C1, A1).",
+      "Process the data to satisfy the problem rules: Given a schedule ending with C1/A1 (commit/abort), detect if a DIRTY_READ occurs (T2 reads an item written by T1 before.",
+      "Print the exact result to standard output: DIRTY_READ or CLEAN."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'DIRTY_READ'. A dirty read happens whenever a transaction reads a data item whose latest writer has not yet committed (or later aborts).",
+      "Applying the problem rules to Sample 2 yields 'CLEAN'."
     ]
   },
   {
@@ -490,6 +721,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in 2PL Lock Compatibility Checker",
+        "content": "Shared locks coexist with other Shared locks, while Exclusive locks conflict with every lock held by a different transaction."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: q. Next q lines: op tx item). Shared locks coexist with other Shared locks, while Exclusive locks conflict with every lock held by a different transaction. Keep an eye on edge cases such as: Multiple shared locks."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: GRANTED or WAIT for S/X requests."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: op tx item.",
+      "Process the data to satisfy the problem rules: Process lock requests (S/X tx item, U tx item to unlock) and print GRANTED or WAIT based on Shared/Exclusive lock.",
+      "Print the exact result to standard output: GRANTED or WAIT for S/X requests."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'GRANTED | GRANTED | WAIT'. Shared locks coexist with other Shared locks, while Exclusive locks conflict with every lock held by a different transaction.",
+      "Applying the problem rules to Sample 2 yields 'GRANTED | WAIT'."
     ]
   },
   {
@@ -551,6 +815,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Natural Join Output Size Estimator",
+        "content": "Standard textbook query-optimizer cardinality estimate uses containment of value sets: nR * nS / max(V(R,A), V(S,A))."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Four integers: nR nS VR VS). Standard textbook query-optimizer cardinality estimate uses containment of value sets: nR * nS / max(V(R,A), V(S,A)). Keep an eye on edge cases such as: FK-PK join (VR == VS)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Estimated integer rows."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Four integers: nR nS VR VS.",
+      "Process the data to satisfy the problem rules: Given tuple counts nR, nS and distinct join-key values V(R,A) and V(S,A), estimate the natural join cardinality.",
+      "Print the exact result to standard output: Estimated integer rows."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '5000'. Standard textbook query-optimizer cardinality estimate uses containment of value sets: nR * nS / max(V(R,A), V(S,A)).",
+      "Applying the problem rules to Sample 2 yields '2000'."
     ]
   },
   {
@@ -612,6 +909,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Relational Algebra Set Operations",
+        "content": "Relational set operations operate on duplicate-free tuples (set semantics). Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n m. Line 2: R). Relational set operations operate on duplicate-free tuples (set semantics). Keep an eye on edge cases such as: Disjoint sets."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: Line 1: union. Line 2: intersect."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Line 2: R.",
+      "Process the data to satisfy the problem rules: Given two sorted integer relations R and S, output UNION, INTERSECT, and DIFF (R - S) on three separate lines (EMPTY if.",
+      "Print the exact result to standard output: Line 1: union. Line 2: intersect."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1 2 3 4 | 2 3 | 1'. Relational set operations operate on duplicate-free tuples (set semantics).",
+      "Applying the problem rules to Sample 2 yields '1 2 3 4 | EMPTY | 1 2'."
     ]
   },
   {
@@ -673,6 +1003,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Database File Blocking Factor & Blocks Needed",
+        "content": "Unspanned organization forbids splitting a record across blocks, so each block holds floor(B / R) complete records."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Three integers: B R N). Unspanned organization forbids splitting a record across blocks, so each block holds floor(B / R) complete records. Keep an eye on edge cases such as: Exact division."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: bfr blocks_needed."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Three integers: B R N.",
+      "Process the data to satisfy the problem rules: Given block size B, record size R, and total record count N, compute the unspanned blocking factor bfr = floor(B / R).",
+      "Print the exact result to standard output: bfr blocks_needed."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '8 13'. Unspanned organization forbids splitting a record across blocks, so each block holds floor(B / R) complete records.",
+      "Applying the problem rules to Sample 2 yields '5 10'."
     ]
   },
   {
@@ -734,6 +1097,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Canonical (Minimal) Cover Reduction",
+        "content": "Eliminate extraneous LHS attributes first, then drop any FD implied by the rest of the set. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: m. Next m lines: LHS->RHS (single RHS char)). Eliminate extraneous LHS attributes first, then drop any FD implied by the rest of the set. Keep an eye on edge cases such as: Transitive redundant FD."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: Remaining FDs, one per line."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: m. Next m lines: LHS->RHS (single RHS char).",
+      "Process the data to satisfy the problem rules: Given m single-attribute-RHS FDs (A->B), remove redundant FDs whose RHS is still derivable from remaining FDs and print.",
+      "Print the exact result to standard output: Remaining FDs, one per line."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'A->B | B->C'. Eliminate extraneous LHS attributes first, then drop any FD implied by the rest of the set.",
+      "Applying the problem rules to Sample 2 yields 'A->B | B->C'."
     ]
   },
   {
@@ -796,6 +1192,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Check Recoverable & Cascadeless Schedule",
+        "content": "In a recoverable schedule, if Tj reads data written by Ti, Ti must commit before Tj commits."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: m. Line 2: m space-separated ops). In a recoverable schedule, if Tj reads data written by Ti, Ti must commit before Tj commits. Keep an eye on edge cases such as: Same transaction read."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: RECOVERABLE or NON_RECOVERABLE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: m. Line 2: m space-separated ops.",
+      "Process the data to satisfy the problem rules: Given a schedule of W/R/C operations, check whether every transaction that reads from another commits AFTER the writer.",
+      "Print the exact result to standard output: RECOVERABLE or NON_RECOVERABLE."
+    ],
+    "learningObjectives": [
+      "Translate a Database Management Systems specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'NON_RECOVERABLE'. In a recoverable schedule, if Tj reads data written by Ti, Ti must commit before Tj commits.",
+      "Applying the problem rules to Sample 2 yields 'RECOVERABLE'."
     ]
   }
 ]

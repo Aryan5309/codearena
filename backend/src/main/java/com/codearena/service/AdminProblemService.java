@@ -1,6 +1,7 @@
 package com.codearena.service;
 
 import com.codearena.dto.AdminProblemDetailResponse;
+import com.codearena.dto.AdminProblemHintDto;
 import com.codearena.dto.AdminProblemRequest;
 import com.codearena.dto.AdminProblemSummaryResponse;
 import com.codearena.dto.AdminTestCaseDto;
@@ -8,22 +9,32 @@ import com.codearena.dto.AdminTestCaseRequest;
 import com.codearena.dto.PagedResponse;
 import com.codearena.entity.Difficulty;
 import com.codearena.entity.Problem;
+import com.codearena.entity.ProblemHint;
+import com.codearena.entity.ProblemMetadata;
 import com.codearena.entity.Subject;
 import com.codearena.entity.TestCase;
 import com.codearena.entity.Topic;
 import com.codearena.entity.User;
 import com.codearena.exception.DuplicateResourceException;
 import com.codearena.exception.ResourceNotFoundException;
+import com.codearena.repository.ProblemHintRepository;
+import com.codearena.repository.ProblemMetadataRepository;
 import com.codearena.repository.ProblemRepository;
 import com.codearena.repository.SubjectRepository;
 import com.codearena.repository.TestCaseRepository;
 import com.codearena.repository.TopicRepository;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -43,6 +54,9 @@ public class AdminProblemService {
 	private final TestCaseRepository testCaseRepository;
 	private final NotificationService notificationService;
 	private final AdminAuditService adminAuditService;
+	private ProblemHintRepository problemHintRepository;
+	private ProblemMetadataRepository problemMetadataRepository;
+	private ObjectMapper objectMapper = new ObjectMapper();
 
 	public AdminProblemService(
 			ProblemRepository problemRepository,
@@ -58,6 +72,23 @@ public class AdminProblemService {
 		this.testCaseRepository = testCaseRepository;
 		this.notificationService = notificationService;
 		this.adminAuditService = adminAuditService;
+	}
+
+	@Autowired(required = false)
+	public void setProblemHintRepository(ProblemHintRepository problemHintRepository) {
+		this.problemHintRepository = problemHintRepository;
+	}
+
+	@Autowired(required = false)
+	public void setProblemMetadataRepository(ProblemMetadataRepository problemMetadataRepository) {
+		this.problemMetadataRepository = problemMetadataRepository;
+	}
+
+	@Autowired(required = false)
+	public void setObjectMapper(ObjectMapper objectMapper) {
+		if (objectMapper != null) {
+			this.objectMapper = objectMapper;
+		}
 	}
 
 	@Transactional(readOnly = true)
@@ -127,6 +158,9 @@ public class AdminProblemService {
 		List<AdminTestCaseRequest> incomingCases = request.testCases() != null ? request.testCases() : List.of();
 		if (wantsPublished) {
 			validateProblemReadyForPublish(request.title(), request.statement(), subject, incomingCases.size());
+			validateHintsForPublish(request.hints());
+		} else {
+			validateHintsShape(request.hints());
 		}
 
 		Problem problem = new Problem();
@@ -135,6 +169,8 @@ public class AdminProblemService {
 		problem.setUpdatedAt(Instant.now());
 
 		Problem saved = problemRepository.save(problem);
+		saveHintsIfProvided(saved, request.hints());
+		saveStructuredMetadataIfProvided(saved, request);
 		List<TestCase> savedCases = new ArrayList<>();
 		int idx = 1;
 		for (AdminTestCaseRequest tcReq : incomingCases) {
@@ -190,6 +226,9 @@ public class AdminProblemService {
 		List<TestCase> existingCases = testCaseRepository.findByProblemIdOrderByOrderIndexAsc(problem.getId());
 		if (wantsPublished) {
 			validateProblemReadyForPublish(request.title(), request.statement(), subject, existingCases.size());
+			validateHintsForPublish(request.hints());
+		} else {
+			validateHintsShape(request.hints());
 		}
 
 		applyProblemFields(problem, subject, normalizedSlug, request);
@@ -197,6 +236,8 @@ public class AdminProblemService {
 		problem.setUpdatedAt(Instant.now());
 
 		Problem saved = problemRepository.save(problem);
+		saveHintsIfProvided(saved, request.hints());
+		saveStructuredMetadataIfProvided(saved, request);
 		adminAuditService.recordAction(
 				admin,
 				"PROBLEM_EDITED",
@@ -444,6 +485,20 @@ public class AdminProblemService {
 	private AdminProblemDetailResponse toDetailResponse(Problem p, List<TestCase> testCases) {
 		Subject s = p.getSubject();
 		Topic t = p.getTopic();
+		List<AdminProblemHintDto> hints = (problemHintRepository != null && p.getId() != null)
+				? problemHintRepository.findByProblemIdOrderByHintOrderAsc(p.getId()).stream()
+						.map(h -> new AdminProblemHintDto(
+								h.getId(),
+								h.getHintOrder(),
+								h.getHintType(),
+								h.getTitle(),
+								h.getContent()
+						))
+						.toList()
+				: List.of();
+		ProblemMetadata meta = (problemMetadataRepository != null && p.getId() != null)
+				? problemMetadataRepository.findByProblemId(p.getId()).orElse(null)
+				: null;
 		return new AdminProblemDetailResponse(
 				p.getId(),
 				s != null ? s.getId() : null,
@@ -467,8 +522,139 @@ public class AdminProblemService {
 				p.getUpdatedAt(),
 				t != null ? t.getId() : null,
 				t != null ? t.getSlug() : null,
-				t != null ? t.getName() : null
+				t != null ? t.getName() : null,
+				hints,
+				meta != null ? parseJsonStringList(meta.getSampleExplanationsJson()) : List.of(),
+				meta != null ? parseJsonStringList(meta.getTaskStepsJson()) : List.of(),
+				meta != null ? parseJsonStringList(meta.getEdgeCasesJson()) : List.of(),
+				meta != null ? parseJsonStringList(meta.getLearningObjectivesJson()) : List.of()
 		);
+	}
+
+	private void validateHintsShape(List<AdminProblemHintDto> hints) {
+		if (hints == null || hints.isEmpty()) {
+			return;
+		}
+		Set<Integer> seenOrders = new HashSet<>();
+		for (AdminProblemHintDto h : hints) {
+			if (h == null || h.hintOrder() == null || h.hintOrder() < 1 || h.hintOrder() > 3) {
+				throw new IllegalArgumentException("Hint order must be 1, 2, or 3.");
+			}
+			if (!seenOrders.add(h.hintOrder())) {
+				throw new IllegalArgumentException("Duplicate hint order: " + h.hintOrder());
+			}
+			if (h.title() == null || h.title().isBlank() || h.content() == null || h.content().isBlank()) {
+				throw new IllegalArgumentException("Hint " + h.hintOrder() + " must include both title and content.");
+			}
+		}
+	}
+
+	private void validateHintsForPublish(List<AdminProblemHintDto> hints) {
+		validateHintsShape(hints);
+		if (hints != null && !hints.isEmpty() && hints.size() != 3) {
+			throw new IllegalArgumentException(
+					"Provide all 3 progressive hints (Conceptual, Approach, Implementation) or leave all hints empty before publishing."
+			);
+		}
+	}
+
+	private void saveHintsIfProvided(Problem problem, List<AdminProblemHintDto> hints) {
+		if (problemHintRepository == null || hints == null) {
+			return;
+		}
+		Map<Integer, ProblemHint> existingByOrder = new HashMap<>();
+		for (ProblemHint existing : problemHintRepository.findByProblemIdOrderByHintOrderAsc(problem.getId())) {
+			existingByOrder.put(existing.getHintOrder(), existing);
+		}
+		Set<Integer> incomingOrders = new HashSet<>();
+		Instant now = Instant.now();
+		List<AdminProblemHintDto> sorted = hints.stream()
+				.sorted(Comparator.comparingInt(AdminProblemHintDto::hintOrder))
+				.toList();
+		for (AdminProblemHintDto dto : sorted) {
+			incomingOrders.add(dto.hintOrder());
+			ProblemHint entity = existingByOrder.getOrDefault(dto.hintOrder(), new ProblemHint());
+			entity.setProblem(problem);
+			entity.setHintOrder(dto.hintOrder());
+			entity.setHintType(ProblemHint.defaultTypeForOrder(dto.hintOrder()));
+			entity.setTitle(dto.title().trim());
+			entity.setContent(dto.content().trim());
+			entity.setUpdatedAt(now);
+			problemHintRepository.save(entity);
+		}
+		for (Map.Entry<Integer, ProblemHint> entry : existingByOrder.entrySet()) {
+			if (!incomingOrders.contains(entry.getKey())) {
+				problemHintRepository.delete(entry.getValue());
+			}
+		}
+	}
+
+	private void saveStructuredMetadataIfProvided(Problem problem, AdminProblemRequest request) {
+		if (problemMetadataRepository == null) {
+			return;
+		}
+		boolean hasAny = request.sampleExplanations() != null
+				|| request.taskSteps() != null
+				|| request.edgeCases() != null
+				|| request.learningObjectives() != null;
+		if (!hasAny) {
+			return;
+		}
+		ProblemMetadata meta = problemMetadataRepository.findByProblemId(problem.getId())
+				.orElseGet(() -> {
+					ProblemMetadata created = new ProblemMetadata();
+					created.setProblem(problem);
+					created.setStableKey("admin-" + problem.getSlug());
+					created.setPackId("admin");
+					created.setChallengeType("CODING");
+					created.setPrepTags("FUNDAMENTALS");
+					created.setProvenanceType("CURATED");
+					created.setProvenanceLabel("CodeArena Curated Problem");
+					return created;
+				});
+		if (request.sampleExplanations() != null) {
+			meta.setSampleExplanationsJson(toJsonArrayOrNull(request.sampleExplanations()));
+		}
+		if (request.taskSteps() != null) {
+			meta.setTaskStepsJson(toJsonArrayOrNull(request.taskSteps()));
+		}
+		if (request.edgeCases() != null) {
+			meta.setEdgeCasesJson(toJsonArrayOrNull(request.edgeCases()));
+		}
+		if (request.learningObjectives() != null) {
+			meta.setLearningObjectivesJson(toJsonArrayOrNull(request.learningObjectives()));
+		}
+		meta.setUpdatedAt(Instant.now());
+		problemMetadataRepository.save(meta);
+	}
+
+	private List<String> parseJsonStringList(String json) {
+		if (json == null || json.isBlank()) {
+			return List.of();
+		}
+		try {
+			return objectMapper.readValue(json, new TypeReference<List<String>>() {});
+		} catch (Exception ex) {
+			return List.of();
+		}
+	}
+
+	private String toJsonArrayOrNull(List<String> values) {
+		if (values == null) {
+			return null;
+		}
+		List<String> cleaned = values.stream()
+				.filter(v -> v != null && !v.isBlank())
+				.map(String::trim)
+				.toList();
+		if (cleaned.isEmpty()) {
+			return null;
+		}
+		try {
+			return objectMapper.writeValueAsString(cleaned);
+		} catch (Exception ex) {
+			return null;
+		}
 	}
 
 	private AdminTestCaseDto toTestCaseDto(TestCase tc) {

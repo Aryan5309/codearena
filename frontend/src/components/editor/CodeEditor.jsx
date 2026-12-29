@@ -127,7 +127,6 @@ const CodeEditor = forwardRef(function CodeEditor(
     onRun = null,
     canRun = false,
     diagnostics = [],
-    engineLabel = '',
   },
   ref,
 ) {
@@ -182,8 +181,7 @@ const CodeEditor = forwardRef(function CodeEditor(
         from,
         to,
         severity: d.severity === 'warning' || d.severity === 'info' ? d.severity : 'error',
-        source: d.source || d.engine || undefined,
-        message: `${d.message}${d.line ? ` (Ln ${d.line}, Col ${d.column || 1})` : ''}`,
+        message: `${d.message}${d.line ? ` (Line ${d.line}, Column ${d.column || 1})` : ''}`,
       };
     });
     view.dispatch(
@@ -595,11 +593,6 @@ const CodeEditor = forwardRef(function CodeEditor(
               <MessageSquareCode className="h-3 w-3" aria-hidden="true" />
               <span>Inline</span>
             </button>
-            <span className="hidden md:inline">UTF-8</span>
-            <span className="hidden sm:inline">
-              Spaces: {cmMode === 'html' || cmMode === 'css' || cmMode === 'javascript' ? 2 : 4}
-            </span>
-            {engineLabel && <span className="hidden truncate max-w-[180px] xl:inline">{engineLabel}</span>}
           </div>
         </div>
       )}

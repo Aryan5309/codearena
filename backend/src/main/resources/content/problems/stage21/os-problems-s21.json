@@ -112,6 +112,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Elevator Algorithms",
+        "content": "Focus on the core idea of Elevator Algorithms. When no requests lie on the reverse/wrap side, the head stops directly after finishing the initial sweep without travelling to the end cylinder."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use closed-form endpoints min(req) and max(req) split into left (< head) and right (> head) sets. Keep an eye on edge cases such as: All requests strictly on one side of head. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: <scan_seek> <cscan_seek>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: maxCyl head dir(UP|DOWN) n. Line 2: n request cylinder integers.",
+      "Process the data to satisfy the problem rules: Given disk cylinder range [0, maxCyl], initial head position head, direction ('UP' or 'DOWN'), and n cylinder requests.",
+      "Print the exact result to standard output: <scan_seek> <cscan_seek>."
+    ],
+    "learningObjectives": [
+      "Apply Elevator Algorithms to solve a structured Operating Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -231,6 +260,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Clock Algorithm",
+        "content": "This problem centers on Clock Algorithm (closely tied to Stacks & Queues). The Clock algorithm approximates LRU cheaply in OS kernels using a single hardware reference bit per page-table entry."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain arrays frames[F], ref[F], and integer pointer hand; clear ref bits on sweep until finding a victim. Keep an eye on edge cases such as: Repeated hits on frame 0. Aim for O(n * F) worst, O(n) amortized time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: <page_faults> <page_hits>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: F n. Line 2: n space-separated page IDs.",
+      "Process the data to satisfy the problem rules: Simulate the OS Clock (Second-Chance) page replacement algorithm with F initially empty frames and circular clock hand.",
+      "Print the exact result to standard output: <page_faults> <page_hits>."
+    ],
+    "learningObjectives": [
+      "Apply Clock Algorithm to solve a structured Operating Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

@@ -59,6 +59,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Squares of Even Numbers via Comprehension",
+        "content": "List comprehensions combine filtering and mapping concisely in one readable Pythonic expression. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Space-separated integers). List comprehensions combine filtering and mapping concisely in one readable Pythonic expression. Keep an eye on edge cases such as: All odd numbers."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Squared even integers or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Space-separated integers.",
+      "Process the data to satisfy the problem rules: Read integers and produce the list of squares of all even numbers in original order using a Python list comprehension.",
+      "Print the exact result to standard output: Squared even integers or NONE."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '4 16 36'. List comprehensions combine filtering and mapping concisely in one readable Pythonic expression.",
+      "Applying the problem rules to Sample 2 yields 'NONE'."
     ]
   },
   {
@@ -120,6 +153,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Sort Student Tuples Multi-Key",
+        "content": "Python's key lambda returns a tuple (-grade, age, name) leveraging Timsort stability. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: name grade age). Python's key lambda returns a tuple (-grade, age, name) leveraging Timsort stability. Keep an eye on edge cases such as: Ties on grade and age."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and sort() before binary search, merging, or greedy selection. Match the output format strictly: Space-separated sorted names."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: name grade age.",
+      "Process the data to satisfy the problem rules: Store n records as immutable (name, grade, age) tuples.",
+      "Print the exact result to standard output: Space-separated sorted names."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'Bob Amy Zoe'. Python's key lambda returns a tuple (-grade, age, name) leveraging Timsort stability.",
+      "Applying the problem rules to Sample 2 yields 'Cal Dan'."
     ]
   },
   {
@@ -180,6 +246,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Group Anagrams Using Dictionary",
+        "content": "Using tuple(sorted(word)) or character-count tuples creates a hashable canonical key in dict/defaultdict. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n words). Using tuple(sorted(word)) or character-count tuples creates a hashable canonical key in dict/defaultdict. Keep an eye on edge cases such as: Single-char words."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.Counter or defaultdict for frequency counting, tokenizing stdin cleanly with sys.stdin.read().split(), and sorting with a key function where multi-criteria order matters. Match the output format strictly: One group per line."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n words.",
+      "Process the data to satisfy the problem rules: Given n lowercase words, group anagrams together using sorted-character tuple keys.",
+      "Print the exact result to standard output: One group per line."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'ate eat tea | bat | nat tan'. Using tuple(sorted(word)) or character-count tuples creates a hashable canonical key in dict/defaultdict.",
+      "Applying the problem rules to Sample 2 yields 'abc | def | ghi'."
     ]
   },
   {
@@ -241,6 +340,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Unique Symmetric Difference of Sets",
+        "content": "Python's set operator `a ^ b` computes symmetric difference in average O(len(a)+len(b)) time. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n m. Line 2: A). Python's set operator `a ^ b` computes symmetric difference in average O(len(a)+len(b)) time. Keep an eye on edge cases such as: Identical sets."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: Sorted elements or EMPTY."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Line 2: A.",
+      "Process the data to satisfy the problem rules: Given two integer lists A and B, print the sorted symmetric difference (elements in A or B but not both), or EMPTY.",
+      "Print the exact result to standard output: Sorted elements or EMPTY."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1 2 5 6'. Python's set operator `a ^ b` computes symmetric difference in average O(len(a)+len(b)) time.",
+      "Applying the problem rules to Sample 2 yields 'EMPTY'."
     ]
   },
   {
@@ -302,6 +434,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Recursively Sum Nested Integer Lists",
+        "content": "Recursive traversal inspects isinstance(item, list) to descend cleanly while accumulating depth."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single line valid JSON nested list). Recursive traversal inspects isinstance(item, list) to descend cleanly while accumulating depth. Keep an eye on edge cases such as: Empty nested list []."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: sum depth."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line valid JSON nested list.",
+      "Process the data to satisfy the problem rules: Given a Python/JSON nested list of integers (e.g.",
+      "Print the exact result to standard output: sum depth."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '15 3'. Recursive traversal inspects isinstance(item, list) to descend cleanly while accumulating depth.",
+      "Applying the problem rules to Sample 2 yields '0 1'."
     ]
   },
   {
@@ -364,6 +529,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Lazy Fibonacci Generator Sum",
+        "content": "yield produces values lazily in O(1) memory without materializing an entire list until consumed."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single integer n). yield produces values lazily in O(1) memory without materializing an entire list until consumed. Keep an eye on edge cases such as: n = 1."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Line 1: sequence. Line 2: sum."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single integer n.",
+      "Process the data to satisfy the problem rules: Write a Python generator yielding the first n Fibonacci numbers (0, 1, 1, 2, ...).",
+      "Print the exact result to standard output: Line 1: sequence. Line 2: sum."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '0 1 1 2 3 5 8 | 20'. yield produces values lazily in O(1) memory without materializing an entire list until consumed.",
+      "Applying the problem rules to Sample 2 yields '0 | 0'."
     ]
   },
   {
@@ -425,6 +623,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Custom Step Iterator Class",
+        "content": "Python's iterator protocol relies on __iter__ returning self and __next__ raising StopIteration when exhausted."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Three integers: start stop step). Python's iterator protocol relies on __iter__ returning self and __next__ raising StopIteration when exhausted. Keep an eye on edge cases such as: start >= stop."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Space-separated sequence or EMPTY."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Three integers: start stop step.",
+      "Process the data to satisfy the problem rules: Implement an iterable class implementing __iter__ and __next__ producing values from start up to (excluding) stop by.",
+      "Print the exact result to standard output: Space-separated sequence or EMPTY."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '2 5 8 11'. Python's iterator protocol relies on __iter__ returning self and __next__ raising StopIteration when exhausted.",
+      "Applying the problem rules to Sample 2 yields 'EMPTY'."
     ]
   },
   {
@@ -485,6 +716,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Rectangle OOP Properties & Validation",
+        "content": "@property lets Python enforce attribute validation transparently without breaking clean dot-access syntax."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Two numbers: w h). @property lets Python enforce attribute validation transparently without breaking clean dot-access syntax. Keep an eye on edge cases such as: Negative dimension clamped to 0."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), pointer dereferencing carefully without modifying unintended addresses, and formatting floating-point results to exactly 2 decimal places. Match the output format strictly: area perimeter (2 decimals)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Two numbers: w h.",
+      "Process the data to satisfy the problem rules: Implement a Rectangle class with @property setters clamping negative width/height to 0, exposing area and perimeter.",
+      "Print the exact result to standard output: area perimeter (2 decimals)."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '20.00 18.00'. @property lets Python enforce attribute validation transparently without breaking clean dot-access syntax.",
+      "Applying the problem rules to Sample 2 yields '0.00 20.00'."
     ]
   },
   {
@@ -547,6 +811,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Memoized Stair Climbing via Decorator",
+        "content": "Memoization caches overlapping subproblems reducing exponential O(3^n) recursion to linear O(n) time."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single integer n). Memoization caches overlapping subproblems reducing exponential O(3^n) recursion to linear O(n) time. Keep an eye on edge cases such as: n = 0 (1 way)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Number of distinct ways."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single integer n.",
+      "Process the data to satisfy the problem rules: Compute the number of distinct ways to climb n stairs taking 1, 2, or 3 steps at a time using a Python memoization.",
+      "Print the exact result to standard output: Number of distinct ways."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '7'. Memoization caches overlapping subproblems reducing exponential O(3^n) recursion to linear O(n) time.",
+      "Applying the problem rules to Sample 2 yields '1'."
     ]
   },
   {
@@ -607,6 +904,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Invert Dictionary Preserving Collisions",
+        "content": "Inverting a non-bijective dictionary loses keys unless values map to lists of colliding keys. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: key value). Inverting a non-bijective dictionary loses keys unless values map to lists of colliding keys. Keep an eye on edge cases such as: Multiple keys sharing one value."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.Counter or defaultdict for frequency counting, tokenizing stdin cleanly with sys.stdin.read().split(), and sorting with a key function where multi-criteria order matters. Match the output format strictly: One line per unique value: 'val: k1,k2'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: key value.",
+      "Process the data to satisfy the problem rules: Read n key-value pairs (key -> val). Invert the mapping into val -> sorted list of keys, printed ordered by val.",
+      "Print the exact result to standard output: One line per unique value: 'val: k1,k2'."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1: a,c | 2: b,d'. Inverting a non-bijective dictionary loses keys unless values map to lists of colliding keys.",
+      "Applying the problem rules to Sample 2 yields 'same: x,y'."
     ]
   },
   {
@@ -667,6 +997,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Smallest Subarray With Sum >= Target",
+        "content": "Because all values are positive, expanding right monotonically increases sum and shrinking left monotonically decreases it in O(n)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n s. Line 2: n positive ints). Because all values are positive, expanding right monotonically increases sum and shrinking left monotonically decreases it in O(n). Keep an eye on edge cases such as: Impossible target (0)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Minimum subarray length or 0."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n s. Line 2: n positive ints.",
+      "Process the data to satisfy the problem rules: Given positive integers and target s, return the minimum length of a contiguous subarray with sum >= s, or 0 if.",
+      "Print the exact result to standard output: Minimum subarray length or 0."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '2'. Because all values are positive, expanding right monotonically increases sum and shrinking left monotonically decreases it in O(n).",
+      "Applying the problem rules to Sample 2 yields '0'."
     ]
   },
   {
@@ -729,6 +1092,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Spiral Order Matrix Traversal",
+        "content": "Track shrinking boundaries (top, bottom, left, right) and check bounds before scanning bottom/left edges."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: r c. Next r lines: c integers). Track shrinking boundaries (top, bottom, left, right) and check bounds before scanning bottom/left edges. Keep an eye on edge cases such as: 1x1 matrix."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Space-separated spiral order."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: r c. Next r lines: c integers.",
+      "Process the data to satisfy the problem rules: Print the elements of an r x c matrix in clockwise spiral order.",
+      "Print the exact result to standard output: Space-separated spiral order."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1 2 3 6 9 8 7 4 5'. Track shrinking boundaries (top, bottom, left, right) and check bounds before scanning bottom/left edges.",
+      "Applying the problem rules to Sample 2 yields '10 20 30 40'."
     ]
   },
   {
@@ -790,6 +1186,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Levenshtein Edit Distance",
+        "content": "dp[i][j] equals dp[i-1][j-1] on match, else 1 + min(insert, delete, replace)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Two lines: a and b). dp[i][j] equals dp[i-1][j-1] on match, else 1 + min(insert, delete, replace). Keep an eye on edge cases such as: Identical strings (0)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Minimum edit distance."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Two lines: a and b.",
+      "Process the data to satisfy the problem rules: Compute the minimum number of insertions, deletions, or substitutions required to transform string a into string b.",
+      "Print the exact result to standard output: Minimum edit distance."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3'. dp[i][j] equals dp[i-1][j-1] on match, else 1 + min(insert, delete, replace).",
+      "Applying the problem rules to Sample 2 yields '5'."
     ]
   },
   {
@@ -850,6 +1279,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Prefix Count Using Trie Data Structure",
+        "content": "Increment a pass counter on each traversed Trie node during insertion so prefix lookups run in O(len(prefix))."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n q. Next n lines: words). Increment a pass counter on each traversed Trie node during insertion so prefix lookups run in O(len(prefix)). Keep an eye on edge cases such as: Missing prefix (0)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Count per query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n q. Next n lines: words.",
+      "Process the data to satisfy the problem rules: Build a Trie from n words and answer q queries asking how many inserted words start with a given prefix.",
+      "Print the exact result to standard output: Count per query."
+    ],
+    "learningObjectives": [
+      "Translate a Python specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3 | 2 | 0'. Increment a pass counter on each traversed Trie node during insertion so prefix lookups run in O(len(prefix)).",
+      "Applying the problem rules to Sample 2 yields '2 | 0'."
     ]
   }
 ]

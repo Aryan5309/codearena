@@ -81,6 +81,12 @@ public class BeuJava60ProblemBankImportService {
 	private final AdminAuditService adminAuditService;
 	private final ObjectMapper objectMapper;
 	private final TransactionTemplate requiresNewTx;
+	private ProblemHintImportSupport hintImportSupport;
+
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	public void setHintImportSupport(ProblemHintImportSupport hintImportSupport) {
+		this.hintImportSupport = hintImportSupport;
+	}
 
 	public BeuJava60ProblemBankImportService(
 			DataSource dataSource,
@@ -301,7 +307,11 @@ public class BeuJava60ProblemBankImportService {
 		meta.setSampleExplanationsJson(p.sampleExplanationsJson());
 		meta.setEdgeCasesJson(p.edgeCasesJson());
 		meta.setUpdatedAt(Instant.now());
-		problemMetadataRepository.save(meta);
+		ProblemMetadata savedMeta = problemMetadataRepository.save(meta);
+		if (hintImportSupport != null) {
+			hintImportSupport.fillMissingStructuredMetadata(savedMeta, node);
+			hintImportSupport.seedMissingHints(saved, node.get("hints"));
+		}
 
 		byTitle.putIfAbsent(nt, saved);
 		byStmt.putIfAbsent(ns, saved);

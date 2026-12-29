@@ -174,6 +174,7 @@ export default function ProblemWorkspacePage() {
   const [runResult, setRunResult] = useState(null);
   const [submitResult, setSubmitResult] = useState(null);
   const [celebration, setCelebration] = useState(null);
+  const [hintsRefreshToken, setHintsRefreshToken] = useState(0);
   const [executionError, setExecutionError] = useState(null);
   const pollerRef = useRef(null);
   const completedJobIdsRef = useRef(new Set());
@@ -633,6 +634,7 @@ export default function ProblemWorkspacePage() {
           // Refresh history & XP strictly once per completed jobId
           if (!completedJobIdsRef.current.has(job.jobId)) {
             completedJobIdsRef.current.add(job.jobId);
+            setHintsRefreshToken((prev) => prev + 1);
             await Promise.all([loadHistory(), refreshUser()]);
           }
         },
@@ -782,6 +784,7 @@ export default function ProblemWorkspacePage() {
         response?.status === 'COMPLETED' ? normalizeCompletedJobToResult(response) : response;
       setSubmitResult(resultPayload);
       triggerAcceptedCelebration(resultPayload);
+      setHintsRefreshToken((prev) => prev + 1);
       await Promise.all([loadHistory(), refreshUser()]);
     } catch (error) {
       if (activeSlugRef.current !== targetSlug) return;
@@ -1106,7 +1109,12 @@ export default function ProblemWorkspacePage() {
                     exit={shouldReduceMotion ? undefined : { opacity: 0, y: -4 }}
                     transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
                   >
-                    <ProblemStatementPane key={problem.slug} problem={problem} />
+                    <ProblemStatementPane
+                      key={problem.slug}
+                      problem={problem}
+                      isAuthenticated={isAuthenticated}
+                      hintsRefreshToken={hintsRefreshToken}
+                    />
                   </motion.div>
                 ) : (
                   <motion.div

@@ -312,6 +312,10 @@ export function buildAcceptedCelebration(result, { mode, problem, seenIds } = {}
     executionTimeMs: result.executionTimeMs ?? null,
     memoryUsedKb: result.memoryUsedKb ?? null,
     xpAwarded: result.xpAwarded ?? 0,
+    originalXp: result.originalXp ?? null,
+    hintsUsed: result.hintsUsed ?? null,
+    xpMultiplier: result.xpMultiplier ?? null,
+    rewardPolicyVersion: result.rewardPolicyVersion ?? null,
     newlySolved: Boolean(result.newlySolved),
     submittedAt: result.submittedAt ?? null,
   };

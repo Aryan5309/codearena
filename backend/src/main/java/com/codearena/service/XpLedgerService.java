@@ -4,6 +4,7 @@ import com.codearena.entity.Subject;
 import com.codearena.entity.User;
 import com.codearena.entity.XpTransaction;
 import com.codearena.repository.XpTransactionRepository;
+import java.math.BigDecimal;
 import java.time.Instant;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -53,6 +54,49 @@ public class XpLedgerService {
 			String reason,
 			Instant occurredAt
 	) {
+		return recordSolveXp(
+				user,
+				subject,
+				activityType,
+				sourceType,
+				sourceRefId,
+				relatedEntityType,
+				relatedEntityId,
+				relatedCode,
+				relatedTitle,
+				xpAmount,
+				null,
+				null,
+				null,
+				null,
+				reason,
+				occurredAt
+		);
+	}
+
+	/**
+	 * Records an XP ledger row including optional hint-based reward metadata inside the caller's
+	 * active transaction so XP balance and ledger commit or roll back atomically.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY)
+	public boolean recordSolveXp(
+			User user,
+			Subject subject,
+			String activityType,
+			String sourceType,
+			Long sourceRefId,
+			String relatedEntityType,
+			Long relatedEntityId,
+			String relatedCode,
+			String relatedTitle,
+			int xpAmount,
+			Integer originalXp,
+			Integer hintsUsed,
+			BigDecimal xpMultiplier,
+			String rewardPolicyVersion,
+			String reason,
+			Instant occurredAt
+	) {
 		if (xpAmount <= 0 || user == null || user.getId() == null || sourceRefId == null) {
 			return false;
 		}
@@ -72,6 +116,10 @@ public class XpLedgerService {
 		tx.setRelatedCode(truncate(relatedCode, 140));
 		tx.setRelatedTitle(truncate(relatedTitle, 200));
 		tx.setXpAmount(xpAmount);
+		tx.setOriginalXp(originalXp);
+		tx.setHintsUsed(hintsUsed);
+		tx.setXpMultiplier(xpMultiplier);
+		tx.setRewardPolicyVersion(truncate(rewardPolicyVersion, 30));
 		tx.setReason(truncate(reason, 255));
 		tx.setOrigin("LIVE_LEDGER");
 		tx.setCreatedAt(occurredAt != null ? occurredAt : Instant.now());

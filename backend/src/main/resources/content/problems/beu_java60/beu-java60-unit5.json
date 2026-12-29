@@ -47,9 +47,24 @@
       "deterministic"
     ],
     "hints": [
-      "Compute `chunkSize = n / k + (id < n % k ? 1 : 0)` and stop when `lo >= n`.",
-      "Store `long sum`, `int min`, `int max`, `int even` as fields inside each `RangeWorker`.",
-      "Start all workers in one loop, then `join()` all workers in a second loop so they actually run concurrently!"
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Compute `chunkSize = n / k + (id < n % k ? 1 : 0)` and stop when `lo >= n`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Store `long sum`, `int min`, `int max`, `int even` as fields inside each `RangeWorker`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Start all workers in one loop, then `join()` all workers in a second loop so they actually run concurrently!"
+      }
     ],
     "timeComplexity": "O(n)",
     "spaceComplexity": "O(n + k)",
@@ -135,6 +150,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integers n and k. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Divide an integer array of length `n` across `k` worker threads built by **extending `java.lang.Thread`** (`class.",
+      "Print the exact result to standard output: Per-worker lines ordered by worker ID, plus final `TOTAL:` line."
+    ],
+    "learningObjectives": [
+      "Apply Disjoint-Slice Parallel Aggregation to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -185,9 +209,24 @@
       "join"
     ],
     "hints": [
-      "Declare `static class AnalysisTask implements Runnable` and store `String threadName` and `int result` fields.",
-      "Inside `run()`, record `this.threadName = Thread.currentThread().getName();`.",
-      "Start all threads first, then call `t.join()` on each before printing."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Declare `static class AnalysisTask implements Runnable` and store `String threadName` and `int result` fields."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Inside `run()`, record `this.threadName = Thread.currentThread().getName();`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Start all threads first, then call `t.join()` on each before printing."
+      }
     ],
     "timeComplexity": "O(T * L)",
     "spaceComplexity": "O(T)",
@@ -272,6 +311,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer m. Next m lines: `<TASK_TYPE> <payload>`.",
+      "Process the data to satisfy the problem rules: Build a task dispatcher using the **`Runnable` interface** (preferred over extending `Thread` when your class should.",
+      "Print the exact result to standard output: m lines ordered `1..m`: `[worker-<i>] <TASK_TYPE>=<result>`."
+    ],
+    "learningObjectives": [
+      "Apply Decoupled Task Submission With `Runnable` to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -321,9 +369,24 @@
       "queue"
     ],
     "hints": [
-      "Call `t.setPriority(prio)` on a real `Thread` instance inside `try { ... } catch (IllegalArgumentException e)`.",
-      "Keep an insertion counter `seq` per task and sort by `priority DESC, seq ASC` on dispatch.",
-      "Don't forget `UPDATE` leaves `seq` unchanged so tie-breaking stays stable."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Call `t.setPriority(prio)` on a real `Thread` instance inside `try { ... } catch (IllegalArgumentException e)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Keep an insertion counter `seq` per task and sort by `priority DESC, seq ASC` on dispatch."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Don't forget `UPDATE` leaves `seq` unchanged so tie-breaking stays stable."
+      }
     ],
     "timeComplexity": "O(Q log Q)",
     "spaceComplexity": "O(Q)",
@@ -408,6 +471,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Java thread priorities range from **`Thread.MIN_PRIORITY` (1)** to **`Thread.MAX_PRIORITY` (10)** (default.",
+      "Print the exact result to standard output: One status line per command (multiple for `DISPATCH_ALL`)."
+    ],
+    "learningObjectives": [
+      "Apply Validated Priority-Then-FIFO Dispatch Model to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -458,9 +530,24 @@
       "fsm"
     ],
     "hints": [
-      "Use the real `java.lang.Thread.State` enum in your solution!",
-      "Check `event.equals(\"START\")` first: any state other than `NEW` yields `ERR_DOUBLE_START`.",
-      "Remember `NOTIFY` requires `WAITING -> BLOCKED`, followed by `LOCK_ACQUIRE` (`BLOCKED -> RUNNABLE`)."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Use the real `java.lang.Thread.State` enum in your solution!"
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Check `event.equals(\"START\")` first: any state other than `NEW` yields `ERR_DOUBLE_START`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Remember `NOTIFY` requires `WAITING -> BLOCKED`, followed by `LOCK_ACQUIRE` (`BLOCKED -> RUNNABLE`)."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(T)",
@@ -545,6 +632,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: `CREATE <t>` or `<t> <EVENT>`.",
+      "Process the data to satisfy the problem rules: Validate sequences of lifecycle events against the **6 exact Java `Thread.State` values**: `NEW`, `RUNNABLE`.",
+      "Print the exact result to standard output: One output line per event (except `CREATE` which prints `OK:<t>:NEW`)."
+    ],
+    "learningObjectives": [
+      "Apply Deterministic `Thread.State` State Machine to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -596,9 +692,24 @@
       "countdownlatch"
     ],
     "hints": [
-      "Signal `ready.countDown()` right before entering `Thread.sleep(60_000)` in `CANCEL` workers.",
-      "Inside `catch (InterruptedException ex)`, capture `boolean cleared = !Thread.currentThread().isInterrupted();` then call `Thread.currentThread().interrupt();` and capture `boolean restored = Thread.currentThread().isInterrupted();`.",
-      "Wait for `ready.await()` before calling `thread.interrupt()`, then call `thread.join()`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Signal `ready.countDown()` right before entering `Thread.sleep(60_000)` in `CANCEL` workers."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Inside `catch (InterruptedException ex)`, capture `boolean cleared = !Thread.currentThread().isInterrupted();` then call `Thread.currentThread().interrupt();` and capture `boolean restored = Thread.currentThread().isInterrupted();`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Wait for `ready.await()` before calling `thread.interrupt()`, then call `thread.join()`."
+      }
     ],
     "timeComplexity": "O(W)",
     "spaceComplexity": "O(W)",
@@ -683,6 +794,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer w. Next w lines: `<id> <workload> <RUN|CANCEL>`.",
+      "Process the data to satisfy the problem rules: Build a cooperative cancellation pipeline exercising **`Thread.sleep()`**, **`Thread.join()`**, and.",
+      "Print the exact result to standard output: w lines in input order: `<id>: COMPLETED SUM=<s> FLAG_AFTER=false` or `<id>: INTERRUPTED."
+    ],
+    "learningObjectives": [
+      "Apply Deterministic Interrupt Handshake via Latch + `join()` to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -733,9 +853,24 @@
       "shared-resource"
     ],
     "hints": [
-      "Maintain `int sharedVersion = 0;` incremented on every `STORE`.",
-      "On `LOAD`, save `reg.put(t, shared); loadVer.put(t, sharedVersion); pending.put(t, 0L);`.",
-      "On `STORE`, check `if (loadVer.get(t) < sharedVersion) stale++;`, then update `shared = reg.get(t); sharedVersion++; atomic += pending.get(t); pending.put(t, 0L);`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Maintain `int sharedVersion = 0;` incremented on every `STORE`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "On `LOAD`, save `reg.put(t, shared); loadVer.put(t, sharedVersion); pending.put(t, 0L);`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "On `STORE`, check `if (loadVer.get(t) < sharedVersion) stale++;`, then update `shared = reg.get(t); sharedVersion++; atomic += pending.get(t); pending.put(t, 0L);`."
+      }
     ],
     "timeComplexity": "O(S)",
     "spaceComplexity": "O(T)",
@@ -820,6 +955,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: initVal s. Next s lines: `<threadId> <LOAD|ADD|SUB|STORE> [arg]`.",
+      "Process the data to satisfy the problem rules: A **race condition** occurs when multiple threads perform a non-atomic read-modify-write (`LOAD -> ADD/SUB -> STORE`).",
+      "Print the exact result to standard output: One line: `UNSYNC_FINAL=<u> ATOMIC_FINAL=<a> STALE_STORES=<c> LOST_DELTA=<d>`."
+    ],
+    "learningObjectives": [
+      "Apply Deterministic Lost-Update & Stale-Store Detection to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -870,9 +1014,24 @@
       "deterministic"
     ],
     "hints": [
-      "Mark `deposit`, `withdraw`, and `getStats` methods `synchronized` on `BankVault`.",
-      "Keep `accepted`, `rejected`, `depTotal`, and `wdTotal` inside `BankVault` and update them under the same monitor lock.",
-      "Always `join()` all worker threads before printing the summary."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Mark `deposit`, `withdraw`, and `getStats` methods `synchronized` on `BankVault`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Keep `accepted`, `rejected`, `depTotal`, and `wdTotal` inside `BankVault` and update them under the same monitor lock."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Always `join()` all worker threads before printing the summary."
+      }
     ],
     "timeComplexity": "O(M)",
     "spaceComplexity": "O(K)",
@@ -957,6 +1116,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: `initialBalance k m`. Next m lines: `DEP <amount>` or `WD <amount>`.",
+      "Process the data to satisfy the problem rules: Create a thread-safe `BankVault` using **`synchronized` methods** (acquiring the intrinsic monitor lock on `this`).",
+      "Print the exact result to standard output: Four summary lines as specified above."
+    ],
+    "learningObjectives": [
+      "Apply Order-Independent Synchronized Ledger Verification to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1007,9 +1175,24 @@
       "lock-ordering"
     ],
     "hints": [
-      "Give each `Bin` its own `final Object lock = new Object();`.",
-      "Compute `Bin first = bins[Math.min(u, v)], second = bins[Math.max(u, v)];` and nest `synchronized (first.lock) { synchronized (second.lock) { ... } }`.",
-      "Aggregate `applied` and `ignored` counts per worker (or via `AtomicInteger`) and sum after `join()`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Give each `Bin` its own `final Object lock = new Object();`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Compute `Bin first = bins[Math.min(u, v)], second = bins[Math.max(u, v)];` and nest `synchronized (first.lock) { synchronized (second.lock) { ... } }`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Aggregate `applied` and `ignored` counts per worker (or via `AtomicInteger`) and sum after `join()`."
+      }
     ],
     "timeComplexity": "O(T + B)",
     "spaceComplexity": "O(B)",
@@ -1094,6 +1277,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: `b k m`. Line 2: b space-separated initial stock integers.",
+      "Process the data to satisfy the problem rules: Manage `b` warehouse bins (indexed `0..b-1`) with initial stock levels and execute `m` bidirectional transfer orders.",
+      "Print the exact result to standard output: Three summary lines as defined above."
+    ],
+    "learningObjectives": [
+      "Apply Deadlock-Free Bidirectional Bin Transfers to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1144,9 +1336,24 @@
       "bounded-buffer"
     ],
     "hints": [
-      "Maintain `int[] buf = new int[cap]; int head = 0, tail = 0, count = 0;`.",
-      "Use `while (count == cap) wait();` in `put` and `while (count == 0) wait();` in `take`.",
-      "Call `notifyAll();` after updating `count` and ring indices."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Maintain `int[] buf = new int[cap]; int head = 0, tail = 0, count = 0;`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Use `while (count == cap) wait();` in `put` and `while (count == 0) wait();` in `take`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Call `notifyAll();` after updating `count` and ring indices."
+      }
     ],
     "timeComplexity": "O(n)",
     "spaceComplexity": "O(C + n)",
@@ -1231,6 +1438,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integers cap and n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Implement the classic **Producer-Consumer bounded buffer** using Java's low-level monitor primitives.",
+      "Print the exact result to standard output: Two lines as specified above."
+    ],
+    "learningObjectives": [
+      "Apply Classic Monitor Guard Loop (`while` + `wait` + `notifyAll`) to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1281,9 +1497,24 @@
       "deadlock-free"
     ],
     "hints": [
-      "Check `while (current <= n && (current - 1) % k != myId) wait();` inside a `synchronized` method.",
-      "Immediately check `if (current > n) return false;` after waking so idle threads exit cleanly once `N` is reached!",
-      "Call `notifyAll();` both when advancing `current` AND when finishing."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Check `while (current <= n && (current - 1) % k != myId) wait();` inside a `synchronized` method."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Immediately check `if (current > n) return false;` after waking so idle threads exit cleanly once `N` is reached!"
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Call `notifyAll();` both when advancing `current` AND when finishing."
+      }
     ],
     "timeComplexity": "O(N * K)",
     "spaceComplexity": "O(N + K)",
@@ -1368,6 +1599,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single line with two integers K and N.",
+      "Process the data to satisfy the problem rules: Generalize the classic **Odd-Even two-thread printing** problem to **`K` coordinated worker threads** (`T0, T1, .",
+      "Print the exact result to standard output: Two lines as specified above."
+    ],
+    "learningObjectives": [
+      "Apply Condition-Predicate Barrier With `notifyAll()` to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

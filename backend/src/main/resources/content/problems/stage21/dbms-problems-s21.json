@@ -111,6 +111,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Chase Algorithm",
+        "content": "Focus on the core idea of Chase Algorithm. The Chase test handles arbitrary k-way decompositions (where the simple 2-relation R1∩R2->R1/R2 shortcut does not apply directly)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Initialize matrix T[i][j] = 'a' if attr j in Ri else ('b', i, j). Repeat applying each FD X->Y: group rows matching identically on X; if any row in the group has 'a' on attr y in Y, set all rows in that group to 'a', otherwise unify their 'b'. Keep an eye on edge cases such as: 3-way decomposition."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: LOSSLESS or LOSSY."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: attribute string (e.g. ABCD).",
+      "Process the data to satisfy the problem rules: Given relational schema attributes R, functional dependencies F (formatted 'AB->C'), and k decomposed sub-relations.",
+      "Print the exact result to standard output: LOSSLESS or LOSSY."
+    ],
+    "learningObjectives": [
+      "Apply Chase Algorithm to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -220,6 +249,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Dependency Preservation",
+        "content": "Focus on the core idea of Dependency Preservation. This classic polynomial-time test avoids computing the exponential full closure F+ and properly detects implied cross-relation dependencies such as C->A via B."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "For each FD X->Y, run result = X; repeat intersecting result with Ri, computing closure under F, intersecting back with Ri, and unioning into result until fixed point. Check Y <= result. Keep an eye on edge cases such as: Implied FD preserved across tables (ABC example). Aim for O(f * k * |R|^2) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and a set for O(1) membership and deduplication. Match the output format strictly: PRESERVED or NOT_PRESERVED."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: attrs. Line 2: f.",
+      "Process the data to satisfy the problem rules: Given schema R, functional dependencies F, and k decomposed tables R1..Rk, determine whether the decomposition.",
+      "Print the exact result to standard output: PRESERVED or NOT_PRESERVED."
+    ],
+    "learningObjectives": [
+      "Apply Dependency Preservation to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -331,6 +389,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Normal Form Classifier",
+        "content": "Focus on the core idea of Normal Form Classifier. Decomposing multi-attribute RHS X->YZ into atomic FDs X->Y, X->Z before checking 2NF/3NF/BCNF prevents false positives when one RHS attribute is prime and another is non-prime."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Enumerate subsets by size to collect all minimal candidate keys, compute prime attributes (union of keys), then check BCNF, 3NF, and 2NF strictly on non-trivial atomic FDs X->a. Keep an eye on edge cases such as: Empty FD set (all attrs form key -> BCNF). Aim for O(2^|R| * f) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: One of: BCNF, 3NF, 2NF, 1NF."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: attrs (distinct uppercase letters, length <= 10).",
+      "Process the data to satisfy the problem rules: Assuming relation R is already in 1NF, given its attribute letters and functional dependencies F, compute all minimal.",
+      "Print the exact result to standard output: One of: BCNF, 3NF, 2NF, 1NF."
+    ],
+    "learningObjectives": [
+      "Apply Normal Form Classifier to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -441,6 +528,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: View Equivalence",
+        "content": "Focus on the core idea of View Equivalence. Two schedules are view-equivalent iff they share identical initial reads, reads-from pairs, and final writes on every data item."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Extract the reads-from map (each read -> writer tx or 'INIT') and final-write map (each item -> last writer tx). Test all serial permutations of transactions for exact match. Keep an eye on edge cases such as: Blind write view-serializable schedule. Aim for O(T! * n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: VIEW_SERIALIZABLE or NOT_VIEW_SERIALIZABLE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated operations (e.g.",
+      "Process the data to satisfy the problem rules: Given a schedule of n operations formatted as 'R1(X)' or 'W2(X)' across up to 6 transactions, determine whether the.",
+      "Print the exact result to standard output: VIEW_SERIALIZABLE or NOT_VIEW_SERIALIZABLE."
+    ],
+    "learningObjectives": [
+      "Apply View Equivalence to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -554,6 +670,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Timestamp Ordering",
+        "content": "Focus on the core idea of Timestamp Ordering. Timestamp Ordering enforces conflict serializability equivalent to timestamp order without locks or deadlocks, at the cost of cascading/frequent aborts. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain dicts rts and wts defaulting to 0 and apply the exact BTO read/write rules. Keep an eye on edge cases such as: Equal timestamp R then W by same tx allowed."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: One line per operation: OK or ABORT_T<tid>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: 'R <tid> <item>' or 'W <tid> <item>'.",
+      "Process the data to satisfy the problem rules: Simulate the Basic Timestamp Ordering (BTO) protocol.",
+      "Print the exact result to standard output: One line per operation: OK or ABORT_T<tid>."
+    ],
+    "learningObjectives": [
+      "Apply Timestamp Ordering to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -669,6 +814,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Wait-Die & Wound-Wait",
+        "content": "Focus on the core idea of Wait-Die & Wound-Wait. Both schemes prevent cycles in the wait-for graph strictly because wait edges only ever point in one monotonic timestamp direction."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Remember the mnemonic: Wait-Die favors OLDER waiting ('older waits, younger dies'); Wound-Wait favors OLDER preempting ('older wounds, younger waits'). Keep an eye on edge cases such as: Older requesting from younger. Aim for O(q) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Per line: '<wait_die_action> <wound_wait_action>'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: ts_r ts_h (distinct positive timestamps).",
+      "Process the data to satisfy the problem rules: When requesting transaction Tr (timestamp ts_r) collides with holding transaction Th (timestamp ts_h), output the.",
+      "Print the exact result to standard output: Per line: '<wait_die_action> <wound_wait_action>'."
+    ],
+    "learningObjectives": [
+      "Apply Wait-Die & Wound-Wait to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -785,6 +959,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: B+ Tree Fanout",
+        "content": "Focus on the core idea of B+ Tree Fanout. Integer ceiling division (a + b - 1) // b avoids floating-point inaccuracy on 10^12-scale key counts."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "leaves = ceil(N / L); starting at nodes = leaves and levels = 1, repeatedly set nodes = ceil(nodes / p) and levels += 1 while nodes > 1. Keep an eye on edge cases such as: Single-block tree (N <= L). Aim for O(log_p(N)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: <leaf_blocks> <tree_levels>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line: N L p.",
+      "Process the data to satisfy the problem rules: Given N distinct keys stored in leaf blocks where each leaf holds at most L keys and each internal node has maximum.",
+      "Print the exact result to standard output: <leaf_blocks> <tree_levels>."
+    ],
+    "learningObjectives": [
+      "Apply B+ Tree Fanout to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -904,6 +1107,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Linear Probing Collisions",
+        "content": "This problem centers on Linear Probing Collisions (closely tied to Hashing). Linear probing exhibits primary clustering as contiguous occupied runs increase average probe counts."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Normalize negative keys modulo M cleanly via ((k % M) + M) % M; increment collisions on each occupied slot stepped past. Aim for O(n * M) worst time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Line 1: M space-separated bucket entries (key or E)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: M n. Line 2: n space-separated integer keys (n <= M).",
+      "Process the data to satisfy the problem rules: Insert n integer keys into a hash table of size M using h(k) = ((k % M) + M) % M and linear probing (+1 mod M).",
+      "Print the exact result to standard output: Line 1: M space-separated bucket entries (key or E)."
+    ],
+    "learningObjectives": [
+      "Apply Linear Probing Collisions to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1019,6 +1251,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Join Disk I/O Estimation",
+        "content": "Focus on the core idea of Join Disk I/O Estimation. In BNLJ, 1 buffer holds an inner block, 1 holds output, and M - 2 buffer frames hold outer blocks per scan pass."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Evaluate both orders using exact integer ceiling division (b + (M - 3)) // (M - 2) and pick minimum cost. Keep an eye on edge cases such as: Minimum M = 3 (1 outer buffer). Aim for O(1) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: <outer_rel> <min_io_cost>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line: bR bS M.",
+      "Process the data to satisfy the problem rules: Given outer relation R with bR disk blocks, inner relation S with bS disk blocks, and buffer pool size M >= 3 blocks.",
+      "Print the exact result to standard output: <outer_rel> <min_io_cost>."
+    ],
+    "learningObjectives": [
+      "Apply Join Disk I/O Estimation to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1129,6 +1390,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Write-Ahead Logging (WAL)",
+        "content": "Focus on the core idea of Write-Ahead Logging (WAL). Checkpoints bound recovery scan length by flushing dirty pages of transactions already committed before CKPT. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Scan backwards from crash or forward from last CKPT: seed active set with CKPT's active transactions, track START/COMMIT/ABORT/WRITE events since CKPT, and classify remaining active transactions into UNDO and post-CKPT committed into REDO. Keep an eye on edge cases such as: No checkpoint present."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: Line 1: UNDO: <ids or NONE>. Line 2: REDO: <ids or NONE>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: WAL records.",
+      "Process the data to satisfy the problem rules: Given n sequential WAL log records before a crash ('START T', 'COMMIT T', 'ABORT T', 'WRITE T item old new', 'CKPT.",
+      "Print the exact result to standard output: Line 1: UNDO: <ids or NONE>. Line 2: REDO: <ids or NONE>."
+    ],
+    "learningObjectives": [
+      "Apply Write-Ahead Logging (WAL) to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1238,6 +1528,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Recoverability Hierarchy",
+        "content": "Focus on the core idea of Recoverability Hierarchy. Every Strict schedule is Cascadeless, and every Cascadeless schedule is Recoverable — Strict 2PL guarantees all three simultaneously."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Track uncommitted_writers[item] as a set of tx IDs; any read by a different tx marks non-cascadeless, and any write by a different tx marks non-strict. Clear tx from sets on Commit or Abort. Keep an eye on edge cases such as: Self-read/write by same transaction allowed. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and a set for O(1) membership and deduplication. Match the output format strictly: One of: STRICT, CASCADELESS, NON_CASCADELESS."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated operations.",
+      "Process the data to satisfy the problem rules: Given a schedule of operations ('R1(X)', 'W2(X)', 'C1' for commit, 'A1' for abort), classify its recoverability.",
+      "Print the exact result to standard output: One of: STRICT, CASCADELESS, NON_CASCADELESS."
+    ],
+    "learningObjectives": [
+      "Apply Recoverability Hierarchy to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1352,6 +1671,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Division Operator (R ÷ S)",
+        "content": "Focus on the core idea of Division Operator (R ÷ S). Relational division answers universal-quantifier ('for all') queries such as students who completed every required core course. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Map each student to a set of courses taken and check required.issubset(courses_taken). Keep an eye on edge cases such as: Duplicate rows in R or S. Aim for O(n + m + u log u) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and a set for O(1) membership and deduplication. Match the output format strictly: Sorted space-separated qualifying student IDs, or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Next n lines: student course pairs in R.",
+      "Process the data to satisfy the problem rules: Compute the relational algebra division R(student, course) ÷ S(course): find every student enrolled in ALL courses.",
+      "Print the exact result to standard output: Sorted space-separated qualifying student IDs, or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Division Operator (R ÷ S) to solve a structured Database Management Systems problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

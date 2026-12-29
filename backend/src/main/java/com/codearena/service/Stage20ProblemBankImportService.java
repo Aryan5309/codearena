@@ -78,6 +78,12 @@ public class Stage20ProblemBankImportService {
 	private final AdminAuditService adminAuditService;
 	private final ObjectMapper objectMapper;
 	private final TransactionTemplate requiresNewTx;
+	private ProblemHintImportSupport hintImportSupport;
+
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	public void setHintImportSupport(ProblemHintImportSupport hintImportSupport) {
+		this.hintImportSupport = hintImportSupport;
+	}
 
 	public Stage20ProblemBankImportService(
 			DataSource dataSource,
@@ -245,6 +251,9 @@ public class Stage20ProblemBankImportService {
 			entity.setSample(tc.sample());
 			entity.setOrderIndex(tc.orderIndex());
 			testCaseRepository.save(entity);
+		}
+		if (hintImportSupport != null) {
+			hintImportSupport.seedMissingHints(saved, node.get("hints"));
 		}
 
 		return new SingleResult(

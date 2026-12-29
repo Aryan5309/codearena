@@ -43,6 +43,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Flexbox handles single-axis alignment effortlessly and gap prevents awkward margin hacks between wrapped links. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses display: flex and align-items: center Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on Flexbox (display: flex), justify-content / align-items. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses display: flex and align-items: center."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses display: flex and align-items: center; Uses jus...'. Flexbox handles single-axis alignment effortlessly and gap prevents awkward margin hacks between wrapped links."
     ]
   },
   {
@@ -89,6 +121,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Grid place-items: center is concise and reliable; width: min() prevents horizontal overflow on small phones. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Container uses min-height: 100vh Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on CSS Grid (display: grid). Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Container uses min-height: 100vh."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Container uses min-height: 100vh; Uses display: grid...'. Grid place-items: center is concise and reliable; width: min() prevents horizontal overflow on small phones."
     ]
   },
   {
@@ -134,6 +198,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "auto-fit paired with minmax() packs as many cards as fit cleanly while collapsing to a single column on mobile. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses display: grid Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on CSS Grid (display: grid), grid-template-columns, minmax() track sizing. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses display: grid."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses display: grid; Uses repeat(auto-fit, minmax(260...'. auto-fit paired with minmax() packs as many cards as fit cleanly while collapsing to a single column on mobile."
     ]
   },
   {
@@ -179,6 +275,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Sticky positioning requires an overflow scroll ancestor and a non-transparent background so scrolled rows do not bleed behind text. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses position: sticky; top: 0 Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on position: sticky. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses position: sticky; top: 0."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses position: sticky; top: 0; Applies opaque backgr...'. Sticky positioning requires an overflow scroll ancestor and a non-transparent background so scrolled rows do not bleed behind text."
     ]
   },
   {
@@ -225,6 +353,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "Named grid areas make complex two-dimensional page structures readable and easy to reorder responsively. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses grid-template-areas on desktop Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on CSS Grid (display: grid), grid-template-columns, @media responsive breakpoints. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses grid-template-areas on desktop."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses grid-template-areas on desktop; Uses @media (ma...'. Named grid areas make complex two-dimensional page structures readable and easy to reorder responsively."
     ]
   },
   {
@@ -270,6 +430,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "CSS custom properties cascade dynamically, enabling instant runtime theming without duplicating component selectors. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Defines tokens in :root Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on CSS custom properties (--var) under :root. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Defines tokens in :root."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Defines tokens in :root; Overrides tokens in [data-t...'. CSS custom properties cascade dynamically, enabling instant runtime theming without duplicating component selectors."
     ]
   },
   {
@@ -315,6 +507,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "clamp() eliminates abrupt breakpoint font jumps while ch units preserve comfortable reading line lengths. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses clamp(1.75rem, ..., 3.5rem) Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on fluid clamp() sizing. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses clamp(1.75rem, ..., 3.5rem)."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses clamp(1.75rem, ..., 3.5rem); Sets readable line...'. clamp() eliminates abrupt breakpoint font jumps while ch units preserve comfortable reading line lengths."
     ]
   },
   {
@@ -360,6 +584,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "margin-top: auto inside a column flex container absorbs remaining vertical space, aligning every footer button horizontally. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Grid/flex parent stretches items Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on CSS Grid (display: grid), grid-template-columns, Flexbox (display: flex), minmax() track sizing. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Grid/flex parent stretches items."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Grid/flex parent stretches items; Card uses display:...'. margin-top: auto inside a column flex container absorbs remaining vertical space, aligning every footer button horizontally."
     ]
   },
   {
@@ -405,6 +661,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": ":focus-visible preserves clean mouse interactions while keeping crisp keyboard navigation indicators for accessibility. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses :focus-visible with high-contrast outline Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on @media responsive breakpoints, smooth CSS transitions. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses :focus-visible with high-contrast outline."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses :focus-visible with high-contrast outline; Uses...'. :focus-visible preserves clean mouse interactions while keeping crisp keyboard navigation indicators for accessibility."
     ]
   },
   {
@@ -450,6 +738,38 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Structure and accessibility first",
+        "content": "aspect-ratio reserves exact geometry prior to image load while a gradient scrim maintains WCAG text contrast over arbitrary imagery. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Build in two passes: structure then presentation",
+        "content": "First outline all required elements and content cleanly. Verify key items like: Uses aspect-ratio: 16 / 9 and overflow: hidden Then layer layout, spacing, and responsive rules to match the checklist."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on aspect-ratio. Match the output format strictly: Visual layout & semantic DOM matching the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses aspect-ratio: 16 / 9 and overflow: hidden."
+    ],
+    "learningObjectives": [
+      "Translate a CSS specification into a clean, correct solution.",
+      "Build accessible, standards-compliant markup and responsive styling."
+    ],
+    "sampleExplanations": [
+      "Produces 'Uses aspect-ratio: 16 / 9 and overflow: hidden; Uses...'. aspect-ratio reserves exact geometry prior to image load while a gradient scrim maintains WCAG text contrast over arbitrary imagery."
     ]
   }
 ]

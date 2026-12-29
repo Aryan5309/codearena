@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BookOpen, Check, ChevronDown, Copy, ExternalLink, Tag } from 'lucide-react';
 import { extractSampleCases, parseConstraintsList } from '../../utils/workspaceUtils';
 import { isPracticalFrontendProblem, isSafeHttpUrl } from '../../utils/editorConfig';
+import ProgressiveHintsPanel from './ProgressiveHintsPanel';
 
 function getDifficultyBadgeClass(difficulty) {
   switch (difficulty) {
@@ -22,7 +23,11 @@ function formatDifficultyLabel(difficulty) {
   return difficulty.charAt(0) + difficulty.slice(1).toLowerCase();
 }
 
-export default function ProblemStatementPane({ problem }) {
+export default function ProblemStatementPane({
+  problem,
+  isAuthenticated = false,
+  hintsRefreshToken = 0,
+}) {
   const shouldReduceMotion = useReducedMotion();
   const [copiedId, setCopiedId] = useState(null);
   const [showTopics, setShowTopics] = useState(false);
@@ -32,6 +37,9 @@ export default function ProblemStatementPane({ problem }) {
   const constraints = parseConstraintsList(problem?.constraints);
   const sampleCases = extractSampleCases(problem);
   const sampleExplanations = Array.isArray(problem?.sampleExplanations) ? problem.sampleExplanations : [];
+  const taskSteps = Array.isArray(problem?.taskSteps) ? problem.taskSteps : [];
+  const edgeCases = Array.isArray(problem?.edgeCases) ? problem.edgeCases : [];
+  const learningObjectives = Array.isArray(problem?.learningObjectives) ? problem.learningObjectives : [];
   const prepCategories = (Array.isArray(problem?.prepCategories) ? problem.prepCategories : [])
     .filter((cat) => String(cat || '').toUpperCase() !== 'BEU');
   const interviewPatterns = Array.isArray(problem?.interviewPatterns) ? problem.interviewPatterns : [];
@@ -176,6 +184,20 @@ export default function ProblemStatementPane({ problem }) {
         </p>
       </section>
 
+      {/* What You Need to Do */}
+      {taskSteps.length > 0 && (
+        <section aria-labelledby="task-steps-heading" className="space-y-2 rounded-lg bg-[#FDFBF7] px-3.5 py-3">
+          <h2 id="task-steps-heading" className="text-[13px] font-semibold text-[#18181B]">
+            What You Need to Do
+          </h2>
+          <ol className="list-decimal space-y-1 pl-5 text-[13.5px] leading-relaxed text-[#3F3F46]">
+            {taskSteps.map((step, idx) => (
+              <li key={`${idx}-${step.slice(0, 24)}`}>{step}</li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* Clean LeetCode-style Examples */}
       {visibleSampleCases.length > 0 && (
         <section aria-label="Sample examples" className="space-y-4">
@@ -260,6 +282,43 @@ export default function ProblemStatementPane({ problem }) {
           </ul>
         </section>
       )}
+
+      {/* Important Edge Cases */}
+      {edgeCases.length > 0 && (
+        <section aria-labelledby="edge-cases-heading" className="space-y-1.5">
+          <h2 id="edge-cases-heading" className="text-[13px] font-semibold text-[#18181B]">
+            Important Edge Cases
+          </h2>
+          <ul className="list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-[#57534E]">
+            {edgeCases.map((item, idx) => (
+              <li key={`${idx}-${item.slice(0, 24)}`}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Learning Objectives */}
+      {learningObjectives.length > 0 && (
+        <section aria-labelledby="learning-objectives-heading" className="space-y-1.5">
+          <h2 id="learning-objectives-heading" className="text-[13px] font-semibold text-[#18181B]">
+            Learning Objectives
+          </h2>
+          <ul className="list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-[#57534E]">
+            {learningObjectives.map((obj, idx) => (
+              <li key={`${idx}-${obj.slice(0, 24)}`}>{obj}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Progressive Hints */}
+      <ProgressiveHintsPanel
+        problemSlug={problem?.slug}
+        originalXp={problem?.xpReward ?? 0}
+        totalHintsCount={problem?.totalHintsCount ?? 0}
+        isAuthenticated={isAuthenticated}
+        refreshToken={hintsRefreshToken}
+      />
 
       {/* Collapsible Input & Output Format (reduces clutter by default) */}
       {(problem.inputFormat || problem.outputFormat) && (

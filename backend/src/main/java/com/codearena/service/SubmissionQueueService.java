@@ -12,6 +12,7 @@ import com.codearena.entity.SubmissionJobStatus;
 import com.codearena.entity.SubmissionVerdict;
 import com.codearena.entity.TestCase;
 import com.codearena.entity.User;
+import com.codearena.entity.UserProblemSolve;
 import com.codearena.exception.DuplicateResourceException;
 import com.codearena.exception.ExecutionRateLimitedException;
 import com.codearena.exception.ExecutionUnavailableException;
@@ -19,6 +20,7 @@ import com.codearena.exception.ResourceNotFoundException;
 import com.codearena.repository.ProblemRepository;
 import com.codearena.repository.SubmissionJobRepository;
 import com.codearena.repository.TestCaseRepository;
+import com.codearena.repository.UserProblemSolveRepository;
 import com.codearena.repository.UserRepository;
 import com.codearena.service.SubmissionPersistenceService.PersistedSubmissionOutcome;
 import com.codearena.service.execution.CodeExecutionService;
@@ -69,6 +71,12 @@ public class SubmissionQueueService {
 	private final SubmissionQueueProperties properties;
 	private final TransactionTemplate writeTx;
 	private final TransactionTemplate readTx;
+	private UserProblemSolveRepository solveRepository;
+
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	public void setSolveRepository(UserProblemSolveRepository solveRepository) {
+		this.solveRepository = solveRepository;
+	}
 
 	public SubmissionQueueService(
 			SubmissionJobRepository jobRepository,
@@ -461,6 +469,25 @@ public class SubmissionQueueService {
 		Long queuePosition = job.getStatus() == SubmissionJobStatus.QUEUED && job.getId() != null
 				? jobRepository.countQueuePosition(job.getId())
 				: null;
+		Integer originalXp = null;
+		Integer hintsUsed = null;
+		java.math.BigDecimal xpMultiplier = null;
+		String rewardPolicyVersion = null;
+		if (job.getStatus() == SubmissionJobStatus.COMPLETED
+				&& Boolean.TRUE.equals(job.getNewlySolved())
+				&& solveRepository != null
+				&& job.getUser() != null
+				&& job.getProblem() != null) {
+			UserProblemSolve solve = solveRepository
+					.findByUserIdAndProblemId(job.getUser().getId(), job.getProblem().getId())
+					.orElse(null);
+			if (solve != null) {
+				originalXp = solve.getOriginalXp();
+				hintsUsed = solve.getHintsUsed();
+				xpMultiplier = solve.getXpMultiplier();
+				rewardPolicyVersion = solve.getRewardPolicyVersion();
+			}
+		}
 		return new SubmissionJobResponse(
 				job.getId(),
 				job.getSubmission() != null ? job.getSubmission().getId() : null,
@@ -484,7 +511,11 @@ public class SubmissionQueueService {
 				job.getNextAttemptAt(),
 				job.getCreatedAt(),
 				job.getStartedAt(),
-				job.getCompletedAt()
+				job.getCompletedAt(),
+				originalXp,
+				hintsUsed,
+				xpMultiplier,
+				rewardPolicyVersion
 		);
 	}
 

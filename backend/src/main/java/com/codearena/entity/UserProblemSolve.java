@@ -11,6 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Objects;
 
@@ -39,6 +40,18 @@ public class UserProblemSolve {
 
 	@Column(name = "xp_awarded", nullable = false)
 	private Integer xpAwarded;
+
+	@Column(name = "original_xp")
+	private Integer originalXp;
+
+	@Column(name = "hints_used")
+	private Integer hintsUsed;
+
+	@Column(name = "xp_multiplier", precision = 5, scale = 2)
+	private BigDecimal xpMultiplier;
+
+	@Column(name = "reward_policy_version", length = 30)
+	private String rewardPolicyVersion;
 
 	@Column(name = "solved_at", nullable = false, insertable = false, updatable = false)
 	private Instant solvedAt;
@@ -98,6 +111,38 @@ public class UserProblemSolve {
 
 	public void setXpAwarded(Integer xpAwarded) {
 		this.xpAwarded = xpAwarded;
+	}
+
+	public Integer getOriginalXp() {
+		return originalXp;
+	}
+
+	public void setOriginalXp(Integer originalXp) {
+		this.originalXp = originalXp;
+	}
+
+	public Integer getHintsUsed() {
+		return hintsUsed;
+	}
+
+	public void setHintsUsed(Integer hintsUsed) {
+		this.hintsUsed = hintsUsed;
+	}
+
+	public BigDecimal getXpMultiplier() {
+		return xpMultiplier;
+	}
+
+	public void setXpMultiplier(BigDecimal xpMultiplier) {
+		this.xpMultiplier = xpMultiplier;
+	}
+
+	public String getRewardPolicyVersion() {
+		return rewardPolicyVersion;
+	}
+
+	public void setRewardPolicyVersion(String rewardPolicyVersion) {
+		this.rewardPolicyVersion = rewardPolicyVersion;
 	}
 
 	public Instant getSolvedAt() {

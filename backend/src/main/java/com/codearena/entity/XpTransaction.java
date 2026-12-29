@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import java.math.BigDecimal;
 import java.time.Instant;
 
 /**
@@ -63,6 +64,18 @@ public class XpTransaction {
 	@Column(name = "xp_amount", nullable = false)
 	private Integer xpAmount;
 
+	@Column(name = "original_xp")
+	private Integer originalXp;
+
+	@Column(name = "hints_used")
+	private Integer hintsUsed;
+
+	@Column(name = "xp_multiplier", precision = 5, scale = 2)
+	private BigDecimal xpMultiplier;
+
+	@Column(name = "reward_policy_version", length = 30)
+	private String rewardPolicyVersion;
+
 	@Column(name = "reason", nullable = false, length = 255)
 	private String reason;
 
@@ -96,6 +109,14 @@ public class XpTransaction {
 	public void setRelatedTitle(String relatedTitle) { this.relatedTitle = relatedTitle; }
 	public Integer getXpAmount() { return xpAmount; }
 	public void setXpAmount(Integer xpAmount) { this.xpAmount = xpAmount; }
+	public Integer getOriginalXp() { return originalXp; }
+	public void setOriginalXp(Integer originalXp) { this.originalXp = originalXp; }
+	public Integer getHintsUsed() { return hintsUsed; }
+	public void setHintsUsed(Integer hintsUsed) { this.hintsUsed = hintsUsed; }
+	public BigDecimal getXpMultiplier() { return xpMultiplier; }
+	public void setXpMultiplier(BigDecimal xpMultiplier) { this.xpMultiplier = xpMultiplier; }
+	public String getRewardPolicyVersion() { return rewardPolicyVersion; }
+	public void setRewardPolicyVersion(String rewardPolicyVersion) { this.rewardPolicyVersion = rewardPolicyVersion; }
 	public String getReason() { return reason; }
 	public void setReason(String reason) { this.reason = reason; }
 	public String getOrigin() { return origin; }

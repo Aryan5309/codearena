@@ -217,6 +217,13 @@ function CelebrationDialogCard({ celebration, onAcknowledge, onStay }) {
               <p className="mt-0.5 font-mono text-lg font-bold tabular-nums text-[#92400E]">
                 {xpAwarded > 0 ? `+${xpAwarded} XP Earned` : 'Already Solved'}
               </p>
+              {xpAwarded > 0 && celebration.originalXp != null && celebration.hintsUsed != null && (
+                <p className="mt-0.5 font-mono text-[10px] text-[#B45309]">
+                  {celebration.hintsUsed === 0
+                    ? `100% of ${celebration.originalXp} XP (0 hints)`
+                    : `${Math.round((Number(celebration.xpMultiplier ?? 1)) * 100)}% of ${celebration.originalXp} XP (${celebration.hintsUsed} ${celebration.hintsUsed === 1 ? 'hint' : 'hints'})`}
+                </p>
+              )}
             </div>
           </div>
 

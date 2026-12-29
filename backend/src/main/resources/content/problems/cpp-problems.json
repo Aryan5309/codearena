@@ -59,6 +59,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Deduplicate and Sort Using STL Vector",
+        "content": "std::unique shifts distinct elements to the front and returns the new logical end iterator; erase removes the trailing leftovers. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n integers). std::unique shifts distinct elements to the front and returns the new logical end iterator; erase removes the trailing leftovers. Keep an eye on edge cases such as: All duplicates."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider sort() before binary search, merging, or greedy selection. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Line 1: unique count. Line 2: sorted unique values."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Read n integers into a std::vector, sort them in ascending order, remove duplicates using std::unique + erase, and.",
+      "Print the exact result to standard output: Line 1: unique count. Line 2: sorted unique values."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '5 | 1 2 4 7 9'. std::unique shifts distinct elements to the front and returns the new logical end iterator; erase removes the trailing leftovers.",
+      "Applying the problem rules to Sample 2 yields '1 | 5'."
     ]
   },
   {
@@ -120,6 +153,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Word Frequency Lexicographical Report",
+        "content": "std::map keeps keys strictly sorted in O(log k) per insertion using a balanced red-black tree. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n space-separated words). std::map keeps keys strictly sorted in O(log k) per insertion using a balanced red-black tree. Keep an eye on edge cases such as: Single word repeated."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider ordered map when keys must stay sorted. Match the output format strictly: Each line: word count."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated words.",
+      "Process the data to satisfy the problem rules: Count occurrences of each word using std::map<string, int> and print each word and its frequency sorted.",
+      "Print the exact result to standard output: Each line: word count."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'cpp 2 | java 2 | python 1'. std::map keeps keys strictly sorted in O(log k) per insertion using a balanced red-black tree.",
+      "Applying the problem rules to Sample 2 yields 'a 1 | m 1 | z 1'."
     ]
   },
   {
@@ -181,6 +247,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Sorted Set Intersection Using STL Set",
+        "content": "Store the first array in std::set and insert matches from the second into a result std::set for guaranteed sorted uniqueness. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n m. Line 2: n ints). Store the first array in std::set and insert matches from the second into a result std::set for guaranteed sorted uniqueness. Keep an eye on edge cases such as: Disjoint arrays."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "Keep input parsing and output formatting in C++ strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Sorted common unique ints or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Line 2: n ints.",
+      "Process the data to satisfy the problem rules: Given two arrays of integers, print their sorted distinct intersection elements, or NONE if disjoint.",
+      "Print the exact result to standard output: Sorted common unique ints or NONE."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '2 3'. Store the first array in std::set and insert matches from the second into a result std::set for guaranteed sorted uniqueness.",
+      "Applying the problem rules to Sample 2 yields 'NONE'."
     ]
   },
   {
@@ -243,6 +342,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Remove Multiples Using STL Iterators",
+        "content": "Assigning it = v.erase(it) avoids invalidated iterator undefined behavior in C++."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n k. Line 2: n integers). Assigning it = v.erase(it) avoids invalidated iterator undefined behavior in C++. Keep an eye on edge cases such as: All elements removed."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Remaining elements or EMPTY."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers and a divisor k, safely erase all elements divisible by k while iterating via vector iterator and.",
+      "Print the exact result to standard output: Remaining elements or EMPTY."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1 3 5'. Assigning it = v.erase(it) avoids invalidated iterator undefined behavior in C++.",
+      "Applying the problem rules to Sample 2 yields 'EMPTY'."
     ]
   },
   {
@@ -304,6 +436,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Bank Account Class with Encapsulation",
+        "content": "Private balance member enforces invariants so external callers cannot produce negative balances."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: initial q. Next q lines: command amount). Private balance member enforces invariants so external callers cannot produce negative balances. Keep an eye on edge cases such as: Exact withdrawal to 0."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: INSUFFICIENT per failed WDR, and final balance on the last line."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: initial q. Next q lines: command amount.",
+      "Process the data to satisfy the problem rules: Design a BankAccount class initialized with an opening balance.",
+      "Print the exact result to standard output: INSUFFICIENT per failed WDR, and final balance on the last line."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'INSUFFICIENT | 30'. Private balance member enforces invariants so external callers cannot produce negative balances.",
+      "Applying the problem rules to Sample 2 yields 'INSUFFICIENT | 0'."
     ]
   },
   {
@@ -366,6 +531,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Constructor & Destructor Execution Order",
+        "content": "In C++, base class constructors execute before derived constructors, and destructors execute in exact reverse (LIFO) order. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single integer d). In C++, base class constructors execute before derived constructors, and destructors execute in exact reverse (LIFO) order. Keep an eye on edge cases such as: Depth 1."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "Keep input parsing and output formatting in C++ strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: 2*d lines: 'Ctor i' ascending, then 'Dtor i' descending."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single integer d.",
+      "Process the data to satisfy the problem rules: Given inheritance depth d (1..5), simulate creating and destroying a derived object chain Class0 -> Class1 -> .",
+      "Print the exact result to standard output: 2*d lines: 'Ctor i' ascending, then 'Dtor i' descending."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'Ctor 0 | Ctor 1 | Ctor 2 | Dtor 2 | Dtor 1 | Dtor 0'. In C++, base class constructors execute before derived constructors, and destructors execute in exact reverse (LIFO) order.",
+      "Applying the problem rules to Sample 2 yields 'Ctor 0 | Dtor 0'."
     ]
   },
   {
@@ -427,6 +625,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Runtime Polymorphism with Virtual Functions",
+        "content": "Dynamic dispatch resolves overridden virtual methods via the object's vtable at runtime, with a virtual destructor guaranteeing safe cleanup."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: CIRCLE r | RECT w h | TRI b h). Dynamic dispatch resolves overridden virtual methods via the object's vtable at runtime, with a virtual destructor guaranteeing safe. Keep an eye on edge cases such as: Mixed shapes."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider pointer dereferencing carefully without modifying unintended addresses, and formatting floating-point results to exactly 2 decimal places. Match the output format strictly: Total area rounded to 2 decimals."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: CIRCLE r | RECT w h | TRI b h.",
+      "Process the data to satisfy the problem rules: Use a base Shape pointer with virtual area() to sum areas of CIRCLE (pi=3.14159), RECT, and TRI commands, formatted to.",
+      "Print the exact result to standard output: Total area rounded to 2 decimals."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '39.57'. Dynamic dispatch resolves overridden virtual methods via the object's vtable at runtime, with a virtual destructor guaranteeing safe.",
+      "Applying the problem rules to Sample 2 yields '0.00'."
     ]
   },
   {
@@ -489,6 +720,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Complex Number Operator Overloading",
+        "content": "Member or friend operator overloads enable natural mathematical syntax while preserving value semantics."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Four integers: a b c d). Member or friend operator overloads enable natural mathematical syntax while preserving value semantics. Keep an eye on edge cases such as: Negative imaginary part."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Line 1: sum. Line 2: product."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Four integers: a b c d.",
+      "Process the data to satisfy the problem rules: Overload binary + and * operators for a Complex class (a + bi) and output both sum and product in the format 'a+bi' or.",
+      "Print the exact result to standard output: Line 1: sum. Line 2: product."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '4+6i | -5+14i'. Member or friend operator overloads enable natural mathematical syntax while preserving value semantics.",
+      "Applying the problem rules to Sample 2 yields '1-3i | 8+9i'."
     ]
   },
   {
@@ -551,6 +815,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Generic Function Template Maximum",
+        "content": "Templates perform compile-time polymorphism without runtime vtable overhead."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: q. Next q lines: type a b c). Templates perform compile-time polymorphism without runtime vtable overhead. Keep an eye on edge cases such as: Lexicographical strings."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Maximum value per query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: type a b c.",
+      "Process the data to satisfy the problem rules: Write a C++ function template maxOfThree<T>(a, b, c) and invoke it for INT, DOUBLE (2 decimals), or STRING queries.",
+      "Print the exact result to standard output: Maximum value per query."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '9 | 2.75 | zeta'. Templates perform compile-time polymorphism without runtime vtable overhead.",
+      "Applying the problem rules to Sample 2 yields '-2'."
     ]
   },
   {
@@ -611,6 +908,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Multi-Key Sorting with Lambda Comparator",
+        "content": "A strict weak ordering comparator ensures deterministic multi-key sorting. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: name dept salary). A strict weak ordering comparator ensures deterministic multi-key sorting. Keep an eye on edge cases such as: Tied salaries different depts."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider sort() before binary search, merging, or greedy selection. Match the output format strictly: Sorted records, one per line."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: name dept salary.",
+      "Process the data to satisfy the problem rules: Sort n employee records (name, dept, salary) by salary descending, dept ascending, then name ascending using std::sort.",
+      "Print the exact result to standard output: Sorted records, one per line."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'Leo Ops 110 | Maya Art 90 | Amit Eng 90 | Zara Eng 90'. A strict weak ordering comparator ensures deterministic multi-key sorting.",
+      "Applying the problem rules to Sample 2 yields 'Solo Core 50'."
     ]
   },
   {
@@ -673,6 +1003,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Virtual Base Class Diamond Resolution",
+        "content": "Without virtual inheritance, Derived contains two ambiguous Base subobjects."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Three integers: id l r). With virtual public Base, the most-derived class constructs the single Base instance. Keep an eye on edge cases such as: Negative values."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "Keep input parsing and output formatting in C++ strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Single line: 'shared_id total'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Three integers: id l r.",
+      "Process the data to satisfy the problem rules: Resolve the C++ diamond inheritance problem (Base -> Left, Right -> Derived using virtual public inheritance) so.",
+      "Print the exact result to standard output: Single line: 'shared_id total'."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '10 60'. Without virtual inheritance, Derived contains two ambiguous Base subobjects.",
+      "Applying the problem rules to Sample 2 yields '0 0'."
     ]
   },
   {
@@ -734,6 +1097,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in K Closest Points Using Priority Queue",
+        "content": "Use a max-heap of size k (or priority_queue) comparing squared Euclidean distance (x*x + y*y) to avoid floating-point inaccuracy. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n k. Next n lines: x y). Use a max-heap of size k (or priority_queue) comparing squared Euclidean distance (x*x + y*y) to avoid floating-point inaccuracy. Keep an eye on edge cases such as: Distance ties."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, priority_queue for greedy/heap extraction, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: k lines of 'x y'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Next n lines: x y.",
+      "Process the data to satisfy the problem rules: Given n 2D integer points and k, print the k points closest to origin (0,0) sorted by squared distance ascending, then.",
+      "Print the exact result to standard output: k lines of 'x y'."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '-1 0 | 0 1'. Use a max-heap of size k (or priority_queue) comparing squared Euclidean distance (x*x + y*y) to avoid floating-point inaccuracy.",
+      "Applying the problem rules to Sample 2 yields '0 0 | -1 -1 | 1 1'."
     ]
   },
   {
@@ -796,6 +1192,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in LRU Cache Using List and Unordered Map",
+        "content": "std::list::splice moves an accessed node to the front in O(1) without invalidating iterators stored in unordered_map. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: cap q. Next q lines: PUT k v or GET k). std::list::splice moves an accessed node to the front in O(1) without invalidating iterators stored in unordered_map. Keep an eye on edge cases such as: Update existing key refreshes recency."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider unordered_map for fast frequency or index lookup. Match the output format strictly: Output for every GET."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: cap q. Next q lines: PUT k v or GET k.",
+      "Process the data to satisfy the problem rules: Implement an LRU Cache using std::list + std::unordered_map supporting PUT k v and GET k (print -1 on miss).",
+      "Print the exact result to standard output: Output for every GET."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '10 | -1 | 30 | 10'. std::list::splice moves an accessed node to the front in O(1) without invalidating iterators stored in unordered_map.",
+      "Applying the problem rules to Sample 2 yields '-1 | 6'."
     ]
   },
   {
@@ -858,6 +1287,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Next Greater Element via Monotonic Stack",
+        "content": "Pop indices from a decreasing monotonic stack whenever the current element is strictly greater than the stack top."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n integers). Pop indices from a decreasing monotonic stack whenever the current element is strictly greater than the stack top. Keep an eye on edge cases such as: Strictly decreasing array."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider a stack (LIFO) for matching or monotonic checks. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: n space-separated answers."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: For every element in an array of n integers, find the first strictly greater element to its right, or -1 if none.",
+      "Print the exact result to standard output: n space-separated answers."
+    ],
+    "learningObjectives": [
+      "Translate a C++ Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '5 25 25 -1'. Pop indices from a decreasing monotonic stack whenever the current element is strictly greater than the stack top.",
+      "Applying the problem rules to Sample 2 yields '-1 -1 -1 -1'."
     ]
   }
 ]

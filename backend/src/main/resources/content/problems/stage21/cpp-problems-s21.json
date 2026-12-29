@@ -113,6 +113,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Pass-by-Reference",
+        "content": "Focus on the core idea of Pass-by-Reference. C++ references act as non-null aliases for caller variables, avoiding pointer syntax while allowing in-place mutation."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Reduce k modulo 3 first to handle huge k in O(1), then apply reference-parameter swaps. Keep an eye on edge cases such as: k = 0. Aim for O(1) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Final values of a, b, c separated by single spaces."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single line containing four integers: a b c k.",
+      "Process the data to satisfy the problem rules: Write a C++ function using non-const reference parameters rotate(a, b, c) that rotates three integers left k times (one.",
+      "Print the exact result to standard output: Final values of a, b, c separated by single spaces."
+    ],
+    "learningObjectives": [
+      "Apply Pass-by-Reference to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -230,6 +259,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: istringstream CSV Parsing",
+        "content": "This problem centers on istringstream CSV Parsing (closely tied to Strings). Cross-multiplying rational sums avoids rounding glitches when comparing averages like 1/2 vs 2/4 or 99/3 vs 66/2. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use stringstream + getline(ss, token, ',') to parse fields cleanly; compare averages via exact cross-multiplication (sumA * cntB vs sumB * cntA) to eliminate floating-point tie issues. Keep an eye on edge cases such as: Variable score counts per line. Aim for O(n * m + n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, sort() before binary search, merging, or greedy selection, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: n lines formatted as '<name> <avg_2dp>'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer n. Next n lines: name followed by comma-separated integer scores.",
+      "Process the data to satisfy the problem rules: Read n CSV lines formatted as 'name,score1,score2,...'.",
+      "Print the exact result to standard output: n lines formatted as '<name> <avg_2dp>'."
+    ],
+    "learningObjectives": [
+      "Apply istringstream CSV Parsing to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -351,6 +409,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: vector<pair> & Custom Comparator",
+        "content": "This problem centers on vector<pair> & Custom Comparator (closely tied to Arrays). Avoiding sqrt() keeps comparisons exact and faster. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use unsigned long long / long double or 64-bit safe distance comparison: note |x| <= 10^9 so x*x + y*y <= 2*10^18, which fits strictly inside signed 64-bit long long (max ~9.22e18)! Keep an eye on edge cases such as: Exact distance ties across quadrants. Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, sort() before binary search, merging, or greedy selection, and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: x y.",
+      "Process the data to satisfy the problem rules: Given n integer 2D coordinates (x, y), sort them by ascending squared Euclidean distance x^2 + y^2 from the origin.",
+      "Print the exact result to standard output: n lines of sorted coordinates '<x> <y>'."
+    ],
+    "learningObjectives": [
+      "Apply vector<pair> & Custom Comparator to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -479,6 +566,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: unordered_map Frequency Count",
+        "content": "This problem centers on unordered_map Frequency Count (closely tied to Hashing, Strings). Two linear passes guarantee exact O(n) worst-case lookup while respecting original string order. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Count frequencies in pass 1 using unordered_map<char, int> (or 256-slot array), then scan s left-to-right in pass 2 to return the first index with count == 1. Keep an eye on edge cases such as: All characters repeat. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider unordered_map for fast frequency or index lookup. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Either '<index> <char>' or -1."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single line string s (non-whitespace printable ASCII).",
+      "Process the data to satisfy the problem rules: Given a string s, find the 0-based index of the first character that occurs strictly once in s, and print '<index>.",
+      "Print the exact result to standard output: Either '<index> <char>' or -1."
+    ],
+    "learningObjectives": [
+      "Apply unordered_map Frequency Count to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -606,6 +722,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Nested Delimiter Validation",
+        "content": "This problem centers on Nested Delimiter Validation (closely tied to Stacks & Queues, Strings). Skipping non-delimiter text generalizes the classic bracket validator to realistic markup/code tokens. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Push opening delimiters onto std::stack<char>; on closing delimiter verify non-empty stack and exact matching opener. Keep an eye on edge cases such as: No brackets at all (VALID). Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider a stack (LIFO) for matching or monotonic checks. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: VALID or INVALID."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line string s.",
+      "Process the data to satisfy the problem rules: Given a string containing (), {}, [], <>, and ordinary alphanumeric characters, verify whether all bracket delimiters.",
+      "Print the exact result to standard output: VALID or INVALID."
+    ],
+    "learningObjectives": [
+      "Apply Nested Delimiter Validation to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -725,6 +870,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Double-Ended Queue",
+        "content": "This problem centers on Double-Ended Queue (closely tied to Stacks & Queues, Two Pointers). std::deque provides amortized O(1) push/pop at both ends plus random-access indexing, unlike std::list."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use std::deque<long long> with random-access iterators for O(n) two-pointer symmetry checks. Keep an eye on edge cases such as: Empty deque pops. Aim for O(1) push/pop, O(n) IS_PAL time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider collections.deque for O(1) push/pop at both ends, and 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: One line per IS_PAL command, plus final deque contents on the last line."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Simulate a std::deque<long long> processing q commands: PUSH_F x, PUSH_B x, POP_F, POP_B (safe no-op if empty), IS_PAL.",
+      "Print the exact result to standard output: One line per IS_PAL command, plus final deque contents on the last line."
+    ],
+    "learningObjectives": [
+      "Apply Double-Ended Queue to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -835,6 +1009,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Static Members & Destructors",
+        "content": "Focus on the core idea of Static Members & Destructors. Binding object lifetime to unique_ptr inside an associative container ensures constructors run on CREATE and destructors run automatically on DESTROY and program exit."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use std::unordered_map<int, std::unique_ptr<Tracked>> so actual C++ constructors and destructors maintain the static counters automatically. Keep an eye on edge cases such as: Destroy nonexistent ID. Aim for O(1) average per op time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and unordered_map for fast frequency or index lookup. Match the output format strictly: One line per STATUS command."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: CREATE id, DESTROY id, or STATUS.",
+      "Process the data to satisfy the problem rules: Track a class with static counters totalCreated, activeCount, and peakActive.",
+      "Print the exact result to standard output: One line per STATUS command."
+    ],
+    "learningObjectives": [
+      "Apply Static Members & Destructors to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -947,6 +1150,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Copy Constructor (Rule of Three)",
+        "content": "This problem centers on Copy Constructor (Rule of Three) (closely tied to Arrays). Default compiler-generated copy performs a shallow pointer copy, causing aliased mutations and double-free undefined behavior when both destructors run."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Allocate an independent new long long[sz] in both copy constructor and copy-assignment operator, copying elements explicitly. Keep an eye on edge cases such as: Zero mutations. Aim for O(n + m) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Line 1: final A. Line 2: final B."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Line 2: n integers for A.",
+      "Process the data to satisfy the problem rules: Implement a Buffer class managing a heap-allocated int array with a proper deep copy constructor, copy assignment.",
+      "Print the exact result to standard output: Line 1: final A. Line 2: final B."
+    ],
+    "learningObjectives": [
+      "Apply Copy Constructor (Rule of Three) to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1056,6 +1288,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Operator Overloading",
+        "content": "Focus on the core idea of Operator Overloading. Const-qualified binary operators allow comparing and adding temporary or const Matrix objects cleanly without accidental copies or mutation."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Store values in vector<vector<long long>> inside class Matrix; implement const-correct operator+ and operator== member functions. Keep an eye on edge cases such as: Additive inverses producing zero matrix. Aim for O(r * c) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Line 1: EQUAL or NOT_EQUAL. Next r lines: c space-separated integers of A + B."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: r c. Next r lines: A.",
+      "Process the data to satisfy the problem rules: Define a Matrix class overloading operator+ and operator==.",
+      "Print the exact result to standard output: Line 1: EQUAL or NOT_EQUAL. Next r lines: c space-separated integers of A + B."
+    ],
+    "learningObjectives": [
+      "Apply Operator Overloading to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1165,6 +1426,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: friend Functions",
+        "content": "Focus on the core idea of friend Functions. Friend functions in C++ can access private members across two separate class objects while staying decoupled from either object's member interface."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use std::hypot(dx, dy) for numerically stable Euclidean distance and llabs(dx) + llabs(dy) for exact Manhattan distance. Keep an eye on edge cases such as: Zero distance. Aim for O(t) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Per line: '<euclidean_4dp> <manhattan_int>'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: t test pairs. Next t lines: x1 y1 x2 y2.",
+      "Process the data to satisfy the problem rules: Declare private coordinates in a Point2D class and grant access to a non-member friend function computeDistances(const.",
+      "Print the exact result to standard output: Per line: '<euclidean_4dp> <manhattan_int>'."
+    ],
+    "learningObjectives": [
+      "Apply friend Functions to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1276,6 +1566,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Multilevel Class Chain",
+        "content": "Focus on the core idea of Multilevel Class Chain. In C++ multilevel inheritance, constructors execute top-down (Person -> Employee -> Manager) and destructors execute bottom-up. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Chain base constructor calls via member initializer lists and accumulate grand total in 64-bit long long. Keep an eye on edge cases such as: Zero bonus. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: n lines '<name> <total>', then final line '<grand_total>'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: name basePay bonusPercent.",
+      "Process the data to satisfy the problem rules: Model a 3-level inheritance chain: Person(name) -> Employee(basePay) -> Manager(bonusPercent).",
+      "Print the exact result to standard output: n lines '<name> <total>', then final line '<grand_total>'."
+    ],
+    "learningObjectives": [
+      "Apply Multilevel Class Chain to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1386,6 +1705,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Pure Virtual Functions",
+        "content": "Focus on the core idea of Pure Virtual Functions. Always declare a virtual destructor in polymorphic base classes so deleting derived objects via base pointers avoids undefined behavior and memory leaks. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use std::stable_sort on vector<unique_ptr<Shape>> with virtual dispatch through base pointers and a virtual destructor. Keep an eye on edge cases such as: Exact area ties preserve input order. Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: n lines '<type> <area_2dp>', then total area '<sum_2dp>'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: 'C r', 'R w h', or 'T b h'.",
+      "Process the data to satisfy the problem rules: Create an abstract Shape class with a pure virtual double area() const = 0 and virtual destructor.",
+      "Print the exact result to standard output: n lines '<type> <area_2dp>', then total area '<sum_2dp>'."
+    ],
+    "learningObjectives": [
+      "Apply Pure Virtual Functions to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1497,6 +1845,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Class Template & Underflow",
+        "content": "This problem centers on Class Template & Underflow (closely tied to Stacks & Queues). C++ class templates generate type-safe machine code at compile time with zero runtime boxing overhead."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Parameterize both MyStack<T> and a helper runOps<T>(int q) template function to eliminate duplicate logic across types. Keep an eye on edge cases such as: Empty POP vs empty TOP messages. Aim for O(1) amortized per op time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: One line per POP, TOP, or SIZE command."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: type (INT or STR) and q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Implement a generic class template MyStack<T> backed by std::vector<T>.",
+      "Print the exact result to standard output: One line per POP, TOP, or SIZE command."
+    ],
+    "learningObjectives": [
+      "Apply Class Template & Underflow to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1608,6 +1985,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: std::exception Subclasses",
+        "content": "Focus on the core idea of std::exception Subclasses. Strong exception safety guarantees that failed operations leave object invariants (non-negative balance) completely intact. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Catch custom exceptions by const reference (most specific first) so object slicing never occurs and balance remains strictly unchanged on failure. Keep an eye on edge cases such as: Zero amount. Aim for O(q) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider structured try-catch handling for invalid or exceptional cases, and 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: One line per command: OK <balance>, INVALID_AMOUNT, or INSUFFICIENT_FUNDS."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: initial balance B and integer q.",
+      "Process the data to satisfy the problem rules: Simulate a bank account starting with balance B.",
+      "Print the exact result to standard output: One line per command: OK <balance>, INVALID_AMOUNT, or INSUFFICIENT_FUNDS."
+    ],
+    "learningObjectives": [
+      "Apply std::exception Subclasses to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1728,6 +2134,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Binary Search Bounds",
+        "content": "This problem centers on Binary Search Bounds (closely tied to Binary Search). lower_bound returns the first iterator >= L and upper_bound returns the first iterator > R, so their distance counts all duplicates cleanly in the closed interval [L, R]. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Sort once, then answer upper_bound(R) - lower_bound(L). Keep an eye on edge cases such as: All duplicates. Aim for O((n + q) log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and sort() before binary search, merging, or greedy selection. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: One integer count per query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n q. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given an unsorted array of n integers and q queries [L, R], sort the array once and answer each query with the count of.",
+      "Print the exact result to standard output: One integer count per query."
+    ],
+    "learningObjectives": [
+      "Apply Binary Search Bounds to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1849,6 +2284,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: unordered_set Sequence Start",
+        "content": "This problem centers on unordered_set Sequence Start (closely tied to Hashing, Arrays). Checking !st.count(x - 1) ensures inner while-loops only fire at true sequence starts, guaranteeing amortized linear work. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Insert all numbers into unordered_set<long long>. Only expand a run starting at x when (x - 1) is NOT present in the set so every element is visited at most twice. Keep an eye on edge cases such as: Singleton. Aim for O(n) average time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Integer length of the longest consecutive sequence."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Given an unsorted array of n integers (duplicates allowed), find the length of the longest sequence of consecutive.",
+      "Print the exact result to standard output: Integer length of the longest consecutive sequence."
+    ],
+    "learningObjectives": [
+      "Apply unordered_set Sequence Start to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1966,6 +2430,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Sliding Window multiset",
+        "content": "This problem centers on Sliding Window multiset (closely tied to Sliding Window, Trees & BST). One of the most common C++ STL interview bugs is erasing by value on a multiset."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain a multiset of size k; when sliding remove a single occurrence via ms.erase(ms.find(outgoing)), NEVER ms.erase(value) which deletes all duplicates! Keep an eye on edge cases such as: Duplicate values exiting window. Aim for O(n log k) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given an integer array of size n and window size k, output for every contiguous window of length k the range difference.",
+      "Print the exact result to standard output: n - k + 1 space-separated integers representing max - min for each window."
+    ],
+    "learningObjectives": [
+      "Apply Sliding Window multiset to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2082,6 +2575,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Deterministic Destruction",
+        "content": "This problem centers on Deterministic Destruction (closely tied to Stacks & Queues). Deterministic stack unwinding (RAII) is why C++ does not leak file handles or mutexes when exceptions propagate. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain a vector of vectors representing active scope frames; always keep a base global frame at index 0; pop each frame backward on EXIT or THROW. Keep an eye on edge cases such as: EXIT on empty/top frame. Aim for O(total acquisitions) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "Keep input parsing and output formatting in C++ strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Chronological ACQ/REL log lines; if no events emitted print NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: ENTER, ACQUIRE name, EXIT, or THROW.",
+      "Process the data to satisfy the problem rules: Simulate C++ RAII lexical scope lifetime.",
+      "Print the exact result to standard output: Chronological ACQ/REL log lines; if no events emitted print NONE."
+    ],
+    "learningObjectives": [
+      "Apply Deterministic Destruction to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2197,6 +2719,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Bitset DP Optimization",
+        "content": "This problem centers on Bitset DP Optimization (closely tied to Dynamic Programming, Bit Manipulation). Bitset shift-OR executes 64 boolean DP transitions in a single CPU instruction, speeding up classic subset-sum DP by roughly 64x."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Initialize bitset<100001> dp; dp[0] = 1, and for each value x update dp |= (dp << x). Keep an eye on edge cases such as: Target S = 0 (always YES). Aim for O(n * Smax / 64 + q) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider a set for O(1) membership and deduplication, and printing exact casing for YES/NO answers as specified. Match the output format strictly: YES or NO per query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n q. Line 2: n non-negative integers.",
+      "Process the data to satisfy the problem rules: Given n non-negative integers and q target queries S, answer YES if some subset of the n integers sums exactly to S.",
+      "Print the exact result to standard output: YES or NO per query."
+    ],
+    "learningObjectives": [
+      "Apply Bitset DP Optimization to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2322,6 +2873,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Custom Hasher for pair<int,int>",
+        "content": "This problem centers on Custom Hasher for pair<int,int> (closely tied to Hashing). C++'s standard library intentionally omits std::hash<std::pair<T, U>>. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Implement a PairHash struct combining coordinates with splitmix64 bit mixing to avoid hash collisions in unordered_set<pair<long long, long long>, PairHash>. Keep an eye on edge cases such as: Closing loop returning to origin. Aim for O(n) average time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "In C++, consider 64-bit integers (long long / long) to prevent 32-bit overflow. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: <distinct_visited> <max_manhattan>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line string of moves (U, D, L, R).",
+      "Process the data to satisfy the problem rules: Starting at (0, 0), follow a movement string consisting of 'U', 'D', 'L', 'R'.",
+      "Print the exact result to standard output: <distinct_visited> <max_manhattan>."
+    ],
+    "learningObjectives": [
+      "Apply Custom Hasher for pair<int,int> to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2442,6 +3022,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Path Compression & Union by Size",
+        "content": "This problem centers on Path Compression & Union by Size (closely tied to Graphs). Combining path compression with union by size bounds every operation to amortized inverse Ackermann time O(alpha(n)), effectively constant for all realistic inputs."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Store parent[] and sz[] vectors; flatten chains recursively/iteratively in find(), always attach smaller tree under larger root, and decrement components count only when merging distinct roots. Keep an eye on edge cases such as: Self-union UNION u u. Aim for O(q * alpha(n)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C++ implementation direction",
+        "content": "Keep input parsing and output formatting in C++ strict—avoid printing interactive prompts or extra blank lines. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: One line per SAME, SIZE, or COUNT command."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Maintain n nodes (1..n) using a Disjoint Set Union (Union-Find) data structure with path compression and union by size.",
+      "Print the exact result to standard output: One line per SAME, SIZE, or COUNT command."
+    ],
+    "learningObjectives": [
+      "Apply Path Compression & Union by Size to solve a structured C++ Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

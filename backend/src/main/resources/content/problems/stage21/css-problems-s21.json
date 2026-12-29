@@ -79,6 +79,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: box-sizing & Custom Properties",
+        "content": "This problem centers on box-sizing & Custom Properties (closely tied to Frontend & Accessibility). Inheriting border-box makes width calculations include padding and borders predictably, eliminating classic overflow bugs in grid and form layouts."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant CSS satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Sets box-sizing: border-box on html and inherits across *, *::before, *::after. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on CSS custom properties (--var) under :root, box-sizing: border-box. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Sets box-sizing: border-box on html and inherits across *, *::before, *::after."
+    ],
+    "learningObjectives": [
+      "Apply box-sizing & Custom Properties to solve a structured CSS problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   },
   {
@@ -161,6 +190,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: CSS Grid Two-Column Shell",
+        "content": "This problem centers on CSS Grid Two-Column Shell (closely tied to Frontend & Accessibility). Using minmax(0, 1fr) instead of plain 1fr lets wide <pre> or table elements scroll internally instead of forcing horizontal page overflow."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant CSS satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Default layout uses a single-column grid for mobile screens. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on CSS Grid (display: grid), grid-template-columns, @media responsive breakpoints, position: sticky. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Default layout uses a single-column grid for mobile screens."
+    ],
+    "learningObjectives": [
+      "Apply CSS Grid Two-Column Shell to solve a structured CSS problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   },
   {
@@ -242,6 +300,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: @container Queries",
+        "content": "This problem centers on @container Queries (closely tied to Frontend & Accessibility). Container queries let the exact same component render compactly in a sidebar and horizontally in a wide main feed without extra modifier classes."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant CSS satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Declares container-type: inline-size (and optional container-name) on the wrapper. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on Flexbox (display: flex), justify-content / align-items. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Declares container-type: inline-size (and optional container-name) on the wrapper."
+    ],
+    "learningObjectives": [
+      "Apply @container Queries to solve a structured CSS problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   },
   {
@@ -324,6 +411,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Print Optimization",
+        "content": "This problem centers on Print Optimization (closely tied to Frontend & Accessibility). Good print styles remove navigation clutter, prevent orphaned section cards, and reveal link destinations on paper copies. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant CSS satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Hides interactive chrome (.navbar, .footer-links, button) inside @media print. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on @media responsive breakpoints. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Hides interactive chrome (.navbar, .footer-links, button) inside @media print."
+    ],
+    "learningObjectives": [
+      "Apply Print Optimization to solve a structured CSS problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   },
   {
@@ -405,6 +521,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Sticky Positioning & Scroll UX",
+        "content": "This problem centers on Sticky Positioning & Scroll UX (closely tied to Frontend & Accessibility). Sticky borders disappear in Chromium/Firefox under border-collapse: collapse; switching to border-collapse: separate with explicit cell borders ensures crisp pinned edges."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant CSS satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Wrapper uses overflow-x: auto with overscroll-behavior-x: contain. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key CSS features to double-check",
+        "content": "In CSS, consider leaning on position: sticky. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant CSS code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Wrapper uses overflow-x: auto with overscroll-behavior-x: contain."
+    ],
+    "learningObjectives": [
+      "Apply Sticky Positioning & Scroll UX to solve a structured CSS problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   }
 ]

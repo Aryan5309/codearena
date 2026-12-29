@@ -125,7 +125,6 @@ export default function PracticalFrontendWorkspace({
             onSave={onSave}
             canRun={false}
             diagnostics={frontendDiagnostics.diagnostics}
-            engineLabel={frontendDiagnostics.engineLabel}
           />
           <DiagnosticsPanel
             diagnosticsState={frontendDiagnostics}

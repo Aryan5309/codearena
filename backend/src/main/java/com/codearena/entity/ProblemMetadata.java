@@ -112,6 +112,12 @@ public class ProblemMetadata {
 	@Column(name = "edge_cases_json", columnDefinition = "TEXT")
 	private String edgeCasesJson;
 
+	@Column(name = "task_steps_json", columnDefinition = "TEXT")
+	private String taskStepsJson;
+
+	@Column(name = "learning_objectives_json", columnDefinition = "TEXT")
+	private String learningObjectivesJson;
+
 	@Column(name = "created_at", nullable = false, insertable = false, updatable = false)
 	private Instant createdAt;
 
@@ -180,6 +186,10 @@ public class ProblemMetadata {
 	public void setSampleExplanationsJson(String sampleExplanationsJson) { this.sampleExplanationsJson = sampleExplanationsJson; }
 	public String getEdgeCasesJson() { return edgeCasesJson; }
 	public void setEdgeCasesJson(String edgeCasesJson) { this.edgeCasesJson = edgeCasesJson; }
+	public String getTaskStepsJson() { return taskStepsJson; }
+	public void setTaskStepsJson(String taskStepsJson) { this.taskStepsJson = taskStepsJson; }
+	public String getLearningObjectivesJson() { return learningObjectivesJson; }
+	public void setLearningObjectivesJson(String learningObjectivesJson) { this.learningObjectivesJson = learningObjectivesJson; }
 	public Instant getCreatedAt() { return createdAt; }
 	public Instant getUpdatedAt() { return updatedAt; }
 	public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }

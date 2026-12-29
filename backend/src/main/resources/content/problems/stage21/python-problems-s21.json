@@ -120,6 +120,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Text Normalization",
+        "content": "This problem centers on Text Normalization (closely tied to Strings). Collapsing non-alphanumeric runs in one regex pass handles punctuation, underscores, spaces, and repeated hyphens uniformly."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-') with fallback 'empty'. Keep an eye on edge cases such as: Only punctuation. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "Keep input parsing and output formatting in Python strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Normalized URL slug."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line string s.",
+      "Process the data to satisfy the problem rules: Convert an input title line into a lowercase URL slug: replace any maximal run of non-alphanumeric characters with a.",
+      "Print the exact result to standard output: Normalized URL slug."
+    ],
+    "learningObjectives": [
+      "Apply Text Normalization to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -241,6 +270,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Single-Pass Tracking",
+        "content": "This problem centers on Single-Pass Tracking (closely tied to Arrays). Initializing to None instead of 0 or -1 guarantees correctness for negative arrays and arbitrary-precision Python ints. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain largest and second_largest initialized to None; skip duplicates equal to either variable. Keep an eye on edge cases such as: Singleton list. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Second largest distinct integer, or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Given n integers, find the second largest DISTINCT integer in a single O(n) pass without sorting.",
+      "Print the exact result to standard output: Second largest distinct integer, or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Single-Pass Tracking to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -354,6 +412,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Key Aggregation",
+        "content": "Focus on the core idea of Key Aggregation. Filtering out zero and negative net quantities models real warehouse stock reconciliation cleanly. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use dict.get(k, 0) + v (or collections.Counter) and filter items with v > 0 before sorting keys. Keep an eye on edge cases such as: Both maps empty. Aim for O((n + m) log d) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and sorting with a key function where multi-criteria order matters. Match the output format strictly: Sorted '<item> <qty>' lines for final qty > 0, or EMPTY."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Next n lines: item qty.",
+      "Process the data to satisfy the problem rules: Read two inventory maps (each with item name and integer delta/quantity).",
+      "Print the exact result to standard output: Sorted '<item> <qty>' lines for final qty > 0, or EMPTY."
+    ],
+    "learningObjectives": [
+      "Apply Key Aggregation to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -467,6 +554,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: csv Module Parsing",
+        "content": "Focus on the core idea of csv Module Parsing. Using Python's standard csv.DictReader decouples field access from column order and strips line endings safely. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use csv.DictReader on the input lines and sort tuples by (-total, roll). Keep an eye on edge cases such as: Exact total ties broken by integer roll (not string '10' < '2'!). Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), sorting with a key function where multi-criteria order matters, and sort() before binary search, merging, or greedy selection. Match the output format strictly: n ranked lines '<roll> <name> <total> <pct_2dp>'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: header 'roll,name,m1,m2,m3'.",
+      "Process the data to satisfy the problem rules: Read a CSV header followed by n student rows: 'roll,name,m1,m2,m3'.",
+      "Print the exact result to standard output: n ranked lines '<roll> <name> <total> <pct_2dp>'."
+    ],
+    "learningObjectives": [
+      "Apply csv Module Parsing to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -588,6 +704,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Chunking & Slice Rotation",
+        "content": "This problem centers on Chunking & Slice Rotation (closely tied to Arrays). Modulo per chunk handles partial trailing chunks cleanly and avoids Python's subtle chunk[-0:] trap when r == 0."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Slice chunk = arr[i:i+c]; compute r = k % len(chunk); append chunk[-r:] + chunk[:-r] when r > 0. Keep an eye on edge cases such as: r = 0 avoids chunk[-0:]. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Space-separated flattened list after per-chunk right rotation."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n c k. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers, chunk size c, and shift k, partition the list into consecutive chunks of size c (last chunk may be.",
+      "Print the exact result to standard output: Space-separated flattened list after per-chunk right rotation."
+    ],
+    "learningObjectives": [
+      "Apply Chunking & Slice Rotation to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -710,6 +855,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Range Reconciliation",
+        "content": "This problem centers on Range Reconciliation (closely tied to Hashing, Arrays). Counting into a 1..N array achieves strict O(N + m) time and naturally emits both outputs sorted. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use Counter/array frequency over 1..N to collect count==0 (missing) and count>1 (duplicate) already in sorted order without extra sorting. Keep an eye on edge cases such as: Complete permutation. Aim for O(N + m) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Line 1: missing rolls or NONE. Line 2: duplicate rolls or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: N m. Line 2: m space-separated integers in [1, N].",
+      "Process the data to satisfy the problem rules: A class has roll numbers 1..N. Given an attendance list of integers (which may contain duplicates and omit some valid.",
+      "Print the exact result to standard output: Line 1: missing rolls or NONE. Line 2: duplicate rolls or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Range Reconciliation to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -830,6 +1004,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Counter Sorting",
+        "content": "This problem centers on Counter Sorting (closely tied to Hashing, Heaps). Counter.most_common(k) breaks ties by insertion order, NOT alphabetically — sorting explicitly by (-count, word) avoids that subtle pitfall. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Count using collections.Counter and sort items with key=lambda kv: (-kv[1], kv[0]). Keep an eye on edge cases such as: Tie-break differing from insertion order. Aim for O(n + d log d) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.Counter or defaultdict for frequency counting, tokenizing stdin cleanly with sys.stdin.read().split(), and sorting with a key function where multi-criteria order matters. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Line 2: n space-separated tokens.",
+      "Process the data to satisfy the problem rules: Given n tokens and integer k, return the top k tokens by frequency descending, breaking frequency ties strictly by.",
+      "Print the exact result to standard output: Space-separated top min(k, distinct) tokens."
+    ],
+    "learningObjectives": [
+      "Apply Counter Sorting to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -946,6 +1149,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Sorted Insertion & Rank",
+        "content": "This problem centers on Sorted Insertion & Rank (closely tied to Binary Search). bisect_right gives the first index strictly greater than s, so subtracting from len(scores) yields exact standard competition ranking (1, 1, 3 style)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Keep an ascending sorted list via bisect.insort; count strictly greater elements as len(scores) - bisect_right(scores, s). Keep an eye on edge cases such as: Empty board. Aim for O(log n) lookup, O(n) insert time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider bisect module (or manual mid calculation) for sorted lookups, and tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: One line per RANK command."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: ADD s or RANK s.",
+      "Process the data to satisfy the problem rules: Maintain a leaderboard of scores. Process q commands: ADD s (insert score s) and RANK s (print the 1-based rank of.",
+      "Print the exact result to standard output: One line per RANK command."
+    ],
+    "learningObjectives": [
+      "Apply Sorted Insertion & Rank to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1067,6 +1299,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: collections.deque(maxlen=W)",
+        "content": "This problem centers on collections.deque(maxlen=W) (closely tied to Sliding Window, Stacks & Queues). Maintaining an exact integer sum avoids floating-point cancellation drift over long telemetry streams."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use deque(maxlen=W) alongside an integer running sum; subtract dq[0] before appending when len(dq) == W. Keep an eye on edge cases such as: n < W (warm-up only). Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.deque for O(1) push/pop at both ends, tokenizing stdin cleanly with sys.stdin.read().split(), and formatting floating-point results to exactly 2 decimal places. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: W n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Simulate a streaming MovingAverage(W) object receiving n integer readings one by one.",
+      "Print the exact result to standard output: n space-separated averages formatted to 2 decimal places."
+    ],
+    "learningObjectives": [
+      "Apply collections.deque(maxlen=W) to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1183,6 +1444,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: itertools.combinations",
+        "content": "This problem centers on itertools.combinations (closely tied to Recursion & Backtracking). With n <= 20, the maximum C(20, 10) = 184,756 is tiny in Python; counting index tuples correctly respects duplicate values."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use itertools.combinations(arr, k) or pruned DFS tracking remaining count and sum. Keep an eye on edge cases such as: All duplicates. Aim for O(C(n, k) * k) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: Integer count of valid index combinations."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k T. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers (indices 0..n-1; duplicates allowed), count the number of index combinations of exact size k whose.",
+      "Print the exact result to standard output: Integer count of valid index combinations."
+    ],
+    "learningObjectives": [
+      "Apply itertools.combinations to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1295,6 +1585,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Inheritance & Method Overriding",
+        "content": "Focus on the core idea of Inheritance & Method Overriding. Polymorphic hooks isolate business rules per account type while keeping validation (amount > 0) centralized in the superclass."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Override can_withdraw(amount) cleanly in SavingsAccount and CheckingAccount subclasses while sharing deposit() in base Account. Keep an eye on edge cases such as: Exact minimum balance boundary 500. Aim for O(q) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: One line per command: OK, DENIED, or integer balance."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: 'SAVINGS bal' or 'CHECKING bal limit'.",
+      "Process the data to satisfy the problem rules: Model Account base class with SavingsAccount (minimum balance 500 enforced on withdraw) and CheckingAccount (overdraft.",
+      "Print the exact result to standard output: One line per command: OK, DENIED, or integer balance."
+    ],
+    "learningObjectives": [
+      "Apply Inheritance & Method Overriding to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1408,6 +1727,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Recursive Traversal",
+        "content": "This problem centers on Recursive Traversal (closely tied to Recursion & Backtracking, Hashing). Checking 'if cur is None' is a classic bug on JSON payloads because null is a valid stored value distinct from key absence."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use a unique sentinel object _MISSING so legitimate JSON null/false/0/'' values never falsely trigger NOT_FOUND. Keep an eye on edge cases such as: Distinguishing JSON null/false/0/'' from missing. Aim for O(sum(path depth)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: One line per query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: JSON string. Line 2: q.",
+      "Process the data to satisfy the problem rules: Read a single-line JSON document and q dot-separated lookup paths (segments index dict keys or non-negative integer.",
+      "Print the exact result to standard output: One line per query."
+    ],
+    "learningObjectives": [
+      "Apply Recursive Traversal to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1525,6 +1873,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Input Validation",
+        "content": "This problem centers on Input Validation (closely tied to Strings, Hashing). Splitting validation into explicit local and domain checks avoids catastrophic regex backtracking (ReDoS). Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Validate local and domain parts cleanly using compiled regexes and double-dot/edge-dot checks, ensuring domain labels never start or end with hyphens. Keep an eye on edge cases such as: Case-insensitive domain folding. Aim for O(total chars) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.Counter or defaultdict for frequency counting, tokenizing stdin cleanly with sys.stdin.read().split(), and sorting with a key function where multi-criteria order matters. Match the output format strictly: Line 1: integer valid count. Following lines: '<domain> <count>' or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: candidate email strings.",
+      "Process the data to satisfy the problem rules: Given n candidate email lines, validate each against the simplified rule: local@domain where local matches.",
+      "Print the exact result to standard output: Line 1: integer valid count. Following lines: '<domain> <count>' or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Input Validation to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1647,6 +2024,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: K-Way Merge",
+        "content": "This problem centers on K-Way Merge (closely tied to Heaps, Linked Lists). heapq.merge or an explicit 3-tuple heap achieves optimal O(N log k) merging versus O(N log N) full re-sorting. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Push (value, list_idx, elem_idx) tuples into a min-heap; pop minimum and push the next item from the same stream. Keep an eye on edge cases such as: All lists empty. Aim for O(N log k) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider heapq for priority-queue / min-heap operations, and tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Space-separated merged sorted integers, or EMPTY."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: k. Next k lines: first integer m (size of list), followed by m sorted integers.",
+      "Process the data to satisfy the problem rules: Given k sorted non-decreasing integer arrays (some may be empty), merge them into a single sorted sequence in O(N log.",
+      "Print the exact result to standard output: Space-separated merged sorted integers, or EMPTY."
+    ],
+    "learningObjectives": [
+      "Apply K-Way Merge to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1768,6 +2174,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: OrderedDict LRU",
+        "content": "This problem centers on OrderedDict LRU (closely tied to Hashing, Linked Lists). Updating an existing key MUST call move_to_end(key) and must NOT trigger eviction. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use OrderedDict.move_to_end(key) on GET/update and popitem(last=False) to evict the LRU entry in O(1). Keep an eye on edge cases such as: Updating existing key does not evict. Aim for O(1) per GET/PUT time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: One line per GET or DUMP."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: C q. Next q lines: PUT k v, GET k, or DUMP.",
+      "Process the data to satisfy the problem rules: Implement an LRU cache of capacity C using collections.OrderedDict.",
+      "Print the exact result to standard output: One line per GET or DUMP."
+    ],
+    "learningObjectives": [
+      "Apply OrderedDict LRU to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1885,6 +2320,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Savepoint Undo Log",
+        "content": "This problem centers on Savepoint Undo Log (closely tied to Stacks & Queues, Hashing). Recording only the first prior state per key per transaction frame avoids cloning the whole store on BEGIN and ensures multi-level commit-then-rollback stays exact."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain a stack of undo logs (each recording the FIRST prior state of each mutated key in that frame using a sentinel for absent keys). Keep an eye on edge cases such as: Commit inner then rollback outer. Aim for O(1) per SET/DEL/GET/BEGIN time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Match the output format strictly: One line per GET, or NO_TXN on invalid ROLLBACK/COMMIT."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Build an in-memory key-value store supporting nested transactions: SET k v, DEL k, GET k (print value or NULL), BEGIN.",
+      "Print the exact result to standard output: One line per GET, or NO_TXN on invalid ROLLBACK/COMMIT."
+    ],
+    "learningObjectives": [
+      "Apply Savepoint Undo Log to solve a structured Python problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

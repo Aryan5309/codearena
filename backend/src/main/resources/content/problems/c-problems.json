@@ -59,6 +59,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Swap Two Integers Using Pointers",
+        "content": "Passing pointers allows a C function to mutate caller variables directly via dereferencing (*x, *y)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Two space-separated integers a and b). Use long long for the sum to prevent 32-bit overflow. Keep an eye on edge cases such as: Negative values."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Three space-separated integers: new_a new_b sum."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Two space-separated integers a and b.",
+      "Process the data to satisfy the problem rules: Read two integers a and b, swap them using a function that accepts integer pointers, and print the swapped values.",
+      "Print the exact result to standard output: Three space-separated integers: new_a new_b sum."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '25 10 35'. Passing pointers allows a C function to mutate caller variables directly via dereferencing (*x, *y).",
+      "Applying the problem rules to Sample 2 yields '12 -7 5'."
     ]
   },
   {
@@ -120,6 +153,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Array Min, Max and Sum via Pointer Arithmetic",
+        "content": "Incrementing a pointer p advances by sizeof(*p) bytes."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n space-separated integers). Tracking sum in long long avoids overflow. Keep an eye on edge cases such as: Single element."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Using pointer arithmetic (no bracket indexing arr[i]), compute the minimum, maximum, and sum of n integers.",
+      "Print the exact result to standard output: min max sum."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '-2 9 15'. Incrementing a pointer p advances by sizeof(*p) bytes.",
+      "Applying the problem rules to Sample 2 yields '42 42 42'."
     ]
   },
   {
@@ -181,6 +247,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Manual C String Length and Word Count",
+        "content": "Walk the null-terminated char array until '\\0' and transition an in_word flag on whitespace boundaries."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (A single line of ASCII characters). Walk the null-terminated char array until '\\0' and transition an in_word flag on whitespace boundaries. Keep an eye on edge cases such as: Multiple consecutive spaces."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "Keep input parsing and output formatting in C strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Two space-separated integers: length word_count."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single line of ASCII characters.",
+      "Process the data to satisfy the problem rules: Without using strlen(), read a line of text and print its character length (excluding newline) and the number of.",
+      "Print the exact result to standard output: Two space-separated integers: length word_count."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '13 3'. Walk the null-terminated char array until '\\0' and transition an in_word flag on whitespace boundaries.",
+      "Applying the problem rules to Sample 2 yields '26 3'."
     ]
   },
   {
@@ -243,6 +342,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Recursive GCD and Overflow-Safe LCM",
+        "content": "gcd(a, b) = gcd(b, a % b) with base case b == 0."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Two positive integers a and b). Divide before multiplying: (a / g) * b avoids intermediate overflow. Keep an eye on edge cases such as: Equal numbers."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: gcd lcm."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Two positive integers a and b.",
+      "Process the data to satisfy the problem rules: Read two positive integers a and b. Compute GCD(a, b) recursively using Euclid's algorithm and print GCD followed by.",
+      "Print the exact result to standard output: gcd lcm."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '6 36'. gcd(a, b) = gcd(b, a % b) with base case b == 0.",
+      "Applying the problem rules to Sample 2 yields '1 91'."
     ]
   },
   {
@@ -304,6 +436,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Student Records Topper Using Struct",
+        "content": "C structs group heterogeneous fields contiguously."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: roll name marks). Scan once tracking the best index using strict greater-than or equal-with-smaller-roll. Keep an eye on edge cases such as: Tie in marks."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "Keep input parsing and output formatting in C strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: roll name marks of the topper."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: roll name marks.",
+      "Process the data to satisfy the problem rules: Read n student records (roll, single-word name, marks) into an array of structs and print the student with the highest.",
+      "Print the exact result to standard output: roll name marks of the topper."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '102 Dev 94'. C structs group heterogeneous fields contiguously.",
+      "Applying the problem rules to Sample 2 yields '102 Amit 90'."
     ]
   },
   {
@@ -366,6 +531,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Tagged Union Memory Interpreter",
+        "content": "A union overlays all members at the same memory offset, so a discriminator tag is essential to know which member is currently valid."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: q. Next q lines: tag value check_tag). A union overlays all members at the same memory offset, so a discriminator tag is essential to know which member is currently valid. Keep an eye on edge cases such as: Mixed types."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "Keep input parsing and output formatting in C strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: For each line: formatted_value MATCH or MISMATCH."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: tag value check_tag.",
+      "Process the data to satisfy the problem rules: Simulate a tagged union holding either an int (I), double (D), or char (C).",
+      "Print the exact result to standard output: For each line: formatted_value MATCH or MISMATCH."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '42 MATCH | 3.14 MISMATCH | Z MATCH'. A union overlays all members at the same memory offset, so a discriminator tag is essential to know which member is currently valid.",
+      "Applying the problem rules to Sample 2 yields '-9 MISMATCH | 0.00 MATCH'."
     ]
   },
   {
@@ -428,6 +626,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Dynamic Matrix Transpose with calloc",
+        "content": "Flattening a 2D matrix into a 1D heap block improves cache locality and makes cleanup a single free() call."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: r c. Next r lines: c integers each). Flattening a 2D matrix into a 1D heap block improves cache locality and makes cleanup a single free() call. Keep an eye on edge cases such as: Rectangular matrix."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: c lines of r space-separated integers."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: r c. Next r lines: c integers each.",
+      "Process the data to satisfy the problem rules: Dynamically allocate an r x c matrix using malloc/calloc, compute its transpose (c x r), print the transpose, and free.",
+      "Print the exact result to standard output: c lines of r space-separated integers."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '1 4 | 2 5 | 3 6'. Flattening a 2D matrix into a 1D heap block improves cache locality and makes cleanup a single free() call.",
+      "Applying the problem rules to Sample 2 yields '99'."
     ]
   },
   {
@@ -490,6 +721,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Left Rotate Array by K Positions",
+        "content": "Reverse [0, k-1], reverse [k, n-1], then reverse [0, n-1] after reducing k = k % n."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n k. Line 2: n integers). Reverse [0, k-1], reverse [k, n-1], then reverse [0, n-1] after reducing k = k % n. Keep an eye on edge cases such as: k >= n."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Rotate an array of n integers left by k positions in O(n) time and O(1) extra space using the three-reversal algorithm.",
+      "Print the exact result to standard output: Rotated array on one line."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3 4 5 1 2'. Reverse [0, k-1], reverse [k, n-1], then reverse [0, n-1] after reducing k = k % n.",
+      "Applying the problem rules to Sample 2 yields '9 8 7 6'."
     ]
   },
   {
@@ -552,6 +816,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Reverse Singly Linked List in C",
+        "content": "Maintain prev, curr, and next pointers while redirecting curr->next = prev in a single pass."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n integers). Maintain prev, curr, and next pointers while redirecting curr->next = prev in a single pass. Keep an eye on edge cases such as: Single node."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Reversed list values separated by spaces."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Build a singly linked list from n integers using malloc, reverse the links iteratively in O(1) auxiliary space, print.",
+      "Print the exact result to standard output: Reversed list values separated by spaces."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '5 4 3 2 1'. Maintain prev, curr, and next pointers while redirecting curr->next = prev in a single pass.",
+      "Applying the problem rules to Sample 2 yields '7'."
     ]
   },
   {
@@ -615,6 +912,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Evaluate Postfix Expression Using Stack",
+        "content": "Push operands onto a stack; on an operator pop b then a, compute (a op b), and push back."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: number of tokens m. Line 2: m space-separated tokens). Push operands onto a stack; on an operator pop b then a, compute (a op b), and push back. Keep an eye on edge cases such as: Negative operands."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Single integer result."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: number of tokens m. Line 2: m space-separated tokens.",
+      "Process the data to satisfy the problem rules: Evaluate a space-separated postfix (RPN) expression containing integers and binary operators +, -, *, / (truncating.",
+      "Print the exact result to standard output: Single integer result."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '20'. Push operands onto a stack; on an operator pop b then a, compute (a op b), and push back.",
+      "Applying the problem rules to Sample 2 yields '2'."
     ]
   },
   {
@@ -677,6 +1007,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Circular Queue Operations Simulator",
+        "content": "Circular wrap-around uses (idx + 1) % cap and tracks current size to distinguish full from empty cleanly."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: cap q. Next q lines: commands). Circular wrap-around uses (idx + 1) % cap and tracks current size to distinguish full from empty cleanly. Keep an eye on edge cases such as: Wrap-around after dequeue."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "Keep input parsing and output formatting in C strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Output line for each DEQ, FRONT, or failed ENQ."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: cap q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Simulate a fixed-capacity circular queue supporting ENQ x, DEQ, and FRONT commands.",
+      "Print the exact result to standard output: Output line for each DEQ, FRONT, or failed ENQ."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'FULL | 10 | 20 | 20'. Circular wrap-around uses (idx + 1) % cap and tracks current size to distinguish full from empty cleanly.",
+      "Applying the problem rules to Sample 2 yields 'EMPTY | EMPTY'."
     ]
   },
   {
@@ -738,6 +1101,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Tower of Hanoi Move Sequence",
+        "content": "Recursively move n-1 disks A->B, move disk n A->C, then move n-1 disks B->C."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single integer n). Recursively move n-1 disks A->B, move disk n A->C, then move n-1 disks B->C. Keep an eye on edge cases such as: n = 1."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "Keep input parsing and output formatting in C strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Line 1: total moves (2^n - 1). Following lines: 'from -> to'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single integer n.",
+      "Process the data to satisfy the problem rules: Given n disks on peg A, print the total number of moves and the optimal move sequence to transfer all disks to peg C.",
+      "Print the exact result to standard output: Line 1: total moves (2^n - 1). Following lines: 'from -> to'."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3 | A -> B | A -> C | B -> C'. Recursively move n-1 disks A->B, move disk n A->C, then move n-1 disks B->C.",
+      "Applying the problem rules to Sample 2 yields '7 | A -> C | A -> B | C -> B | A -> C | B -> A | B -...'."
     ]
   },
   {
@@ -800,6 +1196,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Merge Sort with Inversion Count",
+        "content": "Whenever right[j] < left[i] during merge, all remaining elements from left[i..mid] form inversions with right[j]. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n integers). Use long long for counts up to n*(n-1)/2. Keep an eye on edge cases such as: Already sorted (0 inversions)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Sort an array of n integers using Merge Sort and print the total number of inversions (pairs i < j with a[i] > a[j]) on.",
+      "Print the exact result to standard output: Line 1: inversion count. Line 2: sorted array."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3 | 1 2 3 4 5'. Whenever right[j] < left[i] during merge, all remaining elements from left[i..mid] form inversions with right[j].",
+      "Applying the problem rules to Sample 2 yields '0 | 1 2 3 4'."
     ]
   },
   {
@@ -863,6 +1292,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Search in Rotated Sorted Array",
+        "content": "At each step at least one half [l..m] or [m..r] is strictly sorted; check whether target lies inside that sorted half. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n target. Line 2: n distinct integers). At each step at least one half [l..m] or [m..r] is strictly sorted; check whether target lies inside that sorted half. Keep an eye on edge cases such as: Target at pivot."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Index or -1."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n target. Line 2: n distinct integers.",
+      "Process the data to satisfy the problem rules: Given a rotated sorted array of n distinct integers and a target, print the 0-based index of target or -1 if absent, in.",
+      "Print the exact result to standard output: Index or -1."
+    ],
+    "learningObjectives": [
+      "Translate a C Programming specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '4'. At each step at least one half [l..m] or [m..r] is strictly sorted; check whether target lies inside that sorted half.",
+      "Applying the problem rules to Sample 2 yields '-1'."
     ]
   }
 ]

@@ -112,6 +112,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Chunking & Pagination",
+        "content": "This problem centers on Chunking & Pagination (closely tied to Arrays). Guard empty arrays where totalPages is 0 and ensure hasPrev/hasNext derive cleanly from page vs totalPages. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Compute totalPages = Math.ceil(n / pageSize), start = (page - 1) * pageSize, slice(start, start + pageSize). Keep an eye on edge cases such as: Empty input array. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Single-line compact JSON pagination object."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: JSON array. Line 2: page pageSize.",
+      "Process the data to satisfy the problem rules: Given a JSON array of items, a 1-based page number, and pageSize, return a JSON object with keys totalItems.",
+      "Print the exact result to standard output: Single-line compact JSON pagination object."
+    ],
+    "learningObjectives": [
+      "Apply Chunking & Pagination to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -228,6 +257,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: PII Redaction",
+        "content": "This problem centers on PII Redaction (closely tied to Strings). Defensive redaction helpers ensure PII is never leaked in UI logs or analytics payloads."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Split email on '@' and use String.prototype.repeat('*'); extract digits with /\\D/g replacement for phone numbers. Keep an eye on edge cases such as: 1-char email local part. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Masked string."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line: 'EMAIL <value>' or 'PHONE <value>'.",
+      "Process the data to satisfy the problem rules: Read a string tagged as 'EMAIL <addr>' or 'PHONE <num>'.",
+      "Print the exact result to standard output: Masked string."
+    ],
+    "learningObjectives": [
+      "Apply PII Redaction to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -340,6 +398,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Immutable Property Projection",
+        "content": "This problem centers on Immutable Property Projection (closely tied to Hashing). Using Object.hasOwn / hasOwnProperty.call defends against prototype-chain surprises and handles falsy values like null, 0, false, and ''. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use Object.prototype.hasOwnProperty.call(obj, k) so inherited prototype keys like 'toString' are NEVER accidentally copied. Keep an eye on edge cases such as: Prototype property names like toString. Aim for O(n + k log k) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider sorting with a key function where multi-criteria order matters, sort() before binary search, merging, or greedy selection, and JavaScript Set for deduplication and O(1) membership checks. Match the output format strictly: Compact sorted-key JSON object."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: JSON object. Line 2: PICK or OMIT.",
+      "Process the data to satisfy the problem rules: Given a JSON object, an operation ('PICK' or 'OMIT'), and a JSON array of key names, construct a new object containing.",
+      "Print the exact result to standard output: Compact sorted-key JSON object."
+    ],
+    "learningObjectives": [
+      "Apply Immutable Property Projection to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -453,6 +540,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Rate-Limiting Throttle",
+        "content": "This problem centers on Rate-Limiting Throttle (closely tied to Sliding Window). Contrast throttle (guaranteed periodic execution) with debounce (resets timer until quiet period ends)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Initialize lastExec = -Infinity and append t whenever t - lastExec >= cooldown. Keep an eye on edge cases such as: Exact boundary t - last == cooldown. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Space-separated executed timestamps."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n cooldownMs. Line 2: n non-decreasing integer timestamps.",
+      "Process the data to satisfy the problem rules: Simulate a leading-edge throttle(fn, cooldownMs): the first event always executes immediately at timestamp t_0; every.",
+      "Print the exact result to standard output: Space-separated executed timestamps."
+    ],
+    "learningObjectives": [
+      "Apply Rate-Limiting Throttle to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -567,6 +683,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Recursive Flattening",
+        "content": "This problem centers on Recursive Flattening (closely tied to Recursion & Backtracking, Hashing). In JavaScript typeof null === 'object' and typeof [] === 'object', so explicitly guarding both prevents classic flattening bugs. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Check plain object via val !== null && typeof val === 'object' && !Array.isArray(val) && Object.keys(val).length > 0. Keep an eye on edge cases such as: typeof null === 'object'. Aim for O(total nodes) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider sorting with a key function where multi-criteria order matters, and sort() before binary search, merging, or greedy selection. Match the output format strictly: Compact sorted-key flattened JSON object."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single-line JSON object.",
+      "Process the data to satisfy the problem rules: Flatten a nested JSON object into a single-level object using '.'-joined keys.",
+      "Print the exact result to standard output: Compact sorted-key flattened JSON object."
+    ],
+    "learningObjectives": [
+      "Apply Recursive Flattening to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -679,6 +824,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Nested Object Construction",
+        "content": "This problem centers on Nested Object Construction (closely tied to Recursion & Backtracking, Hashing). Defending against prototype pollution is a critical JavaScript security interview topic whenever constructing objects from dynamic keys. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Validate every segment against a forbidden set {'__proto__','constructor','prototype'}, then walk/create plain intermediate objects using Object.create(null) or clean objects. Keep an eye on edge cases such as: Prototype pollution keys rejected. Aim for O(total key segments) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider sorting with a key function where multi-criteria order matters, sort() before binary search, merging, or greedy selection, and JavaScript Set for deduplication and O(1) membership checks. Match the output format strictly: Compact sorted nested JSON, or UNSAFE_KEY."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single-line flat JSON object.",
+      "Process the data to satisfy the problem rules: Given a flat JSON object whose keys are dot-separated paths (rejecting unsafe prototype keys '__proto__'.",
+      "Print the exact result to standard output: Compact sorted nested JSON, or UNSAFE_KEY."
+    ],
+    "learningObjectives": [
+      "Apply Nested Object Construction to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -792,6 +966,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Promise.any Semantics",
+        "content": "This problem centers on Promise.any Semantics (closely tied to Arrays). Unlike Promise.race (settles on the first settled promise even if rejected), Promise.any resolves on the first fulfillment and preserves error order in AggregateError.errors. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Track the minimum (delay, index) among FULFILL rows; collect rejection values in input order in case zero fulfillments occur. Keep an eye on edge cases such as: Empty list n=0. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Single line result."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: delayMs status value.",
+      "Process the data to satisfy the problem rules: Given n simulated promises, each formatted as '<delayMs> <FULFILL|REJECT> <value>', determine the outcome of.",
+      "Print the exact result to standard output: Single line result."
+    ],
+    "learningObjectives": [
+      "Apply Promise.any Semantics to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -903,6 +1106,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Currying & Closures",
+        "content": "This problem centers on Currying & Closures (closely tied to Recursion & Backtracking). Currying decomposes multi-argument functions into partial applications via lexical closures — a staple JavaScript interview challenge."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Return a closure capturing collected args; when collected.length >= fn.length invoke fn(...collected.slice(0, fn.length)). Keep an eye on edge cases such as: Extra args beyond arity k ignored. Aim for O(total args) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider Array.prototype.reduce for clean accumulation. Match the output format strictly: Integer sum once arity k is reached, else PENDING <remaining>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: k m. Next m lines: space-separated numeric arguments in one call.",
+      "Process the data to satisfy the problem rules: Implement a generic curry(fn) helper for an arity-k summing function.",
+      "Print the exact result to standard output: Integer sum once arity k is reached, else PENDING <remaining>."
+    ],
+    "learningObjectives": [
+      "Apply Currying & Closures to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1016,6 +1248,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Structural Diff",
+        "content": "This problem centers on Structural Diff (closely tied to Hashing). Naive JSON.stringify(a) === JSON.stringify(b) falsely reports diffs when object key order differs. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Write a recursive canonicalStringify(val) helper that sorts object keys at every depth, then classify keys in A union B. Keep an eye on edge cases such as: Nested key reordering. Aim for O(size(A) + size(B)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider sorting with a key function where multi-criteria order matters, sort() before binary search, merging, or greedy selection, and JavaScript Set for deduplication and O(1) membership checks. Match the output format strictly: Single-line compact JSON diff summary."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: JSON object A. Line 2: JSON object B.",
+      "Process the data to satisfy the problem rules: Given two JSON objects A (before) and B (after), compare their top-level own keys using canonical deep equality.",
+      "Print the exact result to standard output: Single-line compact JSON diff summary."
+    ],
+    "learningObjectives": [
+      "Apply Structural Diff to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1129,6 +1390,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Map LRU + TTL",
+        "content": "This problem centers on Map LRU + TTL (closely tied to Hashing, Linked Lists). Evicting expired items BEFORE checking capacity avoids losing still-valid entries when stale items occupy cache slots. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Purge expired keys before checking capacity on SET so expired entries free space instead of falsely evicting live keys! Use Map delete+set to refresh LRU recency. Keep an eye on edge cases such as: Exact expiry boundary t == expiresAt. Aim for O(q) amortized time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider a set for O(1) membership and deduplication, and JavaScript Map for key-value lookups preserving insertion order. Match the output format strictly: One line per GET or SIZE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: C q. Next q lines: SET t k v ttl, GET t k, or SIZE t.",
+      "Process the data to satisfy the problem rules: Build a cache using JS Map (insertion-ordered) with capacity C and per-entry expiration timestamp (now + ttl).",
+      "Print the exact result to standard output: One line per GET or SIZE."
+    ],
+    "learningObjectives": [
+      "Apply Map LRU + TTL to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1244,6 +1534,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Topological Signal Propagation",
+        "content": "This problem centers on Topological Signal Propagation (closely tied to Graphs). Scoping in-degrees to reachable nodes prevents unrelated cycles from failing and eliminates 'glitch' double evaluations in diamond dependency graphs. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "First find all nodes reachable from s via BFS/DFS (ignoring unrelated cycles elsewhere in the graph!), then run Kahn's algorithm with a min-heap over strictly that induced subgraph. Keep an eye on edge cases such as: Cycle outside reachable subgraph ignored. Aim for O((V + E) log V) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Space-separated topological recomputation order, or CYCLE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m s. Next m lines: u v (directed dependency u -> v).",
+      "Process the data to satisfy the problem rules: Model a diamond-safe reactive DAG of n nodes (0..n-1).",
+      "Print the exact result to standard output: Space-separated topological recomputation order, or CYCLE."
+    ],
+    "learningObjectives": [
+      "Apply Topological Signal Propagation to solve a structured JavaScript problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

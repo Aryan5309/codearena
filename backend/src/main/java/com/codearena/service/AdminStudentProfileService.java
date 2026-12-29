@@ -270,7 +270,11 @@ public class AdminStudentProfileService {
 					amt,
 					tx.getReason(),
 					tx.getOrigin(),
-					tx.getCreatedAt()
+					tx.getCreatedAt(),
+					tx.getOriginalXp(),
+					tx.getHintsUsed(),
+					tx.getXpMultiplier(),
+					tx.getRewardPolicyVersion()
 			);
 			if (matchesXpFilters(dto, activityTypeFilter, subjectFilter, fromTs, toTs)) {
 				allItems.add(dto);
@@ -301,7 +305,11 @@ public class AdminStudentProfileService {
 					amt,
 					"Verified historical first accepted solve: " + ups.getProblem().getTitle(),
 					"VERIFIED_HISTORICAL_SOURCE",
-					ups.getSolvedAt()
+					ups.getSolvedAt(),
+					ups.getOriginalXp(),
+					ups.getHintsUsed(),
+					ups.getXpMultiplier(),
+					ups.getRewardPolicyVersion()
 			);
 			if (matchesXpFilters(dto, activityTypeFilter, subjectFilter, fromTs, toTs)) {
 				allItems.add(dto);

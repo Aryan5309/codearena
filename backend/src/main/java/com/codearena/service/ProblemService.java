@@ -9,6 +9,7 @@ import com.codearena.entity.ProblemMetadata;
 import com.codearena.entity.Subject;
 import com.codearena.entity.TestCase;
 import com.codearena.exception.ResourceNotFoundException;
+import com.codearena.repository.ProblemHintRepository;
 import com.codearena.repository.ProblemMetadataRepository;
 import com.codearena.repository.ProblemRepository;
 import com.codearena.repository.SubjectRepository;
@@ -37,6 +38,7 @@ public class ProblemService {
 	private final ProblemMetadataRepository problemMetadataRepository;
 	private final ObjectMapper objectMapper;
 	private ProblemEditorMetadataService editorMetadataService;
+	private ProblemHintRepository problemHintRepository;
 
 	public ProblemService(
 			SubjectRepository subjectRepository,
@@ -73,6 +75,11 @@ public class ProblemService {
 	@Autowired(required = false)
 	public void setEditorMetadataService(ProblemEditorMetadataService editorMetadataService) {
 		this.editorMetadataService = editorMetadataService;
+	}
+
+	@Autowired(required = false)
+	public void setProblemHintRepository(ProblemHintRepository problemHintRepository) {
+		this.problemHintRepository = problemHintRepository;
 	}
 
 	@Transactional(readOnly = true)
@@ -395,6 +402,10 @@ public class ProblemService {
 				: ProblemEditorMetadataService.EditorMetadata.EMPTY;
 		List<String> effectiveAccepted = !dbAccepted.isEmpty() ? dbAccepted : editorMeta.acceptedLanguages();
 
+		int totalHintsCount = (problemHintRepository != null && problem.getId() != null)
+				? (int) problemHintRepository.countByProblemId(problem.getId())
+				: 0;
+
 		return new ProblemDetailResponse(
 				problem.getId(),
 				problem.getSlug(),
@@ -446,7 +457,11 @@ public class ProblemService {
 				editorMeta.starterTemplates(),
 				editorMeta.starterExplanation(),
 				editorMeta.previewHtml(),
-				editorMeta.templateVersion()
+				editorMeta.templateVersion(),
+				totalHintsCount,
+				meta != null ? parseJsonStringList(meta.getTaskStepsJson()) : List.of(),
+				meta != null ? parseJsonStringList(meta.getEdgeCasesJson()) : List.of(),
+				meta != null ? parseJsonStringList(meta.getLearningObjectivesJson()) : List.of()
 		);
 	}
 }

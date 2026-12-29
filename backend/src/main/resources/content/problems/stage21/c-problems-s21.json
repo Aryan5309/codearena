@@ -122,6 +122,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Digit Manipulation",
+        "content": "Focus on the core idea of Digit Manipulation. Using floating-point pow() in C can introduce rounding inaccuracies (e.g., 5^3 = 124.99999). Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Count digits d of each integer x using integer division (avoiding floating-point pow errors), sum digit^d using exact integer multiplication, and compare with x. Keep an eye on edge cases such as: L = 0 included. Aim for O((R - L + 1) * log10(R)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Space-separated Armstrong numbers in ascending order, or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single line containing two integers L and R.",
+      "Process the data to satisfy the problem rules: Given two non-negative integers L and R (L <= R), print all Armstrong (narcissistic) numbers in the inclusive range [L.",
+      "Print the exact result to standard output: Space-separated Armstrong numbers in ascending order, or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Digit Manipulation to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -246,6 +275,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Trial Division",
+        "content": "Focus on the core idea of Trial Division. By iterating only up to sqrt(n) and stepping by 2 after handling factor 2, even 12-digit inputs factor in well under a millisecond. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Strip factors of 2 first, then test odd divisors d from 3 up to d * d <= n. If n > 1 remains at the end, it is prime. Keep an eye on edge cases such as: Smallest prime 2. Aim for O(sqrt(n)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Space-separated prime factors of n in non-decreasing order."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single integer n.",
+      "Process the data to satisfy the problem rules: Given an integer n >= 2, print its prime factors with multiplicity in non-decreasing order separated by single spaces.",
+      "Print the exact result to standard output: Space-separated prime factors of n in non-decreasing order."
+    ],
+    "learningObjectives": [
+      "Apply Trial Division to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -370,6 +428,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Base Conversion",
+        "content": "Focus on the core idea of Base Conversion. Handling n == 0 as an explicit base case prevents empty output."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Repeatedly divide n by base b (2, 8, 16), storing remainders mapped through '0123456789ABCDEF', then print in reverse order. Keep an eye on edge cases such as: Zero input. Aim for O(log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Line 1: binary representation. Line 2: octal representation."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single non-negative integer n.",
+      "Process the data to satisfy the problem rules: Given a non-negative integer n, convert it manually (without relying on %x/%o format shortcuts) to binary, octal, and.",
+      "Print the exact result to standard output: Line 1: binary representation. Line 2: octal representation."
+    ],
+    "learningObjectives": [
+      "Apply Base Conversion to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -489,6 +576,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Two-Pointer Char Swap",
+        "content": "Focus on the core idea of Two-Pointer Char Swap. In-place pointer reversal avoids extra heap allocation and directly demonstrates pointer arithmetic and dereferencing in C."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Strip trailing newline, advance pointer right to the last valid character, and swap *left and *right while left < right. Keep an eye on edge cases such as: Single character. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: The reversed string on a single line."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single line string s (printable ASCII, length 1 to 10000).",
+      "Process the data to satisfy the problem rules: Read a single line of text (which may include spaces) and reverse it in-place using two char pointers moving from the.",
+      "Print the exact result to standard output: The reversed string on a single line."
+    ],
+    "learningObjectives": [
+      "Apply Two-Pointer Char Swap to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -607,6 +723,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Manual String Library",
+        "content": "Focus on the core idea of Manual String Library. Casting characters to unsigned char mirrors ISO C strcmp semantics so comparisons never behave oddly on extended ASCII bytes. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Walk both strings with indices until mismatch or null terminator, casting chars to unsigned char for standard comparison; then copy a and b sequentially into result buffer while counting length. Keep an eye on edge cases such as: One string is a prefix of the other. Aim for O(|a| + |b|) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Line 1: -1, 0, or 1. Line 2: concatenated string and total length separated by a single space."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: string a. Line 2: string b.",
+      "Process the data to satisfy the problem rules: Without calling <string.h> functions (strcmp, strcat, strlen), read two whitespace-free strings a and b.",
+      "Print the exact result to standard output: Line 1: -1, 0, or 1. Line 2: concatenated string and total length separated by a single space."
+    ],
+    "learningObjectives": [
+      "Apply Manual String Library to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -731,6 +876,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Integer Reversal",
+        "content": "Focus on the core idea of Integer Reversal. Integer reversal naturally discards trailing zeros of the original number (1200 becomes 21)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Extract last digit with n % 10, accumulate rev = rev * 10 + d and sum += d while dividing n by 10. Keep an eye on edge cases such as: n = 0. Aim for O(log10(n)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and printing exact casing for YES/NO answers as specified. Match the output format strictly: <reversed_n> <digit_sum> <YES|NO>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: A single non-negative integer n.",
+      "Process the data to satisfy the problem rules: Given a non-negative integer n, compute its digit-reversed integer (without leading zeros), the sum of its digits, and.",
+      "Print the exact result to standard output: <reversed_n> <digit_sum> <YES|NO>."
+    ],
+    "learningObjectives": [
+      "Apply Integer Reversal to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -849,6 +1023,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Square Matrix Properties",
+        "content": "Focus on the core idea of Square Matrix Properties. Checking only j > i halves the symmetry comparisons."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Accumulate A[i][i] and A[i][n-1-i] while reading; check upper triangle i < j against A[j][i]. Keep an eye on edge cases such as: 1x1 matrix. Aim for O(n^2) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: <main_sum> <secondary_sum> <SYMMETRIC|ASYMMETRIC>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer n. Next n lines: n space-separated integers each.",
+      "Process the data to satisfy the problem rules: Given an n x n integer matrix A, print the main diagonal sum (trace), the secondary diagonal sum, and whether A is.",
+      "Print the exact result to standard output: <main_sum> <secondary_sum> <SYMMETRIC|ASYMMETRIC>."
+    ],
+    "learningObjectives": [
+      "Apply Square Matrix Properties to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -968,6 +1171,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Selection Sort Instrumentation",
+        "content": "Focus on the core idea of Selection Sort Instrumentation. Selection Sort performs at most n - 1 swaps regardless of input order, making it useful when write operations are expensive, even though it always executes n(n-1)/2 comparisons. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain strict '<' when selecting min_idx so ties keep the earliest index, and guard swaps with if (min_idx != i). Keep an eye on edge cases such as: Already sorted. Aim for O(n^2) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Line 1: sorted array. Line 2: integer swap count."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Sort an integer array of length n in non-decreasing order using standard Selection Sort (in each pass i from 0 to n-2.",
+      "Print the exact result to standard output: Line 1: sorted array. Line 2: integer swap count."
+    ],
+    "learningObjectives": [
+      "Apply Selection Sort Instrumentation to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1087,6 +1319,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Optimized Bubble Sort",
+        "content": "Focus on the core idea of Optimized Bubble Sort. The early-exit flag improves best-case time complexity on sorted inputs from O(n^2) to O(n). Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Track a boolean swapped flag per outer pass; increment passes before scanning, increment swaps on each exchange, and break if !swapped. Keep an eye on edge cases such as: Already sorted (1 pass, 0 swaps). Aim for O(n) best, O(n^2) worst time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Line 1: sorted integers. Line 2: passes and swaps separated by a space."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Run optimized Bubble Sort (stopping immediately after any pass with zero adjacent swaps) on n integers.",
+      "Print the exact result to standard output: Line 1: sorted integers. Line 2: passes and swaps separated by a space."
+    ],
+    "learningObjectives": [
+      "Apply Optimized Bubble Sort to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1198,6 +1459,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Call by Reference",
+        "content": "Focus on the core idea of Call by Reference. C supports only one return value directly; output pointer parameters are the idiomatic C pattern for returning multiple computed statistics without heap allocation or global."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Initialize min and max to arr[0] and sum in 64-bit long long (avoiding 32-bit overflow). Write results through dereferenced pointers. Keep an eye on edge cases such as: Single negative element. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Write a helper function compute_stats(const long long *arr, int n, long long *out_min, long long *out_max, double.",
+      "Print the exact result to standard output: <min> <max> <avg_2dp>."
+    ],
+    "learningObjectives": [
+      "Apply Call by Reference to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1317,6 +1607,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Matrix Product",
+        "content": "Focus on the core idea of Matrix Product. Using i-k-j loop order accesses B[k][j] sequentially across cache lines and avoids recomputing A[i][k]. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Validate c1 == r2 first, then iterate i, k, j order for cache-friendly row-major accumulation using 64-bit long long. Keep an eye on edge cases such as: Incompatible dimensions. Aim for O(r1 * c1 * c2) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: Either INVALID, or r1 lines each containing c2 space-separated integers of A * B."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: r1 c1, followed by r1 lines of c1 integers.",
+      "Process the data to satisfy the problem rules: Read matrix A (r1 x c1) and matrix B (r2 x c2).",
+      "Print the exact result to standard output: Either INVALID, or r1 lines each containing c2 space-separated integers of A * B."
+    ],
+    "learningObjectives": [
+      "Apply Matrix Product to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1433,6 +1752,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Array of Structs & Sorting",
+        "content": "Focus on the core idea of Array of Structs & Sorting. Computing exact hundredths via basic * 125 avoids binary floating-point representation drift when comparing ties. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Store records in a typedef struct Employee array, compute gross = basic_pay * 1.25 (or basic_pay * 125 / 100.0 for exact integer arithmetic), and sort using qsort. Keep an eye on edge cases such as: Equal basic pay tie-break by id. Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: n lines sorted by gross salary descending, then id ascending."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: integer id, single-token name, integer basic_pay.",
+      "Process the data to satisfy the problem rules: Read n employee records (id, name, basic_pay).",
+      "Print the exact result to standard output: n lines sorted by gross salary descending, then id ascending."
+    ],
+    "learningObjectives": [
+      "Apply Array of Structs & Sorting to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1544,6 +1892,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Nested Structs",
+        "content": "Focus on the core idea of Nested Structs. Nested structs model real-world hierarchical entities cleanly in C while keeping comparisons concise and readable."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Compare year, month, day in order, falling back to strcmp(name). Format output with %02d-%02d-%04d. Keep an eye on edge cases such as: Same year different months. Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: n lines formatted as '<name> DD-MM-YYYY' (zero-padded day/month/4-digit year)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: name DD MM YYYY.",
+      "Process the data to satisfy the problem rules: Define a Date struct (day, month, year) nested inside a Student struct (name, dob).",
+      "Print the exact result to standard output: n lines formatted as '<name> DD-MM-YYYY' (zero-padded day/month/4-digit year)."
+    ],
+    "learningObjectives": [
+      "Apply Nested Structs to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1664,6 +2041,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Row-Min Col-Max",
+        "content": "This problem centers on Row-Min Col-Max (closely tied to Arrays). Precomputing row minima and column maxima reduces naive O(r*c*(r+c)) checking to optimal O(r*c) time and gracefully handles duplicate values. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Precompute row_min[i] and col_max[j] in one pass via pointer indexing *(*(A + i) + j), then print every (i, j) where A[i][j] == row_min[i] == col_max[j]. Keep an eye on edge cases such as: 1x1 matrix is always a saddle point. Aim for O(r * c) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Each saddle point on its own line as 'row col value', or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: r c. Next r lines: c space-separated integers.",
+      "Process the data to satisfy the problem rules: A saddle point of an r x c matrix is an element A[i][j] that is a minimum in its row i (<= all elements in row i) AND a.",
+      "Print the exact result to standard output: Each saddle point on its own line as 'row col value', or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Row-Min Col-Max to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1785,6 +2191,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Unsigned 32-Bit Masks",
+        "content": "This problem centers on Unsigned 32-Bit Masks (closely tied to Bit Manipulation). Shifting signed 1 left by 31 bits causes UB in C11."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use uint32_t with (1U << k) shifts — never signed (1 << 31) which is undefined behavior in C! Use Brian Kernighan's loop (x &= x - 1) for popcount. Keep an eye on edge cases such as: Bit 31 (MSB) with unsigned shift. Aim for O(q) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "Keep input parsing and output formatting in C strict—avoid printing interactive prompts or extra blank lines. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: One line per GET/POPCOUNT query, followed by the final register value on the last line."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: unsigned integer X and integer q.",
+      "Process the data to satisfy the problem rules: Simulate a 32-bit unsigned hardware register initialized to X.",
+      "Print the exact result to standard output: One line per GET/POPCOUNT query, followed by the final register value on the last line."
+    ],
+    "learningObjectives": [
+      "Apply Unsigned 32-Bit Masks to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1898,6 +2333,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Amortized Growth Buffer",
+        "content": "Focus on the core idea of Amortized Growth Buffer. Geometric doubling guarantees that across n pushes, total elements copied is < 2n, achieving O(1) amortized push cost — the exact strategy behind C++ std::vector and Python list."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Assign realloc result to a temporary pointer first so an allocation failure would never leak the original block; double capacity only when size == capacity. Keep an eye on edge cases such as: POP when empty. Aim for O(1) amortized per PUSH, O(q) total time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: One line per GET or STATS command."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: PUSH v, POP, GET i, or STATS.",
+      "Process the data to satisfy the problem rules: Simulate a dynamic array starting with capacity 2 (allocated via malloc).",
+      "Print the exact result to standard output: One line per GET or STATS command."
+    ],
+    "learningObjectives": [
+      "Apply Amortized Growth Buffer to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2016,6 +2480,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Sparse Matrix Fast Transpose",
+        "content": "Focus on the core idea of Sparse Matrix Fast Transpose. Fast Transpose avoids scanning the entire triplet list once per column (O(c * nnz)) by using bucket prefix offsets, preserving relative row order within each column automatically. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Count non-zeros per original column, compute prefix start positions, and place each triplet directly into its transposed slot (col, row, val) in O(c + nnz). Keep an eye on edge cases such as: All-zero sparse matrix. Aim for O(r * c + nnz) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Line 1: c r nnz. Next nnz lines: transposed triplet entries sorted by (row, col)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: r c. Next r lines: c space-separated integers.",
+      "Process the data to satisfy the problem rules: Given an r x c matrix, store its non-zero entries in triplet form (row, col, val) and compute the Fast Transpose of the.",
+      "Print the exact result to standard output: Line 1: c r nnz. Next nnz lines: transposed triplet entries sorted by (row, col)."
+    ],
+    "learningObjectives": [
+      "Apply Sparse Matrix Fast Transpose to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2135,6 +2628,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Insertion Sort Analysis",
+        "content": "Focus on the core idea of Insertion Sort Analysis. The number of shifts equals the exact number of inversions (i < j with a[i] > a[j]). Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use strict '>' comparison (a[j] > key) so insertion sort remains stable and equal elements are never shifted unnecessarily. Store shift count in 64-bit long long. Keep an eye on edge cases such as: Already sorted (0 shifts). Aim for O(n) best, O(n^2) worst time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow. Match the output format strictly: Line 1: sorted integers. Line 2: total shift count."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Sort n integers in non-decreasing order using Insertion Sort.",
+      "Print the exact result to standard output: Line 1: sorted integers. Line 2: total shift count."
+    ],
+    "learningObjectives": [
+      "Apply Insertion Sort Analysis to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2256,6 +2778,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Pointer Relinking Merge",
+        "content": "This problem centers on Pointer Relinking Merge (closely tied to Linked Lists, Two Pointers). The dummy-head idiom eliminates special-case initialization for the first output node and keeps pointer updates completely uniform. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use a stack-allocated dummy Node and tail pointer; advance tail by attaching the smaller head node, then attach whichever list remains non-null. Free all nodes cleanly. Keep an eye on edge cases such as: Both lists empty. Aim for O(n + m) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, dynamic memory management with matching free(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Line 2: n sorted integers (omitted/empty if n=0).",
+      "Process the data to satisfy the problem rules: Build two singly linked lists from sorted input sequences of lengths n and m (either may be 0).",
+      "Print the exact result to standard output: Space-separated values of merged list, or EMPTY."
+    ],
+    "learningObjectives": [
+      "Apply Pointer Relinking Merge to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2390,6 +2941,35 @@
         "sample": false,
         "orderIndex": 9
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Shunting-Yard Algorithm",
+        "content": "This problem centers on Shunting-Yard Algorithm (closely tied to Stacks & Queues). The classic exam trap is right-associativity of exponentiation '^': A^B^C must yield ABC^^ (not AB^C^), so when op == '^' we only pop strictly higher precedence operators."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Implement Dijkstra's shunting-yard stack rule: emit operands immediately; push '('; pop until '(' on ')'; for operator op pop while top has higher precedence or equal precedence if op is left-associative. Keep an eye on edge cases such as: Right-associative chained ^. Aim for O."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "Keep input parsing and output formatting in C strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Postfix expression string with no spaces."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line containing the valid infix expression.",
+      "Process the data to satisfy the problem rules: Convert a single-token infix expression (no spaces) containing single-letter/digit operands, parentheses '(' and ')'.",
+      "Print the exact result to standard output: Postfix expression string with no spaces."
+    ],
+    "learningObjectives": [
+      "Apply Shunting-Yard Algorithm to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2503,6 +3083,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Function Pointer Table",
+        "content": "Focus on the core idea of Function Pointer Table. Function pointer dispatch tables are foundational in C systems code (callbacks, VFS ops, qsort comparators)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Define typedef long long (*OpFn)(long long, long long); store {op_sum, op_max, op_min, op_gcd} in a table and invoke reduce(a, l, r, ops[idx]). Keep an eye on edge cases such as: All-zero GCD = 0. Aim for O(q * n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete C implementation direction",
+        "content": "In C, consider 64-bit integers (long long / long) to prevent 32-bit overflow, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: One integer result per query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n q. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Build a dispatch table of C function pointers supporting four reduction operations over a slice [l, r] (0-based.",
+      "Print the exact result to standard output: One integer result per query."
+    ],
+    "learningObjectives": [
+      "Apply Function Pointer Table to solve a structured C Programming problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

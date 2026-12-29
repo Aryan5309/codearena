@@ -58,6 +58,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Transform & Aggregate Using Map/Filter/Reduce",
+        "content": "Chaining filter, map, and reduce writes declarative, side-effect-free array pipelines."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Space-separated integers). Chaining filter, map, and reduce writes declarative, side-effect-free array pipelines. Keep an eye on edge cases such as: All negative/zero."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider Array.prototype.reduce for clean accumulation. Match the output format strictly: Line 1: transformed list or EMPTY. Line 2: sum."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Space-separated integers.",
+      "Process the data to satisfy the problem rules: Read integers, keep only positive values, double each, and print the transformed list (or EMPTY) and their sum.",
+      "Print the exact result to standard output: Line 1: transformed list or EMPTY. Line 2: sum."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '6 10 | 16'. Chaining filter, map, and reduce writes declarative, side-effect-free array pipelines.",
+      "Applying the problem rules to Sample 2 yields 'EMPTY | 0'."
     ]
   },
   {
@@ -118,6 +151,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Closure State Factory With Step & Reset",
+        "content": "Inner functions close over lexical variables (value, init, step), providing private state without classes."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: initial step q. Next q lines: commands). Inner functions close over lexical variables (value, init, step), providing private state without classes. Keep an eye on edge cases such as: Reset restores initial."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Value on each PRINT."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: initial step q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Implement a counter factory using closures holding private state.",
+      "Print the exact result to standard output: Value on each PRINT."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '15 | 5 | 10'. Inner functions close over lexical variables (value, init, step), providing private state without classes.",
+      "Applying the problem rules to Sample 2 yields '0 | 1'."
     ]
   },
   {
@@ -179,6 +245,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Convert camelCase & snake_case to kebab-case",
+        "content": "Regex boundary matching inserts hyphens between lowercase-to-uppercase transitions and normalizes underscores."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single line identifier). Regex boundary matching inserts hyphens between lowercase-to-uppercase transitions and normalizes underscores. Keep an eye on edge cases such as: PascalCase."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: kebab-case string."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line identifier.",
+      "Process the data to satisfy the problem rules: Convert an identifier string containing camelCase, PascalCase, or snake_case segments into lowercase kebab-case.",
+      "Print the exact result to standard output: kebab-case string."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'get-user-profile'. Regex boundary matching inserts hyphens between lowercase-to-uppercase transitions and normalizes underscores.",
+      "Applying the problem rules to Sample 2 yields 'max-retry-count'."
     ]
   },
   {
@@ -240,6 +339,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Simulate Debounce Execution Log",
+        "content": "Each new event arriving before prev + D cancels the pending timer and schedules firing at cur + D. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: D n. Line 2: n sorted integer timestamps). Each new event arriving before prev + D cancels the pending timer and schedules firing at cur + D. Keep an eye on edge cases such as: Single event."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Space-separated fire timestamps."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: D n. Line 2: n sorted integer timestamps.",
+      "Process the data to satisfy the problem rules: Given a debounce delay D and sorted event timestamps, print the exact timestamps when the debounced callback fires.",
+      "Print the exact result to standard output: Space-separated fire timestamps."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '190 450'. Each new event arriving before prev + D cancels the pending timer and schedules firing at cur + D.",
+      "Applying the problem rules to Sample 2 yields '50 100 150'."
     ]
   },
   {
@@ -301,6 +433,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Implement Promise.allSettled Summary",
+        "content": "Unlike Promise.all (which fails fast), Promise.allSettled always waits for every promise and captures both fulfilled values and rejection reasons."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: q. Next q lines: OK v | ERR m). Unlike Promise.all (which fails fast), Promise.allSettled always waits for every promise and captures both fulfilled values and rejection. Keep an eye on edge cases such as: All rejected."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Line 1: fulfilled rejected. Next q lines: 'fulfilled:v' or 'rejected:m'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: OK v | ERR m.",
+      "Process the data to satisfy the problem rules: Simulate Promise.allSettled over q entries (OK val | ERR msg).",
+      "Print the exact result to standard output: Line 1: fulfilled rejected. Next q lines: 'fulfilled:v' or 'rejected:m'."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '2 1 | fulfilled:user | rejected:timeout | fulfilled:...'. Unlike Promise.all (which fails fast), Promise.allSettled always waits for every promise and captures both fulfilled values and rejection.",
+      "Applying the problem rules to Sample 2 yields '0 2 | rejected:a | rejected:b'."
     ]
   },
   {
@@ -361,6 +526,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in JavaScript Event Loop Execution Order",
+        "content": "JavaScript drains the call stack (sync) first, empties the entire microtask queue (Promise.then) next, and only then runs queued macrotasks (setTimeout). Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: SYNC|MICRO|MACRO id). JavaScript drains the call stack (sync) first, empties the entire microtask queue (Promise.then) next, and only then runs queued macrotasks. Keep an eye on edge cases such as: Macro queued before sync."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Space-separated IDs in execution order."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: SYNC|MICRO|MACRO id.",
+      "Process the data to satisfy the problem rules: Given tagged tasks (SYNC id, MICRO id, MACRO id) scheduled in order, print the execution order produced by the JS event.",
+      "Print the exact result to standard output: Space-separated IDs in execution order."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'S1 S2 P1 T1 T2'. JavaScript drains the call stack (sync) first, empties the entire microtask queue (Promise.then) next, and only then runs queued macrotasks.",
+      "Applying the problem rules to Sample 2 yields 'A C B'."
     ]
   },
   {
@@ -422,6 +620,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Prototype Chain Property Lookup",
+        "content": "JavaScript resolves property access by checking own properties first, then following [[Prototype]] links until found or null is reached."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: JSON map. Line 2: obj key). JavaScript resolves property access by checking own properties first, then following [[Prototype]] links until found or null is reached. Keep an eye on edge cases such as: Shadowed own property."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: 'value depth' or UNDEFINED."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: JSON map. Line 2: obj key.",
+      "Process the data to satisfy the problem rules: Given a JSON object graph describing prototypes ({obj: {proto, props}}) and a lookup query (obj key), walk the.",
+      "Print the exact result to standard output: 'value depth' or UNDEFINED."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '2 1'. JavaScript resolves property access by checking own properties first, then following [[Prototype]] links until found or null is reached.",
+      "Applying the problem rules to Sample 2 yields '99 0'."
     ]
   },
   {
@@ -482,6 +713,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Separate value copies from shared references",
+        "content": "In JavaScript, shallow copying ({...obj} or Object.assign) only duplicates top-level keys; nested objects and arrays still point to the same memory reference, so mutating the clone changes the original."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Recursively clone every nested object and array",
+        "content": "Parse the JSON input, build an independent deep copy by recursively cloning nested arrays and plain objects (handling null and primitives directly), then follow the dot-separated path to update only the clone before printing both values."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Use structuredClone or recursive cloning with JSON.parse",
+        "content": "In modern Node.js / JavaScript, structuredClone() or a small recursive helper checking Array.isArray() and typeof === 'object' (guarding against null) cleanly isolates nested structures. Print the original value on line 1 and the cloned value on line 2."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: JSON. Line 2: dot-separated path.",
+      "Process the data to satisfy the problem rules: Read a JSON object, deep-clone it without sharing nested references, mutate a target path inside the clone (setting it.",
+      "Print the exact result to standard output: Line 1: original value. Line 2: cloned value."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'Asha | CHANGED'. Shallow copying ({...obj}) shares nested object references; recursive deep cloning ensures mutations on the clone never leak back to the.",
+      "Applying the problem rules to Sample 2 yields '2 | CHANGED'."
     ]
   },
   {
@@ -542,6 +806,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Group Array of Objects by Property",
+        "content": "Using reduce to accumulate buckets by a dynamic property name mimics Object.groupBy across JS runtimes."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: JSON array. Line 2: property name). Using reduce to accumulate buckets by a dynamic property name mimics Object.groupBy across JS runtimes. Keep an eye on edge cases such as: Single group."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider sorting with a key function where multi-criteria order matters, sort() before binary search, merging, or greedy selection, and Array.prototype.reduce for clean accumulation. Match the output format strictly: One line per group: 'key count'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: JSON array. Line 2: property name.",
+      "Process the data to satisfy the problem rules: Given a JSON array of objects and a key name, group items by that key, sorting group keys alphabetically, and print.",
+      "Print the exact result to standard output: One line per group: 'key count'."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'eng 2 | ops 1'. Using reduce to accumulate buckets by a dynamic property name mimics Object.groupBy across JS runtimes.",
+      "Applying the problem rules to Sample 2 yields '1 1 | 2 2'."
     ]
   },
   {
@@ -603,6 +900,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Flatten Nested Array to Depth D",
+        "content": "Recursive reduction decrements remaining depth on each array element and leaves sub-arrays intact once depth reaches 0."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: d. Line 2: JSON nested array). Recursive reduction decrements remaining depth on each array element and leaves sub-arrays intact once depth reaches 0. Keep an eye on edge cases such as: depth = 0."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider Array.prototype.reduce for clean accumulation. Match the output format strictly: Flattened JSON array."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: d. Line 2: JSON nested array.",
+      "Process the data to satisfy the problem rules: Flatten a JSON nested array recursively up to maximum depth d (without calling built-in .flat()) and print the.",
+      "Print the exact result to standard output: Flattened JSON array."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '[1,2,[3,4],5]'. Recursive reduction decrements remaining depth on each array element and leaves sub-arrays intact once depth reaches 0.",
+      "Applying the problem rules to Sample 2 yields '[1,2,3,4,5]'."
     ]
   },
   {
@@ -663,6 +993,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Function Composition Pipeline (pipe)",
+        "content": "pipe(...fns) applies reduce((acc, fn) => fn(acc), x), passing each callback's output as the next input. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: x. Line 2: space-separated transforms). pipe(...fns) applies reduce((acc, fn) => fn(acc), x), passing each callback's output as the next input. Keep an eye on edge cases such as: Negative initial."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider pointer dereferencing carefully without modifying unintended addresses, and Array.prototype.reduce for clean accumulation. Match the output format strictly: Single integer output."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: x. Line 2: space-separated transforms.",
+      "Process the data to satisfy the problem rules: Given an integer x and a sequence of transforms (DOUBLE, INC, SQUARE, NEGATE), compose them left-to-right using a.",
+      "Print the exact result to standard output: Single integer output."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '49'. pipe(...fns) applies reduce((acc, fn) => fn(acc), x), passing each callback's output as the next input.",
+      "Applying the problem rules to Sample 2 yields '-4'."
     ]
   },
   {
@@ -724,6 +1087,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Higher-Order Memoize Cache Hit Counter",
+        "content": "Storing computed results in a Map keyed by argument prevents redundant expensive calls. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: q. Line 2: q integers). Storing computed results in a Map keyed by argument prevents redundant expensive calls. Keep an eye on edge cases such as: All repeated."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider a set for O(1) membership and deduplication, pointer dereferencing carefully without modifying unintended addresses, and JavaScript Map for key-value lookups preserving insertion order. Match the output format strictly: Line 1: misses. Line 2: results."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Line 2: q integers.",
+      "Process the data to satisfy the problem rules: Wrap a pure square(n) function inside a memoize() higher-order function.",
+      "Print the exact result to standard output: Line 1: misses. Line 2: results."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3 | 4 9 4 16 9 4'. Storing computed results in a Map keyed by argument prevents redundant expensive calls.",
+      "Applying the problem rules to Sample 2 yields '1 | 25 25 25'."
     ]
   },
   {
@@ -785,6 +1181,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Bounded Concurrency Task Pool Duration",
+        "content": "Track each worker slot's finish time using a greedy min-load assignment, mirroring how async concurrency limiters dispatch promises."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: k n. Line 2: n positive durations). Track each worker slot's finish time using a greedy min-load assignment, mirroring how async concurrency limiters dispatch promises. Keep an eye on edge cases such as: k >= n."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "Keep input parsing and output formatting in JavaScript strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Total elapsed time (ms)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: k n. Line 2: n positive durations.",
+      "Process the data to satisfy the problem rules: Given concurrency limit k and n task durations (ms), simulate an async worker pool (Promise pool) where each worker.",
+      "Print the exact result to standard output: Total elapsed time (ms)."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '13'. Track each worker slot's finish time using a greedy min-load assignment, mirroring how async concurrency limiters dispatch promises.",
+      "Applying the problem rules to Sample 2 yields '15'."
     ]
   },
   {
@@ -846,6 +1275,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Implement Pub/Sub EventEmitter",
+        "content": "ONCE wraps the listener so it automatically unsubscribes itself on first invocation, avoiding stale callback leaks. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: q. Next q lines: commands). ONCE wraps the listener so it automatically unsubscribes itself on first invocation, avoiding stale callback leaks. Keep an eye on edge cases such as: Unsubscribe before emit."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete JavaScript implementation direction",
+        "content": "In JavaScript, consider a set for O(1) membership and deduplication, and JavaScript Map for key-value lookups preserving insertion order. Match the output format strictly: Fired handlers per EMIT."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Implement an EventEmitter supporting ON evt handler, ONCE evt handler, OFF evt handler, and EMIT evt.",
+      "Print the exact result to standard output: Fired handlers per EMIT."
+    ],
+    "learningObjectives": [
+      "Translate a JavaScript specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'log welcome | log | NONE'. ONCE wraps the listener so it automatically unsubscribes itself on first invocation, avoiding stale callback leaks.",
+      "Applying the problem rules to Sample 2 yields 'NONE'."
     ]
   }
 ]

@@ -109,6 +109,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Constructor Chaining",
+        "content": "This problem centers on Constructor Chaining (closely tied to Recursion & Backtracking). In Java, constructor chaining executes bodies strictly from java.lang.Object downward to the instantiated subclass, even when this(...) delegates laterally first. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use real Java classes Base, Mid extends Base, and Leaf extends Mid with super(...) and this(...) calls as the first statement of each constructor. Keep an eye on edge cases such as: Lateral this() delegation before super(). Aim for O(1) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider inheritance/polymorphism with clean overridden methods. Match the output format strictly: Constructor trace lines in exact top-down execution order."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: mode (FULL, DEFAULT_LEAF, or MID).",
+      "Process the data to satisfy the problem rules: Simulate Java constructor chaining across a 3-level hierarchy: Base(code) -> Mid(code, name) -> Leaf(code, name, tag).",
+      "Print the exact result to standard output: Constructor trace lines in exact top-down execution order."
+    ],
+    "learningObjectives": [
+      "Apply Constructor Chaining to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -223,6 +252,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Encapsulation & Validation",
+        "content": "Focus on the core idea of Encapsulation & Validation. Encapsulation prevents callers from mutating private fields directly into inconsistent states, isolating validation in one authoritative place."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Validate invariants inside mutator/addCourse methods so object state never holds invalid credits or grade points. Keep an eye on edge cases such as: All rows invalid (0.00 SGPA). Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider Locale.ROOT/US with printf for consistent decimal points, formatted output (printf / String.format) to match exact spacing and decimals, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: <sgpa_2dp> <rejected_count>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: credit gradePoint.",
+      "Process the data to satisfy the problem rules: Encapsulate student course grades inside a class.",
+      "Print the exact result to standard output: <sgpa_2dp> <rejected_count>."
+    ],
+    "learningObjectives": [
+      "Apply Encapsulation & Validation to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -333,6 +391,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Java 21 Switch Expressions",
+        "content": "Focus on the core idea of Java 21 Switch Expressions. Java switch expressions eliminate fall-through bugs, return values directly, and enforce exhaustiveness at compile time."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Normalize category with toUpperCase(Locale.ROOT) and map discount percentage using an exhaustive switch expression returning an int. Keep an eye on edge cases such as: Lowercase category input. Aim for O(q) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider StringBuilder for efficient string construction or reversal, Locale.ROOT/US with printf for consistent decimal points, and switch expressions or statements to keep multi-branch rules readable. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: category baseFee.",
+      "Process the data to satisfy the problem rules: Use a Java 21 switch expression (arrow syntax) to compute final semester fee payable from base fee and student.",
+      "Print the exact result to standard output: One line per query: payable fee integer or UNKNOWN."
+    ],
+    "learningObjectives": [
+      "Apply Java 21 Switch Expressions to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -461,6 +548,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: StringBuilder O(n) Compression",
+        "content": "This problem centers on StringBuilder O(n) Compression (closely tied to Strings, Two Pointers). In Java, concatenating with '+' inside a loop allocates O(n^2) total characters; StringBuilder guarantees amortized O(n) time."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Accumulate runs using StringBuilder to avoid quadratic immutable String concatenation inside a loop. Keep an eye on edge cases such as: Tie in length (return original). Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Compressed string if strictly shorter, else original s."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line non-empty string s.",
+      "Process the data to satisfy the problem rules: Compress a string s using run-length encoding: each maximal consecutive run of character c of length k becomes '<c><k>'.",
+      "Print the exact result to standard output: Compressed string if strictly shorter, else original s."
+    ],
+    "learningObjectives": [
+      "Apply StringBuilder O(n) Compression to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -583,6 +699,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: LinkedHashSet Deduplication",
+        "content": "This problem centers on LinkedHashSet Deduplication (closely tied to Hashing, Arrays). Unlike HashSet (unordered) and TreeSet (sorted), LinkedHashSet guarantees iteration in exact first-insertion order. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Insert elements into a LinkedHashSet<Long>, which combines O(1) hash lookup with a doubly linked list maintaining insertion order. Keep an eye on edge cases such as: All duplicates. Aim for O(n) average time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider HashSet to track unique values in O(1) average time, StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Test your code against: All unique."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated integers.",
+      "Process the data to satisfy the problem rules: Given n integers, remove duplicate values while strictly preserving the order of each value's first appearance.",
+      "Print the exact result to standard output: Line 1: deduplicated integers. Line 2: number of removed duplicates."
+    ],
+    "learningObjectives": [
+      "Apply LinkedHashSet Deduplication to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -703,6 +848,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Set Intersection & Difference",
+        "content": "This problem centers on Set Intersection & Difference (closely tied to Hashing). Defensive copying before retainAll/removeAll avoids mutating the source set needed for the second set operation. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Load into TreeSet/HashSet; copy setA into both and diff using retainAll and removeAll. Keep an eye on edge cases such as: Disjoint sets. Aim for O((n + m) log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider HashSet to track unique values in O(1) average time, TreeSet to keep unique elements sorted, and StringBuilder for efficient string construction or reversal. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Test your code against: Identical sets."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n m. Line 2: n roll numbers for Course A.",
+      "Process the data to satisfy the problem rules: Given roll numbers enrolled in Course A and Course B (duplicates may appear in each list), print on line 1 the sorted.",
+      "Print the exact result to standard output: Line 1: A intersect B (sorted or NONE). Line 2: A minus B (sorted or NONE)."
+    ],
+    "learningObjectives": [
+      "Apply Set Intersection & Difference to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -822,6 +996,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: TreeMap & Entry Ranking",
+        "content": "This problem centers on TreeMap & Entry Ranking (closely tied to Hashing, Strings). Because TreeMap already stores keys alphabetically, Java's stable List.sort comparing only descending count preserves alphabetical tie-breaking automatically. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use TreeMap.merge(word, 1, Integer::sum) to aggregate counts in alphabetical order, then sort entries by descending frequency. Keep an eye on edge cases such as: k > distinct words. Aim for O(n log d) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider TreeMap when sorted key order is required, StringBuilder for efficient string construction or reversal, and Locale.ROOT/US with printf for consistent decimal points. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Line 2: n space-separated words.",
+      "Process the data to satisfy the problem rules: Read n tokens (case-insensitive; normalize to lowercase) and count occurrences using a TreeMap.",
+      "Print the exact result to standard output: min(k, distinct) lines '<word> <count>'."
+    ],
+    "learningObjectives": [
+      "Apply TreeMap & Entry Ranking to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -938,6 +1141,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: PriorityQueue Comparator",
+        "content": "This problem centers on PriorityQueue Comparator (closely tied to Heaps). Subtraction comparators silently overflow when comparing -10^9 and +10^9 in Java; always use Integer.compare or Long.compare."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use Integer.compare(b.prio, a.prio) (NEVER b.prio - a.prio which overflows near MIN_VALUE/MAX_VALUE!) with fallback a.id.compareTo(b.id). Keep an eye on edge cases such as: Extreme opposite-sign priorities (overflow safety). Aim for O(q log q) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider PriorityQueue (min/max heap) for repeated extrema, StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Test your code against: Empty RUN."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: ADD id priority or RUN.",
+      "Process the data to satisfy the problem rules: Simulate a PriorityQueue of tasks processing q commands: ADD <id> <priority> (higher priority runs first; ties break by.",
+      "Print the exact result to standard output: One line per RUN command."
+    ],
+    "learningObjectives": [
+      "Apply PriorityQueue Comparator to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1056,6 +1288,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Dual-Stack ArrayDeque",
+        "content": "This problem centers on Dual-Stack ArrayDeque (closely tied to Stacks & Queues). ArrayDeque outperforms java.util.Stack because it avoids Vector synchronization locks and supports contiguous circular array storage."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain doc + undoStack + redoStack using ArrayDeque (preferred over legacy synchronized Stack class). Always clear redoStack on TYPE. Keep an eye on edge cases such as: TYPE clears redo history. Aim for O(1) per TYPE/UNDO/REDO time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider ArrayDeque as a clean stack or queue, StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. Match the output format strictly: One line per SHOW command."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: TYPE w, UNDO, REDO, or SHOW.",
+      "Process the data to satisfy the problem rules: Implement a word-level editor using two ArrayDeque stacks (undo and redo).",
+      "Print the exact result to standard output: One line per SHOW command."
+    ],
+    "learningObjectives": [
+      "Apply Dual-Stack ArrayDeque to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1168,6 +1429,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Enum Strategy Pattern",
+        "content": "This problem centers on Enum Strategy Pattern (closely tied to Arrays). Constant-specific enum methods implement the Strategy pattern cleanly in Java without switch boilerplate or reflection."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Declare abstract long apply(long a, long b) on enum Op and implement binary exponentiation for POW. Keep an eye on edge cases such as: Division/modulo by zero. Aim for O(q log b) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider StringBuilder for efficient string construction or reversal, and pointer dereferencing carefully without modifying unintended addresses. Match the output format strictly: One line per query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: OP a b.",
+      "Process the data to satisfy the problem rules: Define a Java enum Op with constant-specific apply(long a, long b) implementations: ADD, SUB, MUL, DIV (truncated.",
+      "Print the exact result to standard output: One line per query."
+    ],
+    "learningObjectives": [
+      "Apply Enum Strategy Pattern to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1279,6 +1569,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Records & Compact Constructors",
+        "content": "This problem centers on Records & Compact Constructors (closely tied to Hashing). Java records automatically generate canonical constructor, accessors, equals, hashCode, and toString with immutable value semantics. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Model line items as immutable Java records, aggregate with HashMap.merge, and sort by descending long revenue then department name. Keep an eye on edge cases such as: Zero unit price. Aim for O(n + d log d) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider HashMap for O(1) key-value lookup, StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Test your code against: Equal revenues tie-break alphabetically."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: dept qty unitPrice.",
+      "Process the data to satisfy the problem rules: Use a Java record Invoice(String dept, long qty, long unitPrice) with a compact constructor validating qty > 0 and.",
+      "Print the exact result to standard output: One line per unique department."
+    ],
+    "learningObjectives": [
+      "Apply Records & Compact Constructors to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1389,6 +1708,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Sealed Types & Pattern Matching",
+        "content": "This problem centers on Sealed Types & Pattern Matching (closely tied to Arrays). Sealed hierarchies let javac prove exhaustiveness at compile time whenever every permitted subtype is handled in a switch expression."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Define sealed interface Metric permits Cpu, Mem, Net and exhaustively match via Java 21 record deconstruction patterns in switch without a default branch. Keep an eye on edge cases such as: Fractional CPU values. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider Locale.ROOT/US with printf for consistent decimal points, formatted output (printf / String.format) to match exact spacing and decimals, and BufferedReader for fast multi-line input. Match the output format strictly: Single number rounded to 2 decimal places."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: 'CPU pct', 'MEM mb', or 'NET kbps'.",
+      "Process the data to satisfy the problem rules: Model a closed algebraic type using a Java 21 sealed interface Metric permitting Cpu(double pct), Mem(long mb), and.",
+      "Print the exact result to standard output: Single number rounded to 2 decimal places."
+    ],
+    "learningObjectives": [
+      "Apply Sealed Types & Pattern Matching to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1501,6 +1849,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: AutoCloseable & Suppressed",
+        "content": "This problem centers on AutoCloseable & Suppressed (closely tied to Stacks & Queues). Unlike manual finally blocks (where a close() exception silently overwrites the body exception), try-with-resources preserves the primary failure and attaches close() errors via."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use an AutoCloseable inside try(...) and inspect e.getSuppressed() inside catch. Keep an eye on edge cases such as: 0 0 no failure. Aim for O(1) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "Keep input parsing and output formatting in Java strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Line 1: PRIMARY:<msg> or NONE. Line 2: SUPPRESSED:<count> (or SUPPRESSED:<count>:<list>)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line: two integers failBody failClose (each 0 or 1).",
+      "Process the data to satisfy the problem rules: Given two boolean flags failBody and failClose (0 or 1), execute a real Java try-with-resources block wrapping an.",
+      "Print the exact result to standard output: Line 1: PRIMARY:<msg> or NONE. Line 2: SUPPRESSED:<count> (or SUPPRESSED:<count>:<list>)."
+    ],
+    "learningObjectives": [
+      "Apply AutoCloseable & Suppressed to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1620,6 +1997,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Functional Interfaces",
+        "content": "This problem centers on Functional Interfaces (closely tied to Arrays). In Java, negative odd integers give x % 2 == -1, so test oddness with x % 2 != 0 (never x % 2 == 1)! Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build a Predicate<Long> via switch expression and pass it to the generic helper filterList. Keep an eye on edge cases such as: Negative odd numbers (-3 % 2 == -1). Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider StringBuilder for efficient string construction or reversal, BufferedReader for fast multi-line input, and switch expressions or statements to keep multi-branch rules readable. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Write a generic method <T> List<T> filterList(List<T> items, Predicate<T> pred).",
+      "Print the exact result to standard output: Line 1: filtered integers or NONE. Line 2: count."
+    ],
+    "learningObjectives": [
+      "Apply Functional Interfaces to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1732,6 +2138,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: groupingBy & Ranking",
+        "content": "This problem centers on groupingBy & Ranking (closely tied to Hashing, Heaps). Using TreeMap as the map supplier keeps output category ordering deterministic without a second sort. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Group into TreeMap<String, List<Product>> using Collectors.groupingBy(..., TreeMap::new, Collectors.toList()), then sort each bucket by price desc then name asc and limit(k). Keep an eye on edge cases such as: k exceeds category size. Aim for O(n log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider TreeMap when sorted key order is required, StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: One line per category in alphabetical order."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Next n lines: category name price.",
+      "Process the data to satisfy the problem rules: Given n products formatted as '<category> <name> <price>', use Java Streams (Collectors.groupingBy) to print categories.",
+      "Print the exact result to standard output: One line per category in alphabetical order."
+    ],
+    "learningObjectives": [
+      "Apply groupingBy & Ranking to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1853,6 +2288,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Running Sum Average",
+        "content": "This problem centers on Running Sum Average (closely tied to Sliding Window, Arrays). Maintaining an integer running sum instead of floating-point addition/subtraction prevents cumulative floating-point drift on long streams."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain a 64-bit running windowSum; add a[i] and subtract a[i - w] once i >= w. Keep an eye on edge cases such as: w = 1. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider StringBuilder for efficient string construction or reversal, Locale.ROOT/US with printf for consistent decimal points, and formatted output (printf / String.format) to match exact spacing and decimals. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n w. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers and window size w, output the average of every contiguous subarray of size w formatted to 2 decimal.",
+      "Print the exact result to standard output: n - w + 1 space-separated averages formatted to 2 decimal places."
+    ],
+    "learningObjectives": [
+      "Apply Running Sum Average to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1969,6 +2433,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: java.util.regex.Pattern",
+        "content": "This problem centers on java.util.regex.Pattern (closely tied to Strings, Hashing). Precompiling java.util.regex.Pattern once outside the loop prevents repeated regex compilation overhead. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Precompile a single Pattern regex with capturing groups for level, service, and status code; validate 100 <= status <= 599. Keep an eye on edge cases such as: Uppercase service rejected. Aim for O(total chars) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider TreeMap when sorted key order is required, StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. Match the output format strictly: Line 1: valid malformed. Following lines: error counts per failing service, or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: raw log strings.",
+      "Process the data to satisfy the problem rules: Parse n raw log lines. A valid line matches exact format '[LEVEL] svc=<service> status=<code>' where LEVEL is INFO.",
+      "Print the exact result to standard output: Line 1: valid malformed. Following lines: error counts per failing service, or NONE."
+    ],
+    "learningObjectives": [
+      "Apply java.util.regex.Pattern to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2081,6 +2574,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Bounded Blocking Queue",
+        "content": "This problem centers on Bounded Blocking Queue (closely tied to Stacks & Queues). Deterministic single-threaded simulation verifies bounded-queue backpressure logic reliably without thread-scheduling nondeterminism."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use java.util.concurrent.ArrayBlockingQueue<String>(C) with non-blocking offer() and poll() so capacity limits are enforced safely without blocking the single-threaded judge. Keep an eye on edge cases such as: DRAIN 0. Aim for O(total enqueues + dequeues) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. Match the output format strictly: One line per POLL/DRAIN, followed by '<remaining> <dropped>'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: C q. Next q lines: OFFER id, POLL, or DRAIN k.",
+      "Process the data to satisfy the problem rules: Deterministically simulate a bounded FIFO queue of capacity C (mirroring ArrayBlockingQueue offer/poll).",
+      "Print the exact result to standard output: One line per POLL/DRAIN, followed by '<remaining> <dropped>'."
+    ],
+    "learningObjectives": [
+      "Apply Bounded Blocking Queue to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2198,6 +2720,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Prefix Tree Search",
+        "content": "This problem centers on Prefix Tree Search (closely tied to Tries, Strings). Sorted child iteration guarantees lexicographically smallest matches first without sorting the entire subtree."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Store children in a TreeMap<Character, Node> (or 26-array) and perform bounded DFS stopping immediately once 3 suggestions are collected. Keep an eye on edge cases such as: Duplicate dictionary entries. Aim for O(sum(|w|) + sum(|p| + result)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider TreeMap when sorted key order is required, StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. Match the output format strictly: One line per prefix query."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n q. Next n lines: dictionary words.",
+      "Process the data to satisfy the problem rules: Build a Trie storing lowercase English dictionary words (duplicates deduplicated).",
+      "Print the exact result to standard output: One line per prefix query."
+    ],
+    "learningObjectives": [
+      "Apply Prefix Tree Search to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2314,6 +2865,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Indexed Binary Heap",
+        "content": "This problem centers on Indexed Binary Heap (closely tied to Heaps). Indexed heaps power efficient Dijkstra and Prim implementations by avoiding duplicate stale entries."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain an ArrayList of heap nodes alongside a HashMap<String, Integer> position map updated inside every swap() so siftUp after DECREASE runs in strict O(log n). Keep an eye on edge cases such as: DECREASE with larger value ignored. Aim for O(log n) per op time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider HashMap for O(1) key-value lookup, StringBuilder for efficient string construction or reversal, and BufferedReader for fast multi-line input. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: One line per EXTRACT_MIN."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: INSERT key val, DECREASE key newVal, or EXTRACT_MIN.",
+      "Process the data to satisfy the problem rules: Implement an indexed binary min-heap supporting unique string keys with integer values.",
+      "Print the exact result to standard output: One line per EXTRACT_MIN."
+    ],
+    "learningObjectives": [
+      "Apply Indexed Binary Heap to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

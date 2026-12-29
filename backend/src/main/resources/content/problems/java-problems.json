@@ -58,6 +58,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in String Immutability & Pool Behavior",
+        "content": "Strings are immutable in Java: concat() returns a new String object while leaving the original unchanged."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Two lines: s1 and s2). Always compare String content using .equals(). Keep an eye on edge cases such as: Identical strings."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider reading full lines (nextLine) so spaces inside strings are preserved, and printing exact lowercase true/false tokens. Match the output format strictly: Line 1: s1 unchanged after uncaptured concat."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Two lines: s1 and s2.",
+      "Process the data to satisfy the problem rules: Given two input strings s1 and s2, demonstrate Java String immutability: invoke concat() without reassigning, reassign.",
+      "Print the exact result to standard output: Line 1: s1 unchanged after uncaptured concat."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'Java | Java21 | false'. Strings are immutable in Java: concat() returns a new String object while leaving the original unchanged.",
+      "Applying the problem rules to Sample 2 yields 'Code | CodeCode | true'."
     ]
   },
   {
@@ -119,6 +152,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Abstract Class Payroll Hierarchy",
+        "content": "Abstract classes share common fields and constructors while requiring concrete subclasses to implement abstract methods."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: FT monthly | HR rate hours). Abstract classes share common fields and constructors while requiring concrete subclasses to implement abstract methods. Keep an eye on edge cases such as: Mixed employee types."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider Locale.ROOT/US with printf for consistent decimal points, formatted output (printf / String.format) to match exact spacing and decimals, and inheritance/polymorphism with clean overridden methods. Match the output format strictly: Total payroll to 2 decimals."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: FT monthly | HR rate hours.",
+      "Process the data to satisfy the problem rules: Define an abstract Employee class with abstract pay().",
+      "Print the exact result to standard output: Total payroll to 2 decimals."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '90000.00'. Abstract classes share common fields and constructors while requiring concrete subclasses to implement abstract methods.",
+      "Applying the problem rules to Sample 2 yields '0.00'."
     ]
   },
   {
@@ -180,6 +246,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Method Overloading & Overriding Dispatch",
+        "content": "Overloading binds at compile time based on parameter types; overriding binds at runtime based on the actual object instance."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: a b. Line 2: x y (doubles)). Overloading binds at compile time based on parameter types; overriding binds at runtime based on the actual object instance. Keep an eye on edge cases such as: Negative numbers."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider Locale.ROOT/US with printf for consistent decimal points, formatted output (printf / String.format) to match exact spacing and decimals, and inheritance/polymorphism with clean overridden methods. Match the output format strictly: Line 1: int sum. Line 2: double sum (2 dec)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: a b. Line 2: x y (doubles).",
+      "Process the data to satisfy the problem rules: Read two integers and a double. Demonstrate compile-time overloading (add(int,int), add(double,double)) and runtime.",
+      "Print the exact result to standard output: Line 1: int sum. Line 2: double sum (2 dec)."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '10 | 3.75 | CHILD'. Overloading binds at compile time based on parameter types; overriding binds at runtime based on the actual object instance.",
+      "Applying the problem rules to Sample 2 yields '0 | 0.30 | CHILD'."
     ]
   },
   {
@@ -242,6 +341,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Diamond Problem via Interface Default Methods",
+        "content": "Java forbids multiple class inheritance but allows implementing multiple interfaces."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Single token mode). If two interfaces supply conflicting default methods, the implementing class MUST override and disambiguate with. Keep an eye on edge cases such as: A mode."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider inheritance/polymorphism with clean overridden methods. Match the output format strictly: Greeting output from chosen super interface(s)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single token mode.",
+      "Process the data to satisfy the problem rules: Implement interfaces A and B that both declare a default greet() method.",
+      "Print the exact result to standard output: Greeting output from chosen super interface(s)."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'Hello-A'. Java forbids multiple class inheritance but allows implementing multiple interfaces.",
+      "Applying the problem rules to Sample 2 yields 'Hello-B'."
     ]
   },
   {
@@ -303,6 +435,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Multiple Inheritance of Behavior via Interfaces",
+        "content": "A class can implement arbitrarily many interfaces, cleanly separating capability contracts without state ambiguity. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Task name). A class can implement arbitrarily many interfaces, cleanly separating capability contracts without state ambiguity. Keep an eye on edge cases such as: Mixed case."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider inheritance/polymorphism with clean overridden methods. Match the output format strictly: Line 1: RUN:<task>. Line 2: LOG:<task>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Task name.",
+      "Process the data to satisfy the problem rules: Create RunnableTask and Loggable interfaces implemented by a single Service class.",
+      "Print the exact result to standard output: Line 1: RUN:<task>. Line 2: LOG:<task>."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'RUN:Backup | LOG:Backup'. A class can implement arbitrarily many interfaces, cleanly separating capability contracts without state ambiguity.",
+      "Applying the problem rules to Sample 2 yields 'RUN:Index | LOG:Index'."
     ]
   },
   {
@@ -363,6 +528,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Correct equals() and hashCode() for HashSet",
+        "content": "Whenever you override equals(), you MUST override hashCode() consistently using the same fields; otherwise HashSet/HashMap treat logically equal objects as distinct. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: id email). Whenever you override equals(), you MUST override hashCode() consistently using the same fields; otherwise HashSet/HashMap treat logically. Keep an eye on edge cases such as: Different ids same email."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider HashSet to track unique values in O(1) average time, built-in sorting before scanning or pairing, and Locale.ROOT/US with printf for consistent decimal points. Match the output format strictly: Line 1: unique count. Line 2: sorted unique lowercase emails."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: id email.",
+      "Process the data to satisfy the problem rules: Store n (id, email) User objects in a HashSet where equality is strictly based on lowercase email (case-insensitive).",
+      "Print the exact result to standard output: Line 1: unique count. Line 2: sorted unique lowercase emails."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '2 | a@uni.edu b@uni.edu'. Whenever you override equals(), you MUST override hashCode() consistently using the same fields; otherwise HashSet/HashMap treat logically.",
+      "Applying the problem rules to Sample 2 yields '2 | x@y.com z@y.com'."
     ]
   },
   {
@@ -425,6 +623,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Simulate HashMap Bucket Collisions",
+        "content": "HashMap distributes keys using bitwise masking against (capacity - 1) and tracks colliding entries per bucket chain (treeifying long chains in Java 8+)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: cap n. Line 2: n integers). HashMap distributes keys using bitwise masking against (capacity - 1) and tracks colliding entries per bucket chain."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "Keep input parsing and output formatting in Java strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: max_chain collisions."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: cap n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given bucket capacity cap (power of 2) and n integer keys, map each key using bucket = (key & (cap - 1)) and report the.",
+      "Print the exact result to standard output: max_chain collisions."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '3 3'. HashMap distributes keys using bitwise masking against (capacity - 1) and tracks colliding entries per bucket chain (treeifying long chains.",
+      "Applying the problem rules to Sample 2 yields '1 0'."
     ]
   },
   {
@@ -486,6 +717,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Comparable Natural vs Custom Comparator",
+        "content": "Comparable defines a class's single natural ordering (compareTo), whereas Comparator defines external, task-specific orderings without modifying the class. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: name score). Comparable defines a class's single natural ordering (compareTo), whereas Comparator defines external, task-specific orderings without. Keep an eye on edge cases such as: Tied scores."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider built-in sorting before scanning or pairing, custom Comparator ordering for multi-key sorting, and sorting with a key function where multi-criteria order matters. Match the output format strictly: Line 1: natural names. Line 2: score-ranked names."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: name score.",
+      "Process the data to satisfy the problem rules: Read n (name, score) students. Print them sorted first by natural Comparable order (name ascending), then by custom.",
+      "Print the exact result to standard output: Line 1: natural names. Line 2: score-ranked names."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'Amit Leo Neha Zara | Amit Neha Zara Leo'. Comparable defines a class's single natural ordering (compareTo), whereas Comparator defines external, task-specific orderings without.",
+      "Applying the problem rules to Sample 2 yields 'Solo | Solo'."
     ]
   },
   {
@@ -547,6 +811,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Safe Removal via Iterator vs ConcurrentMod",
+        "content": "Modifying a collection structurally inside a for-each loop triggers fail-fast ConcurrentModificationException; Iterator.remove() updates expectedModCount safely."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n t. Line 2: n integers). Modifying a collection structurally inside a for-each loop triggers fail-fast ConcurrentModificationException; Iterator.remove() updates. Keep an eye on edge cases such as: All removed."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "Keep input parsing and output formatting in Java strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Remaining elements or EMPTY."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n t. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Read n integers and a threshold t. Remove all elements strictly less than t using Iterator.remove() (avoiding.",
+      "Print the exact result to standard output: Remaining elements or EMPTY."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '8 5 9'. Modifying a collection structurally inside a for-each loop triggers fail-fast ConcurrentModificationException; Iterator.remove() updates.",
+      "Applying the problem rules to Sample 2 yields 'EMPTY'."
     ]
   },
   {
@@ -609,6 +906,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Exception Propagation & Finally Execution",
+        "content": "A finally block executes regardless of whether the try block succeeded or threw an exception, ensuring deterministic resource cleanup. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: q. Next q lines: a b). A finally block executes regardless of whether the try block succeeded or threw an exception, ensuring deterministic resource cleanup. Keep an eye on edge cases such as: Division by zero."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider structured try-catch handling for invalid or exceptional cases. Match the output format strictly: Result/error per line, then 'DONE <q>'."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: q. Next q lines: a b.",
+      "Process the data to satisfy the problem rules: Process q division/parse commands (a b strings).",
+      "Print the exact result to standard output: Result/error per line, then 'DONE <q>'."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '5 | DIV_ZERO | BAD_NUM | DONE 3'. A finally block executes regardless of whether the try block succeeded or threw an exception, ensuring deterministic resource cleanup.",
+      "Applying the problem rules to Sample 2 yields '-3 | 3 | DONE 2'."
     ]
   },
   {
@@ -670,6 +1000,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Custom Checked Exception Validation",
+        "content": "Checked exceptions extend Exception and force callers to explicitly declare or handle domain violations."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Line 2: n integer ages). Checked exceptions extend Exception and force callers to explicitly declare or handle domain violations. Keep an eye on edge cases such as: Boundary 18 and 65."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider structured try-catch handling for invalid or exceptional cases, and inheritance/polymorphism with clean overridden methods. Match the output format strictly: Status per age on line 1 (space-separated) and valid count on line 2."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integer ages.",
+      "Process the data to satisfy the problem rules: Validate age inputs using a custom InvalidAgeException (valid range 18..65 inclusive).",
+      "Print the exact result to standard output: Status per age on line 1 (space-separated) and valid count on line 2."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'INVALID OK OK OK INVALID | 3'. Checked exceptions extend Exception and force callers to explicitly declare or handle domain violations.",
+      "Applying the problem rules to Sample 2 yields 'INVALID OK | 1'."
     ]
   },
   {
@@ -731,6 +1094,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Bounded Generics Pair Aggregator",
+        "content": "Upper-bounded wildcards (? extends Number) apply PECS ('Producer Extends') allowing safe reads from lists of any Number subtype."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: INT v | DOUBLE v). extends Number) apply PECS ('Producer Extends') allowing safe reads from lists of any Number subtype. Keep an eye on edge cases such as: Negative values."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider Locale.ROOT/US with printf for consistent decimal points, formatted output (printf / String.format) to match exact spacing and decimals, and inheritance/polymorphism with clean overridden methods. Match the output format strictly: Total formatted to 2 decimal places."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: INT v | DOUBLE v.",
+      "Process the data to satisfy the problem rules: Implement a generic method sumAll(List<?.",
+      "Print the exact result to standard output: Total formatted to 2 decimal places."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '10.25'. Upper-bounded wildcards (? extends Number) apply PECS ('Producer Extends') allowing safe reads from lists of any Number subtype.",
+      "Applying the problem rules to Sample 2 yields '42.00'."
     ]
   },
   {
@@ -792,6 +1188,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Thread-Safe Counter with Synchronized Threads",
+        "content": "Without synchronization, count++ suffers lost-update race conditions (read-modify-write)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Two integers: t k). A synchronized monitor guarantees mutual exclusion and memory visibility. Keep an eye on edge cases such as: Single thread."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "Keep input parsing and output formatting in Java strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Single integer: final counter value."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Two integers: t k.",
+      "Process the data to satisfy the problem rules: Spawn t Java threads each incrementing a shared synchronized counter k times.",
+      "Print the exact result to standard output: Single integer: final counter value."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '40000'. Without synchronization, count++ suffers lost-update race conditions (read-modify-write).",
+      "Applying the problem rules to Sample 2 yields '500'."
     ]
   },
   {
@@ -852,6 +1281,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Group & Rank Salaries with Java Streams",
+        "content": "TreeMap supplier inside Collectors.groupingBy guarantees sorted keys while averagingDouble aggregates numeric fields in one declarative pipeline."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: n. Next n lines: name dept salary). TreeMap supplier inside Collectors.groupingBy guarantees sorted keys while averagingDouble aggregates numeric fields in one declarative. Keep an eye on edge cases such as: Single employee dept."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider TreeMap when sorted key order is required, Locale.ROOT/US with printf for consistent decimal points, and formatted output (printf / String.format) to match exact spacing and decimals. Match the output format strictly: One line per dept: dept count avg_salary."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Next n lines: name dept salary.",
+      "Process the data to satisfy the problem rules: Given n (name, dept, salary) entries, use Java Streams Collectors.groupingBy to print each department alphabetically.",
+      "Print the exact result to standard output: One line per dept: dept count avg_salary."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces 'Art 2 85.00 | Eng 2 110.00'. TreeMap supplier inside Collectors.groupingBy guarantees sorted keys while averagingDouble aggregates numeric fields in one declarative.",
+      "Applying the problem rules to Sample 2 yields 'Ops 1 55.50'."
     ]
   },
   {
@@ -913,6 +1375,39 @@
         "sample": false,
         "orderIndex": 4
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Identify the key rule in Access-Order LinkedHashMap Cache",
+        "content": "Setting accessOrder=true moves accessed keys to the tail automatically; overriding removeEldestEntry enforces fixed capacity. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Break the task into input, state, and result",
+        "content": "Start by parsing the input exactly as structured (Line 1: cap q. Next q lines: PUT k v | GET k). Setting accessOrder=true moves accessed keys to the tail automatically; overriding removeEldestEntry enforces fixed capacity. Keep an eye on edge cases such as: Key update."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Java implementation direction",
+        "content": "In Java, consider HashMap for O(1) key-value lookup. Match the output format strictly: Output for every GET (-1 on miss)."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: cap q. Next q lines: PUT k v | GET k.",
+      "Process the data to satisfy the problem rules: Use Java's LinkedHashMap(cap, 0.75f, true) overriding removeEldestEntry() to build an O(1) LRU cache handling PUT k v.",
+      "Print the exact result to standard output: Output for every GET (-1 on miss)."
+    ],
+    "learningObjectives": [
+      "Translate a Java specification into a clean, correct solution.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
+    ],
+    "sampleExplanations": [
+      "Produces '10 | -1 | 30 | 10'. Setting accessOrder=true moves accessed keys to the tail automatically; overriding removeEldestEntry enforces fixed capacity.",
+      "Applying the problem rules to Sample 2 yields '-1'."
     ]
   }
 ]

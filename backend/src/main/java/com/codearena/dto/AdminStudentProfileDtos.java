@@ -78,8 +78,37 @@ public final class AdminStudentProfileDtos {
 			int xpAmount,
 			String reason,
 			String origin,
-			Instant createdAt
-	) {}
+			Instant createdAt,
+			Integer originalXp,
+			Integer hintsUsed,
+			BigDecimal xpMultiplier,
+			String rewardPolicyVersion
+	) {
+		public XpTransactionItemResponse(
+				String entryKey,
+				Long ledgerId,
+				String activityType,
+				String sourceType,
+				Long sourceRefId,
+				String relatedEntityType,
+				Long relatedEntityId,
+				String relatedCode,
+				String relatedTitle,
+				String subjectSlug,
+				String subjectName,
+				int xpAmount,
+				String reason,
+				String origin,
+				Instant createdAt
+		) {
+			this(
+					entryKey, ledgerId, activityType, sourceType, sourceRefId,
+					relatedEntityType, relatedEntityId, relatedCode, relatedTitle,
+					subjectSlug, subjectName, xpAmount, reason, origin, createdAt,
+					null, null, null, null
+			);
+		}
+	}
 
 	public record AdminXpHistoryResponse(
 			int userBalanceXp,

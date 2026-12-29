@@ -46,9 +46,24 @@
       "try-with-resources"
     ],
     "hints": [
-      "Use `try (BufferedReader r = new BufferedReader(new StringReader(raw)); BufferedWriter w = new BufferedWriter(new StringWriter()))`.",
-      "Trim first before checking `trimmed.isEmpty()` or `trimmed.startsWith(\"#\")`.",
-      "Use `trimmed.replaceAll(\"\\\\s+\", \" \")` to normalize internal spacing."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Use `try (BufferedReader r = new BufferedReader(new StringReader(raw)); BufferedWriter w = new BufferedWriter(new StringWriter()))`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Trim first before checking `trimmed.isEmpty()` or `trimmed.startsWith(\"#\")`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `trimmed.replaceAll(\"\\\\s+\", \" \")` to normalize internal spacing."
+      }
     ],
     "timeComplexity": "O(L)",
     "spaceComplexity": "O(L)",
@@ -133,6 +148,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer n. Next n lines: raw text lines.",
+      "Process the data to satisfy the problem rules: Demonstrate Java **character stream handling** (`BufferedReader`, `BufferedWriter`, `StringReader`, `StringWriter`).",
+      "Print the exact result to standard output: Kept numbered lines (`01: ...`), followed by: `STATS: KEPT=<k> EMPTY=<e> COMMENTS=<c> WORDS=<w>`."
+    ],
+    "learningObjectives": [
+      "Apply In-Memory Character Stream Filtering Pipeline to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -183,9 +207,24 @@
       "iterator"
     ],
     "hints": [
-      "After removing one element from `log`, rebuild `LinkedHashSet<String> unique = new LinkedHashSet<>(log);` so first-arrival order reflects the remaining scans accurately.",
-      "Use `Iterator<String>` to safely remove the first matching element from `log` without `ConcurrentModificationException`.",
-      "Guard `GET idx` with `idx < 0 || idx >= log.size()`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "After removing one element from `log`, rebuild `LinkedHashSet<String> unique = new LinkedHashSet<>(log);` so first-arrival order reflects the remaining scans accurately."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Use `Iterator<String>` to safely remove the first matching element from `log` without `ConcurrentModificationException`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Guard `GET idx` with `idx < 0 || idx >= log.size()`."
+      }
     ],
     "timeComplexity": "O(Q * n)",
     "spaceComplexity": "O(n)",
@@ -270,6 +309,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Build a class attendance system combining **`ArrayList<String>`** (ordered log allowing duplicates) and.",
+      "Print the exact result to standard output: One output line per command."
+    ],
+    "learningObjectives": [
+      "Apply Dual-Collection Attendance Auditing to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -319,9 +367,24 @@
       "simulated-db"
     ],
     "hints": [
-      "Check `url.startsWith(\"jdbc:\")` first before splitting vendor.",
-      "Split `dbAndParams` at `'?'` to ignore query parameters safely.",
-      "Handle `jdbc:h2:mem:<db>` separately before parsing `host:port/db`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Check `url.startsWith(\"jdbc:\")` first before splitting vendor."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Split `dbAndParams` at `'?'` to ignore query parameters safely."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Handle `jdbc:h2:mem:<db>` separately before parsing `host:port/db`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -407,6 +470,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: `PARSE_URL <url>` or `LIFECYCLE <mode>`.",
+      "Process the data to satisfy the problem rules: *(Isolated in-memory JDBC simulation — **no external database connection required**.)* Validate JDBC connection URLs.",
+      "Print the exact result to standard output: q output lines."
+    ],
+    "learningObjectives": [
+      "Apply Simulated In-Memory JDBC Resource Lifecycle to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -458,9 +530,24 @@
       "dataoutputstream"
     ],
     "hints": [
-      "Write a helper using `ByteArrayOutputStream` + `DataOutputStream` to serialize `int`/`long` into big-endian bytes.",
-      "Use `System.arraycopy` to write the 4-byte `score` directly at `idx * 16 + 4`.",
-      "Track `int sizeBytes` and check `(idx + 1) * 16 > sizeBytes || idx < 0` for `EOF`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Write a helper using `ByteArrayOutputStream` + `DataOutputStream` to serialize `int`/`long` into big-endian bytes."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Use `System.arraycopy` to write the 4-byte `score` directly at `idx * 16 + 4`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Track `int sizeBytes` and check `(idx + 1) * 16 > sizeBytes || idx < 0` for `EOF`."
+      }
     ],
     "timeComplexity": "O(Q * R)",
     "spaceComplexity": "O(R)",
@@ -545,6 +632,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Simulate Java **binary I/O** (`DataOutputStream` / `DataInputStream`) and **`RandomAccessFile`** fixed-length record.",
+      "Print the exact result to standard output: Outputs for `SEEK_READ`, `PATCH_SCORE`, and `CHECKSUM`."
+    ],
+    "learningObjectives": [
+      "Apply In-Memory 16-Byte Fixed-Record Binary File to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -595,9 +691,24 @@
       "range-query"
     ],
     "hints": [
-      "Guard `subSet(lo, true, hi, true)` with `if (lo > hi) { sb.append(\"NONE\\n\"); break; }` so `TreeSet` never throws `IllegalArgumentException`.",
-      "Remember `floor`/`ceiling` are inclusive (`<=`/`>=`), while `lower`/`higher` are strictly exclusive (`<`/`>`).",
-      "Use `pollFirst()` and `pollLast()` which return `null` when empty."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Guard `subSet(lo, true, hi, true)` with `if (lo > hi) { sb.append(\"NONE\\n\"); break; }` so `TreeSet` never throws `IllegalArgumentException`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Remember `floor`/`ceiling` are inclusive (`<=`/`>=`), while `lower`/`higher` are strictly exclusive (`<`/`>`)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `pollFirst()` and `pollLast()` which return `null` when empty."
+      }
     ],
     "timeComplexity": "O(Q log n + output)",
     "spaceComplexity": "O(n)",
@@ -682,6 +793,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Maintain distinct live exam scores inside a **`TreeSet<Integer>`** (implementing `NavigableSet<Integer>`) and process.",
+      "Print the exact result to standard output: One output line per command."
+    ],
+    "learningObjectives": [
+      "Apply O(log n) Sorted Navigable Set Operations to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -733,9 +853,24 @@
       "linkedlist"
     ],
     "hints": [
-      "Obtain `ListIterator<String> it = playlist.listIterator(cur + 1);` for `INSERT_AFTER` and call `it.add(song)`.",
-      "Obtain `ListIterator<String> it = playlist.listIterator(cur); it.next(); it.remove();` for `REMOVE_CUR`.",
-      "Use `offerFirst`/`offerLast`/`pollFirst` on `ArrayDeque<String> urgent`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Obtain `ListIterator<String> it = playlist.listIterator(cur + 1);` for `INSERT_AFTER` and call `it.add(song)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Obtain `ListIterator<String> it = playlist.listIterator(cur); it.next(); it.remove();` for `REMOVE_CUR`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `offerFirst`/`offerLast`/`pollFirst` on `ArrayDeque<String> urgent`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(n)",
@@ -820,6 +955,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Build a music player combining **`ArrayDeque<String>`** (urgent up-next double-ended queue) and a.",
+      "Print the exact result to standard output: Outputs for `PLAY_NEXT`, `PLAY_PREV`, `REMOVE_CUR`, and `SHOW`."
+    ],
+    "learningObjectives": [
+      "Apply Combined `ArrayDeque` & `LinkedList` Cursor Player to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -871,9 +1015,24 @@
       "simulated-db"
     ],
     "hints": [
-      "Store `Integer marks;` (`null` for SQL `NULL`). Inside `getIntMarks()`, set `lastWasNull = (row.marks == null); return lastWasNull ? 0 : row.marks;`.",
-      "Sort non-null values by `marks ASC/DESC`, always pushing `null` rows after non-null rows, then break ties by `id ASC`.",
-      "Use `beforeFirst = -1` and valid row indices `[0, rows.size() - 1]`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Store `Integer marks;` (`null` for SQL `NULL`). Inside `getIntMarks()`, set `lastWasNull = (row.marks == null); return lastWasNull ? 0 : row.marks;`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Sort non-null values by `marks ASC/DESC`, always pushing `null` rows after non-null rows, then break ties by `id ASC`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `beforeFirst = -1` and valid row indices `[0, rows.size() - 1]`."
+      }
     ],
     "timeComplexity": "O(N log N + Q)",
     "spaceComplexity": "O(N)",
@@ -958,6 +1117,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n q. Next n lines: `<id> <name> <dept> <marks|NULL>`.",
+      "Process the data to satisfy the problem rules: *(Isolated in-memory JDBC simulation — **no external database connection required**.)* In JDBC, calling.",
+      "Print the exact result to standard output: One output line per command (except `BEFORE_FIRST`)."
+    ],
+    "learningObjectives": [
+      "Apply Isolated In-Memory `ResultSet` Row Processor to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1009,9 +1177,24 @@
       "simulated-db"
     ],
     "hints": [
-      "Keep two maps: `TreeMap<Integer, Emp> working` and `TreeMap<Integer, Emp> committed` (deep-copy records on commit/rollback!).",
-      "Use `line.split(\" \", 2)` for `FIND_BY_NAME` and `CHECK_UNSAFE` so spaces in `' OR '1'='1` stay intact.",
-      "Remember `DELETE_BELOW` should remove entries safely using `Iterator.remove()`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Keep two maps: `TreeMap<Integer, Emp> working` and `TreeMap<Integer, Emp> committed` (deep-copy records on commit/rollback!)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Use `line.split(\" \", 2)` for `FIND_BY_NAME` and `CHECK_UNSAFE` so spaces in `' OR '1'='1` stay intact."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Remember `DELETE_BELOW` should remove entries safely using `Iterator.remove()`."
+      }
     ],
     "timeComplexity": "O(Q * N)",
     "spaceComplexity": "O(N)",
@@ -1096,6 +1279,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: *(Isolated in-memory JDBC simulation — **no external database connection required**.)* Demonstrate why.",
+      "Print the exact result to standard output: Status lines for each command."
+    ],
+    "learningObjectives": [
+      "Apply In-Memory Transactional `PreparedStatement` Engine to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1149,9 +1341,24 @@
       "two-pointers"
     ],
     "hints": [
-      "Always check directory membership with `(dir.equals(\"/\") ? path.startsWith(\"/\") : path.equals(dir) || path.startsWith(dir + \"/\"))` so `/app` never accidentally matches `/apple`!",
-      "Parse each CSV file into a stream pointer, skipping malformed rows on-the-fly before comparing `idA` vs `idB`.",
-      "When `idA == idB`, emit B's row and advance both pointers."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Always check directory membership with `(dir.equals(\"/\") ? path.startsWith(\"/\") : path.equals(dir) || path.startsWith(dir + \"/\"))` so `/app` never accidentally matches `/apple`!"
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Parse each CSV file into a stream pointer, skipping malformed rows on-the-fly before comparing `idA` vs `idB`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "When `idA == idB`, emit B's row and advance both pointers."
+      }
     ],
     "timeComplexity": "O(Q + M1 + M2)",
     "spaceComplexity": "O(M1 + M2 + F)",
@@ -1237,6 +1444,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Simulate Java's **`java.io.File`** directory operations together with **two-way external merge sort** of sorted CSV.",
+      "Print the exact result to standard output: Outputs for `SIZE`, `FIND_EXT`, `DELETE`, `MERGE_CSV`, plus `CAT <path>` (prints stored content or `NOT_FOUND`)."
+    ],
+    "learningObjectives": [
+      "Apply In-Memory `File` Tree & Streaming External Merge to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1289,9 +1505,24 @@
       "aging"
     ],
     "hints": [
-      "Store `long key = (long) severity * A - arrivalTime;` on each immutable `Entry(id, severity, arrivalTime, version, key)`.",
-      "Keep `Map<String, Integer> activeVersion` mapping active patient IDs to their latest `version`.",
-      "In `TREAT_NEXT`, loop `while (!pq.isEmpty())` discarding entries where `!Objects.equals(activeVersion.get(e.id), e.version)`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Store `long key = (long) severity * A - arrivalTime;` on each immutable `Entry(id, severity, arrivalTime, version, key)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Keep `Map<String, Integer> activeVersion` mapping active patient IDs to their latest `version`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "In `TREAT_NEXT`, loop `while (!pq.isEmpty())` discarding entries where `!Objects.equals(activeVersion.get(e.id), e.version)`."
+      }
     ],
     "timeComplexity": "O(Q log Q)",
     "spaceComplexity": "O(Q)",
@@ -1376,6 +1607,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: aging interval A and integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Simulate an emergency-room triage queue using **`PriorityQueue`** + **`HashMap`** with **lazy deletion** and.",
+      "Print the exact result to standard output: Outputs for `ESCALATE`, `CANCEL`, `TREAT_NEXT`, and `COUNT`."
+    ],
+    "learningObjectives": [
+      "Apply Dynamic-Priority Heap Without O(n) Removal to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

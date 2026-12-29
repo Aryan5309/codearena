@@ -319,7 +319,11 @@ public class SubmissionService {
 				outcome.newlySolved(),
 				codeExecutionService.sanitizeDiagnostic(result.compileOutput()),
 				codeExecutionService.sanitizeDiagnostic(result.runtimeError()),
-				submittedAt
+				submittedAt,
+				outcome.originalXp(),
+				outcome.hintsUsed(),
+				outcome.xpMultiplier(),
+				outcome.rewardPolicyVersion()
 		);
 	}
 

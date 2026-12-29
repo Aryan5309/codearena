@@ -79,6 +79,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Semantic Data Tables",
+        "content": "This problem centers on Semantic Data Tables (closely tied to Frontend & Accessibility). Explicit scope attributes and captions allow screen readers to announce both the column tier and row feature for every focused cell. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant HTML satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Includes <caption> describing the comparison table. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <table>, <thead>, <tbody>, <th>. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Includes <caption> describing the comparison table."
+    ],
+    "learningObjectives": [
+      "Apply Semantic Data Tables to solve a structured HTML problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   },
   {
@@ -161,6 +190,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: HTML5 Media & Captions",
+        "content": "This problem centers on HTML5 Media & Captions (closely tied to Frontend & Accessibility). Captions and transcripts ensure technical lectures remain accessible to deaf/hard-of-hearing learners and usable in low-bandwidth environments."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant HTML satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Uses <figure> and <figcaption> wrapping the player. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <figure>, <figcaption>. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses <figure> and <figcaption> wrapping the player."
+    ],
+    "learningObjectives": [
+      "Apply HTML5 Media & Captions to solve a structured HTML problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   },
   {
@@ -242,6 +300,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: App Shell Architecture",
+        "content": "This problem centers on App Shell Architecture (closely tied to Frontend & Accessibility). Multiple navigation landmarks require unique aria-label values so assistive tech users can distinguish them in the rotor/landmark list. Review every checklist requirement before styling—structure, semantics, and layout clarity come before polish."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant HTML satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Provides distinct labeled <nav aria-label='...'> regions for primary navigation and sidebar filters. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <header>, <nav>, <main>, <section>, <aside>, and include accessibility attributes like aria-label. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Provides distinct labeled <nav aria-label='...'> regions for primary navigation and sidebar filters."
+    ],
+    "learningObjectives": [
+      "Apply App Shell Architecture to solve a structured HTML problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   },
   {
@@ -324,6 +411,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Native HTML5 Form Controls",
+        "content": "This problem centers on Native HTML5 Form Controls (closely tied to Frontend & Accessibility). Using native HTML5 <search>, <datalist>, and <output> delivers accessible autocomplete and live form semantics before loading any JavaScript."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant HTML satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Wraps form in <search> or <form role='search'>. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider using semantic HTML elements such as <form>, <label>, and include accessibility attributes like placeholder, for, role. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Wraps form in <search> or <form role='search'>."
+    ],
+    "learningObjectives": [
+      "Apply Native HTML5 Form Controls to solve a structured HTML problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   },
   {
@@ -405,6 +521,35 @@
         "sample": false,
         "orderIndex": 2
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Tabs Pattern",
+        "content": "This problem centers on Tabs Pattern (closely tied to Frontend & Accessibility)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build standards-compliant HTML satisfying every accessibility and layout checklist item. Keep an eye on edge cases such as: Uses container with role='tablist' and descriptive aria-label. Aim for N/A (Declarative UI) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Key HTML features to double-check",
+        "content": "In HTML, consider including accessibility attributes like aria-label, aria-labelledby, role. Match the output format strictly: Rendered visual layout and semantic DOM/styles satisfying the acceptance checklist."
+      }
+    ],
+    "taskSteps": [
+      "Read the challenge goal and review every item in the acceptance checklist.",
+      "Write clean, standards-compliant HTML code matching the required structure.",
+      "Verify your live preview satisfies requirements such as: Uses container with role='tablist' and descriptive aria-label."
+    ],
+    "learningObjectives": [
+      "Apply Tabs Pattern to solve a structured HTML problem.",
+      "Build accessible, standards-compliant markup and responsive styling."
     ]
   }
 ]

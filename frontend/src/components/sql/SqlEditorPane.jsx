@@ -98,7 +98,6 @@ export default function SqlEditorPane({
           onRun={onRun}
           canRun={canRun}
           diagnostics={diagnosticsState?.diagnostics || []}
-          engineLabel={diagnosticsState?.engineLabel || ''}
         />
       </div>
 

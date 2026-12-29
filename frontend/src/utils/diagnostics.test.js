@@ -473,3 +473,221 @@ SELECT id, full_name AS student_name FROM cse ORDER BY student_name;`,
   });
   assert.ok(badCol.diagnostics.some((d) => d.code === 'unknown-column' && d.severity === 'warning' && d.message.includes('missing_col')));
 });
+
+test('Java regression — exact screenshot bug (h on line 6 before comment on line 8) and 10 required scenarios', async () => {
+  // 1. Exact screenshot bug: `h` inside main() on line 6 before comment on line 8
+  const repro = await analyzeCodeSyntax(
+    'java',
+    `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        h
+
+        // write your Java 21 solution here
+    }
+}`,
+  );
+  const reproErrs = repro.diagnostics.filter((d) => d.severity === 'error');
+  assert.equal(reproErrs.length, 1);
+  assert.equal(reproErrs[0].line, 6, `Expected error on line 6, got ${JSON.stringify(reproErrs)}`);
+  assert.equal(reproErrs[0].column, 9);
+  assert.doesNotMatch(reproErrs[0].message, /solution here|\/\/|write your/i);
+  assert.match(reproErrs[0].message, /Invalid Java statement/i);
+
+  // 2. Incomplete Java statement before comment
+  const incomplete = await analyzeCodeSyntax(
+    'java',
+    `public class Main {
+    public static void main(String[] args) {
+        int x =
+        // comment line
+    }
+}`,
+  );
+  const incErrs = incomplete.diagnostics.filter((d) => d.severity === 'error');
+  assert.ok(incErrs.length >= 1);
+  assert.equal(incErrs[0].line, 3);
+  assert.doesNotMatch(incErrs[0].message, /comment line/i);
+
+  // 3. Remove semicolon before comment & block comment & inline comment
+  const noSemiComment = await analyzeCodeSyntax(
+    'java',
+    `public class Main {
+    public static void main(String[] args) {
+        int x = 5 // inline comment
+        /* block
+           comment */
+    }
+}`,
+  );
+  assert.equal(noSemiComment.diagnostics[0].line, 3);
+  assert.equal(noSemiComment.diagnostics[0].column, 18);
+  assert.doesNotMatch(noSemiComment.diagnostics[0].message, /inline comment|block|comment/i);
+
+  // 4. Remove opening or closing brace
+  const noClose = await analyzeCodeSyntax(
+    'java',
+    `public class Main {
+    public static void main(String[] args) {
+        System.out.println("ok");
+}`,
+  );
+  assert.ok(noClose.diagnostics.some((d) => d.code === 'unclosed-delimiter' && d.line === 1));
+
+  // 5. Invalid variable declaration (`int = 5;`) highlights `=` on line 3 col 13
+  const badDecl = await analyzeCodeSyntax(
+    'java',
+    `public class Main {
+    public static void main(String[] args) {
+        int = 5;
+    }
+}`,
+  );
+  assert.ok(badDecl.diagnostics.length >= 1);
+  assert.equal(badDecl.diagnostics[0].line, 3);
+  assert.equal(badDecl.diagnostics[0].column, 13);
+
+  // 6. Malformed type assignment syntax (`int x = "a" + ;`)
+  const badAssign = await analyzeCodeSyntax(
+    'java',
+    `public class Main {
+    public static void main(String[] args) {
+        int x = "a" + ;
+    }
+}`,
+  );
+  assert.ok(badAssign.diagnostics.some((d) => d.line === 3));
+
+  // 7. Valid Java 21 code (record, var, switch expression)
+  const valid21 = await analyzeCodeSyntax(
+    'java',
+    `public class Main {
+    record Point(int x, int y) {}
+    public static void main(String[] args) {
+        var p = new Point(1, 2);
+        String out = switch (p.x()) {
+            case 1 -> "one";
+            default -> "other";
+        };
+        System.out.println(out);
+    }
+}`,
+  );
+  assert.equal(valid21.diagnostics.length, 0);
+
+  // 8. Error then corrected
+  const corrected = await analyzeCodeSyntax(
+    'java',
+    `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int h = sc.hasNextInt() ? sc.nextInt() : 0;
+        System.out.println(h);
+        // write your Java 21 solution here
+    }
+}`,
+  );
+  assert.equal(corrected.diagnostics.length, 0);
+
+  // 9 & 10. Multiple errors at different lines separated by comments
+  const multi = await analyzeCodeSyntax(
+    'java',
+    `public class Main {
+    public static void main(String[] args) {
+        int a = 1
+        // comment A
+        int b = 2
+        // comment B
+    }
+}`,
+  );
+  const multiErrs = multi.diagnostics.filter((d) => d.severity === 'error');
+  assert.equal(multiErrs.length, 2);
+  assert.equal(multiErrs[0].line, 3);
+  assert.equal(multiErrs[1].line, 5);
+  assert.doesNotMatch(multiErrs[0].message, /comment A/i);
+  assert.doesNotMatch(multiErrs[1].message, /comment B/i);
+});
+
+test('All languages comment-anchoring regression — C, C++, SQL, CSS never blame comments', async () => {
+  // C: bare identifier before comment & return 0
+  const cIdent = await analyzeCodeSyntax(
+    'c',
+    `#include <stdio.h>
+int main(void) {
+    h
+    // write your C solution here
+    return 0;
+}`,
+  );
+  assert.equal(cIdent.diagnostics[0].line, 3);
+  assert.equal(cIdent.diagnostics[0].column, 5);
+  assert.doesNotMatch(cIdent.diagnostics[0].message, /solution here|return/i);
+
+  // C: missing semicolon before printf (UserDefinedLiteral false-negative fix)
+  const cNoSemiPrintf = await analyzeCodeSyntax(
+    'c',
+    `#include <stdio.h>
+int main(void) {
+    int x = 5
+    printf("%d\\n", x);
+    return 0;
+}`,
+  );
+  assert.ok(cNoSemiPrintf.diagnostics.some((d) => d.line === 3 && /;/.test(d.message)), JSON.stringify(cNoSemiPrintf.diagnostics));
+
+  // C: missing semicolon before closing brace with trailing comment
+  const cNoSemiBrace = await analyzeCodeSyntax(
+    'c',
+    `#include <stdio.h>
+int main(void) {
+    printf("hi")
+    // trailing comment
+}`,
+  );
+  assert.equal(cNoSemiBrace.diagnostics[0].line, 3);
+  assert.doesNotMatch(cNoSemiBrace.diagnostics[0].message, /trailing comment/i);
+
+  // C++: bare identifier before comment & return 0
+  const cppIdent = await analyzeCodeSyntax(
+    'cpp',
+    `#include <iostream>
+using namespace std;
+int main() {
+    h
+    // write your C++ solution here
+    return 0;
+}`,
+  );
+  assert.equal(cppIdent.diagnostics[0].line, 4);
+  assert.equal(cppIdent.diagnostics[0].column, 5);
+  assert.doesNotMatch(cppIdent.diagnostics[0].message, /solution here|return/i);
+
+  // SQL: incomplete WHERE before trailing comment
+  const sqlWhere = await analyzeCodeSyntax(
+    'sql',
+    `SELECT id
+FROM users
+WHERE
+-- trailing comment`,
+  );
+  assert.equal(sqlWhere.diagnostics[0].line, 3);
+  assert.doesNotMatch(sqlWhere.diagnostics[0].message, /Expected "|"trailing comment/i);
+
+  // CSS: missing semicolon before comment highlights only first line
+  const cssSemi = await analyzeCodeSyntax(
+    'css',
+    `.box {
+  color: red
+  /* comment here */
+  background: blue;
+}`,
+  );
+  assert.equal(cssSemi.diagnostics[0].line, 2);
+  assert.equal(cssSemi.diagnostics[0].endLine, 2);
+  assert.match(cssSemi.diagnostics[0].message, /Missing ";"/i);
+});

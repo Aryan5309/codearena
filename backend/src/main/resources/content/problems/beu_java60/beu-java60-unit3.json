@@ -46,9 +46,24 @@
       "overriding"
     ],
     "hints": [
-      "Place `super(...)` as the very first statement inside each subclass constructor.",
-      "Store created objects in a `Person p` variable and invoke `p.describe()` and `p.computePay()`.",
-      "Reuse `super.computePay()` inside `Manager.computePay()` before adding the team bonus."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Place `super(...)` as the very first statement inside each subclass constructor."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Store created objects in a `Person p` variable and invoke `p.describe()` and `p.computePay()`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Reuse `super.computePay()` inside `Manager.computePay()` before adding the team bonus."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -133,6 +148,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: - `PERSON name age` - `EMPLOYEE name age baseSalary allowance` - `MANAGER name.",
+      "Process the data to satisfy the problem rules: Build a **multilevel inheritance** hierarchy: - `Person(name, age)` — `computePay()` returns `0.00`, `describe()`.",
+      "Print the exact result to standard output: q lines: `<describe> PAY=<pay>`."
+    ],
+    "learningObjectives": [
+      "Apply Constructor Chaining & Overridden super Calls to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -182,9 +206,24 @@
       "oop"
     ],
     "hints": [
-      "Declare `final class TaxPolicy` and `final String computeNetCredit(...)` (or returning `double[]`).",
-      "Remember the classic BEU exam distinction: a `final` method CANNOT be overridden, but CAN be overloaded!",
-      "Only tax the excess above `exemptThreshold`: `Math.max(0.0, gross - policy.exemptThreshold)`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Declare `final class TaxPolicy` and `final String computeNetCredit(...)` (or returning `double[]`)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Remember the classic BEU exam distinction: a `final` method CANNOT be overridden, but CAN be overloaded!"
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Only tax the excess above `exemptThreshold`: `Math.max(0.0, gross - policy.exemptThreshold)`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -269,6 +308,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: tdsRatePct exemptThreshold. Line 2: integer q.",
+      "Process the data to satisfy the problem rules: Implement a bank interest engine demonstrating all three uses of **`final`** in Java: 1.",
+      "Print the exact result to standard output: One output line per command."
+    ],
+    "learningObjectives": [
+      "Apply Immutable Policy Enforcement With `final` to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -319,9 +367,24 @@
       "tostring"
     ],
     "hints": [
-      "Check `this == o` first in `equals`, then `if (!(o instanceof StudentProfile other)) return false;`.",
-      "Remember `Arrays.equals` and `Arrays.hashCode` for `int[]` (never `Objects.equals` which compares array identity!).",
-      "Use `scores.clone()` inside `deepClone()` after calling `super.clone()`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Check `this == o` first in `equals`, then `if (!(o instanceof StudentProfile other)) return false;`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Remember `Arrays.equals` and `Arrays.hashCode` for `int[]` (never `Objects.equals` which compares array identity!)."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `scores.clone()` inside `deepClone()` after calling `super.clone()`."
+      }
     ],
     "timeComplexity": "O(Q * m)",
     "spaceComplexity": "O(N * m)",
@@ -406,6 +469,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Implement `StudentProfile implements Cloneable` overriding key **`java.lang.Object`** methods: - Fields: `int roll`.",
+      "Print the exact result to standard output: One output line for each `EQ` and `DESCRIBE` command."
+    ],
+    "learningObjectives": [
+      "Apply Shallow vs Deep Copy Reference Sharing to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -456,9 +528,24 @@
       "upcasting"
     ],
     "hints": [
-      "Create a base `Notification` class and override `formatBody(String)`, `cost(String)`, and `tag()` in subclasses.",
-      "Make `UrgentEmailNotification extends EmailNotification` and call `super.formatBody(\"[URGENT] \" + msg)`.",
-      "Parse lines with `split(\" \", 3)` so spaces inside `<message>` are preserved."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Create a base `Notification` class and override `formatBody(String)`, `cost(String)`, and `tag()` in subclasses."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Make `UrgentEmailNotification extends EmailNotification` and call `super.formatBody(\"[URGENT] \" + msg)`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Parse lines with `split(\" \", 3)` so spaces inside `<message>` are preserved."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(N)",
@@ -543,6 +630,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: `<TYPE> <recipient> <message...>`.",
+      "Process the data to satisfy the problem rules: Build a notification router using **runtime polymorphism and dynamic binding** (`Notification` superclass reference.",
+      "Print the exact result to standard output: q lines: `[<tag>] TO=<recipient> COST=<cost> BODY=<finalBody>` Final line: `TOTAL_COST=<sum>`."
+    ],
+    "learningObjectives": [
+      "Apply Polymorphic Dispatch Without Type-Switching to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -593,9 +689,24 @@
       "oop"
     ],
     "hints": [
-      "Evaluate `double interest = calcInterest(); balance += interest;` BEFORE calling `double fee = monthlyFee(); balance -= fee;`.",
-      "Store all accounts in `Map<String, Account>` preserving insertion order with `LinkedHashMap`.",
-      "Use `1e-9` tolerance on balance boundary checks."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Evaluate `double interest = calcInterest(); balance += interest;` BEFORE calling `double fee = monthlyFee(); balance -= fee;`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Store all accounts in `Map<String, Account>` preserving insertion order with `LinkedHashMap`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `1e-9` tolerance on balance boundary checks."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(A)",
@@ -680,6 +791,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Implement an **`abstract class Account`** with concrete shared state (`id`, `balance`) and an abstract-backed.",
+      "Print the exact result to standard output: Status lines for `DEP`/`WD` (`OK <bal>`, `LOCKED`, `REJECTED`), `BAL` (`<id> <bal>`), and `MONTH_END` (`MONTH_END."
+    ],
+    "learningObjectives": [
+      "Apply Template Method Pattern in Account Hierarchy to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -730,9 +850,24 @@
       "default-method"
     ],
     "hints": [
-      "Include `default double totalCharge(double amt) { return amt + fee(amt); }` inside `PaymentMethod`.",
-      "Track `dailySpent` per implementation and enforce `dailySpent + amt <= dailyLimit + 1e-9`.",
-      "Check fallback only when primary returns `false`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Include `default double totalCharge(double amt) { return amt + fee(amt); }` inside `PaymentMethod`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Track `dailySpent` per implementation and enforce `dailySpent + amt <= dailyLimit + 1e-9`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Check fallback only when primary returns `false`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(M)",
@@ -818,6 +953,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: initial walletBalance. Line 2: integer q.",
+      "Process the data to satisfy the problem rules: Build a checkout router using an **interface reference** `PaymentMethod` with four interchangeable implementations: -.",
+      "Print the exact result to standard output: One line per `PAY` command (and `FAILED` on invalid topup if any)."
+    ],
+    "learningObjectives": [
+      "Apply Pluggable Strategy via Interface Reference to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -868,9 +1012,24 @@
       "oop"
     ],
     "hints": [
-      "Store all devices in `Map<String, Object>` (or a minimal marker `SmartDevice` holding `id`).",
-      "Use Java 21 pattern matching: `if (d instanceof Dimmable dim) { dim.setBrightness(pct); cnt++; }`.",
-      "Check `isOn()` inside `Metered.watts()` so turned-off devices draw `0.0`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Store all devices in `Map<String, Object>` (or a minimal marker `SmartDevice` holding `id`)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Use Java 21 pattern matching: `if (d instanceof Dimmable dim) { dim.setBrightness(pct); cnt++; }`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Check `isOn()` inside `Metered.watts()` so turned-off devices draw `0.0`."
+      }
     ],
     "timeComplexity": "O(Q * D)",
     "spaceComplexity": "O(D)",
@@ -955,6 +1114,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: commands.",
+      "Process the data to satisfy the problem rules: Model a smart-home controller where devices implement **different subsets of multiple interfaces**: - `Switchable`.",
+      "Print the exact result to standard output: Outputs for `DIM_ALL` (`DIMMED=<cnt>`), `SET_TEMP` (`TEMP <id>=<c>` or `UNSUPPORTED`), `ON`/`OFF` (`OK` or."
+    ],
+    "learningObjectives": [
+      "Apply Interface Segregation & Capability Dispatch to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1005,9 +1173,24 @@
       "visibility"
     ],
     "hints": [
-      "Write `boolean isSameOrSubclass(String child, String ancestor)` by walking the `parent` map upward.",
-      "Remember `default` (package-private) NEVER crosses package boundaries even for subclasses!",
-      "For cross-package `protected` instance members, check `isSameOrSubclass(targetStaticType, callerClass)`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Write `boolean isSameOrSubclass(String child, String ancestor)` by walking the `parent` map upward."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Remember `default` (package-private) NEVER crosses package boundaries even for subclasses!"
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "For cross-package `protected` instance members, check `isSameOrSubclass(targetStaticType, callerClass)`."
+      }
     ],
     "timeComplexity": "O(M + Q)",
     "spaceComplexity": "O(M)",
@@ -1093,6 +1276,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: c m q. Next c lines: pkg className superClass.",
+      "Process the data to satisfy the problem rules: Build a Java **package & access modifier** visibility checker implementing the real Java Language Specification (§6.6).",
+      "Print the exact result to standard output: q lines: `ALLOWED` or `DENIED:<REASON>`."
+    ],
+    "learningObjectives": [
+      "Apply Package Access Modifier Resolution to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1145,9 +1337,24 @@
       "oop"
     ],
     "hints": [
-      "Record the exact list of stages executed and the final output string on each `RUN` so `TOGGLE` after `RUN` does not corrupt rollback.",
-      "Iterate the recorded executed stages from last to first; check `if (!(st instanceof Reversible rev))` first before calling `undo()`.",
-      "Use `Math.floorMod(ch - base + shift, 26)` inside Caesar shift."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Record the exact list of stages executed and the final output string on each `RUN` so `TOGGLE` after `RUN` does not corrupt rollback."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Iterate the recorded executed stages from last to first; check `if (!(st instanceof Reversible rev))` first before calling `undo()`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `Math.floorMod(ch - base + shift, 26)` inside Caesar shift."
+      }
     ],
     "timeComplexity": "O(Q * S * L)",
     "spaceComplexity": "O(S * L)",
@@ -1233,6 +1440,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line (`RUN <text>` may contain spaces).",
+      "Process the data to satisfy the problem rules: Build a composable text-processing pipeline combining an **`abstract class PipelineStage`** (tracks `name`, `enabled`.",
+      "Print the exact result to standard output: Outputs for `CONFIG`, `RUN`, `ROLLBACK`, and `METRICS`."
+    ],
+    "learningObjectives": [
+      "Apply Abstract Base + Capability Interface Composition to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1283,9 +1499,24 @@
       "polymorphism"
     ],
     "hints": [
-      "Override `public double rebateRate()` inside `EvAmbulance` returning `TollExempt.super.rebateRate();`.",
-      "Keep `totalNet` per vehicle inside `Vehicle` and sort keys using a `TreeMap<String, Vehicle>`.",
-      "Track EV rebate savings specifically when `v instanceof ElectricVehicle && !(v instanceof TollExempt)` or sum all rebates? Wait — sum `rebate` for all `ElectricVehicle` trips that received EV discount vs full total rebates: follow the reference formula (EV-only non-exempt? Let's make the spec crystal clear: `REBATE_TOTAL=<sum of all rebates>`!)."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Override `public double rebateRate()` inside `EvAmbulance` returning `TollExempt.super.rebateRate();`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Keep `totalNet` per vehicle inside `Vehicle` and sort keys using a `TreeMap<String, Vehicle>`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Track EV rebate savings specifically when `v instanceof ElectricVehicle && !(v instanceof TollExempt)` or sum all rebates? Wait — sum `rebate` for all `ElectricVehicle` trips that received EV discount vs full total rebates: follow the reference formula (EV-only non-exempt? Let's make the spec crystal clear: `REBATE_TOTAL=<sum of all rebates>`!)."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(V)",
@@ -1370,6 +1601,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: `REGISTER`, `CROSS`, or `REPORT` commands.",
+      "Process the data to satisfy the problem rules: Build an expressway toll system uniting **abstract inheritance, multiple interfaces, and diamond default-method.",
+      "Print the exact result to standard output: One line per `CROSS` (`<plate> GROSS=<g> REBATE=<r> NET=<n>`) and summary lines for `REPORT`."
+    ],
+    "learningObjectives": [
+      "Apply Composite Fleet Toll Dispatch Engine to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

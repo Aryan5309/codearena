@@ -47,9 +47,24 @@
       "oop"
     ],
     "hints": [
-      "Keep `balance`, `minBalance`, `accNo`, and `holder` `private` inside `BankAccount`.",
-      "Use `balance - amt + 1e-9 >= minBalance` to avoid false rejection from floating-point drift like `499.99999999999994`.",
-      "Assign fields in the constructor using `this.field = field`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Keep `balance`, `minBalance`, `accNo`, and `holder` `private` inside `BankAccount`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Use `balance - amt + 1e-9 >= minBalance` to avoid false rejection from floating-point drift like `499.99999999999994`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Assign fields in the constructor using `this.field = field`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -134,6 +149,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: accNo holder initialBalance minBalance.",
+      "Process the data to satisfy the problem rules: Design a `BankAccount` class using strict **encapsulation** (`private` fields, constructor invariant checks, and.",
+      "Print the exact result to standard output: One output line per command."
+    ],
+    "learningObjectives": [
+      "Apply Encapsulated State Invariant Enforcement to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -184,9 +208,24 @@
       "oop"
     ],
     "hints": [
-      "Chain `Box()` -> `this(1, 1, 1)` and `Box(int s)` -> `this(s, s, s)`.",
-      "To test rotation-invariant fit, sort `[l, w, h]` of both boxes and check `a[0]<b[0] && a[1]<b[1] && a[2]<b[2]`.",
-      "Use `long` for volume and surface area so scaled boxes never overflow `int`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Chain `Box()` -> `this(1, 1, 1)` and `Box(int s)` -> `this(s, s, s)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "To test rotation-invariant fit, sort `[l, w, h]` of both boxes and check `a[0]<b[0] && a[1]<b[1] && a[2]<b[2]`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `long` for volume and surface area so scaled boxes never overflow `int`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(B)",
@@ -272,6 +311,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Create a `Box` class with **four overloaded constructors**: 1.",
+      "Print the exact result to standard output: One line for each `MEASURE` and `FITS` command."
+    ],
+    "learningObjectives": [
+      "Apply Overloaded & Copy Constructors to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -320,9 +368,24 @@
       "oop"
     ],
     "hints": [
-      "Declare all four `area` methods with the exact same name `area` inside `GeometryKit`.",
-      "Check `a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a` before calling `Math.sqrt`.",
-      "Use `long` multiplication inside `area(int)` and `area(int, int)` to avoid overflow."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Declare all four `area` methods with the exact same name `area` inside `GeometryKit`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Check `a <= 0 || b <= 0 || c <= 0 || a + b <= c || a + c <= b || b + c <= a` before calling `Math.sqrt`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `long` multiplication inside `area(int)` and `area(int, int)` to avoid overflow."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(1)",
@@ -407,6 +470,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: `SQUARE s`, `RECT l w`, `CIRCLE r`, `TRIANGLE a b c`, `DIST2 x1 y1 x2 y2`, or.",
+      "Process the data to satisfy the problem rules: Build a `GeometryKit` class demonstrating **method overloading** (same method name, different parameter lists — count.",
+      "Print the exact result to standard output: One line per command: `<signature> -> <value>` (or `INVALID` for invalid triangles)."
+    ],
+    "learningObjectives": [
+      "Apply Static Method Overloading to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -457,9 +529,24 @@
       "oop"
     ],
     "hints": [
-      "Store `static int nextSeq`, `static int activeCount`, `static double totalGross`, and `static double taxRatePct` on `Employee`.",
-      "Initialize defaults inside a `static { ... }` block.",
-      "Always adjust `totalGross` by the exact delta during `promote` and subtract full salary during `deactivate`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Store `static int nextSeq`, `static int activeCount`, `static double totalGross`, and `static double taxRatePct` on `Employee`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Initialize defaults inside a `static { ... }` block."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Always adjust `totalGross` by the exact delta during `promote` and subtract full salary during `deactivate`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(E)",
@@ -544,6 +631,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Model an `Employee` class demonstrating **static fields, static initialization blocks, and static methods** shared.",
+      "Print the exact result to standard output: One output line per command except `SET_TAX` (silent)."
+    ],
+    "learningObjectives": [
+      "Apply Class-Level Shared State Management to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -594,9 +690,24 @@
       "oop"
     ],
     "hints": [
-      "Use `int count = 0;` to track how many slots in `Book[] catalog` hold initialized `Book` objects.",
-      "In `LIST_SORTED`, clone only the `count` elements with `Arrays.copyOf(catalog, count)` before sorting so insertion slots stay intact.",
-      "Use `Double.compare(b.rating, a.rating)` for descending rating comparisons."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Use `int count = 0;` to track how many slots in `Book[] catalog` hold initialized `Book` objects."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "In `LIST_SORTED`, clone only the `count` elements with `Arrays.copyOf(catalog, count)` before sorting so insertion slots stay intact."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Use `Double.compare(b.rating, a.rating)` for descending rating comparisons."
+      }
     ],
     "timeComplexity": "O(Q * C)",
     "spaceComplexity": "O(C)",
@@ -682,6 +793,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer cap and integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Build a library catalog backed strictly by a fixed-capacity **array of objects** (`Book[] catalog = new Book[cap]`).",
+      "Print the exact result to standard output: One line per command (or multiple lines for `LIST_SORTED`)."
+    ],
+    "learningObjectives": [
+      "Apply Fixed-Capacity Object Array Management to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -732,9 +852,24 @@
       "complex-numbers"
     ],
     "hints": [
-      "Make `re` and `im` `private final double` so every arithmetic method must return `new Complex(...)`.",
-      "Complex division formula: `(a+bi)/(c+di) = ((ac+bd) + (bc-ad)i) / (c^2 + d^2)`.",
-      "Normalize `-0.00` in your `toString()` helper before printing."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Make `re` and `im` `private final double` so every arithmetic method must return `new Complex(...)`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Complex division formula: `(a+bi)/(c+di) = ((ac+bd) + (bc-ad)i) / (c^2 + d^2)`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Normalize `-0.00` in your `toString()` helper before printing."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(N)",
@@ -819,6 +954,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next q lines: one command per line.",
+      "Process the data to satisfy the problem rules: Build an immutable `Complex` class representing `a + bi` where methods accept another `Complex` object as a parameter.",
+      "Print the exact result to standard output: One line for each `PRINT`, `MAG`, and failed `DIV`."
+    ],
+    "learningObjectives": [
+      "Apply Object-Returning Arithmetic Algebra to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -870,9 +1014,24 @@
       "tokenization"
     ],
     "hints": [
-      "Use `Arrays.sort(word.toCharArray())` to build the canonical anagram key.",
-      "Store distinct words per key in a `TreeSet<String>` so identical words are never double-counted.",
-      "Sort qualifying anagram group lists by `group.get(0)` before printing."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Use `Arrays.sort(word.toCharArray())` to build the canonical anagram key."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Store distinct words per key in a `TreeSet<String>` so identical words are never double-counted."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Sort qualifying anagram group lists by `group.get(0)` before printing."
+      }
     ],
     "timeComplexity": "O(N * L log L)",
     "spaceComplexity": "O(N * L)",
@@ -958,6 +1117,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer L. Next L lines: arbitrary ASCII text lines.",
+      "Process the data to satisfy the problem rules: Given a multi-line text passage, perform Java `String` normalization and analysis: 1.",
+      "Print the exact result to standard output: Line 1: `COUNTS: V=<v> C=<c> D=<d>` Line 2: `WORDS: TOTAL=<t> UNIQUE=<u>` Remaining lines: `ANAGRAM: <w1 w2 ...>`."
+    ],
+    "learningObjectives": [
+      "Apply Canonical Signature Anagram Grouping to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1008,9 +1176,24 @@
       "normalization"
     ],
     "hints": [
-      "Store total time in a single `int totalSeconds` inside `[0, 86399]`.",
-      "Use `Math.floorMod(val, 86400)` on `long` arithmetic to prevent overflow when adding large hours.",
-      "Each fluent method mutates `totalSeconds` and executes `return this;`."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Store total time in a single `int totalSeconds` inside `[0, 86399]`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Use `Math.floorMod(val, 86400)` on `long` arithmetic to prevent overflow when adding large hours."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Each fluent method mutates `totalSeconds` and executes `return this;`."
+      }
     ],
     "timeComplexity": "O(Q)",
     "spaceComplexity": "O(S)",
@@ -1095,6 +1278,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: H M S. Line 2: integer q.",
+      "Process the data to satisfy the problem rules: Design a `TimeDuration` class representing time-of-day on a 24-hour clock (`00:00:00` to `23:59:59`).",
+      "Print the exact result to standard output: One line per `PRINT`, `PRINT_SNAP`, or `DIFF` command."
+    ],
+    "learningObjectives": [
+      "Apply 24-Hour Clock Modulo Normalization to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1145,9 +1337,24 @@
       "oop"
     ],
     "hints": [
-      "Make `Builder` `static class Builder` and `CourseSection` non-static `class CourseSection` inside `Department`.",
-      "Track `Map<String, Integer> enrolledCredits` on `Department` so `CourseSection` reads/updates `Department.this.enrolledCredits`.",
-      "On `DROP` from enrolled, iterate the FIFO waitlist queue and promote the first eligible student whose credits fit."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Make `Builder` `static class Builder` and `CourseSection` non-static `class CourseSection` inside `Department`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "Track `Map<String, Integer> enrolledCredits` on `Department` so `CourseSection` reads/updates `Department.this.enrolledCredits`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "On `DROP` from enrolled, iterate the FIFO waitlist queue and promote the first eligible student whose credits fit."
+      }
     ],
     "timeComplexity": "O(Q * S)",
     "spaceComplexity": "O(S)",
@@ -1232,6 +1439,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Commands: - `BUILD_DEPT <code> <name|-> <maxCredits>` - `ADD_SECTION <secCode> <capacity> <credits>` - `ENROLL.",
+      "Process the data to satisfy the problem rules: Build a university enrollment model using Java **nested classes**: 1.",
+      "Print the exact result to standard output: Status lines for `BUILD_DEPT` (`DEPT_OK <code>` / `BUILD_ERROR`), `ENROLL` (`ENROLLED` / `WAITLISTED` /."
+    ],
+    "learningObjectives": [
+      "Apply Enclosing-Instance Coupling & Waitlist Rules to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1284,9 +1500,24 @@
       "oop"
     ],
     "hints": [
-      "Write `static long norm(long x) { long r = x % MOD; return r < 0 ? r + MOD : r; }`.",
-      "In `power(long exp)`, start `res = Matrix.identity(rows)` and square `base` while shifting `exp >>= 1`.",
-      "Check dimensions before allocating result matrices and return `null` on mismatch."
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Core concept & guardrails",
+        "content": "Write `static long norm(long x) { long r = x % MOD; return r < 0 ? r + MOD : r; }`."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Step-by-step approach",
+        "content": "In `power(long exp)`, start `res = Matrix.identity(rows)` and square `base` while shifting `exp >>= 1`."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Implementation detail to watch",
+        "content": "Check dimensions before allocating result matrices and return `null` on mismatch."
+      }
     ],
     "timeComplexity": "O(n^3 log k)",
     "spaceComplexity": "O(n^2)",
@@ -1372,6 +1603,15 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: integer q. Next lines: commands as specified above.",
+      "Process the data to satisfy the problem rules: Implement an immutable `Matrix` class supporting modular arithmetic (`MOD = 1_000_000_007`).",
+      "Print the exact result to standard output: Print outputs for `TRACE`, `PRINT`, and any `DIM_MISMATCH` errors."
+    ],
+    "learningObjectives": [
+      "Apply Binary Matrix Exponentiation Modulo 10^9+7 to solve a structured Java problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

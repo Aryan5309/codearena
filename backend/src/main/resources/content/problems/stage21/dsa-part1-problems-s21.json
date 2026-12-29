@@ -119,6 +119,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Three-Way Partitioning",
+        "content": "This problem centers on Three-Way Partitioning (closely tied to Two Pointers, Arrays). When swapping a[mid] with a[high], DO NOT advance mid because the swapped-in element from high has not been inspected yet. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain low, mid, high pointers: swap 0 with low (advance both), leave 1 (advance mid), swap 2 with high (decrement high only!). Keep an eye on edge cases such as: All identical values. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Space-separated sorted array."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n space-separated values in {0, 1, 2}.",
+      "Process the data to satisfy the problem rules: Given an array of n integers containing only 0, 1, and 2, sort it in ascending order in a single O(n) pass using O(1).",
+      "Print the exact result to standard output: Space-separated sorted array."
+    ],
+    "learningObjectives": [
+      "Apply Three-Way Partitioning to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -241,6 +270,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: In-Place Compaction",
+        "content": "This problem centers on In-Place Compaction (closely tied to Two Pointers, Arrays). Swapping only when a[i] != 0 keeps relative order stable and avoids a second zero-fill loop. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain write index w=0; swap a[w] and a[i] whenever a[i] != 0 and increment w. Keep an eye on edge cases such as: No zeroes. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Space-separated transformed array."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given an array of n integers, move all zeroes to the end of the array while preserving the exact relative order of all.",
+      "Print the exact result to standard output: Space-separated transformed array."
+    ],
+    "learningObjectives": [
+      "Apply In-Place Compaction to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -361,6 +419,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Prefix & Suffix Products",
+        "content": "This problem centers on Prefix & Suffix Products (closely tied to Arrays). Prefix-suffix decomposition handles zero elements and negative numbers cleanly without division or modular inverse assumptions."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Store prefix products in res[i] on a left-to-right pass, then multiply by a running suffix product on a right-to-left pass. Keep an eye on edge cases such as: One zero. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: n space-separated products mod 10^9 + 7."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers, compute for every index i the product of all elements except a[i], modulo 10^9 + 7 (normalized to [0.",
+      "Print the exact result to standard output: n space-separated products mod 10^9 + 7."
+    ],
+    "learningObjectives": [
+      "Apply Prefix & Suffix Products to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -480,6 +567,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Two Pointers Dedup",
+        "content": "This problem centers on Two Pointers Dedup (closely tied to Two Pointers, Arrays). Skipping duplicates at all three positions guarantees uniqueness without needing a hash set of tuples. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Sort array; fix i skipping duplicate a[i]==a[i-1], then run opposite-end two pointers l, r skipping duplicate values after every hit. Keep an eye on edge cases such as: All zeroes (single triplet 0 0 0). Aim for O(n^2) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and sorting with a key function where multi-criteria order matters. Match the output format strictly: Sorted unique zero-sum triplets one per line, or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers, find all UNIQUE triplets (a, b, c) with a <= b <= c such that a + b + c == 0.",
+      "Print the exact result to standard output: Sorted unique zero-sum triplets one per line, or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Two Pointers Dedup to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -602,6 +718,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Two-Pointer Elevation Map",
+        "content": "This problem centers on Two-Pointer Elevation Map (closely tied to Two Pointers, Stacks & Queues). Two-pointer trapping beats prefix/suffix max arrays by eliminating O(n) memory while preserving linear time."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain left/right pointers with leftMax and rightMax. Always advance the side with the smaller running max because it uniquely determines the water level above that bar. Keep an eye on edge cases such as: Strictly increasing/decreasing (0 water). Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Single integer total trapped water."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n non-negative heights.",
+      "Process the data to satisfy the problem rules: Given n non-negative integer bar heights representing an elevation map of unit width, compute the total amount of.",
+      "Print the exact result to standard output: Single integer total trapped water."
+    ],
+    "learningObjectives": [
+      "Apply Two-Pointer Elevation Map to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -723,6 +868,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Modulo Prefix Frequency",
+        "content": "This problem centers on Modulo Prefix Frequency (closely tied to Hashing, Arrays). In C/C++/Java, (-3) % 5 == -3, so always normalize remainder via ((s % k) + k) % k before indexing the frequency map."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Two prefix sums share the same remainder mod k iff their subarray difference is divisible by k. Initialize freq[0] = 1 and normalize negative remainders to [0, k-1]. Keep an eye on edge cases such as: Negative prefix sums. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Integer count of divisible subarrays."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given an array of n integers (may include negatives) and positive integer k, count the number of non-empty contiguous.",
+      "Print the exact result to standard output: Integer count of divisible subarrays."
+    ],
+    "learningObjectives": [
+      "Apply Modulo Prefix Frequency to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -850,6 +1024,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Variable Sliding Window",
+        "content": "This problem centers on Variable Sliding Window (closely tied to Sliding Window, Hashing). Tracking exact 'formed == required' avoids rescanning the frequency map on every window shift, keeping runtime strictly linear. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Expand right pointer updating window counts and 'formed' counter when a char meets its target multiplicity; shrink left greedily while all required distinct chars remain satisfied. Keep an eye on edge cases such as: Duplicate characters in target t. Aim for O(|s| + |t|) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.Counter or defaultdict for frequency counting, and tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Shortest covering substring, or NONE."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: string s. Line 2: string t.",
+      "Process the data to satisfy the problem rules: Given strings s and t, find the shortest contiguous substring of s that contains EVERY character of t (including.",
+      "Print the exact result to standard output: Shortest covering substring, or NONE."
+    ],
+    "learningObjectives": [
+      "Apply Variable Sliding Window to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -970,6 +1173,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Sliding Window Max Freq",
+        "content": "This problem centers on Sliding Window Max Freq (closely tied to Sliding Window, Strings). We never need to decrement max_freq when shrinking because only a strictly larger max_freq can beat our previously achieved longest valid window length."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Maintain sliding window [l, r] and historical max_freq; shrink l by 1 whenever (r - l + 1) - max_freq > k. Keep an eye on edge cases such as: k = 0. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Maximum uniform substring length."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: string s. Line 2: integer k.",
+      "Process the data to satisfy the problem rules: Given an uppercase string s and integer k, find the length of the longest substring that can be turned into all.",
+      "Print the exact result to standard output: Maximum uniform substring length."
+    ],
+    "learningObjectives": [
+      "Apply Sliding Window Max Freq to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1093,6 +1325,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Lower/Upper Bound",
+        "content": "This problem centers on Lower/Upper Bound (closely tied to Binary Search). Always compute mid = lo + (hi - lo) / 2 to avoid signed integer overflow. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Run two binary searches: lower_bound(x) and upper_bound(x) - 1; check validity. Keep an eye on edge cases such as: Target absent. Aim for O(log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider bisect module (or manual mid calculation) for sorted lookups, and tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: <first_idx> <last_idx>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n x. Line 2: n sorted integers.",
+      "Process the data to satisfy the problem rules: Given a sorted non-decreasing array of n integers and target x, find the 0-based first and last occurrence indices of x.",
+      "Print the exact result to standard output: <first_idx> <last_idx>."
+    ],
+    "learningObjectives": [
+      "Apply Lower/Upper Bound to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1214,6 +1475,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Staircase Search O(r + c)",
+        "content": "This problem centers on Staircase Search O(r + c) (closely tied to Binary Search, Two Pointers). Top-right (and bottom-left) act as BST roots where one direction strictly decreases and the other strictly increases. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Start at top-right corner (0, c-1): if val > t move left (col--); if val < t move down (row++); each step eliminates an entire row or column. Keep an eye on edge cases such as: Target at corners. Aim for O(r + c) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: <row> <col> or -1 -1."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: r c t. Next r lines: c sorted integers.",
+      "Process the data to satisfy the problem rules: Given an r x c matrix where every row is sorted ascending left-to-right and every column is sorted ascending.",
+      "Print the exact result to standard output: <row> <col> or -1 -1."
+    ],
+    "learningObjectives": [
+      "Apply Staircase Search O(r + c) to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1334,6 +1624,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Binary Search on Slope",
+        "content": "This problem centers on Binary Search on Slope (closely tied to Binary Search). Even on unsorted arrays, monotonic slope invariants allow discarding half the search space every iteration."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "If a[mid] < a[mid+1], the right half is guaranteed to contain at least one peak; otherwise the left half (including mid) contains one. Keep an eye on edge cases such as: Strictly ascending (peak n-1). Aim for O(log n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: 0-based peak index."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers (adjacent elements distinct).",
+      "Process the data to satisfy the problem rules: Given n integers where adjacent elements are strictly distinct (a[i] != a[i+1]), find the 0-based index of the peak.",
+      "Print the exact result to standard output: 0-based peak index."
+    ],
+    "learningObjectives": [
+      "Apply Binary Search on Slope to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1456,6 +1775,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Binary Search on Answer",
+        "content": "This problem centers on Binary Search on Answer (closely tied to Binary Search, Greedy). Feasibility is monotonic in X: if cap X succeeds with <= k students, every larger cap also succeeds. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Binary search answer cap X in [max(pages), sum(pages)]; greedily count students needed when packing contiguous books up to cap X. Keep an eye on edge cases such as: k > n impossible (-1). Aim for O(n log(sum)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Minimum possible maximum pages, or -1."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n k. Line 2: n positive page counts.",
+      "Process the data to satisfy the problem rules: Given n books with page counts (in order) and k students, assign contiguous books to each student so every student gets.",
+      "Print the exact result to standard output: Minimum possible maximum pages, or -1."
+    ],
+    "learningObjectives": [
+      "Apply Binary Search on Answer to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1576,6 +1924,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Binary Search Max-Min",
+        "content": "This problem centers on Binary Search Max-Min (closely tied to Binary Search, Greedy). Always use upper-mid (lo + hi + 1) // 2 when maximizing a monotonic predicate to prevent infinite loops when hi = lo + 1."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Sort coordinates; binary search candidate gap D in [0, pos[-1]-pos[0]] using upper-mid; greedily place first cow at pos[0] and each next cow at the earliest stall >= last + D. Keep an eye on edge cases such as: Duplicate stall coordinates (answer 0). Aim for O(n log n + n log(max - min)) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and sorting with a key function where multi-criteria order matters. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Largest achievable minimum distance."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n c. Line 2: n integer coordinates.",
+      "Process the data to satisfy the problem rules: Given n stall coordinates on a line and c cows (2 <= c <= n), place all c cows in distinct stalls to MAXIMIZE the.",
+      "Print the exact result to standard output: Largest achievable minimum distance."
+    ],
+    "learningObjectives": [
+      "Apply Binary Search Max-Min to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1704,6 +2081,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Knuth-Morris-Pratt (LPS)",
+        "content": "This problem centers on Knuth-Morris-Pratt (LPS) (closely tied to Strings). KMP guarantees zero backtracking on the text pointer i, eliminating the O(|T|*|P|) worst case of naive matching on repetitive strings like 'aaa...ab'. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Build longest proper prefix-suffix (LPS) table on P; whenever j == len(P) emit i - j and reset j = lps[j - 1] so overlapping matches are never missed. Keep an eye on edge cases such as: Overlapping occurrences ('aaaa'/'aa'). Aim for O(|T| + |P|) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and pointer dereferencing carefully without modifying unintended addresses. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Space-separated 0-based match indices, or -1."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: text T. Line 2: pattern P.",
+      "Process the data to satisfy the problem rules: Given text T and pattern P, find ALL 0-based starting indices where P occurs in T (overlapping occurrences INCLUDED) in.",
+      "Print the exact result to standard output: Space-separated 0-based match indices, or -1."
+    ],
+    "learningObjectives": [
+      "Apply Knuth-Morris-Pratt (LPS) to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1830,6 +2236,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Expand Around Center",
+        "content": "This problem centers on Expand Around Center (closely tied to Strings, Dynamic Programming). Expanding around centers matches 2D DP's O(n^2) time while cutting space from O(n^2) down to O(1)."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Expand around both odd center (i, i) and even center (i, i+1), updating best strictly when length > best_len to preserve leftmost tie-breaking. Keep an eye on edge cases such as: Even vs odd palindromes. Aim for O(n^2) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "Keep input parsing and output formatting in Python strict—avoid printing interactive prompts or extra blank lines. Match the output format strictly: Line 1: integer length. Line 2: longest palindromic substring."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single line string s.",
+      "Process the data to satisfy the problem rules: Given string s, find the longest palindromic substring.",
+      "Print the exact result to standard output: Line 1: integer length. Line 2: longest palindromic substring."
+    ],
+    "learningObjectives": [
+      "Apply Expand Around Center to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -1957,6 +2392,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Character Frequency Balance",
+        "content": "This problem centers on Character Frequency Balance (closely tied to Hashing, Strings). Frequency counting runs in O(n) compared to O(n log n) sorting."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Early-reject if len(s) != len(t); increment counts for s and decrement for t in a 256-slot array, verifying all zeros. Keep an eye on edge cases such as: Different lengths. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider collections.Counter or defaultdict for frequency counting, tokenizing stdin cleanly with sys.stdin.read().split(), and printing exact casing for YES/NO answers as specified. With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: string s. Line 2: string t.",
+      "Process the data to satisfy the problem rules: Given two strings s and t, print YES if t is an exact anagram of s (case-sensitive, identical character counts across.",
+      "Print the exact result to standard output: YES or NO."
+    ],
+    "learningObjectives": [
+      "Apply Character Frequency Balance to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2078,6 +2542,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Hash Map Pair Counting",
+        "content": "This problem centers on Hash Map Pair Counting (closely tied to Hashing, Arrays). Counting complements on the fly handles duplicates and T = 2*x seamlessly without dividing counts by 2 afterward."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Before inserting x into freq map, add freq.get(T - x, 0) to ans so every pair (i < j) is counted strictly once. Keep an eye on edge cases such as: All equal values with T = 2*x (overflow needs 64-bit ans). Aim for O(n) average time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Single 64-bit integer pair count."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n T. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers and target T, count the number of index pairs (i, j) with 0 <= i < j < n such that a[i] + a[j] == T in.",
+      "Print the exact result to standard output: Single 64-bit integer pair count."
+    ],
+    "learningObjectives": [
+      "Apply Hash Map Pair Counting to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2199,6 +2692,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: First-Seen Prefix Sum",
+        "content": "This problem centers on First-Seen Prefix Sum (closely tied to Hashing, Arrays). Overwriting an earlier prefix index would shrink candidate lengths — storing strictly the first occurrence maximizes span."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Record ONLY the FIRST index where each prefix sum appears, seeded with first_seen[0] = -1; when prefix repeats at i, update best = max(best, i - first_seen[pref]). Keep an eye on edge cases such as: Zero-sum starting at index 0. Aim for O(n) average time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Integer maximum zero-sum subarray length."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given n integers (positive, negative, or zero), find the maximum length of a contiguous subarray whose elements sum to.",
+      "Print the exact result to standard output: Integer maximum zero-sum subarray length."
+    ],
+    "learningObjectives": [
+      "Apply First-Seen Prefix Sum to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2320,6 +2842,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: XOR Cancellation",
+        "content": "This problem centers on XOR Cancellation (closely tied to Bit Manipulation). XOR works equally well on negative two's-complement integers and 64-bit numbers."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Fold XOR across all elements: since x ^ x = 0 and x ^ 0 = x (commutative and associative), all pairs cancel. Keep an eye on edge cases such as: Unique value is 0. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: The unique integer."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n (odd). Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given an odd-length array where every integer appears exactly twice except one integer that appears once, find that.",
+      "Print the exact result to standard output: The unique integer."
+    ],
+    "learningObjectives": [
+      "Apply XOR Cancellation to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2446,6 +2997,35 @@
         "sample": false,
         "orderIndex": 8
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Popcount Recurrence",
+        "content": "This problem centers on Popcount Recurrence (closely tied to Bit Manipulation, Dynamic Programming). Shifting i right by 1 drops the least significant bit, reducing problem i directly to already-solved subproblem i // 2."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use recurrence dp[i] = dp[i >> 1] + (i & 1) with dp[0] = 0. Keep an eye on edge cases such as: n = 0. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: n + 1 space-separated popcounts for 0..n."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Single integer n.",
+      "Process the data to satisfy the problem rules: Given non-negative integer n, print an array ans of length n + 1 where ans[i] equals the number of 1-bits in the binary.",
+      "Print the exact result to standard output: n + 1 space-separated popcounts for 0..n."
+    ],
+    "learningObjectives": [
+      "Apply Popcount Recurrence to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2565,6 +3145,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: XOR Partitioning",
+        "content": "This problem centers on XOR Partitioning (closely tied to Bit Manipulation). Because u != v, at least one bit position differs between them, placing u and v in opposite buckets while all duplicate pairs stay together and cancel out. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Compute x = XOR of all elements (= u ^ v != 0). Extract any set bit diff = x & -x (use unsigned/64-bit to avoid INT_MIN overflow), then XOR elements into two buckets depending on (val & diff). Keep an eye on edge cases such as: Negative unique values. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: <smaller> <larger>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n (even, >= 2). Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Every integer in an array of n elements appears exactly twice except two DISTINCT integers u and v which appear once.",
+      "Print the exact result to standard output: <smaller> <larger>."
+    ],
+    "learningObjectives": [
+      "Apply XOR Partitioning to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2687,6 +3296,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Floyd Tortoise & Hare",
+        "content": "This problem centers on Floyd Tortoise & Hare (closely tied to Linked Lists, Two Pointers). Algebra shows distance from head to entry equals distance from meeting point to entry modulo cycle length. Notice the special sentinel output required when no valid result exists or input breaks a rule."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Phase 1 advances slow by 1, fast by 2 until meeting or reaching -1. Phase 2 resets slow=0 and steps both by 1; their meeting point is guaranteed to be the cycle entry. Keep an eye on edge cases such as: Self-loop at head (0->0). Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). With input sizes up to 10^5, avoid O(n^2) nested scans so your solution stays within the time limit. Match the output format strictly: Cycle entry node index, or -1."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers next[0..n-1] (-1 or 0..n-1).",
+      "Process the data to satisfy the problem rules: A singly linked list of n nodes (0..n-1) starts at head 0.",
+      "Print the exact result to standard output: Cycle entry node index, or -1."
+    ],
+    "learningObjectives": [
+      "Apply Floyd Tortoise & Hare to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2809,6 +3447,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Fast-Slow Midpoint & Reverse",
+        "content": "This problem centers on Fast-Slow Midpoint & Reverse (closely tied to Linked Lists, Two Pointers). Reversing only the second half checks palindrome status in strict O(1) extra space without copying values to an auxiliary array."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Use slow/fast pointers to reach index n//2, reverse the second half in-place, and compare element-by-element against the first half. Keep an eye on edge cases such as: Singleton list. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(), and printing exact casing for YES/NO answers as specified. Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: <middle_value> <YES|NO>."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given the values of a singly linked list of length n, print the value of its middle node (for even n, the SECOND middle.",
+      "Print the exact result to standard output: <middle_value> <YES|NO>."
+    ],
+    "learningObjectives": [
+      "Apply Fast-Slow Midpoint & Reverse to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   },
   {
@@ -2930,6 +3597,35 @@
         "sample": false,
         "orderIndex": 7
       }
+    ],
+    "hints": [
+      {
+        "order": 1,
+        "type": "CONCEPTUAL",
+        "title": "Recognize the core concept: Split, Reverse & Zip",
+        "content": "This problem centers on Split, Reverse & Zip (closely tied to Linked Lists, Two Pointers). Breaking complex pointer manipulation into three small verified phases keeps bugs out during live coding interviews. Pay close attention to ordering requirements and how ties or duplicate values behave."
+      },
+      {
+        "order": 2,
+        "type": "APPROACH",
+        "title": "Follow the high-level plan",
+        "content": "Combine three classic linked-list primitives: fast/slow split, in-place reverse of tail half, and alternating merge. Keep an eye on edge cases such as: Odd vs even length. Aim for O(n) time complexity."
+      },
+      {
+        "order": 3,
+        "type": "IMPLEMENTATION",
+        "title": "Concrete Python implementation direction",
+        "content": "In Python, consider tokenizing stdin cleanly with sys.stdin.read().split(). Check numeric bounds—use 64-bit integers when sums or products can exceed 32-bit limits. Match the output format strictly: Space-separated reordered sequence."
+      }
+    ],
+    "taskSteps": [
+      "Read the input from standard input: Line 1: n. Line 2: n integers.",
+      "Process the data to satisfy the problem rules: Given sequence L0, L1, ..., L(n-1), reorder it into L0, L(n-1), L1, L(n-2), L2, .",
+      "Print the exact result to standard output: Space-separated reordered sequence."
+    ],
+    "learningObjectives": [
+      "Apply Split, Reverse & Zip to solve a structured Data Structures & Algorithms problem.",
+      "Handle edge cases, constraints, and exact input/output formatting accurately."
     ]
   }
 ]

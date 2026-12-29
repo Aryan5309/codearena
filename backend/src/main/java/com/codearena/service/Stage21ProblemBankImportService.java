@@ -91,6 +91,12 @@ public class Stage21ProblemBankImportService {
 	private final AdminAuditService adminAuditService;
 	private final ObjectMapper objectMapper;
 	private final TransactionTemplate requiresNewTx;
+	private ProblemHintImportSupport hintImportSupport;
+
+	@org.springframework.beans.factory.annotation.Autowired(required = false)
+	public void setHintImportSupport(ProblemHintImportSupport hintImportSupport) {
+		this.hintImportSupport = hintImportSupport;
+	}
 
 	public Stage21ProblemBankImportService(
 			DataSource dataSource,
@@ -351,7 +357,11 @@ public class Stage21ProblemBankImportService {
 		}
 
 		ProblemMetadata meta = buildMetadata(saved, p);
-		problemMetadataRepository.save(meta);
+		ProblemMetadata savedMeta = problemMetadataRepository.save(meta);
+		if (hintImportSupport != null) {
+			hintImportSupport.fillMissingStructuredMetadata(savedMeta, node);
+			hintImportSupport.seedMissingHints(saved, node.get("hints"));
+		}
 
 		byTitle.putIfAbsent(normalize(saved.getTitle()), saved);
 		byStmt.putIfAbsent(normalize(saved.getStatement()), saved);
