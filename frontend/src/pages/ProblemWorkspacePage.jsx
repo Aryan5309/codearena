@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react';
 import {
   AlertCircle,
@@ -45,12 +45,14 @@ import {
   setWalkthroughDismissed,
 } from '../utils/editorConfig';
 import {
+  buildAcceptedCelebration,
   getVerdictDisplay,
   selectActiveExecutionOutcome,
 } from '../utils/workspaceUtils';
 import ProblemStatementPane from '../components/workspace/ProblemStatementPane';
 import CodeEditorPane from '../components/workspace/CodeEditorPane';
 import OutputConsolePane from '../components/workspace/OutputConsolePane';
+import AcceptedCelebrationModal from '../components/workspace/AcceptedCelebrationModal';
 import PracticalFrontendWorkspace from '../components/editor/PracticalFrontendWorkspace';
 import EditorWalkthrough from '../components/editor/EditorWalkthrough';
 
@@ -117,6 +119,7 @@ function SubmissionVerdictPill({ verdict }) {
 export default function ProblemWorkspacePage() {
   const { slug = '' } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
   const shouldReduceMotion = useReducedMotion();
   const { user, isAuthenticated, isLoading: authLoading, refreshUser } = useAuth();
 
@@ -168,12 +171,32 @@ export default function ProblemWorkspacePage() {
   const [activeJob, setActiveJob] = useState(null);
   const [runResult, setRunResult] = useState(null);
   const [submitResult, setSubmitResult] = useState(null);
+  const [celebration, setCelebration] = useState(null);
   const [executionError, setExecutionError] = useState(null);
   const pollerRef = useRef(null);
   const completedJobIdsRef = useRef(new Set());
+  const celebratedIdsRef = useRef(new Set());
+  const problemRef = useRef(null);
   const pendingSubmitRef = useRef(null);
   const retryPollJobRef = useRef(null);
   const activeSlugRef = useRef(slug);
+
+  useEffect(() => {
+    problemRef.current = problem;
+  }, [problem]);
+
+  const triggerAcceptedCelebration = useCallback((resultPayload) => {
+    const payload = buildAcceptedCelebration(resultPayload, {
+      mode: 'submit',
+      problem: problemRef.current,
+      seenIds: celebratedIdsRef.current,
+    });
+    if (!payload) return;
+    if (payload.dedupeKey) {
+      celebratedIdsRef.current.add(payload.dedupeKey);
+    }
+    setCelebration(payload);
+  }, []);
 
   useEffect(() => {
     capabilitiesRef.current = capabilities;
@@ -244,6 +267,7 @@ export default function ProblemWorkspacePage() {
         setIsExecuting(false);
         setRunResult(null);
         setSubmitResult(null);
+        setCelebration(null);
         setExecutionError(null);
         setExecutionMode(null);
         setIsConsoleOpen(false);
@@ -263,6 +287,7 @@ export default function ProblemWorkspacePage() {
         setIsExecuting(false);
         setRunResult(null);
         setSubmitResult(null);
+        setCelebration(null);
         setExecutionError(null);
         setExecutionMode(null);
         setIsConsoleOpen(false);
@@ -553,6 +578,7 @@ export default function ProblemWorkspacePage() {
           retryPollJobRef.current = null;
           const normalized = normalizeCompletedJobToResult(job);
           setSubmitResult(normalized);
+          triggerAcceptedCelebration(normalized);
           // Refresh history & XP strictly once per completed jobId
           if (!completedJobIdsRef.current.has(job.jobId)) {
             completedJobIdsRef.current.add(job.jobId);
@@ -603,7 +629,7 @@ export default function ProblemWorkspacePage() {
       pollerRef.current = poller;
       poller.start({ immediate });
     },
-    [slug, stopPolling, loadHistory, refreshUser, setMobileTab],
+    [slug, stopPolling, loadHistory, refreshUser, setMobileTab, triggerAcceptedCelebration],
   );
 
   const handleRetryPoll = useCallback(() => {
@@ -691,6 +717,7 @@ export default function ProblemWorkspacePage() {
       const resultPayload =
         response?.status === 'COMPLETED' ? normalizeCompletedJobToResult(response) : response;
       setSubmitResult(resultPayload);
+      triggerAcceptedCelebration(resultPayload);
       await Promise.all([loadHistory(), refreshUser()]);
     } catch (error) {
       if (activeSlugRef.current !== targetSlug) return;
@@ -1274,6 +1301,15 @@ export default function ProblemWorkspacePage() {
         runSupported={capabilities.runSupported}
         submitSupported={capabilities.submitSupported}
         onClose={handleCloseWalkthrough}
+      />
+
+      <AcceptedCelebrationModal
+        celebration={celebration}
+        onAcknowledge={() => {
+          setCelebration(null);
+          navigate(backPath);
+        }}
+        onStay={() => setCelebration(null)}
       />
     </div>
   );

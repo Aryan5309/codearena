@@ -1,5 +1,5 @@
 {
-  "templateVersion": "2026.1",
+  "templateVersion": "2026.2",
   "problems": {
     "java-abstract-shape-hierarchy": {
       "problemType": "OOP_CLASS",
@@ -8,27 +8,26 @@
       "requiredClass": "abstract class Employee (with FullTime, Hourly subclasses) + public class Main",
       "requiredMethod": "double calculatePay()",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nabstract class Employee {\n    // Define shared fields and constructor if needed\n    abstract double calculatePay();\n}\n\nclass FullTime extends Employee {\n    private final double monthlySalary;\n\n    FullTime(double monthlySalary) {\n        this.monthlySalary = monthlySalary;\n    }\n\n    @Override\n    double calculatePay() {\n        // TODO: return full-time monthly pay\n        return monthlySalary;\n    }\n}\n\nclass Hourly extends Employee {\n    private final double rate;\n    private final double hours;\n\n    Hourly(double rate, double hours) {\n        this.rate = rate;\n        this.hours = hours;\n    }\n\n    @Override\n    double calculatePay() {\n        // TODO: return hourly pay (check overtime rule in statement)\n        return rate * hours;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        // TODO: read n lines (FT monthly | HR rate hours), store as Employee, print total\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your OOP classes and solution here\n    }\n}\n"
       },
       "starterExplanation": [
-        "abstract class Employee defines the shared contract calculatePay() without letting you instantiate Employee directly.",
-        "FullTime and Hourly extend Employee and override calculatePay() with their own pay formulas.",
-        "public class Main must stay named Main because the Java runner compiles and executes Main.java via stdin/stdout.",
-        "Read the count n and each employee record with Scanner, sum calculatePay() polymorphically, and print in the exact output format."
+        "Define abstract class Employee with abstract double calculatePay(), and implement FullTime and Hourly subclasses.",
+        "Keep public class Main named Main because the Java runner compiles and executes Main.java via stdin/stdout.",
+        "Read n and each employee record (FT monthly | HR rate hours) with Scanner, sum calculatePay() polymorphically, and print in the exact output format."
       ]
     },
     "java-overloading-vs-overriding": {
       "problemType": "OOP_CLASS",
       "defaultLanguage": "java",
       "entryPoint": "Main.main(String[] args)",
-      "requiredClass": "Base/Child classes demonstrating overloading & overriding + public class Main",
+      "requiredClass": "Parent and Child classes demonstrating overloading & overriding + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass Calculator {\n    int combine(int a, int b) {\n        // TODO: overloaded int version\n        return a + b;\n    }\n\n    double combine(double x, double y) {\n        // TODO: overloaded double version\n        return x + y;\n    }\n}\n\nclass AdvancedCalculator extends Calculator {\n    @Override\n    int combine(int a, int b) {\n        // TODO: override int combine if required by the problem statement\n        return super.combine(a, b);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        double x = sc.nextDouble();\n        double y = sc.nextDouble();\n        // TODO: instantiate classes, invoke overloaded/overridden methods, and print exact output\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Parent/Child classes and solution here\n    }\n}\n"
       },
       "starterExplanation": [
-        "Method overloading keeps the same method name (combine) with different parameter types (int vs double) — resolved at compile time.",
-        "Method overriding redefines an inherited method signature in a subclass with @Override — resolved at runtime based on the object type.",
-        "Read a, b (ints) and x, y (doubles) from System.in inside Main.main and print the exact required lines."
+        "Method overloading keeps the same method name (add) with different parameter types (int vs double) — resolved at compile time.",
+        "Method overriding redefines an inherited method signature in Child with @Override — resolved at runtime when a Parent reference points to a Child object.",
+        "Read two ints and two doubles from System.in inside Main.main and print the exact required lines."
       ]
     },
     "java-diamond-default-methods": {
@@ -37,7 +36,7 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "Two interfaces with conflicting default methods + implementing class + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\ninterface Left {\n    default String greet() {\n        return \"LEFT\";\n    }\n}\n\ninterface Right {\n    default String greet() {\n        return \"RIGHT\";\n    }\n}\n\nclass Resolver implements Left, Right {\n    @Override\n    public String greet() {\n        // TODO: explicitly disambiguate using Left.super.greet(), Right.super.greet(), or custom logic\n        return Left.super.greet();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        String mode = sc.next();\n        // TODO: dispatch based on mode and print the exact required result\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your interfaces, resolver class, and solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "When two interfaces both declare a default method with the same signature, Java forces the implementing class to override it.",
@@ -51,42 +50,42 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "Multiple interfaces + implementing class + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\ninterface Printable {\n    String printLabel(String task);\n}\n\ninterface Trackable {\n    String statusLabel(String task);\n}\n\nclass TaskRunner implements Printable, Trackable {\n    @Override\n    public String printLabel(String task) {\n        // TODO: implement behavior required by statement\n        return task;\n    }\n\n    @Override\n    public String statusLabel(String task) {\n        // TODO: implement behavior required by statement\n        return task;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLine()) return;\n        String task = sc.nextLine().trim();\n        // TODO: invoke TaskRunner methods and print output matching the sample cases\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your interfaces, implementing class, and solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "Java classes cannot extend multiple classes, but they can implement multiple interfaces separated by commas.",
-        "Each abstract method declared in Printable and Trackable must be implemented in TaskRunner.",
-        "Parse the task name from stdin in Main.main and print the required output lines."
+        "Implement every abstract method declared by the interfaces in your concrete class.",
+        "Parse the input from stdin in Main.main and print the required output lines."
       ]
     },
     "java-equals-hashcode-contract": {
       "problemType": "OOP_CLASS",
       "defaultLanguage": "java",
       "entryPoint": "Main.main(String[] args)",
-      "requiredClass": "Student/User class overriding equals() & hashCode() + public class Main",
+      "requiredClass": "Model class overriding equals() & hashCode() + public class Main",
       "requiredMethod": "boolean equals(Object o), int hashCode()",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass Entry {\n    final int id;\n    final String email;\n\n    Entry(int id, String email) {\n        this.id = id;\n        this.email = email;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        if (this == o) return true;\n        if (!(o instanceof Entry other)) return false;\n        // TODO: compare equality fields specified by the problem statement\n        return this.id == other.id && Objects.equals(this.email, other.email);\n    }\n\n    @Override\n    public int hashCode() {\n        // TODO: must stay consistent with equals()\n        return Objects.hash(id, email);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Set<Entry> seen = new HashSet<>();\n        // TODO: read n (id email) pairs, insert into HashSet, print required result\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your class overriding equals()/hashCode() and solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "HashSet and HashMap rely on both hashCode() and equals(): two objects considered equal MUST produce the same hash code.",
         "Objects.equals and Objects.hash safely handle null values and keep the contract clean.",
-        "Read n pairs (id email) from stdin inside Main.main, add Entry objects into HashSet, and print the result."
+        "Read n pairs from stdin inside Main.main, store your objects in a HashSet, and print the required result."
       ]
     },
     "java-comparable-vs-comparator": {
       "problemType": "OOP_CLASS",
       "defaultLanguage": "java",
       "entryPoint": "Main.main(String[] args)",
-      "requiredClass": "Candidate implementing Comparable + custom Comparator + public class Main",
-      "requiredMethod": "int compareTo(Candidate other)",
+      "requiredClass": "Model implementing Comparable + custom Comparator + public class Main",
+      "requiredMethod": "int compareTo(other)",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass Student implements Comparable<Student> {\n    final String name;\n    final int score;\n\n    Student(String name, int score) {\n        this.name = name;\n        this.score = score;\n    }\n\n    @Override\n    public int compareTo(Student other) {\n        // TODO: define natural ordering (compare score and tie-breaker)\n        return Integer.compare(this.score, other.score);\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        List<Student> list = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            list.add(new Student(sc.next(), sc.nextInt()));\n        }\n        // TODO: sort using Comparable / custom Comparator and print required lines\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Comparable class, Comparator, and solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "Comparable<T> defines a class's natural sort order inside compareTo(other).",
         "Comparator<T> defines an alternative external ordering (for example, Comparator.comparingInt(...).thenComparing(...)).",
-        "Read n (name score) pairs in Main.main and avoid subtraction overflow by using Integer.compare."
+        "Avoid subtraction overflow by using Integer.compare when comparing integers."
       ]
     },
     "java-custom-checked-exception": {
@@ -95,11 +94,11 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "Custom Exception subclass extending Exception + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass InvalidAgeException extends Exception {\n    InvalidAgeException(String message) {\n        super(message);\n    }\n}\n\npublic class Main {\n    static void validateAge(int age) throws InvalidAgeException {\n        // TODO: throw InvalidAgeException when age violates the rule in the statement\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        // TODO: read n ages, validate each inside try/catch, print counts or messages\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Define your custom checked exception and solution here\n    }\n}\n"
       },
       "starterExplanation": [
-        "Extending Exception creates a checked exception, so methods throwing it must declare 'throws InvalidAgeException'.",
-        "Call validateAge(age) inside a try { ... } catch (InvalidAgeException e) { ... } block for each input age.",
+        "Extending Exception creates a checked exception, so methods throwing it must declare 'throws YourException'.",
+        "Validate each input inside a try { ... } catch (...) { ... } block.",
         "Print outputs matching the sample cases exactly."
       ]
     },
@@ -107,13 +106,13 @@
       "problemType": "OOP_CLASS",
       "defaultLanguage": "java",
       "entryPoint": "Main.main(String[] args)",
-      "requiredClass": "Base / Middle / Leaf hierarchy using this(...) and super(...) + public class Main",
+      "requiredClass": "Base / Mid / Leaf hierarchy using this(...) and super(...) + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass Base {\n    Base(String code) {\n        // TODO: record Base initialization\n    }\n}\n\nclass Middle extends Base {\n    Middle(String code, String name) {\n        super(code);\n        // TODO: record Middle initialization\n    }\n}\n\nclass Leaf extends Middle {\n    Leaf() {\n        this(\"DEFAULT\", \"Leaf\", \"tag\");\n    }\n\n    Leaf(String code, String name, String tag) {\n        super(code, name);\n        // TODO: record Leaf initialization\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNext()) return;\n        String mode = sc.next();\n        // TODO: construct the object matching mode (FULL, DEFAULT_LEAF, or MID) and print trace\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Base -> Mid -> Leaf classes and solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "In Java, super(...) or this(...) must be the very first statement in a constructor.",
-        "Tracing order goes from the top superclass (Base) down through Middle to Leaf once super(...) calls unwind.",
+        "Tracing order goes from the top superclass (Base) down through Mid to Leaf once super(...) calls unwind.",
         "Read mode from stdin in Main.main and print the exact trace lines specified in the statement."
       ]
     },
@@ -123,25 +122,25 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "Encapsulated Student class with private fields & validation + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass Student {\n    private int totalCredits = 0;\n    private double weightedSum = 0.0;\n\n    public void addCourse(int credit, double gradePoint) {\n        // TODO: validate inputs before mutating private fields\n        totalCredits += credit;\n        weightedSum += credit * gradePoint;\n    }\n\n    public double computeSgpa() {\n        // TODO: guard against division by zero when totalCredits == 0\n        return totalCredits == 0 ? 0.0 : weightedSum / totalCredits;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        Student student = new Student();\n        for (int i = 0; i < n; i++) {\n            int credit = sc.nextInt();\n            double gradePoint = sc.nextDouble();\n            student.addCourse(credit, gradePoint);\n        }\n        // TODO: print formatted SGPA as required by the statement\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your encapsulated Student class and solution here\n    }\n}\n"
       },
       "starterExplanation": [
-        "Encapsulation keeps mutable state (totalCredits, weightedSum) private so invalid credits or grades cannot corrupt it.",
-        "Validate each (credit, gradePoint) pair inside addCourse before updating internal totals.",
-        "Guard against division by zero and format the output precision exactly as described."
+        "Encapsulation keeps mutable state private so invalid credits or grade points cannot corrupt it.",
+        "Validate each (credit, gradePoint) pair before updating totals and count rejected rows.",
+        "Guard against division by zero (0.00 if zero valid courses) and format the output precision exactly as described."
       ]
     },
     "java-record-invoice-summary": {
       "problemType": "OOP_CLASS",
       "defaultLanguage": "java",
       "entryPoint": "Main.main(String[] args)",
-      "requiredClass": "Java 21 record InvoiceItem + public class Main",
+      "requiredClass": "Java 21 record + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nrecord InvoiceItem(String dept, int qty, double unitPrice) {\n    // Compact constructor for validation\n    InvoiceItem {\n        // TODO: validate non-negative qty / unitPrice if required\n    }\n\n    double total() {\n        return qty * unitPrice;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        List<InvoiceItem> items = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            items.add(new InvoiceItem(sc.next(), sc.nextInt(), sc.nextDouble()));\n        }\n        // TODO: aggregate totals by department and print in required order\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 record and aggregation logic here\n    }\n}\n"
       },
       "starterExplanation": [
-        "A Java 21 record automatically generates final fields, constructor, accessors (dept(), qty(), unitPrice()), equals(), hashCode(), and toString().",
-        "The compact constructor runs before fields are assigned, making it the right place to validate arguments.",
+        "A Java 21 record automatically generates final fields, constructor, accessors, equals(), hashCode(), and toString().",
+        "Use a compact constructor to validate arguments before fields are assigned.",
         "Use a Map<String, Double> (e.g., TreeMap or LinkedHashMap depending on required ordering) to aggregate totals per department."
       ]
     },
@@ -151,12 +150,12 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "sealed interface Metric permits Cpu, Mem, Net + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nsealed interface Metric permits Cpu, Mem, Net {}\n\nrecord Cpu(int pct) implements Metric {}\nrecord Mem(int mb) implements Metric {}\nrecord Net(int kbps) implements Metric {}\n\npublic class Main {\n    static String describe(Metric metric) {\n        // Java 21 exhaustive pattern-matching switch over sealed types\n        return switch (metric) {\n            case Cpu c -> \"CPU:\" + c.pct();\n            case Mem m -> \"MEM:\" + m.mb();\n            case Net n -> \"NET:\" + n.kbps();\n        };\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int n = sc.nextInt();\n        // TODO: parse n events into Cpu/Mem/Net records and aggregate using pattern-matching switch\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your sealed interface, permitted records, and switch dispatch here\n    }\n}\n"
       },
       "starterExplanation": [
         "sealed interface Metric permits Cpu, Mem, Net restricts the exact set of subtypes allowed.",
-        "Because every permitted subtype is listed in the switch expression, the Java 21 compiler checks exhaustiveness without needing a default branch.",
-        "Update describe() or aggregation logic inside Main to match the exact output rules in the statement."
+        "Listing every permitted subtype in a switch expression lets Java 21 check exhaustiveness without needing default.",
+        "Parse events from stdin inside Main.main and print the required aggregated output."
       ]
     },
     "java-enum-strategy-calculator": {
@@ -165,7 +164,7 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "enum Operation with abstract apply(a, b) + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nenum Operation {\n    ADD {\n        @Override\n        long apply(long a, long b) {\n            return a + b;\n        }\n    };\n    // TODO: add all operations specified in the problem statement\n\n    abstract long apply(long a, long b);\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        for (int i = 0; i < q; i++) {\n            String op = sc.next();\n            long a = sc.nextLong();\n            long b = sc.nextLong();\n            // TODO: dispatch via Operation.valueOf(op).apply(a, b) and handle edge cases\n        }\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Define your Operation enum strategy and solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "Each enum constant can override an abstract method, giving a clean strategy pattern without long if/else chains.",
@@ -179,11 +178,11 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "LRUCache extending LinkedHashMap + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass LRUCache<K, V> extends LinkedHashMap<K, V> {\n    private final int capacity;\n\n    LRUCache(int capacity) {\n        // accessOrder = true moves accessed entries to the most-recently-used end\n        super(capacity, 0.75f, true);\n        this.capacity = capacity;\n    }\n\n    @Override\n    protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {\n        return size() > capacity;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int cap = sc.nextInt();\n        int q = sc.nextInt();\n        LRUCache<Integer, Integer> cache = new LRUCache<>(cap);\n        // TODO: process PUT k v and GET k queries (print -1 when missing)\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your LinkedHashMap-based LRUCache and solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "Passing true as the 3rd constructor argument to LinkedHashMap enables access-order tracking instead of insertion order.",
-        "Overriding removeEldestEntry automatically evicts the least-recently-used key when size() exceeds capacity.",
+        "Override removeEldestEntry(Map.Entry<K, V> eldest) to evict the least-recently-used key when size() exceeds capacity.",
         "Check whether capacity == 0 is possible and handle PUT / GET output format precisely."
       ]
     },
@@ -193,11 +192,11 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "Thread-safe Counter class + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass SafeCounter {\n    private int count = 0;\n\n    public synchronized void increment() {\n        count++;\n    }\n\n    public synchronized int getValue() {\n        return count;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int t = sc.nextInt();\n        int k = sc.nextInt();\n        SafeCounter counter = new SafeCounter();\n        // TODO: launch t threads incrementing k times each, join() all threads, print counter.getValue()\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws InterruptedException {\n        Scanner sc = new Scanner(System.in);\n        // Write your synchronized counter class, threads, and solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "count++ is NOT atomic (read-modify-write), so unsynchronized threads can lose updates.",
-        "synchronized serializes access to increment() using the SafeCounter object monitor lock.",
+        "Use synchronized (or AtomicInteger) to protect shared increments.",
         "Always call thread.join() on every worker thread before reading the final counter value."
       ]
     },
@@ -207,7 +206,7 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\npublic class Main {\n    static double computeFee(String category, double baseFee) {\n        // Java 21 arrow switch expression (no accidental fall-through)\n        return switch (category) {\n            // TODO: add exact category cases and discount rules from the statement\n            default -> baseFee;\n        };\n    }\n\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        int q = sc.nextInt();\n        for (int i = 0; i < q; i++) {\n            String category = sc.next();\n            double baseFee = sc.nextDouble();\n            // TODO: print computeFee result in the required format\n        }\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your Java 21 switch expression solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "Java 21 switch expressions return a value directly and use -> arrows, eliminating break bugs and accidental fall-through.",
@@ -220,7 +219,7 @@
       "entryPoint": "Main.main(String[] args)",
       "requiredClass": "AutoCloseable resource + public class Main",
       "starterTemplates": {
-        "java": "import java.util.*;\n\nclass TrackedResource implements AutoCloseable {\n    private final boolean failClose;\n\n    TrackedResource(boolean failClose) {\n        this.failClose = failClose;\n    }\n\n    @Override\n    public void close() throws Exception {\n        if (failClose) {\n            throw new Exception(\"CLOSE_FAILED\");\n        }\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextInt()) return;\n        boolean failBody = sc.nextInt() == 1;\n        boolean failClose = sc.nextInt() == 1;\n        // TODO: use try (TrackedResource r = new TrackedResource(failClose)) and inspect suppressed exceptions\n    }\n}\n"
+        "java": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // Write your AutoCloseable resource and try-with-resources solution here\n    }\n}\n"
       },
       "starterExplanation": [
         "In try-with-resources, close() runs automatically even if the try body throws an exception.",
@@ -232,10 +231,10 @@
       "defaultLanguage": "c",
       "entryPoint": "main()",
       "starterTemplates": {
-        "c": "#include <stdio.h>\n\nvoid swap_ints(int *a, int *b) {\n    // TODO: swap the values pointed to by a and b\n    int tmp = *a;\n    *a = *b;\n    *b = tmp;\n}\n\nint main(void) {\n    int x, y;\n    if (scanf(\"%d %d\", &x, &y) != 2) {\n        return 0;\n    }\n    swap_ints(&x, &y);\n    // TODO: print swapped values and sum according to the exact output format\n    return 0;\n}\n"
+        "c": "#include <stdio.h>\n\nint main(void) {\n    // Write your solution here\n    return 0;\n}\n"
       },
       "starterExplanation": [
-        "Passing &x and &y passes memory addresses so swap_ints modifies the caller's variables directly via dereferencing (*a, *b).",
+        "Write a helper function taking pointers (int *a, int *b) so it modifies the caller's variables via dereferencing (*a, *b).",
         "scanf returns the number of successfully read inputs — checking != 2 guards against empty input.",
         "Verify the exact spacing and line format required by the sample output."
       ]

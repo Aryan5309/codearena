@@ -282,3 +282,37 @@ export function classifyWorkspaceApiError(error, fallbackMessage) {
     ),
   };
 }
+
+/**
+ * Pure helper deciding whether a full-submit execution outcome should trigger the
+ * centered Accepted celebration modal. Never fires for sample runs, non-Accepted
+ * verdicts, or duplicate job/submission IDs.
+ */
+export function buildAcceptedCelebration(result, { mode, problem, seenIds } = {}) {
+  if (mode !== 'submit' || !result || result.verdict !== 'ACCEPTED') {
+    return null;
+  }
+  const dedupeKey =
+    result.submissionId != null
+      ? `sub:${result.submissionId}`
+      : result.submittedAt
+        ? `ts:${problem?.slug || result.problemSlug || ''}:${result.submittedAt}`
+        : null;
+  if (dedupeKey && seenIds && seenIds.has(dedupeKey)) {
+    return null;
+  }
+  return {
+    dedupeKey,
+    submissionId: result.submissionId ?? null,
+    problemSlug: problem?.slug || result.problemSlug || '',
+    problemTitle: problem?.title || '',
+    language: result.language || '',
+    passedCount: result.passedCount ?? 0,
+    totalCount: result.totalCount ?? 0,
+    executionTimeMs: result.executionTimeMs ?? null,
+    memoryUsedKb: result.memoryUsedKb ?? null,
+    xpAwarded: result.xpAwarded ?? 0,
+    newlySolved: Boolean(result.newlySolved),
+    submittedAt: result.submittedAt ?? null,
+  };
+}

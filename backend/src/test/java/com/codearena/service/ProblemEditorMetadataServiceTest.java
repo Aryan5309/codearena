@@ -19,24 +19,26 @@ class ProblemEditorMetadataServiceTest {
 
 	@Test
 	void resolvesRepresentativeProblemsAcrossAllCategories() {
-		// 1. C stdin/stdout pointer problem
+		// 1. C stdin/stdout pointer problem uses concise starter template
 		var cMeta = service.resolve("c-pointer-swap-and-sum", "c", "CODING", List.of());
 		assertEquals("c", cMeta.defaultLanguage());
 		assertEquals("STDIN_STDOUT", cMeta.executionMode());
-		assertTrue(cMeta.starterTemplates().get("c").contains("swap_ints"));
+		assertTrue(cMeta.starterTemplates().get("c").contains("int main(void)"));
+		assertTrue(cMeta.starterTemplates().get("c").trim().lines().count() <= 10);
 
-		// 2. Java OOP class problem
+		// 2. Java OOP class problem uses concise minimal Main starter (structure guidance lives in starterExplanation)
 		var javaOop = service.resolve("java-abstract-shape-hierarchy", "java", "CODING", List.of());
 		assertEquals("OOP_CLASS", javaOop.problemType());
 		assertEquals("java", javaOop.defaultLanguage());
-		assertTrue(javaOop.starterTemplates().get("java").contains("abstract class Employee"));
 		assertTrue(javaOop.starterTemplates().get("java").contains("public class Main"));
+		assertTrue(javaOop.starterTemplates().get("java").trim().lines().count() <= 10);
 		assertFalse(javaOop.starterExplanation().isEmpty());
 
-		// 3. Java 21 sealed type / record problem
+		// 3. Java 21 sealed type / record problem uses concise minimal Main starter
 		var javaSealed = service.resolve("java-sealed-shape-dispatch", "java", "CODING", List.of("java"));
 		assertEquals("OOP_CLASS", javaSealed.problemType());
-		assertTrue(javaSealed.starterTemplates().get("java").contains("sealed interface Metric"));
+		assertTrue(javaSealed.starterTemplates().get("java").contains("public class Main"));
+		assertTrue(javaSealed.starterTemplates().get("java").trim().lines().count() <= 10);
 
 		// 4. Python multi-language problem
 		var pyMeta = service.resolve("py-string-title-slugify", "python", "CODING", List.of("python", "javascript", "java"));
@@ -130,5 +132,37 @@ class ProblemEditorMetadataServiceTest {
 			}
 		}
 		assertEquals(312, checked, "Expected to verify all 312 JSON problems");
+	}
+
+	@Test
+	void allStarterTemplatesStayConciseAndAvoidLongPreSolvedScaffolds() throws Exception {
+		ObjectMapper mapper = new ObjectMapper();
+		PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
+		String[] patterns = {
+				"classpath*:content/problems/*-problems.json",
+				"classpath*:content/problems/stage21/*-problems-s21.json"
+		};
+
+		for (String pattern : patterns) {
+			for (Resource resource : resolver.getResources(pattern)) {
+				try (InputStream is = resource.getInputStream()) {
+					JsonNode root = mapper.readTree(is);
+					JsonNode items = root.has("problems") ? root.get("problems") : root;
+					for (JsonNode item : items) {
+						String slug = item.get("slug").asText();
+						String subject = item.get("subjectSlug").asText();
+						var meta = service.resolve(slug, subject, null, List.of());
+						for (var entry : meta.starterTemplates().entrySet()) {
+							String code = entry.getValue() == null ? "" : entry.getValue().trim();
+							long lineCount = code.isEmpty() ? 0 : code.lines().count();
+							assertTrue(
+									lineCount <= 10,
+									"Starter template too long (" + lineCount + " lines) for " + slug + " [" + entry.getKey() + "]"
+							);
+						}
+					}
+				}
+			}
+		}
 	}
 }

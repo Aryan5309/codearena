@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   WORKSPACE_LANGUAGES,
+  buildAcceptedCelebration,
   classifyWorkspaceApiError,
   extractSampleCases,
   getStarterCode,
@@ -184,4 +185,39 @@ test('selectActiveExecutionOutcome isolates modes and clears stale results on fa
     }),
     null,
   );
+});
+
+test('buildAcceptedCelebration triggers strictly once for accepted full submits', () => {
+  const seen = new Set();
+  const problem = { slug: 'java-overloading-vs-overriding', title: 'Method Overloading' };
+  const acceptedSubmit = {
+    submissionId: 101,
+    verdict: 'ACCEPTED',
+    language: 'java',
+    passedCount: 4,
+    totalCount: 4,
+    executionTimeMs: 710,
+    memoryUsedKb: 246612,
+    xpAwarded: 10,
+    newlySolved: true,
+    submittedAt: '2026-12-29T02:00:00Z',
+  };
+
+  // Sample run never triggers celebration
+  assert.equal(buildAcceptedCelebration(acceptedSubmit, { mode: 'run', problem, seenIds: seen }), null);
+  // Non-accepted submit never triggers celebration
+  assert.equal(
+    buildAcceptedCelebration({ ...acceptedSubmit, verdict: 'WRONG_ANSWER' }, { mode: 'submit', problem, seenIds: seen }),
+    null,
+  );
+  // Accepted full submit returns populated celebration payload
+  const payload = buildAcceptedCelebration(acceptedSubmit, { mode: 'submit', problem, seenIds: seen });
+  assert.ok(payload);
+  assert.equal(payload.problemTitle, 'Method Overloading');
+  assert.equal(payload.passedCount, 4);
+  assert.equal(payload.totalCount, 4);
+  assert.equal(payload.xpAwarded, 10);
+  // Deduplicates repeated submissionId
+  seen.add(payload.dedupeKey);
+  assert.equal(buildAcceptedCelebration(acceptedSubmit, { mode: 'submit', problem, seenIds: seen }), null);
 });
